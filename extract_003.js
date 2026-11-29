@@ -658,7 +658,15 @@ function check(articles, term) {
 // ------------------------------------------------------------------ HTML
 
 function generateHTML(articles) {
+    // annotations « skrid orin » : le texte d'origine corrigé par F. Louis est
+    // entre crochets avec la marque « so » (« ouf ![ouf ! so] ») — rendu en
+    // bulle discrète, visible au survol, au focus ou au toucher
+    const SO_RE = /\[((?:[^\[\]])*?)\s*so\s*\]/g;
     const entries = articles.map((a, i) => {
+        const body = a.body.replace(SO_RE, function(m, inner) {
+            return '<span class="so" tabindex="0"><span class="so-m">*</span>'
+                 + '<span class="so-tip"><i>skrid orin</i> : ' + inner.trim() + '</span></span>';
+        });
         const heads = [a.vedette, ...(a.variants || []).map(v => v.text), ...(a.aliases || []).map(String)]
             .map(h => String(h).toLowerCase());
         const boldSegs = [];
@@ -673,9 +681,11 @@ function generateHTML(articles) {
             vedetteItalic: !!a.vedetteItalic,
             vedetteHtml: a.vedetteHtml || '',
             variants: a.variants || [],
-            body: a.body,
+            body,
             heads: heads,
             boldSegs: boldSegs,
+            // l'index de recherche est calculé sur le corps original : le contenu
+            // des bulles (libellé « skrid orin », texte ancien) n'y entre pas
             plain: a.body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase()
         };
     });
@@ -713,6 +723,16 @@ function generateHTML(articles) {
     .zone-head { border-left-color: #4e2a0e; }
     .zone-bold { border-left-color: #b98a5d; }
     .zone-body { border-left-color: #a8a8a8; }
+    /* annotation « skrid orin » : astérisque discret, bulle au survol/focus/toucher */
+    .so { position: relative; }
+    .so-m { color: #b98a5d; font-size: .72em; vertical-align: super; cursor: help; }
+    .so-tip { display: none; position: absolute; left: 0; bottom: 130%; z-index: 10;
+        background: #fffbe8; border: 1px solid #b98a5d; border-radius: 4px;
+        padding: 4px 8px; font-size: .85em; font-style: normal; color: #4e2a0e;
+        width: max-content; max-width: 280px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+    .so:hover .so-tip, .so:focus .so-tip, .so.open .so-tip { display: block; }
+    .so:focus { outline: none; }
+    .so:focus .so-m, .so.open .so-m { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -839,11 +859,24 @@ function renderResults() {
         shown = Math.min(shown + PAGE, lastResults.length);
         renderResults();
     });
+    // bulles « skrid orin » : ouverture au toucher (les écrans tactiles n'ont
+    // pas de survol) ; un toucher ailleurs referme la bulle ouverte
+    out.querySelectorAll('.so').forEach(function(sp) {
+        sp.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            const was = sp.classList.contains('open');
+            out.querySelectorAll('.so.open').forEach(function(o) { o.classList.remove('open'); });
+            if (!was) sp.classList.add('open');
+        });
+    });
 }
 
 document.getElementById('searchForm').addEventListener('submit', function(e) {
     e.preventDefault();
     search();
+});
+document.addEventListener('click', function() {
+    document.querySelectorAll('.so.open').forEach(function(o) { o.classList.remove('open'); });
 });
 </script>
 </body>
