@@ -211,14 +211,8 @@
   },
   {
     "vedette": "abret",
-    "variants": [
-      {
-        "text": "adv",
-        "italic": true,
-        "tokIdx": 331
-      }
-    ],
-    "body": ". à temps, de bonne heure, tôt, bientôt ; <i>abretoh</i>, plus tôt."
+    "variants": [],
+    "body": "<i>adv</i>. à temps, de bonne heure, tôt, bientôt ; <i>abretoh</i>, plus tôt."
   },
   {
     "vedette": "abreùér",
@@ -328,7 +322,7 @@
         "tokIdx": 439
       }
     ],
-    "body": ". fin, achèvement ; reste ;"
+    "body": "fin, achèvement ; reste ;"
   },
   {
     "vedette": "achiù",
@@ -349,7 +343,7 @@
   {
     "vedette": "eu",
     "variants": [],
-    "body": "et le genre du simple, indique la plénitude, la contenance : <i>rusken, f. </i>ruche<i>, ruskennad, </i>ruchée ; <i>ur blankad bara, </i>pour un sou de pain ; <i>tregondad, </i>trentaine ; ou un coup : <i>jotad</i>, coup sur la joue. <b>-ad</b>, <i>adj.</i> : <i>obérad</i>, (jour) ouvrable. <b>-ad</b>, <i>suff</i>, . d’ethniques : <i>Guernad, </i>habitant de Guern ; <i>Klégerégad</i> habitant de Cléguérec (se dit quelquefois sur la limite du haut et du bas vannetais ; mériterait d’être généralisé).",
+    "body": "et le genre du simple, indique la plénitude, la contenance : <i>rusken, f. </i>ruche<i>, ruskennad, </i>ruchée ; <i>ur blankad bara, </i>pour un sou de pain ; <i>tregondad, </i>trentaine ; ou un coup : <i>jotad</i>, coup sur la joue. <b>-ad</b>, <i>adj.</i> : <i>obérad</i>, (jour) ouvrable. <b>-ad</b>, <i>suff</i>, d’ethniques : <i>Guernad, </i>habitant de Guern ; <i>Klégerégad</i> habitant de Cléguérec (se dit quelquefois sur la limite du haut et du bas vannetais ; mériterait d’être généralisé).",
     "aliases": [
       "euad"
     ]
@@ -594,7 +588,7 @@
         "tokIdx": 821
       }
     ],
-    "body": ". à gauche.",
+    "body": "à gauche.",
     "vedetteHtml": "<b>a</b> <b>glei</b>"
   },
   {
@@ -603,20 +597,15 @@
     "body": "<i>adv. </i>entièrement, absolument."
   },
   {
-    "vedette": "ah",
+    "vedette": "ah !",
     "variants": [],
-    "body": "!<i> interj.</i> ah ! fi donc !"
+    "body": "<i> interj.</i> ah ! fi donc !",
+    "vedetteHtml": "<b>ah</b> !"
   },
   {
     "vedette": "-ah",
-    "variants": [
-      {
-        "text": "pron",
-        "italic": true,
-        "tokIdx": 833
-      }
-    ],
-    "body": ". vous, (complément de préposition)."
+    "variants": [],
+    "body": "<i>pron</i>. vous, (complément de préposition)."
   },
   {
     "vedette": "ahan",
@@ -625,14 +614,8 @@
   },
   {
     "vedette": "ahed",
-    "variants": [
-      {
-        "text": "adv",
-        "italic": true,
-        "tokIdx": 865
-      }
-    ],
-    "body": ". et <i>prép. </i>en long, le long de, durant ;"
+    "variants": [],
+    "body": "<i>adv</i>. et <i>prép. </i>en long, le long de, durant ;"
   },
   {
     "vedette": "ahedein",
@@ -765,20 +748,18 @@
   {
     "vedette": "ahuilan",
     "variants": [],
-    "body": "<i>s.</i> roitelet, à Pontivy. <b>ai</b> !"
+    "body": "<i>s.</i> roitelet, à Pontivy."
   },
   {
-    "vedette": "aiau",
+    "vedette": "ai ! aiau ! aiou !",
     "variants": [],
-    "body": "!"
+    "body": "<i>interj</i>. de douleur : aïe ! ah ! <i>aiau ‘ta !</i> aïe ! <i>aiou me fen</i>, ah ! ma tête (Ch. ms.). <b>-aill</b>, qui s’écrit mieux <b>-ailh</b>, pl.<b> eu</b>, suff. ayant d’ordinaire une nuance de mépris : <i>kohailheu</i>, vieilleries ; <i>gergailh</i>, <i>m.</i> rocaille ; <i>festailheu</i>, festin de noces.",
+    "vedetteHtml": "<b>ai</b> ! <b>aiau</b> ! <b>aiou</b> !"
   },
   {
-    "vedette": "aiou",
+    "vedette": "-aillein",
     "variants": [],
-    "body": "! <i>interj</i>. de douleur : aïe ! ah ! <i>aiau ‘ta !</i> aïe ! <i>aiou me fen</i>, ah ! ma tête (Ch. ms.). <b>-aill</b>, qui s’écrit mieux <b>-ailh</b>, pl.<b> eu</b>, suff. ayant d’ordinaire une nuance de mépris : <i>kohailheu</i>, vieilleries ; <i>gergailh</i>, <i>m.</i> rocaille ; <i>festailheu</i>, festin de noces. <b>-aillein</b>, mieux <b>-ailhein</b>, <i>inf</i>. tirés du précédent : <i>festailhein</i>, célébrer les fiancailles, festiner, être en fête.",
-    "aliases": [
-      "aiouaillein"
-    ]
+    "body": "mieux <b>-ailhein</b>, <i>inf</i>. tirés du précédent : <i>festailhein</i>, célébrer les fiancailles, festiner, être en fête."
   },
   {
     "vedette": "aior",
@@ -805,7 +786,7 @@
         "tokIdx": 1059
       }
     ],
-    "body": ". pl. <b>-lleu</b>, auge de moulin ;"
+    "body": "pl. <b>-lleu</b>, auge de moulin ;"
   },
   {
     "vedette": "ajellig",
@@ -857,7 +838,7 @@
         "tokIdx": 1113
       }
     ],
-    "body": ". pl.<b> eu</b>, acquêt ;"
+    "body": "pl.<b> eu</b>, acquêt ;"
   },
   {
     "vedette": "akésour",
@@ -878,7 +859,7 @@
         "tokIdx": 1135
       }
     ],
-    "body": ". pl.<b> eu</b>, équipage ;"
+    "body": "pl.<b> eu</b>, équipage ;"
   },
   {
     "vedette": "akipein",
@@ -899,7 +880,7 @@
         "tokIdx": 1147
       }
     ],
-    "body": ". équipement, (l’A.)."
+    "body": "équipement, (l’A.)."
   },
   {
     "vedette": "aklinad",
@@ -1058,19 +1039,8 @@
   },
   {
     "vedette": "al",
-    "variants": [
-      {
-        "text": "adj",
-        "italic": true,
-        "tokIdx": 1295
-      },
-      {
-        "text": "pron",
-        "italic": true,
-        "tokIdx": 1297
-      }
-    ],
-    "body": ". autre."
+    "variants": [],
+    "body": "<i> adj</i>. et <i>pron</i>. autre."
   },
   {
     "vedette": "-al",
@@ -1081,7 +1051,7 @@
         "tokIdx": 1301
       }
     ],
-    "body": ". de verbes dont plusieurs expriment des bruits, comme : <i>harhal</i>, aboyer ; <i>kornal</i>, retentir (<i>part.</i> <b>et</b>) ; ce sont rarement des thèmes en <b>a</b>, comme : <i>deverral</i>, s’amuser (<i>part</i>."
+    "body": "de verbes dont plusieurs expriment des bruits, comme : <i>harhal</i>, aboyer ; <i>kornal</i>, retentir (<i>part.</i> <b>et</b>) ; ce sont rarement des thèmes en <b>a</b>, comme : <i>deverral</i>, s’amuser (<i>part</i>."
   },
   {
     "vedette": "eit",
@@ -1281,14 +1251,8 @@
   },
   {
     "vedette": "allas",
-    "variants": [
-      {
-        "text": "interj",
-        "italic": true,
-        "tokIdx": 1509
-      }
-    ],
-    "body": ". hélas !"
+    "variants": [],
+    "body": "<i>interj</i>. hélas !"
   },
   {
     "vedette": "almenad",
@@ -1346,7 +1310,7 @@
         "tokIdx": 1545
       }
     ],
-    "body": ". alun ;"
+    "body": "alun ;"
   },
   {
     "vedette": "alumein",
@@ -1404,7 +1368,7 @@
         "tokIdx": 1585
       }
     ],
-    "body": "<i>, interj. </i>eh bien ! or."
+    "body": "<i>interj. </i>eh bien ! or."
   },
   {
     "vedette": "amand",
@@ -1414,12 +1378,12 @@
   {
     "vedette": "amantein",
     "variants": [],
-    "body": "<i>, v. n. </i>s’amender ; se calmer : <i>amantet é en aùél, </i>le vent s’est calmé."
+    "body": "<i>v. n. </i>s’amender ; se calmer : <i>amantet é en aùél, </i>le vent s’est calmé."
   },
   {
     "vedette": "amar",
     "variants": [],
-    "body": "<i>, m.</i> pl. <b>eu</b>, amarre ;"
+    "body": "<i>m.</i> pl. <b>eu</b>, amarre ;"
   },
   {
     "vedette": "amar",
@@ -1435,7 +1399,7 @@
   {
     "vedette": "amarereh",
     "variants": [],
-    "body": "<i>, m. </i>pl.<i> </i><b>eu</b><i>, </i>amarrage."
+    "body": "<i>m. </i>pl.<i> </i><b>eu</b><i>, </i>amarrage."
   },
   {
     "vedette": "-amb",
@@ -1455,14 +1419,8 @@
   },
   {
     "vedette": "-amb",
-    "variants": [
-      {
-        "text": "pron",
-        "italic": true,
-        "tokIdx": 1627
-      }
-    ],
-    "body": ". nous ; complément de prép. : <i>ahanamb, </i>de nous."
+    "variants": [],
+    "body": "<i>pron</i>. nous ; complément de prép. : <i>ahanamb, </i>de nous."
   },
   {
     "vedette": "améein",
@@ -1504,7 +1462,7 @@
   {
     "vedette": "aménadur",
     "variants": [],
-    "body": "<i>, m. </i>soumission."
+    "body": "<i>m. </i>soumission."
   },
   {
     "vedette": "amerh",
@@ -1535,7 +1493,7 @@
   {
     "vedette": "amizegeahet",
     "variants": [],
-    "body": "<i>, part. </i>envoisiné (l’A.)."
+    "body": "<i>part. </i>envoisiné (l’A.)."
   },
   {
     "vedette": "amézein",
@@ -1545,7 +1503,7 @@
   {
     "vedette": "amgin",
     "variants": [],
-    "body": "<i>, s.</i> (mauvais côté) : <i>én </i>– de travers : <i>é ma é ben én amgin, </i>il a la tête à l’envers (à Kervignac)."
+    "body": "<i>s.</i> (mauvais côté) : <i>én </i>– de travers : <i>é ma é ben én amgin, </i>il a la tête à l’envers (à Kervignac)."
   },
   {
     "vedette": "amhéaul",
@@ -1555,7 +1513,7 @@
   {
     "vedette": "amhél",
     "variants": [],
-    "body": "<i>, s.</i> jachère, à Locminé, Pontivy ; voir <i>arhmél</i>."
+    "body": "<i>s.</i> jachère, à Locminé, Pontivy ; voir <i>arhmél</i>."
   },
   {
     "vedette": "amhéliat",
@@ -1566,7 +1524,7 @@
         "tokIdx": 1722
       }
     ],
-    "body": "<i>, </i>conduire une vache par l’attache."
+    "body": "<i></i>conduire une vache par l’attache."
   },
   {
     "vedette": "ami",
@@ -1576,7 +1534,7 @@
   {
     "vedette": "amiabl",
     "variants": [],
-    "body": "<i>, adj. </i>aimable, doux."
+    "body": "<i>adj. </i>aimable, doux."
   },
   {
     "vedette": "amid",
@@ -1586,7 +1544,7 @@
   {
     "vedette": "amiod",
     "variants": [],
-    "body": "<i>, m. </i>sot ;"
+    "body": "<i>m. </i>sot ;"
   },
   {
     "vedette": "amiotat",
@@ -1597,17 +1555,17 @@
         "tokIdx": 1750
       }
     ],
-    "body": "<i>, v. n.</i> s’amuser avec des riens."
+    "body": "<i>v. n.</i> s’amuser avec des riens."
   },
   {
     "vedette": "amoed",
     "variants": [],
-    "body": "<i>, adj.</i> et <i>s. m. </i>pl. <b>ed</b>, sot, étourdi, imbécile, <i>f. </i><b>amoèdel</b><i>,</i> une sotte ;"
+    "body": "<i>adj.</i> et <i>s. m. </i>pl. <b>ed</b>, sot, étourdi, imbécile, <i>f. </i><b>amoèdel</b><i>,</i> une sotte ;"
   },
   {
     "vedette": "amoèdaj",
     "variants": [],
-    "body": "<i>, m.</i> <b>amoèdigeh</b><i>, f.</i> pl. <b>eu</b><i>, </i>sottise, niaiserie, bêtise, folie ;"
+    "body": "<i>m.</i> <b>amoèdigeh</b><i>, f.</i> pl. <b>eu</b><i>, </i>sottise, niaiserie, bêtise, folie ;"
   },
   {
     "vedette": "amoèdein",
@@ -1617,7 +1575,7 @@
   {
     "vedette": "amoleu",
     "variants": [],
-    "body": "<i>, m. </i>obscurité."
+    "body": "<i>m. </i>obscurité."
   },
   {
     "vedette": "amonen",
@@ -1628,7 +1586,7 @@
         "tokIdx": 1786
       }
     ],
-    "body": "<i>, m.</i> pl. <b>-nneu</b><i>, </i>beurre ;"
+    "body": "<i>m.</i> pl. <b>-nneu</b><i>, </i>beurre ;"
   },
   {
     "vedette": "amonennaour",
@@ -1653,52 +1611,52 @@
   {
     "vedette": "amors",
     "variants": [],
-    "body": "<i>, m.</i> pl.<i> </i><b>eu</b><i>, </i>amorce d’arme à l’eu ;"
+    "body": "<i>m.</i> pl.<i> </i><b>eu</b><i>, </i>amorce d’arme à l’eu ;"
   },
   {
     "vedette": "amorsein",
     "variants": [],
-    "body": "<i>, v. a. </i>amorcer."
+    "body": "<i>v. a. </i>amorcer."
   },
   {
     "vedette": "amorted",
     "variants": [],
-    "body": "<i>, m. </i>regret d’un bien qu’on a perdu (l’A.)."
+    "body": "<i>m. </i>regret d’un bien qu’on a perdu (l’A.)."
   },
   {
     "vedette": "amourabl",
     "variants": [],
-    "body": "<i>, amurabl, adj. </i>(temps) favorable, opportun ; (air) serein ;<i> </i>"
+    "body": "<i>amurabl, adj. </i>(temps) favorable, opportun ; (air) serein ;<i> </i>"
   },
   {
     "vedette": "amourus",
     "variants": [],
-    "body": "<i>, adj. </i>amoureux,"
+    "body": "<i>adj. </i>amoureux,"
   },
   {
     "vedette": "amourusted",
     "variants": [],
-    "body": "<i>, f. </i>amour, amourette."
+    "body": "<i>f. </i>amour, amourette."
   },
   {
     "vedette": "amur",
     "variants": [],
-    "body": "<i>, m.</i> pl. <b>eu</b><i>, </i>amure ; <i>adj.</i> (terre) friable ;"
+    "body": "<i>m.</i> pl. <b>eu</b><i>, </i>amure ; <i>adj.</i> (terre) friable ;"
   },
   {
     "vedette": "amurein",
     "variants": [],
-    "body": "<i>, v. a.</i> amurer, t. de marine ; <i>amurein é gouraj, </i>(faire à quelqu’un) filer doux, rabattre son caquet (Ch. ms.)."
+    "body": "<i>v. a.</i> amurer, t. de marine ; <i>amurein é gouraj, </i>(faire à quelqu’un) filer doux, rabattre son caquet (Ch. ms.)."
   },
   {
     "vedette": "amzér",
     "variants": [],
-    "body": "<i>, f.</i> pl. <b>ieu</b>, temps, saison ; <i>amzér neùé, </i>printemps ; <i>d’en amzér, </i>(exposé) au grand air ; <i>én amzér, </i>(s’élever) en l’air ; <i>trezein en amzér, </i>traverser l’espace ; <i>amzérieu, </i>menstrues."
+    "body": "<i>f.</i> pl. <b>ieu</b>, temps, saison ; <i>amzér neùé, </i>printemps ; <i>d’en amzér, </i>(exposé) au grand air ; <i>én amzér, </i>(s’élever) en l’air ; <i>trezein en amzér, </i>traverser l’espace ; <i>amzérieu, </i>menstrues."
   },
   {
     "vedette": "amzesk",
     "variants": [],
-    "body": "<i>, m. </i>hobereau (Ch. ms.)."
+    "body": "<i>m. </i>hobereau (Ch. ms.)."
   },
   {
     "vedette": "an",
@@ -1708,7 +1666,7 @@
   {
     "vedette": "-an",
     "variants": [],
-    "body": "<i>, superlatit relatif : er haeran, </i>le plus beau ; <i>a pe vé kaeran en amzér, </i>quand le temps est le plus beau ; quelquefois superl. absolu : <i>me chif justan</i>,<i> </i>ma très juste douleur."
+    "body": "<i>superlatit relatif : er haeran, </i>le plus beau ; <i>a pe vé kaeran en amzér, </i>quand le temps est le plus beau ; quelquefois superl. absolu : <i>me chif justan</i>,<i> </i>ma très juste douleur."
   },
   {
     "vedette": "-an",
@@ -1750,7 +1708,7 @@
         "tokIdx": 1902
       }
     ],
-    "body": ". pl. <b>ed</b><i> </i>et <b>-derion</b>, ambassadeur."
+    "body": "pl. <b>ed</b><i> </i>et <b>-derion</b>, ambassadeur."
   },
   {
     "vedette": "anbledein",
@@ -1765,7 +1723,7 @@
   {
     "vedette": "anbregérein",
     "variants": [],
-    "body": "<i>, imbergerein, v. a. </i>manier."
+    "body": "<i>imbergerein, v. a. </i>manier."
   },
   {
     "vedette": "anbren",
@@ -1781,7 +1739,7 @@
         "tokIdx": 1926
       }
     ],
-    "body": "<i>, part. anbréet, v. n. </i>radoter, délirer."
+    "body": "<i>part. anbréet, v. n. </i>radoter, délirer."
   },
   {
     "vedette": "anbridein",
@@ -1791,22 +1749,22 @@
   {
     "vedette": "Anbroéz",
     "variants": [],
-    "body": "<i>,</i> <i>Angroéz, n. pr. m. </i>Ambroise."
+    "body": "<i></i> <i>Angroéz, n. pr. m. </i>Ambroise."
   },
   {
     "vedette": "anbrug",
     "variants": [],
-    "body": "<i>, v. a. </i>conduire par civilité, reconduire, escorter ;"
+    "body": "<i>v. a. </i>conduire par civilité, reconduire, escorter ;"
   },
   {
     "vedette": "anbrugour",
     "variants": [],
-    "body": "<i>, m.</i> pl. <b><i>-gerion</i></b><i>, </i>celui qui accompagne."
+    "body": "<i>m.</i> pl. <b><i>-gerion</i></b><i>, </i>celui qui accompagne."
   },
   {
     "vedette": "anchifert",
     "variants": [],
-    "body": "<i>, s.</i> engin, (Ch. ms.)."
+    "body": "<i>s.</i> engin, (Ch. ms.)."
   },
   {
     "vedette": "anden",
@@ -1827,7 +1785,7 @@
   {
     "vedette": "anderù",
     "variants": [],
-    "body": "<i>, m. </i>après-midi, <i>d’anderù noz </i>au soir ;"
+    "body": "<i>m. </i>après-midi, <i>d’anderù noz </i>au soir ;"
   },
   {
     "vedette": "anderùiad",
@@ -2136,7 +2094,7 @@
         "tokIdx": 2263
       }
     ],
-    "body": ". luette."
+    "body": "luette."
   },
   {
     "vedette": "ankoéha",
@@ -2147,7 +2105,7 @@
         "tokIdx": 2267
       }
     ],
-    "body": ". oubli ;"
+    "body": "oubli ;"
   },
   {
     "vedette": "ankoéhat",
@@ -2268,7 +2226,7 @@
         "tokIdx": 2355
       }
     ],
-    "body": ". là-bas, pas très loin."
+    "body": "là-bas, pas très loin."
   },
   {
     "vedette": "anouid",
@@ -2577,9 +2535,10 @@
     "body": "<i>v. a.</i> reconnaître, avouer ; professer hautement (sa foi)."
   },
   {
-    "vedette": "aou",
+    "vedette": "aou !",
     "variants": [],
-    "body": "! <i>int. </i>ouf ![ouf <i>! </i>so] (l’A.)."
+    "body": "<i>int. </i>ouf ![ouf <i>! </i>so] (l’A.).",
+    "vedetteHtml": "<b>aou</b> !"
   },
   {
     "vedette": "aoué",
@@ -2820,7 +2779,7 @@
   {
     "vedette": "arboél",
     "variants": [],
-    "body": "<i>, m.</i> épargne ;"
+    "body": "<i>m.</i> épargne ;"
   },
   {
     "vedette": "arboél",
@@ -4570,7 +4529,7 @@
         "tokIdx": 4672
       }
     ],
-    "body": ". dès l’enfance.",
+    "body": "dès l’enfance.",
     "vedetteHtml": "<b>a</b> <b>vihan</b>"
   },
   {
@@ -4582,7 +4541,7 @@
         "tokIdx": 4678
       }
     ],
-    "body": ". de tout temps.",
+    "body": "de tout temps.",
     "vedetteHtml": "<b>a</b> <b>viskoah</b>"
   },
   {
@@ -4602,19 +4561,8 @@
   },
   {
     "vedette": "avizet",
-    "variants": [
-      {
-        "text": "part",
-        "italic": true,
-        "tokIdx": 4704
-      },
-      {
-        "text": "adv",
-        "italic": true,
-        "tokIdx": 4706
-      }
-    ],
-    "body": ". sage, prudent, judicieux ; sagement, <i>chonj avizet mat</i>, bonne pensée ;"
+    "variants": [],
+    "body": "<i>part</i>. et <i>adv</i>. sage, prudent, judicieux ; sagement, <i>chonj avizet mat</i>, bonne pensée ;"
   },
   {
     "vedette": "avizemant",
@@ -4747,7 +4695,7 @@
         "tokIdx": 4834
       }
     ],
-    "body": ". de jour en jour.",
+    "body": "de jour en jour.",
     "vedetteHtml": "<b>a</b> <b>zé</b> <b>de</b> <b>zé</b>"
   },
   {
@@ -4759,7 +4707,7 @@
         "tokIdx": 4840
       }
     ],
-    "body": ". à droite.",
+    "body": "à droite.",
     "vedetteHtml": "<b>a</b> <b>zéheu</b>"
   },
   {
@@ -5142,14 +5090,8 @@
   },
   {
     "vedette": "bah",
-    "variants": [
-      {
-        "text": "interj",
-        "italic": true,
-        "tokIdx": 5162
-      }
-    ],
-    "body": ". pour se plaindre d’être incommodé par la fumée (l’A)."
+    "variants": [],
+    "body": "<i>interj</i>. pour se plaindre d’être incommodé par la fumée (l’A)."
   },
   {
     "vedette": "bah",
@@ -6253,10 +6195,10 @@
     "body": "<i>m.</i> monde."
   },
   {
-    "vedette": "bededo ! bededo",
+    "vedette": "bededo ! bededo !",
     "variants": [],
-    "body": "! <i>interj.</i> figurant le bruit d’une course rapide.",
-    "vedetteHtml": "<b>bededo !</b> <b>bededo</b>"
+    "body": "<i>interj.</i> figurant le bruit d’une course rapide.",
+    "vedetteHtml": "<b>bededo !</b> <b>bededo</b> !"
   },
   {
     "vedette": "bédél",
@@ -9283,7 +9225,7 @@
   {
     "vedette": "bouchad",
     "variants": [],
-    "body": ". pl. <b>eu</b>, touffe, (d’herbes), flot (de rubans) ; tente (de charpie), amas, groupe (de nuages, de gens, etc.)."
+    "body": "pl. <b>eu</b>, touffe, (d’herbes), flot (de rubans) ; tente (de charpie), amas, groupe (de nuages, de gens, etc.)."
   },
   {
     "vedette": "bouchon",
@@ -11531,7 +11473,7 @@
   {
     "vedette": "brog",
     "variants": [],
-    "body": ". <i>m.</i> pl. <b>-eu</b> broc, cruche ; <i>lein brog</i>, plein jusqu’à la bonde ;"
+    "body": "<i>m.</i> pl. <b>-eu</b> broc, cruche ; <i>lein brog</i>, plein jusqu’à la bonde ;"
   },
   {
     "vedette": "brog",
@@ -11796,7 +11738,7 @@
   {
     "vedette": "brud",
     "variants": [],
-    "body": ". <i>m.</i> pl. <b>eu</b>, bruit, vacarme, fracas ; nouvelle qui court ; renommée, réputation, vogue ; <i>brud mat</i>, bon renom, bonne réputation ; <i>én hé brud</i>, (fille) à la fleur de l’âge ;"
+    "body": "<i>m.</i> pl. <b>eu</b>, bruit, vacarme, fracas ; nouvelle qui court ; renommée, réputation, vogue ; <i>brud mat</i>, bon renom, bonne réputation ; <i>én hé brud</i>, (fille) à la fleur de l’âge ;"
   },
   {
     "vedette": "brudein",
@@ -13080,9 +13022,10 @@
     "body": "<i>m.</i> pl. <b>ieu</b>, chaussée, digue, bord d’un étang.[<i>étang </i>so]"
   },
   {
-    "vedette": "ché",
+    "vedette": "ché !",
     "variants": [],
-    "body": "! <i>interj.</i> et <i>adv.</i>, tiens ! voici, voilà, (en tutoyant)."
+    "body": "<i>interj.</i> et <i>adv.</i>, tiens ! voici, voilà, (en tutoyant).",
+    "vedetteHtml": "<b>ché</b> !"
   },
   {
     "vedette": "chechar",
@@ -14673,7 +14616,7 @@
   {
     "vedette": "dantek",
     "variants": [],
-    "body": ". <i>adj.</i> denté, qui a de grandes dents ;"
+    "body": "<i>adj.</i> denté, qui a de grandes dents ;"
   },
   {
     "vedette": "dantel",
@@ -20749,7 +20692,7 @@
   {
     "vedette": "dishér",
     "variants": [],
-    "body": "<i>adj.</i>, sans héritier, <b>-emant</b>, . <i>m.</i> pl. <b>eu</b>, déshérence ;",
+    "body": "<i>adj.</i>, sans héritier, <b>-emant</b>, <i>m.</i> pl. <b>eu</b>, déshérence ;",
     "aliases": [
       "dishéremant"
     ]
@@ -25080,7 +25023,7 @@
   {
     "vedette": "èl",
     "variants": [],
-    "body": "<i>conj.</i> comme (<i>on</i>, moi ; <i>ous</i>, toi ; <i>don</i>, <i>dou</i>, lui ; <i>di</i>, elle ; <i>omb</i>, nous ; <i>oh</i>, vous ; <i>dé</i>, eux, elles), <i>èl-sé</i>, <i>elsé</i>, devant une voyelle <i>èl-sen</i>, <i>elsen</i>, comme cela, ainsi ; <i>èl ma</i>, ainsi que, <i>él ma vé liés</i>, comme il arrive souvent. <b>-el</b>, <i>friponel</i>, pl. <i>-lled</i>, friponne ; <i>sodel</i>, pl. <i>-llézed</i>, sotte ; instrument : <i>dasonel</i>, <i>f.</i> pl. <i>-lleu</i>, timbre, ce qui fait résonner (un tambour). <b>-él</b>, <i>adj</i>, <i>marùél</i>, mortel, qui donne la mort ; souvent dans des mots francais, comme <i>éternél</i>.",
+    "body": "<i>conj.</i> comme (<i>on</i>, moi ; <i>ous</i>, toi ; <i>don</i>, <i>dou</i>, lui ; <i>di</i>, elle ; <i>omb</i>, nous ; <i>oh</i>, vous ; <i>dé</i>, eux, elles), <i>èl-sé</i>, <i>elsé</i>, devant une voyelle <i>èl-sen</i>, <i>elsen</i>, comme cela, ainsi ; <i>èl ma</i>, ainsi que, <i>él ma vé liés</i>, comme il arrive souvent. <b>-el</b>, <i>friponel</i>, pl. <i>-lled</i>, friponne ; <i>sodel</i>, pl. <i>-llézed</i>, sotte ; instrument : <i>dasonel</i>, <i>f.</i> pl. <i>-lleu</i>, timbre, ce qui fait résonner (un tambour). <b>-él</b>, <i>adj</i>. : <i>marùél</i>, mortel, qui donne la mort ; souvent dans des mots francais, comme <i>éternél</i>.",
     "aliases": [
       "èlel",
       "èlél"
@@ -25243,7 +25186,7 @@
         "tokIdx": 24426
       }
     ],
-    "body": ". Dit (un tel), <i>emé éan</i>, <i>em’éan</i>, dit-il ; <i>f.</i> <i>emé hi</i> ; pl. <i>emé ind</i>, <i>emé-ind</i> (<i>-hi</i>)."
+    "body": "Dit (un tel), <i>emé éan</i>, <i>em’éan</i>, dit-il ; <i>f.</i> <i>emé hi</i> ; pl. <i>emé ind</i>, <i>emé-ind</i> (<i>-hi</i>)."
   },
   {
     "vedette": "émen",
@@ -25849,7 +25792,7 @@
   {
     "vedette": "erré",
     "variants": [],
-    "body": ". <i>m.</i> octobre (Ch. ms.) ; <i>ezré</i> (l’A., Châl., Ch. ms.)."
+    "body": "<i>m.</i> octobre (Ch. ms.) ; <i>ezré</i> (l’A., Châl., Ch. ms.)."
   },
   {
     "vedette": "erù",
@@ -27847,7 +27790,7 @@
         "tokIdx": 27253
       }
     ],
-    "body": ". <i>v. a.</i> et <i>n.</i> dénoncer, rapporter ;"
+    "body": "<i>v. a.</i> et <i>n.</i> dénoncer, rapporter ;"
   },
   {
     "vedette": "flatéour",
@@ -30207,7 +30150,7 @@
   {
     "vedette": "garinep",
     "variants": [],
-    "body": ". <i>m.</i> revers, envers, mauvais côté (d’une étoffe) ; <i>én tu garinep</i>, à l’envers."
+    "body": "<i>m.</i> revers, envers, mauvais côté (d’une étoffe) ; <i>én tu garinep</i>, à l’envers."
   },
   {
     "vedette": "Garit",
@@ -30644,7 +30587,7 @@
   {
     "vedette": "gernabl",
     "variants": [],
-    "body": ". <i>m.</i> pl. <b>eu</b>, gornable, cheville de bois non encore façonnée (t. de marine), (l’A.)."
+    "body": "<i>m.</i> pl. <b>eu</b>, gornable, cheville de bois non encore façonnée (t. de marine), (l’A.)."
   },
   {
     "vedette": "gerùel",
@@ -30954,7 +30897,7 @@
   {
     "vedette": "eit",
     "variants": [],
-    "body": ". devenir vert, verdir, verdoyer ; rendre vert ;"
+    "body": "devenir vert, verdir, verdoyer ; rendre vert ;"
   },
   {
     "vedette": "glasded",
@@ -33653,7 +33596,7 @@
   {
     "vedette": "gouri",
     "variants": [],
-    "body": ". Voir <i>groui</i>, etc."
+    "body": "Voir <i>groui</i>, etc."
   },
   {
     "vedette": "gouribl",
@@ -34300,7 +34243,7 @@
   {
     "vedette": "Gregoér",
     "variants": [],
-    "body": "<i>n. pr.</i> <i>m.</i> Grégoire ; <b>-ian</b>, . <i>adj.</i> (le chant) grégorien.",
+    "body": "<i>n. pr.</i> <i>m.</i> Grégoire ; <b>-ian</b>, <i>adj.</i> (le chant) grégorien.",
     "aliases": [
       "Gregoérian"
     ]
@@ -36178,14 +36121,8 @@
   },
   {
     "vedette": "ha !",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 35549
-      }
-    ],
-    "body": "ha ! <i>ha, ha !</i> ha ! ha ! <i>ha d’oh bonjour</i>, hé ! bonjour !"
+    "variants": [],
+    "body": "<i>int.</i> ha ! <i>ha, ha !</i> ha ! ha ! <i>ha d’oh bonjour</i>, hé ! bonjour !"
   },
   {
     "vedette": "ha",
@@ -36417,14 +36354,8 @@
   },
   {
     "vedette": "hama",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 35857
-      }
-    ],
-    "body": "hé bien."
+    "variants": [],
+    "body": "<i>int.</i> hé bien."
   },
   {
     "vedette": "han",
@@ -36636,14 +36567,8 @@
   },
   {
     "vedette": "harblei",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 36115
-      }
-    ],
-    "body": "harlou, au loup ! (l’A.)."
+    "variants": [],
+    "body": "<i>int.</i> harlou, au loup ! (l’A.)."
   },
   {
     "vedette": "hardéh",
@@ -36893,14 +36818,8 @@
   },
   {
     "vedette": "heart",
-    "variants": [
-      {
-        "text": "int",
-        "italic": true,
-        "tokIdx": 36421
-      }
-    ],
-    "body": ". cri du charretier pour exciter au travail le bœuf qui est à droite (l’A.)."
+    "variants": [],
+    "body": "<i>int</i>. cri du charretier pour exciter au travail le bœuf qui est à droite (l’A.)."
   },
   {
     "vedette": "héaul",
@@ -37006,14 +36925,8 @@
   },
   {
     "vedette": "hei",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 36539
-      }
-    ],
-    "body": "hue !"
+    "variants": [],
+    "body": "<i>int.</i> hue !"
   },
   {
     "vedette": "heiéz",
@@ -37206,7 +37119,7 @@
   {
     "vedette": "heod",
     "variants": [],
-    "body": ". Voir <i>géaut</i>."
+    "body": "Voir <i>géaut</i>."
   },
   {
     "vedette": "-heoh",
@@ -37496,7 +37409,7 @@
         "tokIdx": 37007
       }
     ],
-    "body": ". pl. <b>-nneu</b>, hameçon. Voir <i>hégen</i>."
+    "body": "pl. <b>-nneu</b>, hameçon. Voir <i>hégen</i>."
   },
   {
     "vedette": "higolen",
@@ -37796,14 +37709,8 @@
   },
   {
     "vedette": "ho !",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 37305
-      }
-    ],
-    "body": "ho ! cri pour faire avancer un cheval."
+    "variants": [],
+    "body": "<i>int.</i> ho ! cri pour faire avancer un cheval."
   },
   {
     "vedette": "hoad",
@@ -38031,14 +37938,8 @@
   },
   {
     "vedette": "hola !",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 37543
-      }
-    ],
-    "body": "holà !"
+    "variants": [],
+    "body": "<i>int.</i> holà !"
   },
   {
     "vedette": "Holland",
@@ -38058,14 +37959,8 @@
   },
   {
     "vedette": "holof",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 37567
-      }
-    ],
-    "body": "au lof !"
+    "variants": [],
+    "body": "<i>int.</i> au lof !"
   },
   {
     "vedette": "holovein",
@@ -38297,17 +38192,10 @@
   },
   {
     "vedette": "houp !",
-    "variants": [
-      {
-        "text": "int",
-        "italic": true,
-        "tokIdx": 37855
-      }
-    ],
-    "body": ". qui indique un saut, hop ! <b>-al</b>, <b>-ein</b>, <i>v. n.</i> pousser des cris qui s’entendent de loin (pour appeler aux repas les travailleurs dispersés dans les champs, ou bien en revenant d’une fête) ; crier comme le hibou ;",
+    "variants": [],
+    "body": "<i>int</i>. qui indique un saut, hop ! <b>-al</b>, <b>-ein</b>, <i>v. n.</i> pousser des cris qui s’entendent de loin (pour appeler aux repas les travailleurs dispersés dans les champs, ou bien en revenant d’une fête) ; crier comme le hibou ;",
     "aliases": [
-      "houp !al",
-      "intal"
+      "houp !al"
     ]
   },
   {
@@ -38755,7 +38643,7 @@
         "tokIdx": 38269
       }
     ],
-    "body": ". pl. <b>-nneu</b>, ampoule, tumeur ;"
+    "body": "pl. <b>-nneu</b>, ampoule, tumeur ;"
   },
   {
     "vedette": "huigellennet",
@@ -38796,7 +38684,7 @@
   {
     "vedette": "huiletat",
     "variants": [],
-    "body": ". <i>v. n.</i> part. <b>eit</b>, chercher des coléoptères, des insectes."
+    "body": "<i>v. n.</i> part. <b>eit</b>, chercher des coléoptères, des insectes."
   },
   {
     "vedette": "huilhastrour",
@@ -38894,14 +38782,8 @@
   },
   {
     "vedette": "hum !",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 38443
-      }
-    ],
-    "body": "hem !"
+    "variants": [],
+    "body": "<i>int.</i> hem !"
   },
   {
     "vedette": "humbl",
@@ -39653,7 +39535,7 @@
   {
     "vedette": "impérial",
     "variants": [],
-    "body": ". <i>adj.</i> impérial ; (ciel) empyrée."
+    "body": "<i>adj.</i> impérial ; (ciel) empyrée."
   },
   {
     "vedette": "implé",
@@ -40012,7 +39894,7 @@
         "tokIdx": 39543
       }
     ],
-    "body": ". <i>m.</i> pl. <b>ion</b>, ingénieur, machiniste."
+    "body": "<i>m.</i> pl. <b>ion</b>, ingénieur, machiniste."
   },
   {
     "vedette": "injerblein",
@@ -40780,7 +40662,7 @@
         "tokIdx": 40297
       }
     ],
-    "body": ". bourdaine ; <b>-en</b>, <i>f.</i> plant de bourdaine.",
+    "body": "bourdaine ; <b>-en</b>, <i>f.</i> plant de bourdaine.",
     "aliases": [
       "ivoen",
       "men"
@@ -41066,7 +40948,7 @@
         "tokIdx": 40594
       }
     ],
-    "body": ". Voir <b>Iehann</b>."
+    "body": "Voir <b>Iehann</b>."
   },
   {
     "vedette": "janbon",
@@ -41633,12 +41515,10 @@
   {
     "vedette": "jotek",
     "variants": [],
-    "body": "<i>adj.</i> joufflu ;"
-  },
-  {
-    "vedette": "jotus",
-    "variants": [],
-    "body": ". id."
+    "body": "<i>adj.</i> joufflu; <b>jotus</b>, id.",
+    "aliases": [
+      "jotus"
+    ]
   },
   {
     "vedette": "joubius",
@@ -41905,7 +41785,7 @@
   {
     "vedette": "kahilhour",
     "variants": [],
-    "body": ". <i>m.</i> pl. <b>-lherion</b>, gaspilleur (l’A.)."
+    "body": "<i>m.</i> pl. <b>-lherion</b>, gaspilleur (l’A.)."
   },
   {
     "vedette": "kailh",
@@ -41999,7 +41879,7 @@
   {
     "vedette": "kalfetaj",
     "variants": [],
-    "body": "<i>m.</i> radoub, calfatage ; <b>-tein</b>, . <i>v. a.</i> calfater, radouber ; <b>-tour</b>, <i>m.</i> pl. <b>-terion</b>, calfat.",
+    "body": "<i>m.</i> radoub, calfatage ; <b>-tein</b>, <i>v. a.</i> calfater, radouber ; <b>-tour</b>, <i>m.</i> pl. <b>-terion</b>, calfat.",
     "aliases": [
       "kalfetajtein",
       "kalfetajtour"
@@ -45466,7 +45346,7 @@
   {
     "vedette": "kloarat",
     "variants": [],
-    "body": ". <i>v. n.</i> et <i>a.</i>, p."
+    "body": "<i>v. n.</i> et <i>a.</i>, p."
   },
   {
     "vedette": "eit",
@@ -46930,7 +46810,7 @@
   {
     "vedette": "konterolour",
     "variants": [],
-    "body": ". <i>m.</i> pl. <b>-lerion</b>, contrôleur ; contradicteur, contrariant."
+    "body": "<i>m.</i> pl. <b>-lerion</b>, contrôleur ; contradicteur, contrariant."
   },
   {
     "vedette": "kontrad",
@@ -49010,7 +48890,7 @@
   {
     "vedette": "kripon",
     "variants": [],
-    "body": ". <i>m.</i> pl.<b> ed</b>, vieillard décrépit ;"
+    "body": "<i>m.</i> pl.<b> ed</b>, vieillard décrépit ;"
   },
   {
     "vedette": "kriponereh",
@@ -50653,7 +50533,7 @@
   {
     "vedette": "lavand",
     "variants": [],
-    "body": ". <i>s.</i> lavande."
+    "body": "<i>s.</i> lavande."
   },
   {
     "vedette": "lavar",
@@ -52271,7 +52151,7 @@
   {
     "vedette": "liù",
     "variants": [],
-    "body": ". <i>m.</i> (et <i>f.</i>) pl. <b>eu</b>, couleur, teint, teinte ; encre ; <b>-adur</b>, <i>m.</i> pl.<b> eu</b>, teinture ;",
+    "body": "<i>m.</i> (et <i>f.</i>) pl. <b>eu</b>, couleur, teint, teinte ; encre ; <b>-adur</b>, <i>m.</i> pl.<b> eu</b>, teinture ;",
     "aliases": [
       "liùadur"
     ]
@@ -52501,7 +52381,7 @@
         "tokIdx": 52517
       }
     ],
-    "body": "<i>f.</i> pl.<b> eu</b>, auge, huche ; crèche, vasque, grand vase ; <b>-ad</b>, <i>f</i>, . pl.<b> eu</b>, plein une auge.",
+    "body": "<i>f.</i> pl.<b> eu</b>, auge, huche ; crèche, vasque, grand vase ; <b>-ad</b>, <i>f</i>, pl.<b> eu</b>, plein une auge.",
     "aliases": [
       "loèrad",
       "loherad",
@@ -56513,7 +56393,7 @@
   {
     "vedette": "mestroni",
     "variants": [],
-    "body": ". <i>m.</i> pl. <b>eu</b>, maîtrise, domination, souveraineté ; <i>mestroni a skol</i>, préceptorat,"
+    "body": "<i>m.</i> pl. <b>eu</b>, maîtrise, domination, souveraineté ; <i>mestroni a skol</i>, préceptorat,"
   },
   {
     "vedette": "mestroniah",
@@ -56978,14 +56858,8 @@
   },
   {
     "vedette": "mik",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 57469
-      }
-    ],
-    "body": "paix ! silence ; <i>adv.</i> tout à fait (mort)."
+    "variants": [],
+    "body": "<i>int.</i> paix ! silence ; <i>adv.</i> tout à fait (mort)."
   },
   {
     "vedette": "Mikél",
@@ -58910,7 +58784,7 @@
   {
     "vedette": "nañnegeh",
     "variants": [],
-    "body": ". <i>f.</i> famine ;"
+    "body": "<i>f.</i> famine ;"
   },
   {
     "vedette": "nañnein",
@@ -59555,7 +59429,7 @@
   {
     "vedette": "neu",
     "variants": [],
-    "body": ". Voir <i>deu</i>."
+    "body": "Voir <i>deu</i>."
   },
   {
     "vedette": "Neulieg",
@@ -59768,7 +59642,7 @@
   {
     "vedette": "noéz",
     "variants": [],
-    "body": ". <i>m.</i> pl.<b> eu</b>, noise, querelle ;"
+    "body": "<i>m.</i> pl.<b> eu</b>, noise, querelle ;"
   },
   {
     "vedette": "noézein",
@@ -59986,14 +59860,8 @@
   },
   {
     "vedette": "o",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 60690
-      }
-    ],
-    "body": "ô ! oh !"
+    "variants": [],
+    "body": "<i>int.</i> ô ! oh !"
   },
   {
     "vedette": "oar",
@@ -60385,7 +60253,7 @@
   {
     "vedette": "oranjeg",
     "variants": [],
-    "body": ". <i>f.</i> pl. <b>i</b>, plantation d’orangers ;"
+    "body": "<i>f.</i> pl. <b>i</b>, plantation d’orangers ;"
   },
   {
     "vedette": "oranjeri",
@@ -60674,14 +60542,8 @@
   },
   {
     "vedette": "ouin ! ouin !",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 61534
-      }
-    ],
-    "body": "qui imite le hennissement d’un cheval (<i>F. V.</i> 8)."
+    "variants": [],
+    "body": "<i>int.</i> qui imite le hennissement d’un cheval (<i>F. V.</i> 8)."
   },
   {
     "vedette": "oujen",
@@ -63530,7 +63392,7 @@
         "tokIdx": 64829
       }
     ],
-    "body": ". <i>n. pr.</i> <i>m.</i> Pierre ; <b>-ig</b>, <i>n. pr. m.</i> petit Pierre.",
+    "body": "<i>n. pr.</i> <i>m.</i> Pierre ; <b>-ig</b>, <i>n. pr. m.</i> petit Pierre.",
     "aliases": [
       "Pièrig",
       "Piarig"
@@ -64900,7 +64762,7 @@
   {
     "vedette": "pobadur",
     "variants": [],
-    "body": ". <i>m.</i> pl. <b>eu</b>, cuisson ;"
+    "body": "<i>m.</i> pl. <b>eu</b>, cuisson ;"
   },
   {
     "vedette": "pobat",
@@ -65712,7 +65574,7 @@
   {
     "vedette": "pourfid",
     "variants": [],
-    "body": ". <i>m.</i> pl.<b> eu</b>, profit. Voir <i>profit</i>."
+    "body": "<i>m.</i> pl.<b> eu</b>, profit. Voir <i>profit</i>."
   },
   {
     "vedette": "pourkil",
@@ -66530,7 +66392,7 @@
   {
     "vedette": "pron",
     "variants": [],
-    "body": ". <i>m.</i> pl.<b> eu</b>, ieu, prône."
+    "body": "<i>m.</i> pl.<b> eu</b>, ieu, prône."
   },
   {
     "vedette": "pront",
@@ -66771,7 +66633,7 @@
   {
     "vedette": "punein",
     "variants": [],
-    "body": ". <i>v. a.</i> et <i>n.</i> enrouler (<i>ned</i>, le fil en pelotte, Bul.) ; plier (un manteau) ; ourdir, tramer (un complot) ; se tordre en parl. du chanvre, etc. ; s’enrouler, tournoyer, tourner, rôder (autour de) ; tourbillonner, souffler en tourbillons ; voltiger en masse, se masser."
+    "body": "<i>v. a.</i> et <i>n.</i> enrouler (<i>ned</i>, le fil en pelotte, Bul.) ; plier (un manteau) ; ourdir, tramer (un complot) ; se tordre en parl. du chanvre, etc. ; s’enrouler, tournoyer, tourner, rôder (autour de) ; tourbillonner, souffler en tourbillons ; voltiger en masse, se masser."
   },
   {
     "vedette": "punisein",
@@ -66973,7 +66835,7 @@
   {
     "vedette": "raban",
     "variants": [],
-    "body": ". <i>m.</i> pl. <b>eu</b>, raban, cordage ; <b>-ein</b>, <i>v. a.</i> rabaner (l’A.).",
+    "body": "<i>m.</i> pl. <b>eu</b>, raban, cordage ; <b>-ein</b>, <i>v. a.</i> rabaner (l’A.).",
     "aliases": [
       "rabanein"
     ]
@@ -69952,7 +69814,7 @@
   {
     "vedette": "rubañnour",
     "variants": [],
-    "body": ". <i>m.</i> pl. <b>-nerion</b>, <i>-nourion</i>, <i>-ian</i>, rubanier."
+    "body": "<i>m.</i> pl. <b>-nerion</b>, <i>-nourion</i>, <i>-ian</i>, rubanier."
   },
   {
     "vedette": "ruch",
@@ -71977,14 +71839,9 @@
         "text": "sinhoah",
         "italic": true,
         "tokIdx": 73880
-      },
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 73882
       }
     ],
-    "body": "hélas ; Dieu nous en préserve ! (Ch.) ; <i>sioah d’ein</i>, malheur à moi !"
+    "body": "<i>int.</i> hélas ; Dieu nous en préserve ! (Ch.) ; <i>sioah d’ein</i>, malheur à moi !"
   },
   {
     "vedette": "siregn",
@@ -74179,7 +74036,7 @@
   {
     "vedette": "Spagnolig",
     "variants": [],
-    "body": ". <i>m.</i> chien épagneul ;"
+    "body": "<i>m.</i> chien épagneul ;"
   },
   {
     "vedette": "spagno ligiah",
@@ -76240,7 +76097,7 @@
         "tokIdx": 78290
       }
     ],
-    "body": ". pl.<b> eu</b>, tapage, grabuge, bruit, querelle, <b>-al</b>, <i>v. n.</i> faire du bruit, gronder, tabutour, <i>m.</i> pl. <b>-ion</b>, <b>-terion</b>, querelleur, grondeur, <i>f.</i> <b>-teréz</b>, pl.<b> ed</b>.",
+    "body": "pl.<b> eu</b>, tapage, grabuge, bruit, querelle, <b>-al</b>, <i>v. n.</i> faire du bruit, gronder, tabutour, <i>m.</i> pl. <b>-ion</b>, <b>-terion</b>, querelleur, grondeur, <i>f.</i> <b>-teréz</b>, pl.<b> ed</b>.",
     "aliases": [
       "tabutal",
       "mal"
@@ -76509,14 +76366,8 @@
   },
   {
     "vedette": "tak-tak",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 78583
-      }
-    ],
-    "body": "Onomatopée d’un coup frappé dans la main : <i>kent ma tarheint tak-tak</i>, avant qu’ils se frappent les mains pour conclure le marché (<i>F. V.</i> 29)."
+    "variants": [],
+    "body": "<i>int.</i> Onomatopée d’un coup frappé dans la main : <i>kent ma tarheint tak-tak</i>, avant qu’ils se frappent les mains pour conclure le marché (<i>F. V.</i> 29)."
   },
   {
     "vedette": "tal",
@@ -78454,7 +78305,7 @@
   {
     "vedette": "tiren",
     "variants": [],
-    "body": ". <i>f.</i> compartiment : <i>t. letrenneu mol</i>, cassetin ; <b>-nnek</b>, <i>adj.</i> à compartiments ; <i>bouist t. a letrenneu mol</i>, casse d’imprimerie (l’A.).",
+    "body": "<i>f.</i> compartiment : <i>t. letrenneu mol</i>, cassetin ; <b>-nnek</b>, <i>adj.</i> à compartiments ; <i>bouist t. a letrenneu mol</i>, casse d’imprimerie (l’A.).",
     "aliases": [
       "tirennnek"
     ]
@@ -78685,14 +78536,8 @@
   },
   {
     "vedette": "toh !",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 80962
-      }
-    ],
-    "body": "à droite ! mot de charretier (l’A.)."
+    "variants": [],
+    "body": "<i>int.</i> à droite ! mot de charretier (l’A.)."
   },
   {
     "vedette": "tohaden",
@@ -80345,14 +80190,8 @@
   },
   {
     "vedette": "tret",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 82781
-      }
-    ],
-    "body": "à droite ! t. de charretier (l’A.)."
+    "variants": [],
+    "body": "<i>int.</i> à droite ! t. de charretier (l’A.)."
   },
   {
     "vedette": "tret",
@@ -81310,7 +81149,7 @@
         "tokIdx": 83910
       }
     ],
-    "body": ". <i>adv.</i> aussitôt, tout à l’heure, bientôt."
+    "body": "<i>adv.</i> aussitôt, tout à l’heure, bientôt."
   },
   {
     "vedette": "tuchentil",
@@ -81611,14 +81450,8 @@
   },
   {
     "vedette": "tus",
-    "variants": [
-      {
-        "text": "int.",
-        "italic": true,
-        "tokIdx": 84207
-      }
-    ],
-    "body": "à gauche ! t. de charretier (l’A.)."
+    "variants": [],
+    "body": "<i>int.</i> à gauche ! t. de charretier (l’A.)."
   },
   {
     "vedette": "u",

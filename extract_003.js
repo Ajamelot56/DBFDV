@@ -76,10 +76,14 @@ function isNotice(text) {
     for (const tok of toks) {
         if (/[.,;]$/.test(tok)) continue;
         if (CONNECTORS.has(tok.toLowerCase())) continue;
+        // étiquettes coupées par le style dans l'ODT : « <i>int</i>. », « <i>pron</i>. »
+        if (/^(int|interj|pron|adj|adv|part|conj|pr[ée]p|prep|subst|r[ée]fl|superl|interrog|impers)$/i.test(tok)) continue;
         return false;
     }
-    // « n. », « pr. », « géo. » : noms propres (« Roehon, Roahon, n. pr. géo. Rennes »)
-    return /[vmfsn]\.|adj\.|adv\.|prép\.|prep\.|part\.|pron\.|pr\.|conj\.|interj\.|suff\.|préf\.|fém\.|réfl|géo/i.test(s);
+    // « n. », « pr. », « géo. » : noms propres (« Roehon, Roahon, n. pr. géo. Rennes ») ;
+    // étiquette nue isolée par le style (« <i>pron</i>. » découpé en deux tokens)
+    return /[vmfsn]\.|adj\.|adv\.|prép\.|prep\.|part\.|pron\.|pr\.|conj\.|interj\.|int\.|suff\.|préf\.|fém\.|réfl|géo/i.test(s)
+        || /^(int|interj|pron|adj|adv|part|conj|pr[ée]p|prep|subst|r[ée]fl|superl|interrog|impers)$/i.test(s);
 }
 
 // « pl. <b>eu</b> » ou « pl. <b>ed</b>, <b>eu</b> » : forme fléchie, pas une vedette.
@@ -118,7 +122,7 @@ function chunkOk(rawSep) {
     if (sep.length > 100) return false;
     if (/;\s/.test(sep)) return false;
     for (const tok of sep.split(/\s+/)) {
-        if (/^[(),;:«»…'’–—.*-]+$/.test(tok)) continue;
+        if (/^[(),;:«»…'’–—.*!-]+$/.test(tok)) continue;
         // coordination entre têtes d'un même groupe : « avé ou avé Maria »
         if (/^(et|ou|et\/ou)$/i.test(tok)) continue;
         const core = tok.replace(/[),;:»«…]+$/, '');
@@ -159,6 +163,8 @@ function groupTest(content, tokens, bi) {
         while (k < tokens.length) {
             const t = tokens[k];
             if (t.type === 'text' && /^\s*$/.test(t.text)) { glued = false; k++; continue; }
+            // point d'exclamation solidaire du mot qu'il suit : « <b>ah</b> ! <i>interj.</i> »
+            if (t.type === 'text' && /^\s+!\s*$/.test(t.text)) { headEnd = k; glued = false; k++; continue; }
             if (t.type === 'b' && !t.paraStart) { headEnd = k; glued = true; k++; continue; }
             if (t.type === 'i' && headEnd >= bi
                 && (glued || (tokens[k + 1] && tokens[k + 1].type === 'text' && /^\s*,/.test(tokens[k + 1].text)))
@@ -278,6 +284,10 @@ function extendNotice(tokens, noticeIdx) {
         if (a.type === 'text' && /^(et|ou)$/i.test(a.text.trim()) && b.type === 'i' && isNotice(b.text)) {
             end = j + 1;
             j += 2;
+        } else if (a.type === 'text' && /^\s*\.\s*$/.test(a.text) && end === j - 1) {
+            // étiquette coupée par le style : « <i>int</i>. qui… » — le point isolé appartient à la notice
+            end = j;
+            j++;
         } else break;
     }
     return end;
@@ -443,6 +453,8 @@ function extract(content) {
             : tokens[s.headEnd || s.boldTok].end;
         let body = content.slice(groupEnd, end).replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
         body = body.replace(/^[\s,;:]+/, '');
+        body = body.replace(/^\.\s+/, '');   // point résiduel d'une étiquette coupée (« <i>int</i>. qui… »)
+        body = body.replace(/^(<i>)\s*[,;:]\s*/, '$1');   // « <i>, interj. </i> » : virgule avalée par l'étiquette
         if (!vedette || !body) continue;
         const rec = { vedette, variants: s.variants, body, startPos: s.pos };
         if (s.headEnd > s.boldTok) rec.vedetteHtml = vedetteHtml;
@@ -492,7 +504,9 @@ function mergePageBreakFragments(articles) {
 const SUFFIX_RE = /^[-–—]\s*([a-zà-ÿ’' ]+)$/;
 
 function normVedette(v) {
-    return v.toLowerCase().replace(/^[-–—]\s*/, '');
+    // la ponctuation finale (« ah ! », « toh ! ») ne compte pas pour la place
+    // alphabétique d'une vedette
+    return v.toLowerCase().replace(/^[-–—]\s*/, '').replace(/[\s!?.…»]+$/, '');
 }
 
 function mergeSuffixEntries(articles, content) {
