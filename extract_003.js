@@ -1,0 +1,876 @@
+#!/usr/bin/env node
+/**
+ * Extraction 003 — analyse par structure :
+ *   <b>vedette</b> [, <b>variante HV</b> | <i>variante BV</i>]* , <i>notice</i>  [formes fléchies]  définition
+ *
+ * Règles :
+ *  - Un candidat <b> est une vedette s'il est suivi (après d'éventuelles variantes
+ *    séparées par des virgules) d'une notice grammaticale en <i>.
+ *  - Un <b> précédé de « pl. », « m. », « f. », « sg. », « fém. » est une forme
+ *    fléchie, jamais une vedette ni une variante.
+ *  - Le balayage candidat -> notice s'arrête en cas de phrase terminée («. », «; »).
+ *  - Les annotations entre parenthèses sont traversées sans être prises pour des variantes.
+ *  - La sentinelle \u0001 (posée par clean_002 à chaque frontière de paragraphe) :
+ *    un token en gras/italique en début de paragraphe n'est jamais une variante,
+ *    mais un groupe vedette → notice peut traverser une frontière de paragraphe
+ *    (définitions en paragraphes indentés de continuation).
+ *  - Dérivés élidés (« -ein », « -ig »…) : un article dont la vedette est un suffixe
+ *    est fusionné dans l'article précédent lorsque le texte qui précède se termine
+ *    par « , » ou « ; » (énumération inachevée) ou par « id. » ; un vrai article de
+ *    suffixe (« -adur, m. pl. eu ») suit une phrase finie et garde son entrée.
+ *  - Cas particulier : article entièrement en italique (<i><b>abiet </b>ged er guin, part. ...</i>).
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+// Usage : node extract_003.js [fichier-source-nettoyé] [numéro-de-génération]
+const SOURCE = process.argv[2]
+    ? path.resolve(process.argv[2])
+    : path.join(__dirname, 'DBFV-cleaned-003.html');
+const GEN = process.argv[3] || '008';
+const OUT_JSON = path.join(__dirname, 'dictionnaire-vannetais-' + GEN + '.json');
+const OUT_HTML = path.join(__dirname, 'dictionnaire-vannetais-' + GEN + '.html');
+
+// ---------------------------------------------------------------- utilities
+
+function extractBody(html) {
+    const m = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    if (!m) throw new Error('<body> introuvable');
+    // conserver la sentinelle \u0001 (frontières de paragraphe posées par clean_002)
+    return m[1].replace(/<\/?p[^>]*>/gi, '').replace(/\s+/g, ' ').trim();
+}
+
+// Le caractère qui précède (hors espaces) est-il la sentinelle de paragraphe ?
+function atParaStart(content, idx) {
+    let j = idx - 1;
+    while (j >= 0 && /\s/.test(content[j])) j--;
+    return j >= 0 && content[j] === '\u0001';
+}
+
+function tokenize(content) {
+    const tokens = [];
+    const re = /<b>([^<]*)<\/b>|<i>([^<]*)<\/i>/g;
+    let last = 0, m;
+    while ((m = re.exec(content)) !== null) {
+        if (m.index > last) tokens.push({ type: 'text', text: content.slice(last, m.index), start: last, end: m.index });
+        const paraStart = atParaStart(content, m.index);
+        if (m[1] !== undefined) tokens.push({ type: 'b', text: m[1], start: m.index, end: re.lastIndex, paraStart });
+        else tokens.push({ type: 'i', text: m[2], start: m.index, end: re.lastIndex, paraStart });
+        last = re.lastIndex;
+    }
+    if (last < content.length) tokens.push({ type: 'text', text: content.slice(last), start: last, end: content.length });
+    return tokens;
+}
+
+// Notice grammaticale ? (« v. a. », « m. », « f. pl. », « suff. d'adj. », « v. au prés. », ...)
+const CONNECTORS = new Set(['et', 'ou', 'au', 'de', 'en', 'réfl', 'pron', 'prés', 'pl', 'sg']);
+
+function isNotice(text) {
+    const s = text.replace(/\s+/g, ' ').trim();
+    if (!s || s.length > 40) return false;
+    // labels de métalangage sans point final : « -a, infinitifs, marquant… »,
+    // « -a, radical de verbes… » (articles de suffixes)
+    if (/^(infinitifs?|radical)$/i.test(s)) return true;
+    const toks = s.split(' ');
+    for (const tok of toks) {
+        if (/[.,;]$/.test(tok)) continue;
+        if (CONNECTORS.has(tok.toLowerCase())) continue;
+        return false;
+    }
+    // « n. », « pr. », « géo. » : noms propres (« Roehon, Roahon, n. pr. géo. Rennes »)
+    return /[vmfsn]\.|adj\.|adv\.|prép\.|prep\.|part\.|pron\.|pr\.|conj\.|interj\.|suff\.|préf\.|fém\.|réfl|géo/i.test(s);
+}
+
+// « pl. <b>eu</b> » ou « pl. <b>ed</b>, <b>eu</b> » : forme fléchie, pas une vedette.
+// Le contexte fléchi se propage en chaîne à travers les formes séparées par des virgules.
+const MARKER_PL = /(^|[\s>])(pl|sg)\.?,?\s*$/;
+const MARKER_G = /(^|[\s>])(f|m|fém)\.\s*,?\s*$/;
+
+function isInflected(tokens, idx, depth) {
+    depth = depth || 0;
+    if (depth > 4) return false;
+    let s = '';
+    for (let i = idx - 1; i >= 0 && s.length < 25; i--) s = tokens[i].text + s;
+    // la sentinelle de paragraphe est transparente pour le contexte fléchi
+    const tr = s.replace(/\u0001/g, ' ').trim();
+    if (MARKER_PL.test(tr) || MARKER_G.test(tr)) return true;
+    const prevTok = tokens[idx - 1];
+    if (prevTok && prevTok.type === 'text' && /^[\s(),;:\u0001]+$/.test(prevTok.text.trim()) && /,/.test(prevTok.text)) {
+        for (let i = idx - 2; i >= 0; i--) {
+            if (tokens[i].type === 'b') return isInflected(tokens, i, depth + 1);
+            if (tokens[i].type === 'i') return false;
+        }
+    }
+    return false;
+}
+
+// Tranche de texte acceptable entre vedette/variantes et notice : ponctuation,
+// abréviations grammaticales connues (« part. », « prés. »…), mots sans point.
+function chunkOk(rawSep) {
+    // la sentinelle \u0001 (frontière de paragraphe) est transparente ici :
+    // un groupe vedette → notice peut traverser un paragraphe de continuation
+    const sep = rawSep.replace(/\u0001/g, ' ').trim();
+    if (sep === '') return true;
+    // mention de variante dialectale avant une forme : « à Sarzeau Roan-doar », « à Sarz. Roan-mor »
+    // (ponctuation initiale admise : la tranche vient après « Roèuon, »)
+    if (/^[,;]?\s*à\s+[\p{L}’']+\.?$/u.test(sep)) return true;
+    if (sep.length > 100) return false;
+    if (/;\s/.test(sep)) return false;
+    for (const tok of sep.split(/\s+/)) {
+        if (/^[(),;:«»…'’–—.*-]+$/.test(tok)) continue;
+        // coordination entre têtes d'un même groupe : « avé ou avé Maria »
+        if (/^(et|ou|et\/ou)$/i.test(tok)) continue;
+        const core = tok.replace(/[),;:»«…]+$/, '');
+        if (/\.$/.test(core) && ABBR.has(core.toLowerCase())) continue;
+        return false;
+    }
+    return true;
+}
+
+// ------------------------------------------------------- analyse d'un candidat
+
+// Abréviations admises dans les tranches de texte entre vedette et notice
+const ABBR = new Set(['part.', 'prés.', 'pl.', 'sg.', 'f.', 'm.', 'n.', 's.', 'v.', 'adj.', 'adv.',
+    'pron.', 'conj.', 'interj.', 'int.', 'suff.', 'préf.', 'loc.', 'fig.', 'lit.', 't.', 'id.', 'fam.',
+    'hum.', 'absol.', 'métaph.', 'réfl.', 'fém.', 'inv.', 'ext.', 'p.', 'syn.', 'var.', 'redupl.',
+    'onomat.', 'did.', 'ellipt.', 'pop.', 'subst.', 'pass.', 'impers.', 'interrog.', 'exclam.',
+    'affaibl.', 'dér.', 'c.', 'cf.', 'comp.', 'contr.', 'dial.', 'b.', 'a.',
+    'van.', 'h.', 'haut.', 'bas.', 'dim.']);
+
+function groupTest(content, tokens, bi) {
+    const variants = [];
+    const headPara = tokens[bi].paraStart;
+    // Frontière forte avant la vedette (¶, ou ponctuation fermante) : les mêmes
+    // rattrapages s'appliquent qu'aux vedettes de début de paragraphe — l'ODT
+    // place parfois plusieurs articles dans un même paragraphe (« … lacer ;
+    // <b>lasen</b>, pl. <b>-nneu</b>, petit lacet… »)
+    const headFree = headPara
+        || /[,;:.!?…»)]\s*$/.test((tokens[bi - 1] && tokens[bi - 1].text) || '');
+    // Extension de la vedette : la conversion découpe parfois la vedette en
+    // plusieurs segments — gras séparés d'une simple espace (« abokan » + « kaer »),
+    // ou italique collé au gras (« abiet » + « ged er guin », en italique dans
+    // l'original). Ces segments appartiennent à la vedette, ce ne sont ni des
+    // variantes ni des définitions.
+    let headEnd = bi;
+    {
+        let k = bi + 1;
+        let glued = true;   // pas d'espace entre le dernier segment et le suivant
+        while (k < tokens.length) {
+            const t = tokens[k];
+            if (t.type === 'text' && /^\s*$/.test(t.text)) { glued = false; k++; continue; }
+            if (t.type === 'b' && !t.paraStart) { headEnd = k; glued = true; k++; continue; }
+            if (t.type === 'i' && headEnd >= bi
+                && (glued || (tokens[k + 1] && tokens[k + 1].type === 'text' && /^\s*,/.test(tokens[k + 1].text)))
+                && !/^[,;:.!?()[\]»]/.test(t.text)
+                && !isNotice(t.text)
+                && !/\b(?:adv|adj|v|n|a|m|f|s|pl|prép|part|pron|conj|interj|int|cf|id|fig|suff|subst)\.\s/i.test(t.text)) {
+                headEnd = k; glued = true; k++; continue;
+            }
+            break;
+        }
+    }
+    let parenDepth = 0;
+    let i = headEnd + 1;
+    let scan = 0;
+    let coordSep = false;   // un préambule « et plus souvent » précède la forme suivante
+    while (i < tokens.length) {
+        if (scan > 500) return null;
+        const t = tokens[i];
+        if (t.type === 'text') {
+            for (const ch of t.text) {
+                if (ch === '(') parenDepth++;
+                else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
+            }
+            const tr = t.text.trim();
+            if (tr !== '' && !chunkOk(tr)) {
+                // préambule de coordination d'un article de suffixe :
+                // « -a, et plus souvent -at », « -a, et quelquefois infinitif » —
+                // transparent si une forme stylée (la coordonnée) suit
+                if (/^,?\s*(?:et|ou)(?:\s+[\p{L}’']+){1,3}\s*$/u.test(tr)
+                    && !/\b(?:le|la|les|l’|un|une|du|de|des|au|aux|à|en|dans|par|pour|sur|qui|que|dont|son|sa|ses|ce|cette)\b/i.test(tr)
+                    && i + 1 < tokens.length && tokens[i + 1].type !== 'text') {
+                    coordSep = true;
+                    scan += t.text.length;
+                    i++;
+                    continue;
+                }
+                // article issu d'un <h1> : vedette suivie de texte simple
+                // (variantes déstylées) puis de la notice, d'une fin de
+                // paragraphe ou d'une autre vedette — le groupe est valide
+                if (headFree) {
+                    if (/\u0001/.test(t.text)) return { variants, noticeIdx: i, headEnd };
+                    for (let k = i + 1; k <= i + 8 && k < tokens.length; k++) {
+                        const tk = tokens[k];
+                        if (tk.type === 'text') {
+                            if (/\u0001/.test(tk.text)) return { variants, noticeIdx: i, headEnd };
+                        } else {
+                            if (isNotice(tk.text)) return { variants, noticeIdx: k, headEnd };
+                            if (tk.paraStart) return { variants, noticeIdx: i, headEnd };
+                        }
+                    }
+                }
+                return null;
+            }
+            scan += t.text.length;
+            i++;
+            continue;
+        }
+        // balise — le séparateur est le token texte précédent du flux
+        const prevTok = tokens[i - 1];
+        const before = prevTok && prevTok.type === 'text' ? prevTok.text : '';
+        if (isNotice(t.text)) {
+            if (parenDepth > 0) { scan += t.text.length; i++; continue; }
+            if (coordSep || chunkOk(before)) return { variants, noticeIdx: i, headEnd };
+            return null;
+        }
+        if (parenDepth > 0) { scan += t.text.length; i++; continue; }
+        // un token en gras/italique en début de paragraphe ouvre un nouvel article :
+        // il ne peut jamais être une variante du groupe courant. Pour une
+        // vedette elle-même en début de paragraphe (article <h1> sans notice,
+        // ex. « amerh, v. armerh. »), le groupe se clôt ici : les « variantes »
+        // accumulées étaient en fait de la définition, on les rend au corps
+        // en gardant la fin de groupe juste après la vedette
+        if (t.paraStart && !coordSep) {
+            if (headFree) return { variants: [], noticeIdx: i, headEnd };
+            return null;
+        }
+        if (isInflected(tokens, i)) {
+            // forme fléchée (« pl. <b>eu</b> ») — mais pour une vedette en début
+            // de paragraphe (classe <h1> de l'ancienne lignée), la suite reste
+            // la définition de l'article : même rattrapage qu'à l'échec de lecture
+            if (headFree) {
+                if (/\u0001/.test((tokens[i - 1] && tokens[i - 1].text) || '')) return { variants, noticeIdx: i, headEnd };
+                for (let k = i + 1; k <= i + 8 && k < tokens.length; k++) {
+                    const tk = tokens[k];
+                    if (tk.type === 'text') {
+                        if (/\u0001/.test(tk.text)) return { variants, noticeIdx: i, headEnd };
+                    } else {
+                        if (isNotice(tk.text)) return { variants, noticeIdx: k, headEnd };
+                        if (tk.paraStart) return { variants, noticeIdx: i, headEnd };
+                    }
+                }
+            }
+            return null;
+        }
+        if (coordSep || chunkOk(before)) {
+            // une virgule stylée isolée (comme dans les <h1>) n'est pas une variante
+            const cand = t.text.replace(/\s+/g, ' ').trim();
+            if (/^[\p{L}0-9’'-]/u.test(cand) && /[\p{L}0-9]/u.test(cand)) {
+                variants.push({ text: cand, italic: t.type === 'i', tokIdx: i });
+            }
+            coordSep = false;
+            scan += t.text.length;
+            i++;
+            continue;
+        }
+        return null;
+    }
+    return null;
+}
+
+// « <i>v. a. </i>et <i>n. </i> » : absorber les segments de notice en plusieurs balises
+function extendNotice(tokens, noticeIdx) {
+    let end = noticeIdx;
+    let j = noticeIdx + 1;
+    while (j + 1 < tokens.length) {
+        const a = tokens[j], b = tokens[j + 1];
+        if (a.type === 'text' && /^(et|ou)$/i.test(a.text.trim()) && b.type === 'i' && isNotice(b.text)) {
+            end = j + 1;
+            j += 2;
+        } else break;
+    }
+    return end;
+}
+
+// ------------------------------------------------------------------ pipeline
+
+function extract(content) {
+    const tokens = tokenize(content);
+    const boldIdxs = [];
+    tokens.forEach((t, i) => { if (t.type === 'b') boldIdxs.push(i); });
+
+    const starts = [];
+    const consumed = new Set();
+
+    for (const bi of boldIdxs) {
+        if (consumed.has(bi)) continue;
+        const tok = tokens[bi];
+
+        // article entièrement (ou partiellement) en italique : <i><b>abiet </b>ged er guin</i>, part. ...
+        const prev = tokens[bi - 1];
+        if (prev && prev.type === 'text' && /<i>\s*$/.test(prev.text)) {
+            const italicClose = content.indexOf('</i>', tok.end);
+            if (italicClose !== -1) {
+                const li = prev.text.lastIndexOf('<i>');
+                const open = prev.end - (prev.text.length - li);
+                const vedette = content.slice(tok.start, italicClose)
+                    .replace(/<\/?b>/g, '').replace(/\s+/g, ' ').trim();
+                if (vedette) {
+                    starts.push({ pos: open, special: true, vedette, italicEnd: italicClose + 4 });
+                    consumed.add(bi);
+                    continue;
+                }
+            }
+        }
+
+        // Une vedette ne s'ouvre jamais au milieu d'une notice en cours :
+        // « part. <b>-oeit</b> » (participe de diskoein) ni « adj. et <b>-lleg</b> »
+        // (élément coordonné de bousellek) ne peuvent pas ouvrir un article. En
+        // revanche « … bâilleur ; et <b>bahailh</b> » ouvre bien un article : le
+        // « ; » referme l'article précédent.
+        const beforeRaw = (tokens[bi - 1] ? tokens[bi - 1].text : '').replace(/\u0001/g, ' ');
+        const trimmedBefore = beforeRaw.trimEnd();
+        // « part. » = marqueur de participe ; mais pas le « part. » français
+        // de « d'autre part. », « d'une part. », « de part en part. »
+        const skipPart = /(^|[\s>])part\.\s*$/i.test(trimmedBefore)
+            && !/d[’'](?:autre|une) part\.\s*$/i.test(trimmedBefore)
+            && !/de part en part\.\s*$/i.test(trimmedBefore);
+        // parcours arrière : on saute la vedette si on est encore dans la notice du
+        // groupe courant (notice stylée, ou « (et jibé) » entre parenthèses). Sont
+        // transparents : les têtes et formes fléchies, les coordinations « et/ou »,
+        // les citations entre parenthèses (« (F. V. 17) »), les nombres (« 17) »).
+        // Sont des frontières (l'article s'ouvre) : ¶, « ; », « . », « ! », « ? »,
+        // « , », et « id. » (« … f. id. ¶ <b>keul</b> » ouvre un article).
+        let midNotice = false;
+        let depth = 0;
+        let styledAdj = true;   // le token stylé est-il « immédiatement » avant (espaces isolées admises) ?
+        for (let j = bi - 1; j >= 0; j--) {
+            const t = tokens[j];
+            if (t.type === 'text' && /^\s+$/.test(t.text)) continue;   // espace isolée : transparente
+            if (t.type !== 'text') {
+                // token stylé immédiatement avant la vedette : la source y isole
+                // parfois la frontière (« <i>, </i><b>askornet</b> », « <i>; en</i>
+                // <b>ankoéhenek</b> », « <i>v. a. </i><b>diskourrein</b> »). On y
+                // applique la même frontière que pour le texte simple.
+                if (styledAdj && t.text.trim().length <= 6
+                    && (/[;.:!?,]\s|[,;:!?]\s*$/.test(t.text) || /[.,;:!?]$/.test(t.text.trim()))
+                    && !/^[-–—]+$/.test(tok.text.trim())) break;
+                styledAdj = false;
+                if (depth > 0) continue;
+                if (isNotice(t.text)) { midNotice = true; break; }
+                continue;
+            }
+            styledAdj = false;
+            // la sentinelle ¶ referme l'article : on ne scanne que la fin du
+            // token, après la dernière sentinelle (les parenthèses situées
+            // avant une frontière ne peuvent plus concerner la vedette)
+            const lastSep = t.text.lastIndexOf('\u0001');
+            const tx = (lastSep >= 0 ? t.text.slice(lastSep + 1) : t.text).replace(/\u0001/g, ' ');
+            if (lastSep >= 0) break;   // la frontière ¶ sera atteinte : l'article s'ouvre
+            for (let k = tx.length - 1; k >= 0; k--) {
+                if (tx[k] === ')') depth++;
+                else if (tx[k] === '(') {
+                    if (depth > 0) depth--;
+                    else {
+                        // parenthèse jamais refermée (coquille de la source, ex.
+                        // « (Bul 1. », « (on lui a fait… ») : on ne saute la
+                        // vedette que si rien ne referme la notice entre la
+                        // parenthèse et elle (frontière forte, guillemet clos,
+                        // ¶). « (bas van. <b>fritat</b> » reste absorbé.
+                        const rest = tx.slice(k + 1);
+                        if (/»\s*[;.:!?]?\s*$/.test(rest.trim())
+                            || /(^|[\s»”"'])([\p{L}’]{4,}|\d{2,})\s*[;.:!?]\s/u.test(rest)
+                            || /\u0001/.test(rest)) {
+                            midNotice = false; depth = 0; break;
+                        }
+                        midNotice = true;
+                    }   // « (et jibé) » : fermeture devant nous
+                }
+            }
+            if (midNotice) break;
+            if (/\bid\./i.test(tx)) break;
+            if (/[;.:!?,]\s/.test(tx) || /[;.:!?,]$/.test(tx.trim())) break;
+            const words = tx.trim().split(/\s+/).filter(Boolean);
+            const meaningful = words.filter(w => /[^\s(),;:«»…'’–—.*!?0-9-]/.test(w) && !/^(et|ou|et\/ou)$/i.test(w));
+            if (meaningful.length) { midNotice = true; break; }
+        }
+        if (skipPart || midNotice) {
+            extract.midNoticeSkips = extract.midNoticeSkips || [];
+            extract.midNoticeSkips.push(tok.text.trim() + '  «…' + beforeRaw.replace(/<[^>]+>/g, '').slice(-40) + '»');
+            continue;
+        }
+
+        if (isInflected(tokens, bi)) continue;
+
+        const g = groupTest(content, tokens, bi);
+        if (!g) continue;
+        starts.push({
+            pos: tok.start,
+            boldTok: bi,
+            headEnd: g.headEnd,
+            noticeIdx: extendNotice(tokens, g.noticeIdx),
+            variants: g.variants.map(v => ({ text: v.text, italic: v.italic, tokIdx: v.tokIdx }))
+        });
+        for (const v of g.variants) if (!v.italic) consumed.add(v.tokIdx);
+        // les segments de la vedette étendue ne peuvent pas rouvrir un article
+        for (let k = bi; k <= (g.headEnd || bi); k++) {
+            if (tokens[k].type === 'b') consumed.add(k);
+        }
+    }
+
+    starts.sort((a, b) => a.pos - b.pos);
+
+    const articles = [];
+    for (let i = 0; i < starts.length; i++) {
+        const s = starts[i];
+        const end = i + 1 < starts.length ? starts[i + 1].pos : content.length;
+        if (s.special) {
+            let body = content.slice(s.italicEnd, end).replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
+            body = body.replace(/^[\s,;:]+/, '');
+            if (!body) continue;
+            articles.push({
+                vedette: s.vedette,
+                vedetteItalic: true,
+                variants: [],
+                body
+            });
+            continue;
+        }
+        // vedette étendue : concaténation des segments (gras + italique collé)
+        let vedette = '';
+        let vedetteHtml = '';
+        for (let k = s.boldTok; k <= (s.headEnd || s.boldTok); k++) {
+            const t = tokens[k];
+            vedette += t.text;
+            vedetteHtml += t.type === 'b' ? '<b>' + t.text + '</b>' : t.type === 'i' ? '<i>' + t.text + '</i>' : t.text;
+        }
+        vedette = vedette.replace(/\s+/g, ' ').trim();
+        vedetteHtml = vedetteHtml.replace(/\s+/g, ' ').trim();
+        // le corps commence après la dernière variante (ou la vedette) : la notice grammaticale reste dans le corps
+        const groupEnd = s.variants.length
+            ? tokens[s.variants[s.variants.length - 1].tokIdx].end
+            : tokens[s.headEnd || s.boldTok].end;
+        let body = content.slice(groupEnd, end).replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
+        body = body.replace(/^[\s,;:]+/, '');
+        if (!vedette || !body) continue;
+        const rec = { vedette, variants: s.variants, body, startPos: s.pos };
+        if (s.headEnd > s.boldTok) rec.vedetteHtml = vedetteHtml;
+        articles.push(rec);
+    }
+    const merged = mergeSuffixEntries(articles, content);
+    const fragMerged = mergePageBreakFragments(merged);
+    const final = mergeIdEntries(fragMerged);
+    for (const a of final) delete a.startPos;
+    return final;
+}
+
+// ------------------------------------------------------- fragments de saut de page
+// Un article dont le corps n'est qu'une amorce pendante (« var. de », « et dev.
+// voy. », « bas.-van. »…) est le début d'une entrée coupée par un saut de page :
+// on le fond dans l'article qui le suit ; sa vedette devient variante, son texte
+// est conservé en tête du corps de l'article d'accueil.
+const FRAGMENT_BODY = /^(?:var\. de|et dev\. voy\.|b(?:as)?\.-?van\.|devant voyelle|et \(ordinairement[^)]*\)|plus souvent|m\. pl\. eu, et)\.?$/i;
+
+function mergePageBreakFragments(articles) {
+    mergePageBreakFragments.log = [];
+    for (let i = articles.length - 2; i >= 0; i--) {
+        const a = articles[i];
+        const plain = a.body.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        if (!FRAGMENT_BODY.test(plain)) continue;
+        const next = articles[i + 1];
+        if (!next) continue;
+        // « var. de » à nu : nommer explicitement la cible dans le corps
+        const addition = /^var\. de$/i.test(a.body.trim())
+            ? a.body + ' <b>' + next.vedette + '</b>'
+            : a.body;
+        next.body = (addition + ' ' + next.body).replace(/^[\s,;:]+/, '');
+        if (!next.variants.some(v => v.text.toLowerCase() === a.vedette.toLowerCase())) {
+            next.variants.unshift({ text: a.vedette, italic: false });
+        }
+        mergePageBreakFragments.log.push(a.vedette + ' -> ' + next.vedette);
+        articles.splice(i, 1);
+    }
+    return articles;
+}
+
+// ------------------------------------------------------- dérivés à vedette élidée
+// « rond … ; -ach, f. pl. eu, rondache » : l'article « -ach » appartient à « rond ».
+// Un vrai article de suffixe (« -ad, suff. d'ethniques », « -adur, m. pl. eu ») est à sa
+// place alphabétique : la vedette précédente précède alphabétiquement le suffixe.
+
+const SUFFIX_RE = /^[-–—]\s*([a-zà-ÿ’' ]+)$/;
+
+function normVedette(v) {
+    return v.toLowerCase().replace(/^[-–—]\s*/, '');
+}
+
+function mergeSuffixEntries(articles, content) {
+    const out = [];
+    let nbMerged = 0;
+    for (let idx = 0; idx < articles.length; idx++) {
+        const a = articles[idx];
+        const m = a.vedette.match(SUFFIX_RE);
+        const prev = out[out.length - 1];
+        // vedette italique réduite au tiret seul : « <i><b>-</b></i><b>ein</b>,
+        // v. a. désentraver » après « dihaud » — dérivé élidé dont la vedette
+        // stylée est vide ; le corps rejoint l'article précédent (sa tête).
+        if (a.vedetteItalic && /^[-–—]+$/.test(a.vedette.trim()) && prev) {
+            if (!prev.aliases) prev.aliases = [];
+            if (!prev.aliases.includes('ein') && /^<b>ein<\/b>/.test(a.body)) prev.aliases.push('ein');
+            prev.body = prev.body.replace(/\s+$/, '') + (/\s$/.test(prev.body) ? '' : ' ') + a.body;
+            nbMerged++;
+            continue;
+        }
+        if (m && prev && !a.vedetteItalic) {
+            const endings = m[1].trim().split(/\s+/);   // « -at -ein » → ['at', 'ein']
+            // « > 0 » et non « >= 0 » : une égalité exacte (article « a » suivi
+            // de l'article de suffixe « -a ») n'est pas une place de dérivé élidé.
+            const alphabetical = endings.every(e => normVedette(prev.vedette).localeCompare(e, 'fr') > 0);
+            // Un dérivé élidé peut commencer un paragraphe de continuation : le texte
+            // qui précède se termine alors par une virgule (ex. « … goapér, ¶ -pour, … »).
+            // Un vrai article de suffixe (« -adur, m. pl. eu ») est précédé d'une phrase finie.
+            // Les balises sont retirées d'abord : « … (l’A.) ; <i><b>-ein</b></i> » se termine
+            // par « ; » une fois la balise d'italique enlevée.
+            const textBefore = content.slice(0, a.startPos)
+                .replace(/<[^>]+>/g, '').replace(/[\s\u0001]+$/, '');
+            // Un dérivé élidé suit une énumération inachevée : « … désossé ; -ein, v. a. … »
+            // ou « … goapér, ¶ -pour, … ». Un vrai article de suffixe est précédé d'une phrase finie.
+            const continuation = /[;,]\s*$/.test(textBefore);
+            // « … ; id. et <b>-ein</b>, v. a. … » : le suffixe renvoie aux vedettes
+            // de l'article précédent (« id. » = idem)
+            const idRef = /(^|[\s\u0001])id\.\s*(et|,)?\s*$/i.test(textBefore);
+            // Un dérivé hors de sa place alphabétique : « fenestr … fenêtre. -ig, f. pl.
+            // eu, petite fenêtre. » — un vrai article de suffixe se trouve à sa place
+            // alphabétique, donc l'article qui suit lui est postérieur ; si l'article
+            // suivant précède alphabétiquement le suffixe, le suffixe est un dérivé élidé.
+            const next = articles[idx + 1];
+            // Un vrai article de suffixe décrit le morphème (métalangage) : « adj. de
+            // -anté », « dim. de -ant », « noms d'agent »… Un dérivé élidé porte une
+            // définition concrète (« petite fenêtre »).
+            const SUFFIX_META = /suff|dim\.|noms |nom de|marquant|indiquant|tir[ée]s|d[ée]riv|radica|infinitif|pers\.|pron\.|exprimant|abstrait|d[’']agent|ethnique|pl[ée]nitude|possession|superlatif|imp[ée]r\.|indic\.|participe|pluriel|f[ée]minin|lieu :|action de|r[ée]sultat|collectif/i;
+            const metaSuffix = SUFFIX_META.test(a.body.replace(/<[^>]+>/g, ''));
+            const misplaced = next && !continuation && !idRef && !metaSuffix
+                && normVedette(next.vedette).localeCompare(endings[0], 'fr') < 0;
+            mergeSuffixEntries.suffixAudit = mergeSuffixEntries.suffixAudit || [];
+            mergeSuffixEntries.suffixAudit.push((alphabetical || continuation || idRef || misplaced ? '[FUSIONNÉ] ' : '[GARDÉ]   ') + a.vedette + '  «…' + textBefore.slice(-30) + '»  corps: ' + a.body.replace(/<[^>]+>/g, '').slice(0, 50));
+            // Un vrai article de suffixe (métalangage dans le corps) échappe
+            // seulement à la règle de hors-place : « -antéus », « -adur » se
+            // trouvent après leur tête alphabétique sans être des dérivés élidés.
+            if (alphabetical || continuation || idRef || misplaced) {
+                if (!alphabetical) {
+                    mergeSuffixEntries.continuationMerges = mergeSuffixEntries.continuationMerges || [];
+                    mergeSuffixEntries.continuationMerges.push(prev.vedette + ' + ' + a.vedette
+                        + ' [' + (continuation ? 'énumération' : (idRef ? 'id.' : 'hors place')) + '] :: ' + a.body.replace(/<[^>]+>/g, '').slice(0, 60));
+                }
+                // dérivé élidé : fusion dans l'article précédent
+                const sep = /\s$/.test(prev.body) ? '' : ' ';
+                const vhtml = (a.variants || []).map(v => v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>').join(', ');
+                prev.body += sep + '<b>' + a.vedette + '</b>'
+                    + (vhtml ? ', ' + vhtml : '')
+                    + (a.body ? ', ' + a.body : '');
+                if (!prev.aliases) prev.aliases = [];
+                for (const b of [prev.vedette, ...(prev.variants || []).map(v => v.text)]) {
+                    for (const e of endings) {
+                        const full = b.replace(/[-–—]+$/, '') + e;
+                        if (!prev.aliases.includes(full)) prev.aliases.push(full);
+                    }
+                }
+                nbMerged++;
+                continue;
+            }
+        }
+        out.push(a);
+    }
+    mergeSuffixEntries.nbMerged = nbMerged;
+    return out;
+}
+
+// ------------------------------------------------------- articles « id. » sans définition
+// « Sauz …, l’Angleterre ; ¶ Sauz, id., m. (l’A.) » ou « kahadel… ; kahaden, f. pl. -nneu,
+// id. ; » : un article dont la définition se réduit à « id. » (la notice grammaticale et
+// d’éventuelles formes fléchies peuvent précéder) est incompréhensible seul : il est
+// fondu dans l’article précédent.
+
+// Formes fléchies très courtes admises hors contexte (« pl. eu, id. »)
+const FLEXED_SHORT = new Set(['eu', 'ed', 'ieu', 'on', 'ion', 'iou', 'i', 'en', 'et', 'ou']);
+
+function isIdOnlyBody(plain) {
+    if (!/(^|[,\s;])id\.?(?=$|[,\s;])/i.test(plain)) return false;
+    const rest = plain.replace(/\([^)]{1,15}\)/g, ' ');   // sources entre parenthèses
+    const toks = rest.split(/[\s,;:]+/).filter(Boolean);
+    let seenId = false;
+    let afterPl = false;   // le token précédent est « pl. » ou « sg. »
+    for (const t of toks) {
+        const core = t.toLowerCase();
+        if (core === 'id' || core === 'id.') { seenId = true; afterPl = false; continue; }
+        if (ABBR.has(core)) { afterPl = /^(pl|sg)\.?$/.test(core); continue; }
+        if (/^[-–—][a-zà-ÿ’']{1,12}$/.test(core)) { afterPl = false; continue; } // fléchi élidé (-nneu…)
+        if (FLEXED_SHORT.has(core)) { afterPl = false; continue; }               // fléchi court (eu, ed…)
+        if (afterPl) { afterPl = false; continue; }                              // fléchi plein après « pl. » (morbrenni)
+        return false;                                                            // vrai mot de définition
+    }
+    return seenId;
+}
+
+function mergeIdEntries(articles) {
+    const out = [];
+    let nbMerged = 0;
+    for (const a of articles) {
+        const prev = out[out.length - 1];
+        const plain = a.body.replace(/<[^>]+>/g, '').trim();
+        if (prev && isIdOnlyBody(plain)) {
+            mergeIdEntries.log = mergeIdEntries.log || [];
+            mergeIdEntries.log.push(prev.vedette + ' + ' + a.vedette + ' :: ' + plain.slice(0, 60));
+            const vhtml = (a.variants || []).map(v => v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>').join(', ');
+            const sameHead = a.vedette.toLowerCase() === prev.vedette.toLowerCase() && !vhtml;
+            prev.body = prev.body.replace(/[\s,;:]+$/, '');
+            if (!sameHead) prev.body += '; <b>' + a.vedette + '</b>' + (vhtml ? ', ' + vhtml : '');
+            prev.body += ', ' + a.body.replace(/^[\s,;:]+/, '');
+            if (!prev.aliases) prev.aliases = [];
+            for (const f of [a.vedette, ...(a.variants || []).map(v => v.text)]) {
+                if (!prev.aliases.includes(f)) prev.aliases.push(f);
+            }
+            nbMerged++;
+            continue;
+        }
+        out.push(a);
+    }
+    mergeIdEntries.nbMerged = nbMerged;
+    return out;
+}
+
+// ------------------------------------------------------------------ vérifications
+
+function check(articles, term) {
+    const t = term.toLowerCase();
+    return articles.filter(a =>
+        a.vedette.toLowerCase() === t ||
+        (a.variants || []).some(v => v.text.toLowerCase() === t) ||
+        a.vedette.toLowerCase().startsWith(t)
+    ).slice(0, 2);
+}
+
+// ------------------------------------------------------------------ HTML
+
+function generateHTML(articles) {
+    const entries = articles.map((a, i) => {
+        const heads = [a.vedette, ...(a.variants || []).map(v => v.text), ...(a.aliases || []).map(String)]
+            .map(h => String(h).toLowerCase());
+        const boldSegs = [];
+        const rb = /<b>([\s\S]*?)<\/b>/g;
+        let mb;
+        while ((mb = rb.exec(a.body)) !== null) {
+            boldSegs.push(mb[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase());
+        }
+        return {
+            id: i,
+            vedette: a.vedette,
+            vedetteItalic: !!a.vedetteItalic,
+            vedetteHtml: a.vedetteHtml || '',
+            variants: a.variants || [],
+            body: a.body,
+            heads: heads,
+            boldSegs: boldSegs,
+            plain: a.body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase()
+        };
+    });
+
+    const data = JSON.stringify(entries).replace(/<\//g, '<\\/');
+
+    return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dictionnaire Breton-Français (Vannetais)</title>
+<style>
+    body { font-family: Georgia, serif; max-width: 900px; margin: 0 auto; padding: 20px;
+           background-color: #f8f5e8; color: #333; }
+    h1 { color: #8B4513; text-align: center; border-bottom: 2px solid #8B4513; padding-bottom: 10px; }
+    .search-box { margin: 20px 0; text-align: center; }
+    .search-box input[type="text"] { padding: 8px 12px; font-size: 16px; width: 320px;
+        border: 2px solid #8B4513; border-radius: 4px; }
+    .search-box button { padding: 8px 20px; font-size: 16px; background-color: #8B4513; color: white;
+        border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .hint { margin-top: 10px; font-size: 0.9em; color: #666; }
+    .entry { margin-bottom: 15px; padding: 10px; background-color: white;
+        border-left: 4px solid #8B4513; border-radius: 0 4px 4px 0; }
+    .vedette { font-weight: bold; font-size: 1.1em; color: #8B4513; margin-bottom: 5px; }
+    .vedette i { color: #8B4513; }
+    .body { margin-left: 10px; line-height: 1.5; }
+    .body b, .body strong { color: #8B4513; }
+    mark { background-color: #ffe28a; padding: 0 1px; }
+    .no-results { text-align: center; color: #666; font-style: italic; margin-top: 20px; }
+    .stats { text-align: center; color: #666; font-size: 0.9em; margin-top: 20px; }
+    /* couleur de la bordure = zone de l'article où se trouve le résultat ;
+       intensité décroissante avec la spécificité : vedette (brun fort,
+       la couleur des vedettes) > forme en gras (brun moyen) > corps (gris neutre) */
+    .zone-head { border-left-color: #4e2a0e; }
+    .zone-bold { border-left-color: #b98a5d; }
+    .zone-body { border-left-color: #a8a8a8; }
+</style>
+</head>
+<body>
+<h1>Dictionnaire Breton-Français (Vannetais)</h1>
+<div class="search-box">
+    <form id="searchForm">
+        <input type="text" id="inputTextArea" placeholder="Entrez un terme..." autofocus>
+        <button type="submit">Rechercher</button>
+    </form>
+    <div class="hint">Validez avec Entrée ou cliquez sur Rechercher.</div>
+</div>
+<div id="results"></div>
+<script>
+const entries = ${data};
+
+const PAGE = 50;
+let lastResults = [], shown = 0, currentTerm = '', termShown = '';
+const ENDINGS = /^(ed|eu|ieu|on|ion|iou|ez)$/;
+
+// caractère de mot (Unicode) ; le tiret n'en fait pas partie (« Roan-doar »)
+function isWordChar(c) { return /[\\p{L}\\p{N}’']/u.test(c); }
+
+// position d'une occurrence en mot entier (\b est resté ASCII : il ignore les accents)
+function findWord(low, term) {
+    let i = low.indexOf(term);
+    while (i !== -1) {
+        const before = i > 0 ? low[i - 1] : ' ';
+        const after = i + term.length < low.length ? low[i + term.length] : ' ';
+        if (!isWordChar(before) && !isWordChar(after)) return i;
+        i = low.indexOf(term, i + 1);
+    }
+    return -1;
+}
+
+// wholeOnly : l'article a été trouvé par mot complet — on ne surligne que les
+// occurrences en mot entier. Sinon (préfixe de vedette, correspondance interne),
+// l'occurrence détectée est une partie de mot : on surligne toutes les
+// occurrences, même à l'intérieur d'un mot.
+function highlight(html, term, wholeOnly) {
+    if (!term) return html;
+    return html.replace(/([^<]+)(<[^>]*>|$)/g, function(m, text, tag) {
+        const low = text.toLowerCase();
+        let out = '', i = 0, idx = low.indexOf(term);
+        while (idx !== -1) {
+            const before = idx > 0 ? low[idx - 1] : ' ';
+            const after = idx + term.length < low.length ? low[idx + term.length] : ' ';
+            if (!wholeOnly || (!isWordChar(before) && !isWordChar(after))) {
+                out += text.slice(i, idx) + '<mark>' + text.slice(idx, idx + term.length) + '</mark>';
+                i = idx + term.length;
+            }
+            idx = low.indexOf(term, idx + 1);
+        }
+        return out + text.slice(i) + tag;
+    });
+}
+
+function displayVedette(e) {
+    let out = e.vedetteHtml ? e.vedetteHtml : '<b>' + e.vedette + '</b>';
+    if (e.vedetteItalic) out = '<i>' + out + '</i>';
+    if (e.variants.length) {
+        out += ', ' + e.variants.map(function(v) {
+            return v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>';
+        }).join(', ');
+    }
+    return out;
+}
+
+// Classement : 1° mot complet en vedette/variante/alias (100) ; 2° mot complet en gras
+// dans le corps, hors terminaisons (90) ; préfixe de vedette (85) ; mot complet dans le
+// corps, bonifié s'il est proche du début (75/70) ; correspondance interne vedette (60) ;
+// correspondance interne corps (30).
+function search() {
+    currentTerm = document.getElementById('inputTextArea').value.trim().toLowerCase();
+    termShown = currentTerm;
+    if (!currentTerm) { lastResults = []; shown = 0; document.getElementById('results').innerHTML = ''; return; }
+    const scored = [];
+    for (const e of entries) {
+        let sc = 0;
+        for (const h of e.heads) { if (h === currentTerm || findWord(h, currentTerm) !== -1) { sc = 100; break; } }
+        if (!sc) for (const seg of e.boldSegs) {
+            if (!seg || seg.charAt(0) === '-' || seg.length <= 2 || ENDINGS.test(seg)) continue;
+            if (findWord(seg, currentTerm) !== -1) { sc = 90; break; }
+        }
+        if (!sc) for (const h of e.heads) { if (h.startsWith(currentTerm) && h.length > currentTerm.length) { sc = 85; break; } }
+        if (!sc) { const pos = findWord(e.plain, currentTerm); if (pos !== -1) sc = pos < 100 ? 75 : 70; }
+        if (!sc) for (const h of e.heads) { if (h.indexOf(currentTerm) !== -1) { sc = 60; break; } }
+        if (!sc && e.plain.indexOf(currentTerm) !== -1) sc = 30;
+        if (sc) {
+            const zone = (sc === 100 || sc === 85) ? 'head' : (sc === 90 ? 'bold' : 'body');
+            // mot complet (vedette, gras, corps) ou partie de mot (préfixe de
+            // vedette, correspondance interne) : détermine le mode de surlignage
+            const whole = (sc === 100 || sc === 90 || sc === 75 || sc === 70);
+            scored.push({ e: e, sc: sc, zone: zone, whole: whole });
+        }
+    }
+    scored.sort(function(a, b) {
+        if (b.sc !== a.sc) return b.sc - a.sc;
+        return a.e.vedette.localeCompare(b.e.vedette, 'fr');
+    });
+    lastResults = scored;
+    shown = Math.min(PAGE, scored.length);
+    renderResults();
+}
+
+function renderResults() {
+    const out = document.getElementById('results');
+    if (!lastResults.length) { out.innerHTML = '<div class="no-results">Aucun résultat trouvé</div>'; return; }
+    let html = '';
+    if (lastResults.length > 1) {
+        html += '<div class="stats">' + lastResults.length + ' résultats pour « ' + termShown + ' »</div>';
+    }
+    for (const s of lastResults.slice(0, shown)) {
+        html += '<div class="entry zone-' + s.zone + '"><div class="vedette">'
+             + highlight(displayVedette(s.e), currentTerm, s.whole) + '</div>'
+             + '<div class="body">' + highlight(s.e.body, currentTerm, s.whole) + '</div></div>';
+    }
+    if (shown < lastResults.length) {
+        html += '<div style="text-align:center;margin:15px;"><button id="moreBtn">Afficher plus de résultats ('
+             + (lastResults.length - shown) + ' restants)</button></div>';
+    }
+    out.innerHTML = html;
+    const btn = document.getElementById('moreBtn');
+    if (btn) btn.addEventListener('click', function() {
+        shown = Math.min(shown + PAGE, lastResults.length);
+        renderResults();
+    });
+}
+
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    search();
+});
+</script>
+</body>
+</html>`;
+}
+
+// ------------------------------------------------------------------ main
+
+function main() {
+    console.log('=== Extraction 003 ===\n');
+    const html = fs.readFileSync(SOURCE, 'utf8');
+    const content = extractBody(html);
+
+    const articles = extract(content);
+    console.log(`Articles : ${articles.length} (dont ${mergeSuffixEntries.nbMerged || 0} dérivés élidés fusionnés dans leur article de base)`);
+    console.log(`   fusions par énumération/id. : ${(mergeSuffixEntries.continuationMerges || []).length}`);
+    console.log(`   fragments de saut de page fondus : ${(mergePageBreakFragments.log || []).length}`);
+    console.log(`   articles « id. » fondus dans le précédent : ${mergeIdEntries.nbMerged || 0}`);
+    const withVariants = articles.filter(a => a.variants && a.variants.length > 0);
+    console.log(`Avec variantes : ${withVariants.length}`);
+    const maxVar = withVariants.reduce((m, a) => Math.max(m, a.variants.length), 0);
+    console.log(`Maximum de variantes sur un article : ${maxVar}`);
+    console.log(`Vedettes « eu » : ${articles.filter(a => a.vedette.toLowerCase() === 'eu').length}`);
+
+    console.log('\n--- Vérifications ---');
+    for (const term of ['cheleu', 'tennein', 'biùandér', 'abiet', 'kerh', 'kergailh', 'liénein', 'bah']) {
+        const hits = check(articles, term);
+        if (!hits.length) { console.log(`\n${term} : NON TROUVÉ`); continue; }
+        for (const a of hits) {
+            console.log(`\n${term} -> vedette « ${a.vedette} »`
+                + (a.variants.length ? ` [variantes : ${a.variants.map(v => v.text).join(', ')}]` : ''));
+            console.log('   ' + a.body.slice(0, 140) + (a.body.length > 140 ? '...' : ''));
+        }
+    }
+
+    fs.writeFileSync(OUT_JSON, JSON.stringify(articles, null, 2), 'utf8');
+    fs.writeFileSync(OUT_HTML, generateHTML(articles), 'utf8');
+    console.log(`\nÉcrit : ${OUT_JSON}`);
+    console.log(`Écrit : ${OUT_HTML}`);
+}
+
+module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody };
+
+if (require.main === module) main();
