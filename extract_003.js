@@ -34,6 +34,11 @@ const OUT_HTML = path.join(__dirname, 'dictionnaire-vannetais-' + GEN + '.html')
 
 // ---------------------------------------------------------------- utilities
 
+// ancre de note de bas de page, posée par clean-odt-001 à la position exacte :
+// « s’abattre\u00021\u0002, diminuer… » — transparente pour le parsing, convertie
+// en appel de note dans l'application
+const MARK_RE = /\u0002[^\u0002]*\u0002/g;
+
 function extractBody(html) {
     const m = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
     if (!m) throw new Error('<body> introuvable');
@@ -44,7 +49,15 @@ function extractBody(html) {
 // Le caractère qui précède (hors espaces) est-il la sentinelle de paragraphe ?
 function atParaStart(content, idx) {
     let j = idx - 1;
-    while (j >= 0 && /\s/.test(content[j])) j--;
+    for (;;) {
+        while (j >= 0 && /\s/.test(content[j])) j--;
+        // une ancre de note entre la sentinelle et la vedette est transparente
+        if (j >= 0 && content[j] === '\u0002') {
+            const open = content.lastIndexOf('\u0002', j - 1);
+            if (open !== -1) { j = open - 1; continue; }
+        }
+        break;
+    }
     return j >= 0 && content[j] === '\u0001';
 }
 
@@ -97,7 +110,7 @@ function isInflected(tokens, idx, depth) {
     let s = '';
     for (let i = idx - 1; i >= 0 && s.length < 25; i--) s = tokens[i].text + s;
     // la sentinelle de paragraphe est transparente pour le contexte fléchi
-    const tr = s.replace(/\u0001/g, ' ').trim();
+    const tr = s.replace(/\u0001/g, ' ').replace(MARK_RE, '').trim();
     if (MARKER_PL.test(tr) || MARKER_G.test(tr)) return true;
     const prevTok = tokens[idx - 1];
     if (prevTok && prevTok.type === 'text' && /^[\s(),;:\u0001]+$/.test(prevTok.text.trim()) && /,/.test(prevTok.text)) {
@@ -114,7 +127,7 @@ function isInflected(tokens, idx, depth) {
 function chunkOk(rawSep) {
     // la sentinelle \u0001 (frontière de paragraphe) est transparente ici :
     // un groupe vedette → notice peut traverser un paragraphe de continuation
-    const sep = rawSep.replace(/\u0001/g, ' ').trim();
+    const sep = rawSep.replace(/\u0001/g, ' ').replace(MARK_RE, '').trim();
     if (sep === '') return true;
     // mention de variante dialectale avant une forme : « à Sarzeau Roan-doar », « à Sarz. Roan-mor »
     // (ponctuation initiale admise : la tranche vient après « Roèuon, »)
@@ -162,7 +175,7 @@ function groupTest(content, tokens, bi) {
         let glued = true;   // pas d'espace entre le dernier segment et le suivant
         while (k < tokens.length) {
             const t = tokens[k];
-            if (t.type === 'text' && /^\s*$/.test(t.text)) { glued = false; k++; continue; }
+            if (t.type === 'text' && /^(\s|\u0002[^\u0002]*\u0002)*$/.test(t.text)) { glued = false; k++; continue; }
             // point d'exclamation solidaire du mot qu'il suit : « <b>ah</b> ! <i>interj.</i> »
             if (t.type === 'text' && /^\s+!\s*$/.test(t.text)) { headEnd = k; glued = false; k++; continue; }
             if (t.type === 'b' && !t.paraStart) { headEnd = k; glued = true; k++; continue; }
@@ -189,6 +202,7 @@ function groupTest(content, tokens, bi) {
                 else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
             }
             const tr = t.text.trim();
+            if (/^(?:\s|\u0002[^\u0002]*\u0002)*$/.test(t.text)) { scan += t.text.length; i++; continue; }
             if (tr !== '' && !chunkOk(tr)) {
                 // préambule de coordination d'un article de suffixe :
                 // « -a, et plus souvent -at », « -a, et quelquefois infinitif » —
@@ -366,7 +380,7 @@ function extract(content) {
             // token, après la dernière sentinelle (les parenthèses situées
             // avant une frontière ne peuvent plus concerner la vedette)
             const lastSep = t.text.lastIndexOf('\u0001');
-            const tx = (lastSep >= 0 ? t.text.slice(lastSep + 1) : t.text).replace(/\u0001/g, ' ');
+            const tx = (lastSep >= 0 ? t.text.slice(lastSep + 1) : t.text).replace(/\u0001/g, ' ').replace(MARK_RE, '');
             if (lastSep >= 0) break;   // la frontière ¶ sera atteinte : l'article s'ouvre
             for (let k = tx.length - 1; k >= 0; k--) {
                 if (tx[k] === ')') depth++;
@@ -478,7 +492,7 @@ function mergePageBreakFragments(articles) {
     mergePageBreakFragments.log = [];
     for (let i = articles.length - 2; i >= 0; i--) {
         const a = articles[i];
-        const plain = a.body.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        const plain = a.body.replace(/<[^>]+>/g, '').replace(MARK_RE, '').replace(/\s+/g, ' ').trim();
         if (!FRAGMENT_BODY.test(plain)) continue;
         const next = articles[i + 1];
         if (!next) continue;
@@ -622,7 +636,7 @@ function mergeIdEntries(articles) {
     let nbMerged = 0;
     for (const a of articles) {
         const prev = out[out.length - 1];
-        const plain = a.body.replace(/<[^>]+>/g, '').trim();
+        const plain = a.body.replace(/<[^>]+>/g, '').replace(MARK_RE, '').trim();
         if (prev && isIdOnlyBody(plain)) {
             mergeIdEntries.log = mergeIdEntries.log || [];
             mergeIdEntries.log.push(prev.vedette + ' + ' + a.vedette + ' :: ' + plain.slice(0, 60));
@@ -657,13 +671,48 @@ function check(articles, term) {
 
 // ------------------------------------------------------------------ HTML
 
-function generateHTML(articles) {
+function generateHTML(articles, notes) {
     // annotations « skrid orin » : le texte d'origine corrigé par F. Louis est
     // entre crochets avec la marque « so » (« ouf ![ouf ! so] ») — rendu en
     // bulle discrète, visible au survol, au focus ou au toucher
     const SO_RE = /\[((?:[^\[\]])*?)\s*so\s*\]/g;
+
+    // notes de bas de page : l'ancre \u0002N\u0002 (posée par clean-odt-001 à la
+    // position exacte) devient un appel de note en bulle ; les notes sans ancre
+    // (paragraphe non émis) sont rattachées par leur contexte de vedette
+    const byCit = new Map((notes || []).map(n => [String(n.cit), n.html]));
+    const used = new Set();
+    for (const a of articles) {
+        let m;
+        const re = /\u0002([^\u0002]+)\u0002/g;
+        while ((m = re.exec(a.body)) !== null) used.add(m[1]);
+    }
+    let orphans = 0;
+    if (notes) {
+        for (const n of notes) {
+            const cit = String(n.cit);
+            if (used.has(cit)) continue;
+            const ctx = String(n.contexte || '').toLowerCase().trim();
+            const host = ctx && articles.find(a => a.vedette.toLowerCase().trim() === ctx);
+            if (host) {
+                host.body = host.body.replace(/\s+$/, '') + '\u0002' + cit + '\u0002';
+                used.add(cit);
+            } else {
+                orphans++;
+            }
+        }
+        if (orphans) console.log(`Notes sans ancre ni contexte retrouvé : ${orphans}`);
+    }
+    const noteHtml = cit => {
+        let inner = byCit.get(cit) || '';
+        inner = inner.replace(/\u0002([^\u0002]+)\u0002/g, (mm, c2) =>
+            ' <sup>(' + c2 + ')</sup>');   // note imbriquée : renvoi simple
+        return '<span class="fn" tabindex="0"><span class="fn-m">' + cit + '</span>'
+             + '<span class="fn-tip">' + inner + '</span></span>';
+    };
     const entries = articles.map((a, i) => {
-        const body = a.body.replace(SO_RE, function(m, inner) {
+        const body = a.body.replace(/\u0002([^\u0002]+)\u0002/g, (m, cit) => noteHtml(cit))
+            .replace(SO_RE, function(m, inner) {
             return '<span class="so" tabindex="0"><span class="so-m">*</span>'
                  + '<span class="so-tip"><i>skrid orin</i> : ' + inner.trim() + '</span></span>';
         });
@@ -684,9 +733,10 @@ function generateHTML(articles) {
             body,
             heads: heads,
             boldSegs: boldSegs,
-            // l'index de recherche est calculé sur le corps original : le contenu
-            // des bulles (libellé « skrid orin », texte ancien) n'y entre pas
-            plain: a.body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase()
+            // l'index de recherche est calculé sur le corps original, ancres de
+            // notes et bulles exclus : ni les numéros ni le contenu des bulles
+            // (libellé « skrid orin », texte ancien) n'y entrent
+            plain: a.body.replace(MARK_RE, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase()
         };
     });
 
@@ -723,7 +773,7 @@ function generateHTML(articles) {
     .zone-head { border-left-color: #4e2a0e; }
     .zone-bold { border-left-color: #b98a5d; }
     .zone-body { border-left-color: #a8a8a8; }
-    /* annotation « skrid orin » : astérisque discret, bulle au survol/focus/toucher */
+    /* annotations « skrid orin » : astérisque discret, bulle au survol/focus/toucher */
     .so { position: relative; }
     .so-m { color: #b98a5d; font-size: .72em; vertical-align: super; cursor: help; }
     .so-tip { display: none; position: absolute; left: 0; bottom: 130%; z-index: 10;
@@ -733,6 +783,17 @@ function generateHTML(articles) {
     .so:hover .so-tip, .so:focus .so-tip, .so.open .so-tip { display: block; }
     .so:focus { outline: none; }
     .so:focus .so-m, .so.open .so-m { text-decoration: underline; }
+    /* notes de bas de page : même principe, marqueur = numéro d'origine */
+    .fn { position: relative; }
+    .fn-m { color: #8B4513; font-size: .68em; vertical-align: super; cursor: help; padding: 0 1px; }
+    .fn-tip { display: none; position: absolute; left: 0; bottom: 140%; z-index: 10;
+        background: #fffdf2; border: 1px solid #8B4513; border-radius: 4px;
+        padding: 5px 9px; font-size: .85em; font-style: normal; color: #333;
+        width: max-content; max-width: 300px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+    .fn-tip b { color: #8B4513; }
+    .fn:hover .fn-tip, .fn:focus .fn-tip, .fn.open .fn-tip { display: block; }
+    .fn:focus { outline: none; }
+    .fn:focus .fn-m, .fn.open .fn-m { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -880,9 +941,9 @@ function renderResults() {
         shown = Math.min(shown + PAGE, lastResults.length);
         renderResults();
     });
-    // bulles « skrid orin » : ouverture au toucher (les écrans tactiles n'ont
-    // pas de survol) ; un toucher ailleurs referme la bulle ouverte
-    out.querySelectorAll('.so').forEach(function(sp) {
+    // bulles (annotations « skrid orin », notes) : ouverture au toucher (les
+    // écrans tactiles n'ont pas de survol) ; un toucher ailleurs referme
+    out.querySelectorAll('.so, .fn').forEach(function(sp) {
         sp.addEventListener('click', function(ev) {
             ev.stopPropagation();
             const was = sp.classList.contains('open');
@@ -897,7 +958,7 @@ document.getElementById('searchForm').addEventListener('submit', function(e) {
     search();
 });
 document.addEventListener('click', function() {
-    document.querySelectorAll('.so.open').forEach(function(o) { o.classList.remove('open'); });
+    document.querySelectorAll('.so.open, .fn.open').forEach(function(o) { o.classList.remove('open'); });
 });
 </script>
 </body>
@@ -912,6 +973,17 @@ function main() {
     const content = extractBody(html);
 
     const articles = extract(content);
+
+    // notes de bas de page : fichier dérivé du nom de la source
+    // (« DBFV-cleaned-odt-001.html » → « notes-odt-001.json »)
+    let notes = [];
+    const notesPath = path.join(__dirname, path.basename(SOURCE)
+        .replace(/^DBFV-cleaned-/, 'notes-').replace(/\.html$/, '.json'));
+    if (fs.existsSync(notesPath)) {
+        notes = JSON.parse(fs.readFileSync(notesPath, 'utf8'));
+        console.log(`Notes de bas de page : ${notes.length}`);
+    }
+
     console.log(`Articles : ${articles.length} (dont ${mergeSuffixEntries.nbMerged || 0} dérivés élidés fusionnés dans leur article de base)`);
     console.log(`   fusions par énumération/id. : ${(mergeSuffixEntries.continuationMerges || []).length}`);
     console.log(`   fragments de saut de page fondus : ${(mergePageBreakFragments.log || []).length}`);
@@ -934,7 +1006,7 @@ function main() {
     }
 
     fs.writeFileSync(OUT_JSON, JSON.stringify(articles, null, 2), 'utf8');
-    fs.writeFileSync(OUT_HTML, generateHTML(articles), 'utf8');
+    fs.writeFileSync(OUT_HTML, generateHTML(articles, notes), 'utf8');
     console.log(`\nÉcrit : ${OUT_JSON}`);
     console.log(`Écrit : ${OUT_HTML}`);
 }

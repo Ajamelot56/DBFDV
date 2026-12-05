@@ -109,13 +109,20 @@ def render_inline(el, smap, notes, note_ctx):
         elif tag == q('text', 'note'):
             note_ctx['n'] += 1
             body = ch.find(q('text', 'note-body'))
+            cit = ch.find(q('text', 'note-citation'))
+            cittext = (cit is not None and cit.text or '').strip() or str(note_ctx['n'])
             html = render_inline(body, smap, notes, note_ctx) if body is not None else ''
             notes.append({
                 'type': 'text:note',
                 'no': note_ctx['n'],
+                'cit': cittext,
                 'contexte': note_ctx.get('vedette', ''),
                 'html': html.strip(),
             })
+            # ancre laissée dans le flux à la position exacte de la note ;
+            # l'extracteur la rend transparente pour le parsing et la convertit
+            # en appel de note dans l'application
+            out.append('\u0002' + cittext + '\u0002')
             # le texte du corps de l'élément note (citation) est ignoré
         elif tag in (q('text', 'a'), q('text', 'ruby'), q('text', 'span')):
             out.append(render_inline(ch, smap, notes, note_ctx))
