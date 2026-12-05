@@ -38,6 +38,9 @@ const OUT_HTML = path.join(__dirname, 'dictionnaire-vannetais-' + GEN + '.html')
 // « s’abattre\u00021\u0002, diminuer… » — transparente pour le parsing, convertie
 // en appel de note dans l'application
 const MARK_RE = /\u0002[^\u0002]*\u0002/g;
+// passage masqué de l'ODT (étiquette « Littré », [sic]…) : transparent pour le
+// parsing, rendu en bulle-astérisque dans l'application
+const MSK_RE = /\u0006[^\u0006]*\u0006/g;
 
 function extractBody(html) {
     const m = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -51,9 +54,10 @@ function atParaStart(content, idx) {
     let j = idx - 1;
     for (;;) {
         while (j >= 0 && /\s/.test(content[j])) j--;
-        // une ancre de note entre la sentinelle et la vedette est transparente
-        if (j >= 0 && content[j] === '\u0002') {
-            const open = content.lastIndexOf('\u0002', j - 1);
+        // une ancre de note ou un passage masqué entre la sentinelle et la
+        // vedette est transparent
+        if (j >= 0 && (content[j] === '\u0002' || content[j] === '\u0006')) {
+            const open = content.lastIndexOf(content[j], j - 1);
             if (open !== -1) { j = open - 1; continue; }
         }
         break;
@@ -110,7 +114,7 @@ function isInflected(tokens, idx, depth) {
     let s = '';
     for (let i = idx - 1; i >= 0 && s.length < 25; i--) s = tokens[i].text + s;
     // la sentinelle de paragraphe est transparente pour le contexte fléchi
-    const tr = s.replace(/\u0001/g, ' ').replace(MARK_RE, '').trim();
+    const tr = s.replace(/\u0001/g, ' ').replace(MARK_RE, '').replace(MSK_RE, '').trim();
     if (MARKER_PL.test(tr) || MARKER_G.test(tr)) return true;
     const prevTok = tokens[idx - 1];
     if (prevTok && prevTok.type === 'text' && /^[\s(),;:\u0001]+$/.test(prevTok.text.trim()) && /,/.test(prevTok.text)) {
@@ -127,7 +131,7 @@ function isInflected(tokens, idx, depth) {
 function chunkOk(rawSep) {
     // la sentinelle \u0001 (frontière de paragraphe) est transparente ici :
     // un groupe vedette → notice peut traverser un paragraphe de continuation
-    const sep = rawSep.replace(/\u0001/g, ' ').replace(MARK_RE, '').trim();
+    const sep = rawSep.replace(/\u0001/g, ' ').replace(MARK_RE, '').replace(MSK_RE, '').trim();
     if (sep === '') return true;
     // mention de variante dialectale avant une forme : « à Sarzeau Roan-doar », « à Sarz. Roan-mor »
     // (ponctuation initiale admise : la tranche vient après « Roèuon, »)
@@ -175,7 +179,7 @@ function groupTest(content, tokens, bi) {
         let glued = true;   // pas d'espace entre le dernier segment et le suivant
         while (k < tokens.length) {
             const t = tokens[k];
-            if (t.type === 'text' && /^(\s|\u0002[^\u0002]*\u0002)*$/.test(t.text)) { glued = false; k++; continue; }
+            if (t.type === 'text' && /^(\s|\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006)*$/.test(t.text)) { glued = false; k++; continue; }
             // point d'exclamation solidaire du mot qu'il suit : « <b>ah</b> ! <i>interj.</i> »
             if (t.type === 'text' && /^\s+!\s*$/.test(t.text)) { headEnd = k; glued = false; k++; continue; }
             if (t.type === 'b' && !t.paraStart) { headEnd = k; glued = true; k++; continue; }
@@ -202,7 +206,7 @@ function groupTest(content, tokens, bi) {
                 else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
             }
             const tr = t.text.trim();
-            if (/^(?:\s|\u0002[^\u0002]*\u0002)*$/.test(t.text)) { scan += t.text.length; i++; continue; }
+            if (/^(?:\s|\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006)*$/.test(t.text)) { scan += t.text.length; i++; continue; }
             if (tr !== '' && !chunkOk(tr)) {
                 // préambule de coordination d'un article de suffixe :
                 // « -a, et plus souvent -at », « -a, et quelquefois infinitif » —
@@ -414,8 +418,10 @@ function extract(content) {
                 const ch = t.text[k];
                 const abs = t.start + k;
                 if (ch === '\u0001') { opened = true; break; }   // ¶ : l'article s'ouvre
-                if (ch === '\u0002') {   // ancre de note : transparente
-                    const open = t.text.lastIndexOf('\u0002', k - 1);
+                if (ch === '\u0002' || ch === '\u0006') {   // ancre de note ou masqué : transparent
+                    // k > 0 requis : lastIndexOf avec fromIndex négatif est
+                    // borné à 0 et se retournerait lui-même (boucle infinie)
+                    const open = k > 0 ? t.text.lastIndexOf(ch, k - 1) : -1;
                     k = open >= 0 ? open + 1 : 0;   // le for décrémentera
                     continue;
                 }
@@ -427,7 +433,7 @@ function extract(content) {
                     // absorbée que si rien ne referme la notice entre la
                     // parenthèse et elle (frontière forte, guillemet clos).
                     // « (bas van. <b>fritat</b> » reste absorbé.
-                    const rest = t.text.slice(k + 1).replace(/\u0002[^\u0002]*\u0002/g, '');
+                    const rest = t.text.slice(k + 1).replace(/\u0002[^\u0002]*\u0002/g, '').replace(/\u0006[^\u0006]*\u0006/g, '');
                     if (/»\s*[;.:!?]?\s*$/.test(rest.trim())
                         || /(^|[\s»”"'])([\p{L}’]{4,}|\d{2,})\s*[;.:!?]\s/u.test(rest)) {
                         opened = true; break;
@@ -447,7 +453,7 @@ function extract(content) {
             for (let k = 0; k < t.text.length; k++) {
                 if (!inClosed[t.start + k]) tx0 += t.text[k];
             }
-            tx0 = tx0.replace(/\u0002[^\u0002]*\u0002/g, '').replace(/\u0001/g, ' ');
+            tx0 = tx0.replace(/\u0002[^\u0002]*\u0002/g, '').replace(/\u0006[^\u0006]*\u0006/g, '').replace(/\u0001/g, ' ');
             if (/\bid\./i.test(tx0)) break;
             const words = tx0.trim().split(/\s+/).filter(Boolean);
             const meaningful = words.filter(w => /[^\s(),;:«»…'’–—.*!?0-9-]/.test(w) && !/^(et|ou|et\/ou)$/i.test(w));
@@ -460,7 +466,6 @@ function extract(content) {
         }
 
         if (isInflected(tokens, bi)) continue;
-
         const g = groupTest(content, tokens, bi);
         if (!g) continue;
         starts.push({
@@ -721,6 +726,13 @@ function generateHTML(articles, notes) {
     // bulle discrète, visible au survol, au focus ou au toucher
     const SO_RE = /\[((?:[^\[\]])*?)\s*so\s*\]/g;
 
+    // passage masqué de l'ODT (étiquette « Littré », [sic]…) : même
+    // présentation que les corrections — astérisque, texte au survol
+    const mskHtml = s => s.replace(/\u0006([^\u0006]*)\u0006/g, function(m, txt) {
+        return '<span class="so msk" tabindex="0"><span class="so-m">*</span>'
+             + '<span class="so-tip">' + txt.trim() + '</span></span>';
+    }).replace(/\u0006/g, '');
+
     // notes de bas de page : l'ancre \u0002N\u0002 (posée par clean-odt-001 à la
     // position exacte) devient un appel de note en bulle ; les notes sans ancre
     // (paragraphe non émis) sont rattachées par leur contexte de vedette
@@ -766,6 +778,7 @@ function generateHTML(articles, notes) {
             inner = inner.replace(/\u0005/g, '<br>');
             inner = inner.replace(/\u0002([^\u0002]+)\u0002/g, (mm, c2) =>
                 ' <sup>(' + c2 + ')</sup>');   // note imbriquée : renvoi simple
+            inner = mskHtml(inner);
             noteItems.push({ n: n, html: inner });
         }
         body = body.replace(/\u0003(\d+)\u0003/g,
@@ -774,13 +787,14 @@ function generateHTML(articles, notes) {
         const notesHtml = noteItems.map(it =>
             '<div class="note" data-n="' + it.n + '"><span class="n-n">' + it.n + '</span>'
             + it.html + '</div>').join('');
-        const notesPlain = noteItems.map(it => it.html.replace(/\u0005/g, ' ').replace(/<[^>]+>/g, ' '))
+        const notesPlain = noteItems.map(it => it.html.replace(/<[^>]+>/g, ' '))
             .join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
         body = body.replace(SO_RE, function(m, inner) {
             return '<span class="so" tabindex="0"><span class="so-m">*</span>'
                  + '<span class="so-tip"><i>skrid orin</i> : ' + inner.trim() + '</span></span>';
         });
+        body = mskHtml(body);
         const heads = [a.vedette, ...(a.variants || []).map(v => v.text), ...(a.aliases || []).map(String)]
             .map(h => String(h).toLowerCase());
         const boldSegs = [];
@@ -852,6 +866,9 @@ function generateHTML(articles, notes) {
     .so:hover .so-tip, .so:focus .so-tip, .so.open .so-tip { display: block; }
     .so:focus { outline: none; }
     .so:focus .so-m, .so.open .so-m { text-decoration: underline; }
+    /* passage masqué (étiquette de source, [sic]) : astérisque gris,
+       même bulle que les corrections */
+    .msk .so-m { color: #888; }
     /* appel de note : exposant renvoyant au bloc de notes de l'article */
     .fn { color: #8B4513; cursor: pointer; font-size: .68em; padding: 0 1px; }
     .fn:hover, .fn:focus { text-decoration: underline; }

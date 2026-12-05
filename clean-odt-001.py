@@ -111,6 +111,12 @@ def render_inline(el, smap, notes, note_ctx):
                 # « skrid orin » ; le sentinelle \u0004 le marque, le
                 # post-traitement de main() rétablit « so » et le retire
                 inner = '\u0004' + inner + '\u0004'
+            elif h and inner:
+                # texte masqué non italique (crochets et « so » des
+                # annotations, étiquettes « Littré », [sic]…) : sentinelle
+                # \u0006, rendue en bulle-astérisque par l'application ;
+                # le post-traitement retire celles des annotations
+                inner = '\u0006' + inner + '\u0006'
             if b:
                 if note_ctx.get('fresh') and inner.strip():
                     # premier segment en gras du paragraphe = vedette
@@ -172,21 +178,24 @@ MARKER_RE = r'^\s*\[DBFV[^\]]*\]\s*'
 
 def fix_skrid_orin(html, stats):
     """Rétablit la mention « so » des annotations « skrid orin » qui en sont
-    dépourvues, d'après la sentinelle \\u0004 (texte masqué italique), puis la
-    retire. Les crochets sans texte masqué italique ([sic], [que cela]…) ne
-    sont pas des annotations et ne sont pas touchés."""
+    dépourvues, d'après la sentinelle \\u0004 (texte masqué italique), puis
+    retire les sentinelles des groupes d'annotation (\\u0004 comme \\u0006 :
+    crochets et « so » sont consommés par la bulle). Les crochets sans texte
+    masqué italique ([sic], [que cela]…) ne sont pas des annotations et ne
+    sont pas touchés — leurs sentinelles \\u0006 restent en place (bulles)."""
     def fix(m):
         g = m.group(0)
         if '\u0004' not in g:
             return g
-        g = g.replace('\u0004', '')
+        g = g.replace('\u0004', '').replace('\u0006', '')
         if not re.search(r'\bso\s*(?:</[^>]+>\s*)*$', g[:-1]):
             g = g[:-1] + ' so]'
             stats['so_ajoutes'] += 1
         return g
-    out = re.sub(r'\[[^\[\]]*\]', fix, html)
+    out = re.sub(r'\u0006?\[[^\[\]]*\]\u0006?', fix, html)
     stats['sentinelles_restantes'] += out.count('\u0004')
-    return out.replace('\u0004', '')
+    stats['masques'] += out.count('\u0006')
+    return out
 
 def main():
     z = zipfile.ZipFile(SRC)
@@ -201,7 +210,7 @@ def main():
     parts = []
     note_ctx = {'n': 0, 'vedette': ''}
     counts = {}
-    stats = {'so_ajoutes': 0, 'sentinelles_restantes': 0}
+    stats = {'so_ajoutes': 0, 'sentinelles_restantes': 0, 'masques': 0}
 
     for el in text:
         if el.tag not in (q('text', 'p'), q('text', 'h')):
@@ -228,6 +237,11 @@ def main():
             continue
         if html == 'xxx':
             continue
+        # marques de pages masquées : « [\u0006DBFV, \u0006p. 412]\u0006 » —
+        # les sentinelles à l'intérieur des crochets cassent les regex simples
+        # ci-dessous ; retrait d'abord, sentinelles comprises (à supprimer
+        # comme les marques de pages non masquées)
+        html = re.sub(r'\u0006?\[\u0006?DBFV[^\]]*\]\u0006?', ' ', html)
         html = re.sub(MARKER_RE, '', html)
         html = re.sub(r'\s*\[DBFV[^\]]*\]\s*', ' ', html)   # marques de pages en milieu de texte
         # numéros d'homonymes en tête d'entrée (« 2. <b>bah</b>… ») : la lignée
@@ -247,7 +261,8 @@ def main():
     print('Styles de paragraphes vus :', dict(sorted(counts.items())))
     print('Paragraphes de contenu :', len(parts))
     print('Annotations « so » rétablies :', stats['so_ajoutes'],
-          '— sentinelles \\u0004 résiduelles :', stats['sentinelles_restantes'])
+          '— sentinelles \\u0004 résiduelles :', stats['sentinelles_restantes'],
+          '— passages masqués \\u0006 (bulles) :', stats['masques'])
     print('Notes mises de côté :', len(notes),
           '(text:note :', sum(1 for n in notes if n['type'] == 'text:note'), ')')
     print('Flux :', len(flow) // 1024, 'Ko')
