@@ -805,7 +805,8 @@ function displayVedette(e) {
 // terminaisons (90) ; préfixe de vedette (85) ; mot complet dans le corps, bonifié
 // s'il est proche du début (75/70) ; correspondance interne vedette (60) ;
 // correspondance interne corps (30). Critère secondaire : densité du terme
-// (occurrences / longueur de l'article), puis ordre alphabétique.
+// (occurrences rapportées à la longueur de la zone où le mot est trouvé :
+// vedette pour une correspondance de tête, corps sinon), puis ordre alphabétique.
 function search() {
     currentTerm = document.getElementById('inputTextArea').value.trim().toLowerCase();
     termShown = currentTerm;
@@ -831,14 +832,20 @@ function search() {
             // vedette, correspondance interne) : détermine le mode de surlignage
             const whole = (sc === 100 || sc === 95 || sc === 90 || sc === 75 || sc === 70);
             // critère secondaire de tri : densité du terme (occurrences rapportées
-            // à la longueur de l'article, vedette et variantes comprises)
-            if (!e._densText) {
-                e._densText = (e.vedette + ' ' + e.variants.map(function(v) { return v.text; }).join(' ')
-                    + ' ' + e.plain).toLowerCase();
+            // à la longueur de la zone où le mot est trouvé) — vedette et variantes
+            // pour une correspondance de tête, corps de l'article pour les autres
+            let densSrc;
+            if (zone === 'head') {
+                if (!e._headText) {
+                    e._headText = (e.vedette + ' ' + e.variants.map(function(v) { return v.text; }).join(' ')).toLowerCase();
+                }
+                densSrc = e._headText;
+            } else {
+                densSrc = e.plain;
             }
-            let occ = 0, p = e._densText.indexOf(currentTerm);
-            while (p !== -1) { occ++; p = e._densText.indexOf(currentTerm, p + 1); }
-            scored.push({ e: e, sc: sc, zone: zone, whole: whole, dens: occ / (e._densText.length || 1) });
+            let occ = 0, p = densSrc.indexOf(currentTerm);
+            while (p !== -1) { occ++; p = densSrc.indexOf(currentTerm, p + 1); }
+            scored.push({ e: e, sc: sc, zone: zone, whole: whole, dens: occ / (densSrc.length || 1) });
         }
     }
     scored.sort(function(a, b) {
