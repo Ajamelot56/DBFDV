@@ -106,10 +106,12 @@ function displayVedette(e) {
     return out;
 }
 
-// Classement : 1° mot complet en vedette/variante/alias (100) ; 2° mot complet en gras
-// dans le corps, hors terminaisons (90) ; préfixe de vedette (85) ; mot complet dans le
-// corps, bonifié s'il est proche du début (75/70) ; correspondance interne vedette (60) ;
-// correspondance interne corps (30).
+// Classement : 1° vedette/variante/alias égale au terme (100) ; 1° bis mot complet
+// dans une vedette composée (95) ; mot complet en gras dans le corps, hors
+// terminaisons (90) ; préfixe de vedette (85) ; mot complet dans le corps, bonifié
+// s'il est proche du début (75/70) ; correspondance interne vedette (60) ;
+// correspondance interne corps (30). Critère secondaire : densité du terme
+// (occurrences / longueur de l'article), puis ordre alphabétique.
 function search() {
     currentTerm = document.getElementById('inputTextArea').value.trim().toLowerCase();
     termShown = currentTerm;
@@ -117,7 +119,10 @@ function search() {
     const scored = [];
     for (const e of entries) {
         let sc = 0;
-        for (const h of e.heads) { if (h === currentTerm || findWord(h, currentTerm) !== -1) { sc = 100; break; } }
+        for (const h of e.heads) { if (h === currentTerm) { sc = 100; break; } }
+        // mot entier dans une vedette composée (« bara » dans « digreùen er bara ») :
+        // un cran sous la vedette exacte, sinon la densité le porterait au-dessus
+        if (!sc) for (const h of e.heads) { if (findWord(h, currentTerm) !== -1) { sc = 95; break; } }
         if (!sc) for (const seg of e.boldSegs) {
             if (!seg || seg.charAt(0) === '-' || seg.length <= 2 || ENDINGS.test(seg)) continue;
             if (findWord(seg, currentTerm) !== -1) { sc = 90; break; }
@@ -127,15 +132,24 @@ function search() {
         if (!sc) for (const h of e.heads) { if (h.indexOf(currentTerm) !== -1) { sc = 60; break; } }
         if (!sc && e.plain.indexOf(currentTerm) !== -1) sc = 30;
         if (sc) {
-            const zone = (sc === 100 || sc === 85) ? 'head' : (sc === 90 ? 'bold' : 'body');
+            const zone = (sc === 100 || sc === 95 || sc === 85) ? 'head' : (sc === 90 ? 'bold' : 'body');
             // mot complet (vedette, gras, corps) ou partie de mot (préfixe de
             // vedette, correspondance interne) : détermine le mode de surlignage
-            const whole = (sc === 100 || sc === 90 || sc === 75 || sc === 70);
-            scored.push({ e: e, sc: sc, zone: zone, whole: whole });
+            const whole = (sc === 100 || sc === 95 || sc === 90 || sc === 75 || sc === 70);
+            // critère secondaire de tri : densité du terme (occurrences rapportées
+            // à la longueur de l'article, vedette et variantes comprises)
+            if (!e._densText) {
+                e._densText = (e.vedette + ' ' + e.variants.map(function(v) { return v.text; }).join(' ')
+                    + ' ' + e.plain).toLowerCase();
+            }
+            let occ = 0, p = e._densText.indexOf(currentTerm);
+            while (p !== -1) { occ++; p = e._densText.indexOf(currentTerm, p + 1); }
+            scored.push({ e: e, sc: sc, zone: zone, whole: whole, dens: occ / (e._densText.length || 1) });
         }
     }
     scored.sort(function(a, b) {
         if (b.sc !== a.sc) return b.sc - a.sc;
+        if (b.dens !== a.dens) return b.dens - a.dens;
         return a.e.vedette.localeCompare(b.e.vedette, 'fr');
     });
     lastResults = scored;
