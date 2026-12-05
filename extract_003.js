@@ -856,7 +856,8 @@ function generateHTML(articles, notes) {
     /* bloc de notes, visible d'office en fin d'article, police réduite */
     .notes { margin-top: 6px; padding-top: 4px; border-top: 1px dotted #c9b8a0;
         font-size: .85em; color: #555; line-height: 1.4; }
-    .note { margin: 2px 0; }
+    .note { margin: 2px 0; transition: background .4s; }
+    .note.hl { background: #ffe9b3; transition: none; }
     .n-n { color: #8B4513; font-weight: bold; margin-right: 4px; }
     .note b { color: #8B4513; }
 </style>
@@ -1025,14 +1026,18 @@ function renderResults() {
             if (!was) sp.classList.add('open');
         });
     });
-    // appels de note : le clic (ou Entrée au clavier) amène à la note
-    // correspondante dans le bloc de notes de l'article
+    // appels de note : le clic (ou Entrée au clavier) met en valeur la note
+    // correspondante dans le bloc de notes de l'article (pas de défilement)
     out.querySelectorAll('.fn').forEach(function(sp) {
         const go = function(ev) {
             ev.stopPropagation();
             const entry = sp.closest('.entry');
             const note = entry && entry.querySelector('.note[data-n="' + sp.getAttribute('data-n') + '"]');
-            if (note) note.scrollIntoView({ block: 'nearest' });
+            if (!note) return;
+            entry.querySelectorAll('.note.hl').forEach(function(n) { n.classList.remove('hl'); });
+            note.classList.add('hl');
+            clearTimeout(note._hlT);
+            note._hlT = setTimeout(function() { note.classList.remove('hl'); }, 1600);
         };
         sp.addEventListener('click', go);
         sp.addEventListener('keydown', function(ev) {

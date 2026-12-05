@@ -12,13 +12,21 @@ Produit :
     de paragraphe matérialisées par la sentinelle \u0001 — même format que
     DBFV-cleaned-003.html, consommé tel quel par extract_003.js.
   - notes-odt-001.json : notes de bas de page (text:note) et paragraphes de
-    notes de l'annotateur (styles P5, P6, P7, P8, P19–P23), avec contexte.
+    notes de l'annotateur (styles P5, P6, P7, P8, P19–P22), avec contexte.
 
 Classification des styles de paragraphe (inventaire du 2026-11-28) :
   P11 (5917) entrées ; P4 (506) entrées en liste numérotée (numéro littéral,
   retiré) ; P25 (497), P9, P14, P18, P12 continuations/entrées ;
-  P5–P8, P19–P23 notes de l'annotateur ; P1–P3, P16, P17, P26, P27 couverture,
+  P5–P8, P19–P22 notes de l'annotateur ; P23 (1) est une ENTRÉE (pratel) malgré
+  son apparentement aux styles de notes ; P1–P3, P16, P17, P26, P27 couverture,
   titres, marques de pages [DBFV, p. N] ; P10, P13, P15, P24 en-têtes de lettres.
+
+Annotations « skrid orin » : crochets de style masqué non italique (T11) autour
+d'un texte masqué ITALIQUE (T29, « caractères masqués »), normalement suivis de
+la mention « so ». La mention manque dans quelques groupes ([bara s.]…) : le
+texte masqué italique étant la marque fiable de l'annotation, « so » est
+rétabli ici ; les crochets sans texte masqué italique ([sic], [que cela]) ne
+sont pas des annotations et restent du texte ordinaire.
 """
 
 import json
@@ -43,7 +51,8 @@ def q(prefix, tag):
 
 # --------------------------------------------------------------- styles
 def char_style_map(styles_root, content_root):
-    """Nom de style → (gras, italique), résolution de l'héritage."""
+    """Nom de style → (gras, italique, masqué), résolution de l'héritage.
+    « masqué » : text:display="none" (texte invisible dans LibreOffice)."""
     raw = {}
     for root in (styles_root, content_root):
         for st in root.iter(q('style', 'style')):
@@ -51,7 +60,7 @@ def char_style_map(styles_root, content_root):
                 continue
             name = st.get(q('style', 'name'))
             props = st.find(q('style', 'text-properties'))
-            bold = italic = None  # None : hérité
+            bold = italic = hidden = None  # None : hérité
             if props is not None:
                 fw = props.get(q('fo', 'font-weight'))
                 fs = props.get(q('fo', 'font-style'))
@@ -59,23 +68,26 @@ def char_style_map(styles_root, content_root):
                     bold = fw in ('bold', '900', '700')
                 if fs:
                     italic = fs == 'italic'
+                if props.get(q('text', 'display')) is not None:
+                    hidden = props.get(q('text', 'display')) == 'none'
             raw[name] = {
                 'parent': st.get(q('style', 'parent-style-name')),
-                'bold': bold, 'italic': italic,
+                'bold': bold, 'italic': italic, 'hidden': hidden,
             }
 
     def resolve(name, seen=None):
         seen = set() if seen is None else seen
         if not name or name in seen or name not in raw:
-            return (False, False)
+            return (False, False, False)
         seen.add(name)
         e = raw[name]
-        b, i = e['bold'], e['italic']
-        if b is None or i is None:
-            pb, pi = resolve(e['parent'], seen)
+        b, i, h = e['bold'], e['italic'], e['hidden']
+        if b is None or i is None or h is None:
+            pb, pi, ph = resolve(e['parent'], seen)
             b = pb if b is None else b
             i = pi if i is None else i
-        return (bool(b), bool(i))
+            h = ph if h is None else h
+        return (bool(b), bool(i), bool(h))
 
     return {name: resolve(name) for name in raw}
 
@@ -92,8 +104,13 @@ def render_inline(el, smap, notes, note_ctx):
         tail = ch.tail or ''
         tag = ch.tag
         if tag == q('text', 'span'):
-            b, i = smap.get(ch.get(q('text', 'style-name')), (False, False))
+            b, i, h = smap.get(ch.get(q('text', 'style-name')), (False, False, False))
             inner = render_inline(ch, smap, notes, note_ctx)
+            if h and i and inner:
+                # texte masqué italique = contenu corrigé d'une annotation
+                # « skrid orin » ; le sentinelle \u0004 le marque, le
+                # post-traitement de main() rétablit « so » et le retire
+                inner = '\u0004' + inner + '\u0004'
             if b:
                 if note_ctx.get('fresh') and inner.strip():
                     # premier segment en gras du paragraphe = vedette
@@ -140,9 +157,28 @@ def render_inline(el, smap, notes, note_ctx):
 
 # --------------------------------------------------------------- classification
 SKIP_STYLES = {'P1', 'P2', 'P3', 'P16', 'P17', 'P26', 'P27'}   # couverture, titres, marques de pages
-NOTE_STYLES = {'P5', 'P6', 'P7', 'P8', 'P19', 'P20', 'P21', 'P22', 'P23'}  # notes de l'annotateur
+# P23 exclu : un seul paragraphe ce style dans la source, et c'est l'entrée pratel
+NOTE_STYLES = {'P5', 'P6', 'P7', 'P8', 'P19', 'P20', 'P21', 'P22'}  # notes de l'annotateur
 LIST_STYLE = 'P4'   # entrées en liste numérotée : retirer le numéro littéral
 MARKER_RE = r'^\s*\[DBFV[^\]]*\]\s*'
+
+def fix_skrid_orin(html, stats):
+    """Rétablit la mention « so » des annotations « skrid orin » qui en sont
+    dépourvues, d'après la sentinelle \\u0004 (texte masqué italique), puis la
+    retire. Les crochets sans texte masqué italique ([sic], [que cela]…) ne
+    sont pas des annotations et ne sont pas touchés."""
+    def fix(m):
+        g = m.group(0)
+        if '\u0004' not in g:
+            return g
+        g = g.replace('\u0004', '')
+        if not re.search(r'\bso\s*(?:</[^>]+>\s*)*$', g[:-1]):
+            g = g[:-1] + ' so]'
+            stats['so_ajoutes'] += 1
+        return g
+    out = re.sub(r'\[[^\[\]]*\]', fix, html)
+    stats['sentinelles_restantes'] += out.count('\u0004')
+    return out.replace('\u0004', '')
 
 def main():
     z = zipfile.ZipFile(SRC)
@@ -157,6 +193,7 @@ def main():
     parts = []
     note_ctx = {'n': 0, 'vedette': ''}
     counts = {}
+    stats = {'so_ajoutes': 0, 'sentinelles_restantes': 0}
 
     for el in text:
         if el.tag not in (q('text', 'p'), q('text', 'h')):
@@ -170,6 +207,7 @@ def main():
         html = re.sub(r'\s+', ' ', html).strip()
         if not html:
             continue
+        html = fix_skrid_orin(html, stats)
         if style == LIST_STYLE:
             html = re.sub(r'^\d+[.]?\s*', '', html)
         if style in NOTE_STYLES:
@@ -199,6 +237,8 @@ def main():
 
     print('Styles de paragraphes vus :', dict(sorted(counts.items())))
     print('Paragraphes de contenu :', len(parts))
+    print('Annotations « so » rétablies :', stats['so_ajoutes'],
+          '— sentinelles \\u0004 résiduelles :', stats['sentinelles_restantes'])
     print('Notes mises de côté :', len(notes),
           '(text:note :', sum(1 for n in notes if n['type'] == 'text:note'), ')')
     print('Flux :', len(flow) // 1024, 'Ko')

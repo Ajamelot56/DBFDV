@@ -1131,7 +1131,7 @@
   "no": 162,
   "cit": "162",
   "contexte": "bourjoladeu",
-  "html": "<b>broutilles</b> : <b>A.−</b> <i>Vx.</i> [Le plus souv. au plur.] Petite branche. <i>Un fagot de broutilles</i> (<i>Ac.</i>1878-1932). (TLFi) Ha moaien a zo lâret <i>bourjoladoù </i>evit ‘traoù dister’ ?"
+  "html": "<b>broutilles</b> : <b>A.−</b> <i>Vx.</i> [Le plus souv. au plur.] Petite branche. <i>Un fagot de broutilles</i> (<i>Ac.</i>1878-1932). (TLFi) Ha moaien a zo lâret <i>\u0004bourjoladoù \u0004</i>evit ‘traoù dister’ ?"
  },
  {
   "type": "text:note",
@@ -4862,7 +4862,7 @@
   "no": 695,
   "cit": "695",
   "contexte": "pañnel",
-  "html": "<b>barde</b> : <b>1 </b>Ancienne armure faite de lames de fer, qu'on plaçait sur le poitrail d'un cheval. Littré[Ne gavan ket e galleg ar ster ‘panneau de protection’, hag a zo ar ster a faote da Ernault reiñ da ouiet, moarvat ; cf. <i>bardage</i>]"
+  "html": "<b>barde</b> : <b>1 </b>Ancienne armure faite de lames de fer, qu'on plaçait sur le poitrail d'un cheval. Littré[Ne gavan ket e galleg ar ster ‘panneau de protection’, hag a zo ar ster a faote da Ernault reiñ da ouiet, moarvat ; cf. <i>\u0004bardage\u0004</i>]"
  },
  {
   "type": "text:note",
@@ -4890,7 +4890,7 @@
   "no": 699,
   "cit": "699",
   "contexte": "papér",
-  "html": "<b>brouillard</b> : <b>2</b> <b>Adj.</b> Papier brouillard, papier non collé dont on se sert pour filtrer les liquides ou pour sécher l'écriture fraîche. Littré[<i>buvard</i> e galleg a-vremañ]"
+  "html": "<b>brouillard</b> : <b>2</b> <b>Adj.</b> Papier brouillard, papier non collé dont on se sert pour filtrer les liquides ou pour sécher l'écriture fraîche. Littré[<i>\u0004buvard\u0004</i> e galleg a-vremañ]"
  },
  {
   "type": "text:note",
@@ -4911,7 +4911,7 @@
   "no": 702,
   "cit": "702",
   "contexte": "parfors",
-  "html": "<b>déploration</b> : Action, fait de manifester des sentiments de douleur, de compassion, de simples regrets ou lamentations. TLFi[fazi moulliñ evit <i>défloration</i>, kentoc’h ?]"
+  "html": "<b>déploration</b> : Action, fait de manifester des sentiments de douleur, de compassion, de simples regrets ou lamentations. TLFi[fazi moulliñ evit <i>\u0004défloration\u0004</i>, kentoc’h ?]"
  },
  {
   "type": "text:note",
@@ -5899,12 +5899,6 @@
   "cit": "843",
   "contexte": "pratel",
   "html": "<b>issue</b> : <b>3 </b>Les issues d'une ville, d'une maison, les dehors et les environs. Cette maison de campagne a de belles issues. Littré"
- },
- {
-  "type": "paragraphe-note-P23",
-  "no": 844,
-  "contexte": "pratel",
-  "html": "<b>pratel</b>, <i>pradel</i>, <i>predel</i>, <i>f.</i> pl. <b>-lleu</b>, <b>-llegi</b>, préau\u0002841\u0002, pelouse, verdure ; pâtis\u0002842\u0002, issue\u0002843\u0002 d’une maison ; <b>-llad</b>, <i>f.</i> pl.<b> eu</b>, contenu d’un préau, etc. ; <b>pratellig</b>, <i>f.</i> pl.<b> eu</b>, petit préau."
  },
  {
   "type": "text:note",

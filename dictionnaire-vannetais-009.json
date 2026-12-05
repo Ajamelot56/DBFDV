@@ -18812,7 +18812,7 @@
   {
     "vedette": "digreùen er bara",
     "variants": [],
-    "body": "<i>s.</i>[<i>bara s.</i>] chapelure.",
+    "body": "<i>s.</i>[<i>bara s.</i> so] chapelure.",
     "vedetteHtml": "<b>digreùen</b> <i>er bara</i>"
   },
   {
@@ -65724,6 +65724,32 @@
     "body": "<i>m.</i> pl. <b>eu</b>, époque, durée ; <i>ér prantad -sé</i>, <i>ér prantad-hont</i>, en ce temps-là ; <i>ardro er p. -sé</i>, vers cette époque ; <i>ardro er prantad ketan ma</i>, vers les premiers temps où (<i>H.</i> <i>s.</i> 96) ; <i>chomet ur prantad benak genemb</i>, demeurez quelque temps avec nous (Bul.) ; <i>ér memb prantadeu</i>, dans ces mêmes temps."
   },
   {
+    "vedette": "pratel",
+    "variants": [
+      {
+        "text": "pradel",
+        "italic": true,
+        "tokIdx": 67431
+      },
+      {
+        "text": "predel",
+        "italic": true,
+        "tokIdx": 67433
+      }
+    ],
+    "body": "<i>f.</i> pl. <b>-lleu</b>, <b>-llegi</b>, préau\u0002841\u0002, pelouse, verdure ; pâtis\u0002842\u0002, issue\u0002843\u0002 d’une maison ; <b>-llad</b>, <i>f.</i> pl.<b> eu</b>, contenu d’un préau, etc. ;",
+    "aliases": [
+      "pratelllad",
+      "pradelllad",
+      "predelllad"
+    ]
+  },
+  {
+    "vedette": "pratellig",
+    "variants": [],
+    "body": "<i>f.</i> pl.<b> eu</b>, petit préau."
+  },
+  {
     "vedette": "pratik",
     "variants": [],
     "body": "<i>m.</i> pl. <b>eu</b>, pratique, action de pratiquer ; client ; <b>-ein</b>, <b>pratik</b>, <i>v. a.</i> pratiquer.",
@@ -65737,12 +65763,12 @@
       {
         "text": "pran",
         "italic": true,
-        "tokIdx": 67443
+        "tokIdx": 67467
       },
       {
         "text": "priñù",
         "italic": true,
-        "tokIdx": 67445
+        "tokIdx": 67469
       }
     ],
     "body": "<i>m.</i> pl. <b>priñùed</b> (b.-van. <i>préùed</i>), ver, insecte, larve. (Voir <i>prèu</i>.)"
@@ -65758,12 +65784,12 @@
       {
         "text": "perdeg",
         "italic": true,
-        "tokIdx": 67465
+        "tokIdx": 67489
       },
       {
         "text": "preg",
         "italic": true,
-        "tokIdx": 67467
+        "tokIdx": 67491
       }
     ],
     "body": "<i>m.</i> pl. <b>-égeu</b>, prédication, sermon, discours ;"
@@ -65774,22 +65800,22 @@
       {
         "text": "-égein",
         "italic": false,
-        "tokIdx": 67475
+        "tokIdx": 67499
       },
       {
         "text": "perdeg",
         "italic": true,
-        "tokIdx": 67477
+        "tokIdx": 67501
       },
       {
         "text": "-ein",
         "italic": true,
-        "tokIdx": 67479
+        "tokIdx": 67503
       },
       {
         "text": "pregein",
         "italic": true,
-        "tokIdx": 67481
+        "tokIdx": 67505
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> prêcher ; promulguer (une loi) ; <i>predeg én iliz</i>, causer à l’église (à Guidel) ;"
@@ -65800,12 +65826,12 @@
       {
         "text": "perd-",
         "italic": true,
-        "tokIdx": 67491
+        "tokIdx": 67515
       },
       {
         "text": "prégour",
         "italic": true,
-        "tokIdx": 67493
+        "tokIdx": 67517
       }
     ],
     "body": "<i>m.</i> pl. <b>-gerion</b>, prédicateur, prêcheur ; <i>prégour diméeu</i>, intermédiaire pour les mariages (à Guidel)."
@@ -65826,7 +65852,7 @@
       {
         "text": "predirein",
         "italic": false,
-        "tokIdx": 67513
+        "tokIdx": 67537
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> réfléchir, penser (<i>goulen</i>, à demander, <i>H.</i> <i>s.</i> 62)."
@@ -65852,17 +65878,17 @@
       {
         "text": "predesion",
         "italic": true,
-        "tokIdx": 67541
+        "tokIdx": 67565
       },
       {
         "text": "presion",
         "italic": true,
-        "tokIdx": 67543
+        "tokIdx": 67567
       },
       {
         "text": "prodision",
         "italic": true,
-        "tokIdx": 67545
+        "tokIdx": 67569
       }
     ],
     "body": "b. vann., <i>m.</i> pl.<b> eu</b>, procession."
@@ -65878,7 +65904,7 @@
       {
         "text": "permedi",
         "italic": true,
-        "tokIdx": 67557
+        "tokIdx": 67581
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, prémices."
@@ -65889,7 +65915,7 @@
       {
         "text": "pern",
         "italic": true,
-        "tokIdx": 67565
+        "tokIdx": 67589
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, achat, emplette ; <b>-edigeh</b>, <b>-geah</b>, <i>f.</i> pl. <b>eu</b>, action d’acheter, acquisition ;",
@@ -65904,7 +65930,7 @@
       {
         "text": "pernein",
         "italic": true,
-        "tokIdx": 67581
+        "tokIdx": 67605
       }
     ],
     "body": "<i>v. a.</i> acheter ;"
@@ -65925,7 +65951,7 @@
       {
         "text": "préz",
         "italic": false,
-        "tokIdx": 67603
+        "tokIdx": 67627
       }
     ],
     "body": "<i>m.</i> presse, empressement ; heure où le travail presse ; <i>get pres</i>, avec empressement ; <i>a bres</i>, en hâte ; <i>a bres kaer</i>, en toute hâte."
@@ -65936,12 +65962,12 @@
       {
         "text": "presp-",
         "italic": true,
-        "tokIdx": 67615
+        "tokIdx": 67639
       },
       {
         "text": "spresbitér",
         "italic": true,
-        "tokIdx": 67617
+        "tokIdx": 67641
       }
     ],
     "body": "<i>m.</i> pl. <b>ieu</b>, presbytère, cure."
@@ -65952,7 +65978,7 @@
       {
         "text": "presein",
         "italic": false,
-        "tokIdx": 67625
+        "tokIdx": 67649
       }
     ],
     "body": "<i>v. a.</i> presser, engager fortement (<i>de</i>, à)."
@@ -65983,7 +66009,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 67669
+        "tokIdx": 67693
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, action de prêter ;"
@@ -66014,17 +66040,17 @@
       {
         "text": "preñù",
         "italic": false,
-        "tokIdx": 67707
+        "tokIdx": 67731
       },
       {
         "text": "prean",
         "italic": false,
-        "tokIdx": 67709
+        "tokIdx": 67733
       },
       {
         "text": "pran",
         "italic": false,
-        "tokIdx": 67711
+        "tokIdx": 67735
       }
     ],
     "body": "<i>m.</i> pl. <b>priùed</b>, <b>preñùed</b>, <b>priñùed</b>, ver, insecte, larve ; <i>p. kaul</i>, chenille verte (du chou) ;"
@@ -66035,7 +66061,7 @@
       {
         "text": "preñùedein",
         "italic": false,
-        "tokIdx": 67725
+        "tokIdx": 67749
       }
     ],
     "body": "<i>v. n.</i> être piqué par les vers, se vermouler ;"
@@ -66046,12 +66072,12 @@
       {
         "text": "priñùedet",
         "italic": false,
-        "tokIdx": 67731
+        "tokIdx": 67755
       },
       {
         "text": "priùedet",
         "italic": false,
-        "tokIdx": 67733
+        "tokIdx": 67757
       }
     ],
     "body": "<i>adj.</i> plein de vers, véreux, vermoulu ;"
@@ -66062,17 +66088,17 @@
       {
         "text": "preñùig",
         "italic": false,
-        "tokIdx": 67739
+        "tokIdx": 67763
       },
       {
         "text": "preañnig",
         "italic": false,
-        "tokIdx": 67741
+        "tokIdx": 67765
       },
       {
         "text": "preañùig",
         "italic": false,
-        "tokIdx": 67743
+        "tokIdx": 67767
       }
     ],
     "body": "<i>m.</i> pl. <b>priùedigeu</b>, <b>preñùedigeu</b>, <b>priñùedigeu</b>, vermisseau, petit insecte ;"
@@ -66083,17 +66109,17 @@
       {
         "text": "preñùous",
         "italic": false,
-        "tokIdx": 67755
+        "tokIdx": 67779
       },
       {
         "text": "preañnous",
         "italic": false,
-        "tokIdx": 67757
+        "tokIdx": 67781
       },
       {
         "text": "priñùous",
         "italic": false,
-        "tokIdx": 67759
+        "tokIdx": 67783
       }
     ],
     "body": "<i>adj.</i> véreux."
@@ -66139,7 +66165,7 @@
       {
         "text": "prizein",
         "italic": false,
-        "tokIdx": 67805
+        "tokIdx": 67829
       }
     ],
     "body": "<i>v. a.</i> daigner."
@@ -66205,7 +66231,7 @@
       {
         "text": "prissaut",
         "italic": true,
-        "tokIdx": 67887
+        "tokIdx": 67911
       }
     ],
     "body": "<i>m.</i> surprise ; <i>én ur p.</i>, en sursaut ; <i>ag ur p.</i>, <i>a brinsaut</i>, de prime abord ;"
@@ -66216,7 +66242,7 @@
       {
         "text": "-leah",
         "italic": false,
-        "tokIdx": 67899
+        "tokIdx": 67923
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, principauté ;"
@@ -66237,7 +66263,7 @@
       {
         "text": "privoéz",
         "italic": true,
-        "tokIdx": 67929
+        "tokIdx": 67953
       }
     ],
     "body": "<i>m.</i> pl. <b>ieu</b>, privé, commodités, latrines ; <i>p. kanbr</i>, chaise percée."
@@ -66274,7 +66300,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 67979
+        "tokIdx": 68003
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, emprisonnement."
@@ -66313,7 +66339,7 @@
       {
         "text": "pourfid",
         "italic": false,
-        "tokIdx": 68025
+        "tokIdx": 68049
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, profit ;"
@@ -66324,7 +66350,7 @@
       {
         "text": "pourfitabl",
         "italic": false,
-        "tokIdx": 68033
+        "tokIdx": 68057
       }
     ],
     "body": "<i>adj.</i> profitable, utile ;"
@@ -66335,7 +66361,7 @@
       {
         "text": "pourfidein",
         "italic": false,
-        "tokIdx": 68039
+        "tokIdx": 68063
       }
     ],
     "body": "<i>v. n.</i> profiter, prospérer."
@@ -66354,7 +66380,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68057
+        "tokIdx": 68081
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, charge de procureur ou de marguillier\u0002845\u0002 ;"
@@ -66390,7 +66416,7 @@
       {
         "text": "propre",
         "italic": true,
-        "tokIdx": 68093
+        "tokIdx": 68117
       }
     ],
     "body": "<i>adj.</i>et <i>adv.</i>propre, qui appartient en propre ; net ; beau, joli ; proprement ; <b>-adur</b>, <i>m.</i> propreté,",
@@ -66410,7 +66436,7 @@
       {
         "text": "probik",
         "italic": true,
-        "tokIdx": 68111
+        "tokIdx": 68135
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> propret, gentil ; gentiment ;"
@@ -66431,7 +66457,7 @@
       {
         "text": "-kat",
         "italic": false,
-        "tokIdx": 68129
+        "tokIdx": 68153
       }
     ],
     "body": "<i>v.</i> <i>a.</i>, p."
@@ -66457,7 +66483,7 @@
       {
         "text": "prepoz",
         "italic": true,
-        "tokIdx": 68147
+        "tokIdx": 68171
       }
     ],
     "body": "<i>m.</i> pl. <b>ieu</b>, propos, maxime ; <i>adj.</i> à propos ;"
@@ -66481,7 +66507,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68173
+        "tokIdx": 68197
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, procédure."
@@ -66508,17 +66534,17 @@
       {
         "text": "prohost",
         "italic": true,
-        "tokIdx": 68207
+        "tokIdx": 68231
       },
       {
         "text": "prehost",
         "italic": true,
-        "tokIdx": 68209
+        "tokIdx": 68233
       },
       {
         "text": "prevot",
         "italic": true,
-        "tokIdx": 68211
+        "tokIdx": 68235
       }
     ],
     "body": "<i>m.</i> pl.<b> ed</b>, prévôt."
@@ -66554,7 +66580,7 @@
       {
         "text": "pl.",
         "italic": true,
-        "tokIdx": 68253
+        "tokIdx": 68277
       }
     ],
     "body": "des groseilles."
@@ -66573,7 +66599,7 @@
       {
         "text": "salm",
         "italic": false,
-        "tokIdx": 68279
+        "tokIdx": 68303
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, psaume ; <b>-ér</b>, <i>m.</i> psalmiste.",
@@ -66588,7 +66614,7 @@
       {
         "text": "poar",
         "italic": true,
-        "tokIdx": 68291
+        "tokIdx": 68315
       }
     ],
     "body": "<i>n. de n. masc.</i> quatre. Voir <i>pear</i>."
@@ -66599,7 +66625,7 @@
       {
         "text": "pilh",
         "italic": false,
-        "tokIdx": 68299
+        "tokIdx": 68323
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> abondant, en abondance ;"
@@ -66610,7 +66636,7 @@
       {
         "text": "pilhanté",
         "italic": false,
-        "tokIdx": 68307
+        "tokIdx": 68331
       }
     ],
     "body": "<i>f.</i> abondance."
@@ -66644,7 +66670,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68343
+        "tokIdx": 68367
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, puisage, action de puiser."
@@ -66668,7 +66694,7 @@
       {
         "text": "purifiein",
         "italic": true,
-        "tokIdx": 68369
+        "tokIdx": 68393
       }
     ],
     "body": "<i>v. a.</i> purifier ;"
@@ -66684,7 +66710,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68381
+        "tokIdx": 68405
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, raffinage ;"
@@ -66695,7 +66721,7 @@
       {
         "text": "plikatoér",
         "italic": true,
-        "tokIdx": 68389
+        "tokIdx": 68413
       }
     ],
     "body": "<i>m.</i> purgatoire ;"
@@ -66716,7 +66742,7 @@
       {
         "text": "pureted",
         "italic": true,
-        "tokIdx": 68405
+        "tokIdx": 68429
       }
     ],
     "body": "<i>f.</i> pureté."
@@ -66727,7 +66753,7 @@
       {
         "text": "pelezi",
         "italic": true,
-        "tokIdx": 68411
+        "tokIdx": 68435
       }
     ],
     "body": "<i>m.</i> pleurésie."
@@ -66738,7 +66764,7 @@
       {
         "text": "pouizon",
         "italic": true,
-        "tokIdx": 68417
+        "tokIdx": 68441
       }
     ],
     "body": "<i>m.</i> poison ; enfant insupportable ;"
@@ -66754,7 +66780,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68429
+        "tokIdx": 68453
       }
     ],
     "body": "<i>m.</i> pl., <b>eu</b>, empoisonnement ;"
@@ -66785,7 +66811,7 @@
       {
         "text": "rad",
         "italic": false,
-        "tokIdx": 68461
+        "tokIdx": 68485
       }
     ],
     "body": "<i>m.</i> chaux."
@@ -66796,7 +66822,7 @@
       {
         "text": "hra",
         "italic": false,
-        "tokIdx": 68467
+        "tokIdx": 68491
       }
     ],
     "body": "<i>v. au prés.</i> il fait (mutation de <i>gra</i>)."
@@ -66812,7 +66838,7 @@
       {
         "text": "rabas",
         "italic": false,
-        "tokIdx": 68481
+        "tokIdx": 68505
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, rabat\u0002851\u0002, collet\u0002852\u0002 (Gr.)."
@@ -66841,7 +66867,7 @@
       {
         "text": "-tein",
         "italic": false,
-        "tokIdx": 68513
+        "tokIdx": 68537
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> raboter."
@@ -66860,12 +66886,12 @@
       {
         "text": "raù",
         "italic": false,
-        "tokIdx": 68537
+        "tokIdx": 68561
       },
       {
         "text": "ra",
         "italic": false,
-        "tokIdx": 68539
+        "tokIdx": 68563
       }
     ],
     "body": "<i>m.</i> chaux."
@@ -66881,7 +66907,7 @@
       {
         "text": "raùein",
         "italic": false,
-        "tokIdx": 68551
+        "tokIdx": 68575
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> chauler, enduire de chaux ; mettre de la chaux."
@@ -66892,7 +66918,7 @@
       {
         "text": "razel",
         "italic": false,
-        "tokIdx": 68559
+        "tokIdx": 68583
       }
     ],
     "body": "<i>f.</i> pl. <b>-lleu</b>, radeau."
@@ -66903,7 +66929,7 @@
       {
         "text": "radin",
         "italic": true,
-        "tokIdx": 68567
+        "tokIdx": 68591
       }
     ],
     "body": "<i>m.</i> de la fougère ; <i>raden blei</i>, petite fougère sauvage ; <b>-nat</b>, <i>v. n.</i> cueillir de la fougère ;",
@@ -66928,7 +66954,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68591
+        "tokIdx": 68615
       }
     ],
     "body": "<i>m.</i> action de crépir."
@@ -66939,7 +66965,7 @@
       {
         "text": "radou",
         "italic": false,
-        "tokIdx": 68597
+        "tokIdx": 68621
       }
     ],
     "body": "<i>m.</i> pl <b>-eu</b>, radoub ; <b>-ein</b>, <i>v.</i> <i>a.</i> radouber.",
@@ -66954,7 +66980,7 @@
       {
         "text": "radein",
         "italic": false,
-        "tokIdx": 68611
+        "tokIdx": 68635
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> chauler, enduire de chaux ; mettre de la chaux, <i>raein étré er vein</i>, jointoyer ;"
@@ -66965,7 +66991,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68621
+        "tokIdx": 68645
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, action de crépir (l’A.)."
@@ -66994,7 +67020,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68665
+        "tokIdx": 68689
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, action de racler."
@@ -67020,7 +67046,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 68691
+        "tokIdx": 68715
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, agacerie\u0002857\u0002 (l’A.)."
@@ -67046,7 +67072,7 @@
       {
         "text": "rektal",
         "italic": true,
-        "tokIdx": 68725
+        "tokIdx": 68749
       }
     ],
     "body": "<i>adv.</i> aussitôt."
@@ -67067,7 +67093,7 @@
       {
         "text": "pl.",
         "italic": true,
-        "tokIdx": 68747
+        "tokIdx": 68771
       }
     ],
     "body": "restes d’un repas ; restes laissés par un convive."
@@ -67078,7 +67104,7 @@
       {
         "text": "rén",
         "italic": false,
-        "tokIdx": 68751
+        "tokIdx": 68775
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, crin ; crinière."
@@ -67094,7 +67120,7 @@
       {
         "text": "reñù",
         "italic": false,
-        "tokIdx": 68765
+        "tokIdx": 68789
       }
     ],
     "body": "<i>f.</i> pl. <b>reñùeu</b>, bêche, pelle."
@@ -67105,7 +67131,7 @@
       {
         "text": "ranbein",
         "italic": true,
-        "tokIdx": 68773
+        "tokIdx": 68797
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> écarter les jambes ;"
@@ -67121,7 +67147,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68787
+        "tokIdx": 68811
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de remboîter, de remettre (des os)."
@@ -67140,7 +67166,7 @@
       {
         "text": "reñg",
         "italic": false,
-        "tokIdx": 68807
+        "tokIdx": 68831
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, rang, ordre."
@@ -67161,7 +67187,7 @@
       {
         "text": "reñjen",
         "italic": true,
-        "tokIdx": 68825
+        "tokIdx": 68849
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, chaîne ; <b>-nnein</b>, <i>v. a.</i> enchaîner ; monter (un chapelet) ;",
@@ -67176,7 +67202,7 @@
       {
         "text": "reñ-",
         "italic": true,
-        "tokIdx": 68837
+        "tokIdx": 68861
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, petite chaîne."
@@ -67192,7 +67218,7 @@
       {
         "text": "renkad",
         "italic": true,
-        "tokIdx": 68851
+        "tokIdx": 68875
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, rangée ;"
@@ -67203,12 +67229,12 @@
       {
         "text": "renkein",
         "italic": true,
-        "tokIdx": 68859
+        "tokIdx": 68883
       },
       {
         "text": "rengein",
         "italic": true,
-        "tokIdx": 68861
+        "tokIdx": 68885
       }
     ],
     "body": "<i>v.</i> <i>a.</i> prés."
@@ -67237,7 +67263,7 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 68885
+        "tokIdx": 68909
       }
     ],
     "body": "<i>f.</i> divisibilité (l’A.),"
@@ -67253,7 +67279,7 @@
       {
         "text": "ravañnel",
         "italic": false,
-        "tokIdx": 68895
+        "tokIdx": 68919
       }
     ],
     "body": "<i>m.</i> ravenelle, raifort."
@@ -67264,7 +67290,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68901
+        "tokIdx": 68925
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, distribution (l’A.)."
@@ -67290,12 +67316,12 @@
       {
         "text": "-leah",
         "italic": false,
-        "tokIdx": 68927
+        "tokIdx": 68951
       },
       {
         "text": "rouanteleh",
         "italic": true,
-        "tokIdx": 68929
+        "tokIdx": 68953
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, royaume, monarchie ; <b>-ig</b>, <i>f.</i> pl.<b> eu</b>, petit royaume.",
@@ -67311,7 +67337,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 68943
+        "tokIdx": 68967
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, action de livrer, de rendre (l’A.)."
@@ -67322,7 +67348,7 @@
       {
         "text": "reparasion",
         "italic": false,
-        "tokIdx": 68951
+        "tokIdx": 68975
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, réparation ;"
@@ -67374,7 +67400,7 @@
       {
         "text": "-llein",
         "italic": false,
-        "tokIdx": 69011
+        "tokIdx": 69035
       }
     ],
     "body": "<i>v.</i> <i>a.</i> râteler,"
@@ -67390,7 +67416,7 @@
       {
         "text": "ratoueh",
         "italic": false,
-        "tokIdx": 69023
+        "tokIdx": 69047
       }
     ],
     "body": "<i>s.</i> : <i>a r.</i>, à bon escient (Gr.). <b>raug</b>, <i>s</i> : <i>ér raug</i>, en avant ; <i>é raug</i>, <i>érauk</i>, devant, avant (<i>monet</i>, d’aller) ; <i>érauk</i>, <i>é raug ma</i>, avant que ; <i>ém raug</i>, devant moi, etc."
@@ -67401,7 +67427,7 @@
       {
         "text": "rauvach",
         "italic": true,
-        "tokIdx": 69049
+        "tokIdx": 69073
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, ravage, <b>-ein</b>, <i>v. a.</i> ravager.",
@@ -67469,7 +67495,7 @@
       {
         "text": "ral",
         "italic": true,
-        "tokIdx": 69163
+        "tokIdx": 69187
       }
     ],
     "body": "<i>m.</i> monnaie de compte valant cinq sous."
@@ -67496,7 +67522,7 @@
       {
         "text": "-dér",
         "italic": false,
-        "tokIdx": 69187
+        "tokIdx": 69211
       }
     ],
     "body": "<i>m.</i> pl. <b>-derion</b>, vielleur."
@@ -67527,7 +67553,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 69215
+        "tokIdx": 69239
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, vomissement."
@@ -67568,7 +67594,7 @@
       {
         "text": "reud",
         "italic": true,
-        "tokIdx": 69255
+        "tokIdx": 69279
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> raide, tendu ; d’une facon raide, voir <i>ret</i> ;"
@@ -67617,7 +67643,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 69313
+        "tokIdx": 69337
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, renouvellement."
@@ -67628,7 +67654,7 @@
       {
         "text": "refeurm",
         "italic": true,
-        "tokIdx": 69321
+        "tokIdx": 69345
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, réforme ; <b>-ein</b>, <i>v. a.</i> reformer,",
@@ -67653,7 +67679,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 69343
+        "tokIdx": 69367
       }
     ],
     "body": "(b. van. <i>reùis</i>, Loth), <i>v. a.</i> et <i>n.</i> refuser (<i>a vout</i>, d’être) ;"
@@ -67684,7 +67710,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 69377
+        "tokIdx": 69401
       }
     ],
     "body": "<i>s.</i> rage, fureur, raillerie, outrage ;"
@@ -67705,7 +67731,7 @@
       {
         "text": "rigas",
         "italic": false,
-        "tokIdx": 69397
+        "tokIdx": 69421
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, dispute, noise ;"
@@ -67716,12 +67742,12 @@
       {
         "text": "-sat",
         "italic": false,
-        "tokIdx": 69405
+        "tokIdx": 69429
       },
       {
         "text": "-sein",
         "italic": false,
-        "tokIdx": 69407
+        "tokIdx": 69431
       }
     ],
     "body": "<i>v. n.</i> disputer ;"
@@ -67780,7 +67806,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 69471
+        "tokIdx": 69495
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, regraterie\u0002870\u0002, vente au détail,"
@@ -67791,12 +67817,12 @@
       {
         "text": "regatér",
         "italic": true,
-        "tokIdx": 69479
+        "tokIdx": 69503
       },
       {
         "text": "ragatour",
         "italic": true,
-        "tokIdx": 69481
+        "tokIdx": 69505
       }
     ],
     "body": "(Gr.), <i>m.</i> pl. <b>-terion</b>, revendeur, <i>f.</i> <b>-teréz</b>, pl.<b> ed</b>."
@@ -67832,7 +67858,7 @@
       {
         "text": "reh",
         "italic": true,
-        "tokIdx": 69529
+        "tokIdx": 69553
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> (homme, esprit) droit, juste ; fin, avisé ; tranquille ; clair, net ; (parole) bien articulée, ou correcte ; avec droiture ; comme il faut ; clairement : <i>hi er goui reih</i>, elle le sait bien ; <i>em es reih hanaùet</i>, (un homme) que j’ai bien connu ; <i>reih distilhet</i>, nettement expliqué ; <i>konzein</i> ou <i>konz reih</i>, articuler nettement ; parler correctement ; <i>s.</i> <i>f.</i> pl. <b>eu</b>, règle, ordre, manière d’agir ordinaire (Gr.) ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i>, prés.",
@@ -67852,7 +67878,7 @@
       {
         "text": "reihded",
         "italic": true,
-        "tokIdx": 69561
+        "tokIdx": 69585
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, rectitude, droiture, probité ; accord, bonne intelligence ; arrangement, méthode ; rectification ; <i>lakat reihted én</i> mettre ordre à (sa conscience) ; <i>lakeit ur reihted étré-zé</i>, faites un arrangement entre eux, mettez-les d’accord."
@@ -67873,7 +67899,7 @@
       {
         "text": "-jemant",
         "italic": true,
-        "tokIdx": 69583
+        "tokIdx": 69607
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, régiment ; <b>-ein</b>, <i>v. a.</i> enrégimenter.",
@@ -67888,7 +67914,7 @@
       {
         "text": "rejeuisans",
         "italic": true,
-        "tokIdx": 69595
+        "tokIdx": 69619
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, réjouissance ;"
@@ -67899,7 +67925,7 @@
       {
         "text": "rejeuisein",
         "italic": true,
-        "tokIdx": 69603
+        "tokIdx": 69627
       }
     ],
     "body": "<i>v. a.</i> réjouir, <i>hum rejoeisein</i>, se réjouir."
@@ -67923,7 +67949,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 69635
+        "tokIdx": 69659
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, bizarrerie,"
@@ -67954,7 +67980,7 @@
       {
         "text": "rekoupans",
         "italic": false,
-        "tokIdx": 69667
+        "tokIdx": 69691
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, récompense, salaire ; <b>-ein</b>, <i>v.</i> <i>a.</i> récompenser.",
@@ -67979,7 +68005,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 69691
+        "tokIdx": 69715
       }
     ],
     "body": "<i>v. n.</i>, recourir ; recouvrer ; sauver ;"
@@ -67990,7 +68016,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 69697
+        "tokIdx": 69721
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, rescousse, secours ; recouvrement."
@@ -68057,7 +68083,7 @@
       {
         "text": "ramoul",
         "italic": true,
-        "tokIdx": 69777
+        "tokIdx": 69801
       }
     ],
     "body": "<i>m.</i> pl. <b>-ieu</b>, grande crue (<i>deur</i>, d’eau), <i>remoul deur-rid</i>, torrent ; <b>-ein</b>, <i>v. n.</i> faire un remous, s’engorger (l’A.).",
@@ -68087,7 +68113,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 69817
+        "tokIdx": 69841
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, renouvellement, rénovation ; reverdissement."
@@ -68098,12 +68124,12 @@
       {
         "text": "rongein",
         "italic": false,
-        "tokIdx": 69825
+        "tokIdx": 69849
       },
       {
         "text": "rougein",
         "italic": false,
-        "tokIdx": 69827
+        "tokIdx": 69851
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> déchirer, se déchirer."
@@ -68114,7 +68140,7 @@
       {
         "text": "renéein",
         "italic": false,
-        "tokIdx": 69835
+        "tokIdx": 69859
       }
     ],
     "body": "<i>v. a.</i> renier,"
@@ -68125,7 +68151,7 @@
       {
         "text": "renéour",
         "italic": false,
-        "tokIdx": 69841
+        "tokIdx": 69865
       }
     ],
     "body": "<i>m.</i> pl. <b>-éerion</b>, <b>-ierion</b>, renégat, infidèle, impie."
@@ -68141,7 +68167,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 69857
+        "tokIdx": 69881
       }
     ],
     "body": "<i>v. n.</i> renoncer ;"
@@ -68175,7 +68201,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 69899
+        "tokIdx": 69923
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, vomissement."
@@ -68191,7 +68217,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 69913
+        "tokIdx": 69937
       }
     ],
     "body": "<i>v. n.</i> reposer."
@@ -68207,7 +68233,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 69925
+        "tokIdx": 69949
       }
     ],
     "body": "<i>v. a.</i> recevoir ; admettre, approuver ; <b>-our</b>, <i>m.</i> pl. <b>-ùerion</b>, receveur, <i>reseùour en tauseu</i>, percepteur.",
@@ -68230,7 +68256,7 @@
       {
         "text": "respond",
         "italic": false,
-        "tokIdx": 69953
+        "tokIdx": 69977
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, réponse ; répons\u0002877\u0002 ; id. et <b>-ein</b>, <i>v. n.</i> et <i>a.</i> répondre, répliquer, <i>en dason em reskond</i>, l’écho me répond ; être responsable, se porter garant (<i>a</i>, de) ;",
@@ -68245,7 +68271,7 @@
       {
         "text": "respontabl",
         "italic": false,
-        "tokIdx": 69971
+        "tokIdx": 69995
       }
     ],
     "body": "<i>adj.</i> responsable ; qui peut répondre, solvable ;"
@@ -68256,7 +68282,7 @@
       {
         "text": "resp-",
         "italic": false,
-        "tokIdx": 69977
+        "tokIdx": 70001
       }
     ],
     "body": "<i>m.</i> action de répondre, d’être responsable."
@@ -68326,7 +68352,7 @@
       {
         "text": "red",
         "italic": true,
-        "tokIdx": 70057
+        "tokIdx": 70081
       }
     ],
     "body": "<i>adj.</i> nécessaire ; <i>ret é</i>, <i>red é</i>, il faut ; <i>ret mat é</i>, <i>remat é</i>, il faut bien ; <i>monet e oé ret</i>, il fallait aller."
@@ -68337,12 +68363,12 @@
       {
         "text": "red",
         "italic": false,
-        "tokIdx": 70073
+        "tokIdx": 70097
       },
       {
         "text": "reud",
         "italic": true,
-        "tokIdx": 70075
+        "tokIdx": 70099
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> raide, tendu ; d’une facon raide."
@@ -68378,7 +68404,7 @@
       {
         "text": "retourn",
         "italic": false,
-        "tokIdx": 70107
+        "tokIdx": 70131
       }
     ],
     "body": "<i>m.</i> retour ; réponse à une avance ; <i>retorn é buhé</i>, retour à la vie, résurrection ;"
@@ -68389,7 +68415,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 70115
+        "tokIdx": 70139
       }
     ],
     "body": "<i>v. n.</i> retourner, revenir ; se convertir."
@@ -68405,7 +68431,7 @@
       {
         "text": "ruz",
         "italic": false,
-        "tokIdx": 70129
+        "tokIdx": 70153
       }
     ],
     "body": "<i>m.</i> malheur."
@@ -68416,7 +68442,7 @@
       {
         "text": "reaù",
         "italic": false,
-        "tokIdx": 70135
+        "tokIdx": 70159
       }
     ],
     "body": "<i>m.</i> gelée."
@@ -68437,7 +68463,7 @@
       {
         "text": "reaùein",
         "italic": false,
-        "tokIdx": 70155
+        "tokIdx": 70179
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> geler ; <i>reaùet</i>, (dent de cheval) gâtée, <i>F. V.</i> 29 ;"
@@ -68489,7 +68515,7 @@
       {
         "text": "revelant",
         "italic": true,
-        "tokIdx": 70219
+        "tokIdx": 70243
       }
     ],
     "body": "<i>adj.</i> révérend ;"
@@ -68520,7 +68546,7 @@
       {
         "text": "ruin",
         "italic": true,
-        "tokIdx": 70241
+        "tokIdx": 70265
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, ruine ; <b>-ein</b>, <i>v. a.</i> ruiner ; <i>revinus</i>, <i>adj.</i> ruineux.",
@@ -68543,7 +68569,7 @@
       {
         "text": "rèr",
         "italic": false,
-        "tokIdx": 70269
+        "tokIdx": 70293
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, anus, derrière ;"
@@ -68577,7 +68603,7 @@
       {
         "text": "rézein",
         "italic": false,
-        "tokIdx": 70319
+        "tokIdx": 70343
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> rêver, faire un songe."
@@ -68593,7 +68619,7 @@
       {
         "text": "rezelv",
         "italic": false,
-        "tokIdx": 70335
+        "tokIdx": 70359
       }
     ],
     "body": "<i>s.</i> réserve ; <b>-ein</b>, <i>v. a.</i> réserver.",
@@ -68636,12 +68662,12 @@
       {
         "text": "rimbl",
         "italic": true,
-        "tokIdx": 70381
+        "tokIdx": 70405
       },
       {
         "text": "rumbl",
         "italic": true,
-        "tokIdx": 70383
+        "tokIdx": 70407
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, rive, bord ; (<i>ag ur stér</i>, d’un fleuve) ; rivage de la mer ; <i>ribl devéhan ag ur vangoér</i>, entablement\u0002882\u0002 (l’A.) ; <b>-ad</b>, rive, rivage, <i>ol é riblad er mor</i>, tout le long -de la côte (<i>F. V.</i> 9) ; <i>rumblad pradeu hemh klé erbet</i>, prairie (l’A.).",
@@ -68662,7 +68688,7 @@
       {
         "text": "-lour",
         "italic": false,
-        "tokIdx": 70407
+        "tokIdx": 70431
       }
     ],
     "body": "<i>m.</i> pl. <b>-lerion</b>, <i>-lourian</i>, coureur de nuit."
@@ -68673,7 +68699,7 @@
       {
         "text": "riblour",
         "italic": true,
-        "tokIdx": 70417
+        "tokIdx": 70441
       }
     ],
     "body": "<i>m. </i>pl. <b>-lerion</b>, riverain\u0002883\u0002 (l’A.)."
@@ -68692,7 +68718,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 70437
+        "tokIdx": 70461
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de baratter,"
@@ -68718,7 +68744,7 @@
       {
         "text": "red",
         "italic": true,
-        "tokIdx": 70465
+        "tokIdx": 70489
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, course ; <i>pisk rid</i>, poisson voyageur, de passage ; <i>stiren-rid</i>, planète ; <i>én ur rid</i>, en un instant, vite ; cours (<i>en deur</i>, de l’eau ; <i>er stér</i>, de la rivière) ; écoulement, courant, <i>aben de rid er mor</i>, (ramer) contre le courant de la mer ; <i>rid</i>, la force que prend la mer, à la seconde ou troisième marée ; <i>rid zou én deur</i>, les nouvelles marées ont maintenant de la force (l’A) ; <i>rid-kov</i>, flux de ventre ; <i>deur-rid</i>, eau courante ruisseau ; <i>ki-rid</i>, chien courant ;"
@@ -68729,7 +68755,7 @@
       {
         "text": "ridein",
         "italic": false,
-        "tokIdx": 70495
+        "tokIdx": 70519
       }
     ],
     "body": "<i>v. n.</i> part. <b>ridet</b>, courir ; couler, s’écouler ; <i>rimandel rid-ruieu</i> , vaudeville\u0002884\u0002 (couplets qui courent les rues), (l’A.)."
@@ -68740,7 +68766,7 @@
       {
         "text": "rindein",
         "italic": false,
-        "tokIdx": 70505
+        "tokIdx": 70529
       }
     ],
     "body": "<i>v.</i> <i>a.</i> plisser, froisser (l’A.)."
@@ -68759,7 +68785,7 @@
       {
         "text": "rinden",
         "italic": true,
-        "tokIdx": 70523
+        "tokIdx": 70547
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, <i>ridad</i>, ride au front ; pli d’étoffe ; <b>-nnat</b>, <b>-nnein</b>, <i>v. a.</i> et <i>n.</i> rider, froncer ; plisser du haut en bas ; se rider.",
@@ -68783,7 +68809,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 70551
+        "tokIdx": 70575
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, action de courir ;"
@@ -68827,12 +68853,12 @@
       {
         "text": "-geas",
         "italic": true,
-        "tokIdx": 70605
+        "tokIdx": 70629
       },
       {
         "text": "gias",
         "italic": true,
-        "tokIdx": 70607
+        "tokIdx": 70631
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, dispute, noise ; <b>-al</b>, <b>-at</b>, <b>-ein</b>, <i>v. n.</i> disputer ; battre la semelle ;",
@@ -68871,7 +68897,7 @@
       {
         "text": "rénet",
         "italic": false,
-        "tokIdx": 70653
+        "tokIdx": 70677
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, rouannette\u0002887\u0002 de charpentier ou de tonnelier ; <b>-ein</b>, <i>v. a.</i> rouanner\u0002888\u0002 (l’A.).",
@@ -68901,7 +68927,7 @@
       {
         "text": "rimandel",
         "italic": true,
-        "tokIdx": 70681
+        "tokIdx": 70705
       }
     ],
     "body": "<i>f.</i> pl. <b>-lleu</b>, rime, rimaille\u0002889\u0002 ; conte,fable ;"
@@ -68937,12 +68963,12 @@
       {
         "text": "rid",
         "italic": false,
-        "tokIdx": 70717
+        "tokIdx": 70741
       },
       {
         "text": "-ad",
         "italic": false,
-        "tokIdx": 70719
+        "tokIdx": 70743
       }
     ],
     "body": "<i>m.</i> plissure en général (l’A.)."
@@ -68953,7 +68979,7 @@
       {
         "text": "rikein",
         "italic": false,
-        "tokIdx": 70725
+        "tokIdx": 70749
       }
     ],
     "body": "<i>v. a.</i> avoir besoin de, exiger ; <i>petra rinkehen-mé gobér</i>, que devrais-je faire (<i>H.</i> <i>s.</i> 69), <i>e rinkér</i>, il faut, on doit avoir (on peut aussi exprimer ce dernier mot, <i>en devout</i>)."
@@ -68974,7 +69000,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 70751
+        "tokIdx": 70775
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de rincer."
@@ -68985,7 +69011,7 @@
       {
         "text": "rigolen",
         "italic": true,
-        "tokIdx": 70759
+        "tokIdx": 70783
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, rigole ; ruisseau ; <i>a riolen</i>, (son sang coule) en ruisseau, à flots ; <i>riolen deur</i>, ruisseau ; <i>riolen-gar</i>, pl. <i>riolenneu-kar</i>, ornière ;"
@@ -69046,12 +69072,12 @@
       {
         "text": "revier",
         "italic": true,
-        "tokIdx": 70829
+        "tokIdx": 70853
       },
       {
         "text": "river",
         "italic": true,
-        "tokIdx": 70831
+        "tokIdx": 70855
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, <i>ieu</i>, rivière, fleuve."
@@ -69062,7 +69088,7 @@
       {
         "text": "reulein",
         "italic": false,
-        "tokIdx": 70841
+        "tokIdx": 70865
       }
     ],
     "body": "<i>v. a.</i> régler ;"
@@ -69073,7 +69099,7 @@
       {
         "text": "reulen",
         "italic": false,
-        "tokIdx": 70847
+        "tokIdx": 70871
       }
     ],
     "body": "<i>f.</i> pl. -<b>nneu</b> ; règle, instrument pour régler ;"
@@ -69107,22 +69133,22 @@
       {
         "text": "Ruan",
         "italic": false,
-        "tokIdx": 70883
+        "tokIdx": 70907
       },
       {
         "text": "Roèon",
         "italic": false,
-        "tokIdx": 70885
+        "tokIdx": 70909
       },
       {
         "text": "Roèuon",
         "italic": true,
-        "tokIdx": 70887
+        "tokIdx": 70911
       },
       {
         "text": "Roan-doar",
         "italic": false,
-        "tokIdx": 70889
+        "tokIdx": 70913
       }
     ],
     "body": "<i>n. pr.</i> <i>géo.</i> Rennes."
@@ -69133,7 +69159,7 @@
       {
         "text": "Roan-mor",
         "italic": true,
-        "tokIdx": 70897
+        "tokIdx": 70921
       }
     ],
     "body": "<i>n. pr. géo.</i> Rouen."
@@ -69170,7 +69196,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 70949
+        "tokIdx": 70973
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, rouage ;"
@@ -69191,12 +69217,12 @@
       {
         "text": "rogein",
         "italic": false,
-        "tokIdx": 70971
+        "tokIdx": 70995
       },
       {
         "text": "rougein",
         "italic": false,
-        "tokIdx": 70973
+        "tokIdx": 70997
       }
     ],
     "body": "<i>v. n.</i> déchirer. Voir <i>rengein</i>."
@@ -69207,7 +69233,7 @@
       {
         "text": "Roahon",
         "italic": false,
-        "tokIdx": 70981
+        "tokIdx": 71005
       }
     ],
     "body": "<i>n. pr.</i> <i>géo.</i> Rennes ; <b>-ad</b>, <i>m.</i> pl. <b>-niz</b>, habitant de Rennes. Voir <i>Roan</i>.",
@@ -69222,7 +69248,7 @@
       {
         "text": "pl.",
         "italic": true,
-        "tokIdx": 70997
+        "tokIdx": 71021
       }
     ],
     "body": "rogations."
@@ -69233,7 +69259,7 @@
       {
         "text": "rougn",
         "italic": true,
-        "tokIdx": 71001
+        "tokIdx": 71025
       }
     ],
     "body": "<i>m.</i> pl. <b>-eu</b>, rogne\u0002894\u0002, gale ; chancre des arbres, <i>rogn-mor</i>, sapinettes, petits coquillages attachés aux vaisseaux ; <b>-ein</b>, <i>v. n.</i> devenir galeux,",
@@ -69281,7 +69307,7 @@
       {
         "text": "ronken",
         "italic": false,
-        "tokIdx": 71053
+        "tokIdx": 71077
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, râle ; <b>-nnat</b>, <b>-nnein</b>, <i>v. n.</i> râler,",
@@ -69296,7 +69322,7 @@
       {
         "text": "ronk-",
         "italic": false,
-        "tokIdx": 71067
+        "tokIdx": 71091
       }
     ],
     "body": "<i>adj.</i>, accompagné de râle : <i>kouskadel rohkennek</i>, apoplexie (l’A.)."
@@ -69307,7 +69333,7 @@
       {
         "text": "rouéal",
         "italic": false,
-        "tokIdx": 71075
+        "tokIdx": 71099
       }
     ],
     "body": "<i>adj.</i> royal."
@@ -69333,7 +69359,7 @@
       {
         "text": "rolèu",
         "italic": false,
-        "tokIdx": 71097
+        "tokIdx": 71121
       }
     ],
     "body": "<i>m.</i> padou\u0002896\u0002, ruban de bourre de soie (Ch.) ;"
@@ -69354,7 +69380,7 @@
       {
         "text": "rolein",
         "italic": true,
-        "tokIdx": 71115
+        "tokIdx": 71139
       }
     ],
     "body": "<i>v. a.</i> rouler ; plier en rond ;"
@@ -69411,7 +69437,7 @@
       {
         "text": "-sein",
         "italic": false,
-        "tokIdx": 71185
+        "tokIdx": 71209
       }
     ],
     "body": "<i>v. a.</i> prés. <b>-is</b>, <b>isa</b>, arrondir.",
@@ -69426,7 +69452,7 @@
       {
         "text": "pl.",
         "italic": true,
-        "tokIdx": 71195
+        "tokIdx": 71219
       }
     ],
     "body": "chevaux ; <i>ronsed-koed</i>, chevaux de bois, carrousel."
@@ -69465,7 +69491,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 71241
+        "tokIdx": 71265
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, rôtisserie ;"
@@ -69481,7 +69507,7 @@
       {
         "text": "Rostrenen",
         "italic": false,
-        "tokIdx": 71261
+        "tokIdx": 71285
       }
     ],
     "body": "<i>n. géo.</i> Rostrenen (Gr.)."
@@ -69555,12 +69581,12 @@
       {
         "text": "rong",
         "italic": true,
-        "tokIdx": 71349
+        "tokIdx": 71373
       },
       {
         "text": "ruñg",
         "italic": true,
-        "tokIdx": 71351
+        "tokIdx": 71375
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, déchirure, accroc ;"
@@ -69571,22 +69597,22 @@
       {
         "text": "roegein",
         "italic": false,
-        "tokIdx": 71359
+        "tokIdx": 71383
       },
       {
         "text": "rogein",
         "italic": false,
-        "tokIdx": 71361
+        "tokIdx": 71385
       },
       {
         "text": "rongein",
         "italic": true,
-        "tokIdx": 71363
+        "tokIdx": 71387
       },
       {
         "text": "a.",
         "italic": true,
-        "tokIdx": 71365
+        "tokIdx": 71389
       }
     ],
     "body": "et <i>n.</i> déchirer, se déchirer ;"
@@ -69597,12 +69623,12 @@
       {
         "text": "roegereh",
         "italic": false,
-        "tokIdx": 71371
+        "tokIdx": 71395
       },
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 71373
+        "tokIdx": 71397
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, action de déchirer."
@@ -69613,7 +69639,7 @@
       {
         "text": "ruiad",
         "italic": true,
-        "tokIdx": 71381
+        "tokIdx": 71405
       }
     ],
     "body": "<i>m.</i> litière qu’on met dans les chemins (l’A.)."
@@ -69634,7 +69660,7 @@
       {
         "text": "pl.",
         "italic": true,
-        "tokIdx": 71395
+        "tokIdx": 71419
       }
     ],
     "body": "des rougets, à Houat."
@@ -69650,7 +69676,7 @@
       {
         "text": "-lat",
         "italic": false,
-        "tokIdx": 71403
+        "tokIdx": 71427
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> rouler."
@@ -69676,7 +69702,7 @@
       {
         "text": "ront",
         "italic": true,
-        "tokIdx": 71423
+        "tokIdx": 71447
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, trace ; route ; <i>ar me ronteu</i>, (venir) sur mes brisées\u0002903\u0002 (l’A) ; <b>-ér</b>, <i>m.</i> pl. <b>-erion</b>, routier\u0002904\u0002.",
@@ -69716,7 +69742,7 @@
       {
         "text": "-llein",
         "italic": false,
-        "tokIdx": 71471
+        "tokIdx": 71495
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> râteler ; se traîner."
@@ -69755,7 +69781,7 @@
       {
         "text": "rouan",
         "italic": true,
-        "tokIdx": 71545
+        "tokIdx": 71569
       }
     ],
     "body": "<i>f.</i> pl. <b>-ñneu</b>, <b>-ñniér</b>, rame, aviron ;"
@@ -69766,7 +69792,7 @@
       {
         "text": "-nein",
         "italic": false,
-        "tokIdx": 71555
+        "tokIdx": 71579
       }
     ],
     "body": "<i>v. n.</i> ramer ;"
@@ -69837,7 +69863,7 @@
       {
         "text": "rouel",
         "italic": true,
-        "tokIdx": 71633
+        "tokIdx": 71657
       }
     ],
     "body": "<i>f.</i> rougeole ;"
@@ -69848,7 +69874,7 @@
       {
         "text": "ruadur",
         "italic": false,
-        "tokIdx": 71639
+        "tokIdx": 71663
       }
     ],
     "body": "<i>m.</i> rougeurs du ciel, après ou avant le lever du soleil (Bul.)."
@@ -69867,7 +69893,7 @@
       {
         "text": "-lhein",
         "italic": false,
-        "tokIdx": 71659
+        "tokIdx": 71683
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> rouler ; faire figure\u0002905\u0002 (l’A.) ;"
@@ -69878,7 +69904,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 71667
+        "tokIdx": 71691
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, roulage, action de rouler."
@@ -69927,7 +69953,7 @@
       {
         "text": "ruchen",
         "italic": false,
-        "tokIdx": 71737
+        "tokIdx": 71761
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, <b>ruskad</b>, <b>ruchad</b>, ruche ; <b>-nnad</b>, pl.<b> eu</b>, ruchée.",
@@ -69985,7 +70011,7 @@
       {
         "text": "ruzein",
         "italic": false,
-        "tokIdx": 71799
+        "tokIdx": 71823
       }
     ],
     "body": "<i>v. n.</i> traîner par terre ;"
@@ -69996,7 +70022,7 @@
       {
         "text": "rusein",
         "italic": true,
-        "tokIdx": 71805
+        "tokIdx": 71829
       }
     ],
     "body": "<i>v. a.</i> traîner ; toucher légèrement, approcher, friser ; écorcher un peu en froissant ; <i>te ruzou ha gorv ar en doar</i>, tu ramperas sur la terre (<i>H. s.</i> 8)."
@@ -70060,12 +70086,12 @@
       {
         "text": "sadourn",
         "italic": true,
-        "tokIdx": 71883
+        "tokIdx": 71907
       },
       {
         "text": "sedorn",
         "italic": true,
-        "tokIdx": 71885
+        "tokIdx": 71909
       }
     ],
     "body": "<i>m.</i> samedi ; <b>-en</b>, <i>f.</i> pl. <b>-nneu</b>, sabbatine\u0002910\u0002.",
@@ -70153,7 +70179,7 @@
       {
         "text": "sakrifikatour",
         "italic": false,
-        "tokIdx": 72039
+        "tokIdx": 72063
       }
     ],
     "body": "<i>m.</i> pl. <b>ion</b>, sacrificateur ;"
@@ -70164,7 +70190,7 @@
       {
         "text": "sakrifis",
         "italic": false,
-        "tokIdx": 72047
+        "tokIdx": 72071
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, sacrifice ;"
@@ -70195,7 +70221,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 72083
+        "tokIdx": 72107
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, sacre (d’un roi) ; action de jurer, de blasphémer ;"
@@ -70258,12 +70284,12 @@
       {
         "text": "saléeu",
         "italic": false,
-        "tokIdx": 72171
+        "tokIdx": 72195
       },
       {
         "text": "ér saléad hont",
         "italic": true,
-        "tokIdx": 72173
+        "tokIdx": 72197
       }
     ],
     "body": "à cette époque (Bul.)"
@@ -70274,7 +70300,7 @@
       {
         "text": "salou",
         "italic": true,
-        "tokIdx": 72177
+        "tokIdx": 72201
       }
     ],
     "body": "<i>v. a.</i> saler."
@@ -70300,7 +70326,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 72201
+        "tokIdx": 72225
       }
     ],
     "body": "<i>m.</i> gabelage\u0002918\u0002 (l’A.),"
@@ -70326,7 +70352,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 72223
+        "tokIdx": 72247
       }
     ],
     "body": "<i>m.</i> salpêtrière (l’A.)."
@@ -70360,12 +70386,12 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 72259
+        "tokIdx": 72283
       },
       {
         "text": "-giah",
         "italic": true,
-        "tokIdx": 72261
+        "tokIdx": 72285
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, salut, béatitude,"
@@ -70376,7 +70402,7 @@
       {
         "text": "-geahus",
         "italic": false,
-        "tokIdx": 72269
+        "tokIdx": 72293
       }
     ],
     "body": "<i>adj.</i> salutaire ;"
@@ -70427,7 +70453,7 @@
       {
         "text": "sañn",
         "italic": false,
-        "tokIdx": 72319
+        "tokIdx": 72343
       }
     ],
     "body": "<i>s.</i> palais de la bouche (Ch.)."
@@ -70488,7 +70514,7 @@
       {
         "text": "San-Brieg",
         "italic": false,
-        "tokIdx": 72395
+        "tokIdx": 72419
       }
     ],
     "body": "<i>n. géo.</i> Saint-Brieuc."
@@ -70499,12 +70525,12 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 72401
+        "tokIdx": 72425
       },
       {
         "text": "santidigiah",
         "italic": true,
-        "tokIdx": 72403
+        "tokIdx": 72427
       }
     ],
     "body": "<i>f.</i> sensibilité."
@@ -70520,7 +70546,7 @@
       {
         "text": "santi-",
         "italic": false,
-        "tokIdx": 72415
+        "tokIdx": 72439
       }
     ],
     "body": "<i>v. a.</i> sanctifier ;"
@@ -70554,7 +70580,7 @@
       {
         "text": "-eah",
         "italic": false,
-        "tokIdx": 72449
+        "tokIdx": 72473
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, sainteté ;"
@@ -70565,7 +70591,7 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 72457
+        "tokIdx": 72481
       }
     ],
     "body": "<i>f.</i> sainteté ;"
@@ -70611,7 +70637,7 @@
       {
         "text": "San-Maleu",
         "italic": false,
-        "tokIdx": 72493
+        "tokIdx": 72517
       }
     ],
     "body": "<i>n. pr. géo.</i> Saint-Malo, -"
@@ -70652,7 +70678,7 @@
       {
         "text": "savour",
         "italic": false,
-        "tokIdx": 72527
+        "tokIdx": 72551
       }
     ],
     "body": "<i>m.</i> saveur, goût ; -"
@@ -70668,7 +70694,7 @@
       {
         "text": "savourus",
         "italic": false,
-        "tokIdx": 72537
+        "tokIdx": 72561
       }
     ],
     "body": "<i>adj.</i> savoureux."
@@ -70727,12 +70753,12 @@
       {
         "text": "serfil",
         "italic": false,
-        "tokIdx": 72599
+        "tokIdx": 72623
       },
       {
         "text": "cherfil",
         "italic": true,
-        "tokIdx": 72601
+        "tokIdx": 72625
       }
     ],
     "body": "<i>s.</i> cerfeuil."
@@ -70743,7 +70769,7 @@
       {
         "text": "Seraù",
         "italic": true,
-        "tokIdx": 72607
+        "tokIdx": 72631
       }
     ],
     "body": "<i>n. géo.</i> Sarzeau."
@@ -70775,7 +70801,7 @@
       {
         "text": "Satanas",
         "italic": true,
-        "tokIdx": 72641
+        "tokIdx": 72665
       }
     ],
     "body": "<i>n. pr.</i> Satan."
@@ -70794,7 +70820,7 @@
       {
         "text": "saugarnaér",
         "italic": false,
-        "tokIdx": 72655
+        "tokIdx": 72679
       }
     ],
     "body": "(Ch. ms.), <i>sogarner</i> à Sarzeau, Ambon (Bul.), <i>m.</i> pl. <b>-nerion</b>, <b>-naerion</b>, saunier."
@@ -70805,7 +70831,7 @@
       {
         "text": "chauj",
         "italic": true,
-        "tokIdx": 72667
+        "tokIdx": 72691
       }
     ],
     "body": "<i>s.</i> de la. sauge."
@@ -70844,7 +70870,7 @@
       {
         "text": "saouen",
         "italic": false,
-        "tokIdx": 72763
+        "tokIdx": 72787
       }
     ],
     "body": "<i>f.</i> pl. -<b>nneu</b>, terrasse, <i>saùen doar</i>, id. (l’A.)."
@@ -70860,7 +70886,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 72777
+        "tokIdx": 72801
       }
     ],
     "body": "<i>m.</i> salissure (l’A.)."
@@ -70881,7 +70907,7 @@
       {
         "text": "saonet",
         "italic": false,
-        "tokIdx": 72797
+        "tokIdx": 72821
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, savonnette."
@@ -70897,7 +70923,7 @@
       {
         "text": "sei",
         "italic": false,
-        "tokIdx": 72809
+        "tokIdx": 72833
       }
     ],
     "body": "<i>f.</i> pl. <b>séieu</b> (b. vann. <i>zéiaou</i>, Loth), robe d’enfant, habit, veste. <b>-sé</b>, <b>-zé</b> et devant voyelle <b>-sen</b>, <b>-zen</b>, suffixe démonstratif, là : <i>en dé-sé</i>, ce jour-là ; <i>en dra-zé</i>, cela ; <i>er groéz-sé ponnér</i>, cette lourde croix ; <i>santeleah-sé en Eutru-Doué</i>, cette sainteté de Dieu (<i>Miz Mari</i> 32) ; <i>ker pèl-sé</i>, (il ne va pas) si loin que cela, si loin."
@@ -70908,7 +70934,7 @@
       {
         "text": "séeh",
         "italic": true,
-        "tokIdx": 72839
+        "tokIdx": 72863
       }
     ],
     "body": "<i>m.</i> foudre, carreau\u0002921\u0002 ; <i>me gav mé ur seah</i>, ou <i>ur séh</i>, je trouve que c’est étonnant ; <i>ur séh</i>, étonnamment, énormément ; <b>-ein</b>, <i>v. a.</i> et <i>n.</i> foudroyer ; jurer, blasphémer ; <i>séhet</i>, étonné ;",
@@ -71011,7 +71037,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 73001
+        "tokIdx": 73025
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de sécher (l’A.) ;"
@@ -71065,7 +71091,7 @@
       {
         "text": "sailh",
         "italic": true,
-        "tokIdx": 73049
+        "tokIdx": 73073
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, seau."
@@ -71076,7 +71102,7 @@
       {
         "text": "salien",
         "italic": true,
-        "tokIdx": 73057
+        "tokIdx": 73081
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, <b>seilhed</b>, sole, poisson ; <i>seilhen karreg</i>, sole de roche."
@@ -71105,7 +71131,7 @@
       {
         "text": "sikour",
         "italic": true,
-        "tokIdx": 73087
+        "tokIdx": 73111
       }
     ],
     "body": "<i>m.</i> pl. <b>ieu</b>, secours, aide ; assistance ; foule, affluence, à Baud ;"
@@ -71116,7 +71142,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 73095
+        "tokIdx": 73119
       }
     ],
     "body": "<i>v. a.</i> secourir ; aider (<i>get un dén gobér</i>, quelqu’un à faire) ;"
@@ -71132,7 +71158,7 @@
       {
         "text": "segous",
         "italic": false,
-        "tokIdx": 73107
+        "tokIdx": 73131
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, scousse, choc, tressaillement."
@@ -71178,7 +71204,7 @@
       {
         "text": "seulien",
         "italic": true,
-        "tokIdx": 73199
+        "tokIdx": 73223
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, talonnière de sandales (l’A.)."
@@ -71204,7 +71230,7 @@
       {
         "text": "-llein",
         "italic": false,
-        "tokIdx": 73225
+        "tokIdx": 73249
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> regarder (<i>doh tou</i>, vers lui) ; faire attention ; <i>n’ou des chet de séllet ar jujemant un Doué</i>, (les saints) n’ont rien à voir dans, n’ont pas à contrôler le Jugement de Dieu (<i>Guerz. Gaill.</i>, 32)."
@@ -71230,7 +71256,7 @@
       {
         "text": "samel",
         "italic": false,
-        "tokIdx": 73257
+        "tokIdx": 73281
       }
     ],
     "body": "<i>f.</i> pl. <b>-lleu</b>, semelle (<i>boteu</i>, de souliers) ; fer à cheval ; <i>semel-dor</i>, crapaudine\u0002926\u0002, pièce de métal où entre le pivot sur lequel tourne une porte cochère, etc. (l’A.) ;"
@@ -71251,7 +71277,7 @@
       {
         "text": "sembl",
         "italic": true,
-        "tokIdx": 73279
+        "tokIdx": 73303
       }
     ],
     "body": "<i>adj.</i> faible, débile\u0002927\u0002, abattu ;"
@@ -71276,7 +71302,7 @@
       {
         "text": "semblein",
         "italic": true,
-        "tokIdx": 73303
+        "tokIdx": 73327
       }
     ],
     "body": "<i>v. n.</i> part. <b>et</b> et <b>eit</b>, défaillir, tomber en faiblesse, s’évanouir."
@@ -71302,12 +71328,12 @@
       {
         "text": "signi-",
         "italic": false,
-        "tokIdx": 73327
+        "tokIdx": 73351
       },
       {
         "text": "sini-",
         "italic": true,
-        "tokIdx": 73329
+        "tokIdx": 73353
       }
     ],
     "body": "<i>f.</i> signification ; signe avant-coureur de la mort (Ch.),"
@@ -71318,17 +71344,17 @@
       {
         "text": "signi-",
         "italic": false,
-        "tokIdx": 73335
+        "tokIdx": 73359
       },
       {
         "text": "sini-",
         "italic": true,
-        "tokIdx": 73337
+        "tokIdx": 73361
       },
       {
         "text": "sinifiout",
         "italic": false,
-        "tokIdx": 73339
+        "tokIdx": 73363
       }
     ],
     "body": "<i>v. a.</i> signifier."
@@ -71339,7 +71365,7 @@
       {
         "text": "seles",
         "italic": false,
-        "tokIdx": 73345
+        "tokIdx": 73369
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, regayoir\u0002929\u0002, séran\u0002930\u0002 ; <b>-adur</b>, <i>m.</i> pl.<b> eu</b>, action de broisser\u0002931\u0002, d’habiller\u0002932\u0002 le chanvre ou le lin ;",
@@ -71354,12 +71380,12 @@
       {
         "text": "selesat",
         "italic": false,
-        "tokIdx": 73359
+        "tokIdx": 73383
       },
       {
         "text": "-sein",
         "italic": false,
-        "tokIdx": 73361
+        "tokIdx": 73385
       }
     ],
     "body": "<i>v. a.</i> regayer\u0002933\u0002, sérancer\u0002934\u0002, nettoyer avec le séran, peigner du chanvre ou du lin. Voir <i>serens</i>."
@@ -71370,12 +71396,12 @@
       {
         "text": "cheñglen",
         "italic": true,
-        "tokIdx": 73369
+        "tokIdx": 73393
       },
       {
         "text": "sanklen",
         "italic": true,
-        "tokIdx": 73371
+        "tokIdx": 73395
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, <b>-lad</b>, sangle ; <b>-nnein</b>, <i>v.</i> <i>a.</i> sangler, munir d’une sangle.",
@@ -71401,7 +71427,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 73397
+        "tokIdx": 73421
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, obéissance."
@@ -71412,7 +71438,7 @@
       {
         "text": "n. de lieu",
         "italic": true,
-        "tokIdx": 73405
+        "tokIdx": 73429
       }
     ],
     "body": "Saint-Avé."
@@ -71457,7 +71483,7 @@
       {
         "text": "sarp",
         "italic": false,
-        "tokIdx": 73451
+        "tokIdx": 73475
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, serpe."
@@ -71496,7 +71522,7 @@
       {
         "text": "chervij",
         "italic": false,
-        "tokIdx": 73491
+        "tokIdx": 73515
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, service ;"
@@ -71507,7 +71533,7 @@
       {
         "text": "cher-",
         "italic": false,
-        "tokIdx": 73499
+        "tokIdx": 73523
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> servir ;"
@@ -71518,7 +71544,7 @@
       {
         "text": "cher-",
         "italic": false,
-        "tokIdx": 73507
+        "tokIdx": 73531
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, petit service ;"
@@ -71529,7 +71555,7 @@
       {
         "text": "cher-",
         "italic": false,
-        "tokIdx": 73515
+        "tokIdx": 73539
       }
     ],
     "body": "<i>adj.</i> serviable,"
@@ -71545,7 +71571,7 @@
       {
         "text": "seu",
         "italic": true,
-        "tokIdx": 73533
+        "tokIdx": 73557
       }
     ],
     "body": "(b. van. <i>saout</i>, Loth), <i>pl.</i>[pl. so] vaches, troupeau de vaches, bétail."
@@ -71704,7 +71730,7 @@
       {
         "text": "chikoré",
         "italic": false,
-        "tokIdx": 73758
+        "tokIdx": 73782
       }
     ],
     "body": "<i>m.</i> chicorée."
@@ -71740,7 +71766,7 @@
       {
         "text": "-lein",
         "italic": false,
-        "tokIdx": 73792
+        "tokIdx": 73816
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> filtrer, passer avec une passoire, couler, tamiser ; <i>silein e hra en aùél</i>, il y a un vent coulis, l’air pénètre par une fissure (Bul.) ; <i>ioud-silet</i>, bouillie d’avoine (l’A.)."
@@ -71751,7 +71777,7 @@
       {
         "text": "chilen",
         "italic": false,
-        "tokIdx": 73804
+        "tokIdx": 73828
       }
     ],
     "body": "<i>f.</i> : <i>ar é s.</i> (livre, etc. posé) sur champ (Bul.)."
@@ -71777,7 +71803,7 @@
       {
         "text": "-euein",
         "italic": false,
-        "tokIdx": 73842
+        "tokIdx": 73866
       }
     ],
     "body": "<i>v. n.</i> pécher des anguilles."
@@ -71788,7 +71814,7 @@
       {
         "text": "sign",
         "italic": true,
-        "tokIdx": 73848
+        "tokIdx": 73872
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, signe ; signature, suscription\u0002946\u0002 ; <b>-ein</b>, <i>v. a.</i> signer.",
@@ -71823,7 +71849,7 @@
       {
         "text": "sinhoah",
         "italic": true,
-        "tokIdx": 73880
+        "tokIdx": 73904
       }
     ],
     "body": "<i>int.</i> hélas ; Dieu nous en préserve ! (Ch.) ; <i>sioah d’ein</i>, malheur à moi !"
@@ -71857,7 +71883,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 73916
+        "tokIdx": 73940
       }
     ],
     "body": "<i>m.</i> action de sombrer (l’A.)."
@@ -71898,7 +71924,7 @@
       {
         "text": "skabeaù",
         "italic": false,
-        "tokIdx": 73960
+        "tokIdx": 73984
       }
     ],
     "body": "(<i>skabel</i>, Ch. ms.), <i>m.</i> pl.<b> eu</b>, escabeau ; <b>-ig</b>, <i>m.</i> pl. <b>eu</b>, petit escabeau, sellette\u0002950\u0002.",
@@ -71923,7 +71949,7 @@
       {
         "text": "skanbouillik",
         "italic": false,
-        "tokIdx": 73996
+        "tokIdx": 74020
       }
     ],
     "body": "<i>adj.</i> et <i>s.</i> <i>m.</i> volage, étourdi."
@@ -71967,7 +71993,7 @@
       {
         "text": "skamp",
         "italic": false,
-        "tokIdx": 74046
+        "tokIdx": 74070
       }
     ],
     "body": "<i>m.</i> peur (<i>F. V.</i>122) ; <b>-ein</b>, <i>v.</i> <i>a.</i> et <i>n.</i> effrayer ; s’enfuir épouvanté ; <i>skanpet int</i>, ils s’enfuirent (<i>H. s.</i> 58), <i>skanpet</i>, effrayé (<i>H. s.</i> 144, 147).",
@@ -72028,7 +72054,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 74120
+        "tokIdx": 74144
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de vider, etc. ; raffinage (l’A ) ;"
@@ -72054,7 +72080,7 @@
       {
         "text": "skarlat",
         "italic": false,
-        "tokIdx": 74148
+        "tokIdx": 74172
       }
     ],
     "body": "<i>adj.</i> et <i>s. m.</i> écarlate."
@@ -72070,7 +72096,7 @@
       {
         "text": "skéut",
         "italic": true,
-        "tokIdx": 74160
+        "tokIdx": 74184
       }
     ],
     "body": "<i>s.</i> ce qui échaude les blés, savoir le soleil paraissant tôt après une brume (Gr.) ; brouissure\u0002957\u0002 (l’A.) ; <i>tuem skaud</i>, très chaud, tout brûlant ;"
@@ -72081,7 +72107,7 @@
       {
         "text": "skautein",
         "italic": false,
-        "tokIdx": 74168
+        "tokIdx": 74192
       }
     ],
     "body": "<i>v. a.</i> échauder, passer par l’eau chaude (<i>dilhad</i>, des habits, <i>asieteu</i>, des assiettes), part. <b>skaudet</b>,"
@@ -72092,7 +72118,7 @@
       {
         "text": "skeùet",
         "italic": true,
-        "tokIdx": 74180
+        "tokIdx": 74204
       }
     ],
     "body": "(blé) brûlé le soleil ; brouir\u0002958\u0002 ;"
@@ -72103,7 +72129,7 @@
       {
         "text": "skauten",
         "italic": false,
-        "tokIdx": 74184
+        "tokIdx": 74208
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, échaudé\u0002959\u0002, sorte de gâteau ;"
@@ -72114,7 +72140,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 74192
+        "tokIdx": 74216
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, brouissure (l’A.)."
@@ -72130,7 +72156,7 @@
       {
         "text": "skaoueg",
         "italic": true,
-        "tokIdx": 74204
+        "tokIdx": 74228
       }
     ],
     "body": "<i>f.</i> pl. <b>i</b>, eu, brousse de sureau ;"
@@ -72174,12 +72200,12 @@
       {
         "text": "skeul",
         "italic": true,
-        "tokIdx": 74248
+        "tokIdx": 74272
       },
       {
         "text": "chél",
         "italic": true,
-        "tokIdx": 74250
+        "tokIdx": 74274
       }
     ],
     "body": "<i>f.</i> pl. <b>-ieu</b>, échelle ; <b>-iein</b>, <i>v. a.</i> escalader\u0002962\u0002.",
@@ -72205,12 +72231,12 @@
       {
         "text": "skiend",
         "italic": true,
-        "tokIdx": 74272
+        "tokIdx": 74296
       },
       {
         "text": "chend",
         "italic": true,
-        "tokIdx": 74274
+        "tokIdx": 74298
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, poumon."
@@ -72226,7 +72252,7 @@
       {
         "text": "skend",
         "italic": false,
-        "tokIdx": 74288
+        "tokIdx": 74312
       }
     ],
     "body": "b.v. <i>chkend</i>, <i>f.</i> pl. <b>eu</b>, sens, faculté, <i>er pemp skiend</i>, les cinq sens ; <i>skiend vat</i>, bon sens, raison ; <b>-us</b>, <i>adj.</i> sensé, judicieux.",
@@ -72241,7 +72267,7 @@
       {
         "text": "chignan",
         "italic": false,
-        "tokIdx": 74306
+        "tokIdx": 74330
       }
     ],
     "body": "<i>m.</i> pl. <b>-ñned</b>, grenouille des champs."
@@ -72315,7 +72341,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 74390
+        "tokIdx": 74414
       }
     ],
     "body": "<i>s.</i> pl.<b> eu</b>, glacière (Gr.) ;"
@@ -72354,7 +72380,7 @@
       {
         "text": "adk.",
         "italic": true,
-        "tokIdx": 74436
+        "tokIdx": 74460
       }
     ],
     "body": "clair, limpide ; brillant ; évident ; <b>-adur</b>, <i>m.</i> pl.<b> eu</b>, clarification ;",
@@ -72369,7 +72395,7 @@
       {
         "text": "-rein",
         "italic": false,
-        "tokIdx": 74446
+        "tokIdx": 74470
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i>, p."
@@ -72421,7 +72447,7 @@
       {
         "text": "sklérijan",
         "italic": true,
-        "tokIdx": 74506
+        "tokIdx": 74530
       }
     ],
     "body": "<i>s.</i> clarté, illumination (Ch.)."
@@ -72450,12 +72476,12 @@
       {
         "text": "sklinsen",
         "italic": false,
-        "tokIdx": 74536
+        "tokIdx": 74560
       },
       {
         "text": "sklien",
         "italic": true,
-        "tokIdx": 74538
+        "tokIdx": 74562
       }
     ],
     "body": "pl. <b>-nneu</b>, éclat (de bois), éclis\u0002968\u0002 (d’os) ; <i>sklisen</i>, panier large à rebords très ouverts, fait avec des tiges ou des éclis de bois, <b>-nnein</b>, <i>v. n.</i> et <i>a.</i> éclisser\u0002969\u0002 (une fracture) ; s’éclisser, se rompre en éclats.",
@@ -72501,12 +72527,12 @@
       {
         "text": "sklousereh",
         "italic": false,
-        "tokIdx": 74588
+        "tokIdx": 74612
       },
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 74590
+        "tokIdx": 74614
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, gloussement."
@@ -72547,7 +72573,7 @@
       {
         "text": "skoharn",
         "italic": false,
-        "tokIdx": 74628
+        "tokIdx": 74652
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, <b>diskoarn</b>, oreille ;"
@@ -72655,7 +72681,7 @@
       {
         "text": "-lein",
         "italic": false,
-        "tokIdx": 74795
+        "tokIdx": 74819
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> p."
@@ -72701,7 +72727,7 @@
       {
         "text": "spont",
         "italic": false,
-        "tokIdx": 74841
+        "tokIdx": 74865
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, peur, épouvante ; -"
@@ -72717,7 +72743,7 @@
       {
         "text": "spontein",
         "italic": false,
-        "tokIdx": 74855
+        "tokIdx": 74879
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> effrayer, épouvanter ; avoir peur ; effaroucher, chasser ;"
@@ -72728,12 +72754,12 @@
       {
         "text": "skonti",
         "italic": true,
-        "tokIdx": 74863
+        "tokIdx": 74887
       },
       {
         "text": "sponti",
         "italic": true,
-        "tokIdx": 74865
+        "tokIdx": 74889
       }
     ],
     "body": "<i>adj.</i> craintif, peureux ;"
@@ -72744,7 +72770,7 @@
       {
         "text": "spontus",
         "italic": false,
-        "tokIdx": 74871
+        "tokIdx": 74895
       }
     ],
     "body": "<i>adj.</i> épouvantable, terrible ; qui s’épouvante, peureux."
@@ -72763,7 +72789,7 @@
       {
         "text": "-pat",
         "italic": true,
-        "tokIdx": 74891
+        "tokIdx": 74915
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> cracher."
@@ -72797,7 +72823,7 @@
       {
         "text": "-llein",
         "italic": false,
-        "tokIdx": 74927
+        "tokIdx": 74951
       }
     ],
     "body": "<i>v. n.</i> crachoter ;"
@@ -72823,17 +72849,17 @@
       {
         "text": "skourn",
         "italic": false,
-        "tokIdx": 74955
+        "tokIdx": 74979
       },
       {
         "text": "sorn",
         "italic": true,
-        "tokIdx": 74957
+        "tokIdx": 74981
       },
       {
         "text": "sourn",
         "italic": true,
-        "tokIdx": 74959
+        "tokIdx": 74983
       }
     ],
     "body": "<i>m.</i> glace, terre glacée ; grand froid ; <b>-ein</b>, <i>v. a.</i> et <i>n.</i> glacer, geler ;",
@@ -72903,7 +72929,7 @@
       {
         "text": "skoéd",
         "italic": false,
-        "tokIdx": 75041
+        "tokIdx": 75065
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, <b>ion</b>, écu ; monnaie de compte de la valeur de 3 francs ; pl.<b> eu</b>, bouclier."
@@ -72914,12 +72940,12 @@
       {
         "text": "skoufl",
         "italic": true,
-        "tokIdx": 75053
+        "tokIdx": 75077
       },
       {
         "text": "skeul",
         "italic": true,
-        "tokIdx": 75055
+        "tokIdx": 75079
       }
     ],
     "body": "<i>m.</i> pl.<b> ed</b>, <b>eu</b>, milan ; buse, épervier."
@@ -72935,12 +72961,12 @@
       {
         "text": "é skour",
         "italic": true,
-        "tokIdx": 75069
+        "tokIdx": 75093
       },
       {
         "text": "i chklour",
         "italic": true,
-        "tokIdx": 75071
+        "tokIdx": 75095
       }
     ],
     "body": "en suspens, suspendu, pen dant (<i>doh</i>, à) ; <b>-ein</b>, <i>skourrein</i>, <i>v. a.</i> pendre, suspendre.",
@@ -72956,7 +72982,7 @@
       {
         "text": "-ér",
         "italic": false,
-        "tokIdx": 75083
+        "tokIdx": 75107
       }
     ],
     "body": "<i>m.</i> pl. <b>skourjeu</b>, fouet ;"
@@ -72977,7 +73003,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75101
+        "tokIdx": 75125
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, action de fouetter, flagellation."
@@ -73006,7 +73032,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75133
+        "tokIdx": 75157
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action d’enlever, etc. ;"
@@ -73027,7 +73053,7 @@
       {
         "text": "rebeilhet",
         "italic": true,
-        "tokIdx": 75151
+        "tokIdx": 75175
       }
     ],
     "body": "<i>part.</i> (yeux) égarés\u0002986\u0002."
@@ -73038,7 +73064,7 @@
       {
         "text": "skruniein",
         "italic": false,
-        "tokIdx": 75157
+        "tokIdx": 75181
       }
     ],
     "body": "<i>v. a.</i> égrener."
@@ -73054,7 +73080,7 @@
       {
         "text": "skregn",
         "italic": true,
-        "tokIdx": 75169
+        "tokIdx": 75193
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, ricanement ; <b>-adur</b>, <i>m.</i> pl. <b>eu</b>, action de ricaner, grincement ;",
@@ -73069,7 +73095,7 @@
       {
         "text": "-gnein",
         "italic": false,
-        "tokIdx": 75183
+        "tokIdx": 75207
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> ricaner, claquer des dents, <i>skrignal en dent</i>, grincer ;"
@@ -73088,7 +73114,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75201
+        "tokIdx": 75225
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, ricanement, ris en montrant les dents ;"
@@ -73114,12 +73140,12 @@
       {
         "text": "-pein",
         "italic": false,
-        "tokIdx": 75229
+        "tokIdx": 75253
       },
       {
         "text": "skrouim-",
         "italic": true,
-        "tokIdx": 75231
+        "tokIdx": 75255
       }
     ],
     "body": "<i>v. n.</i> hennir ;"
@@ -73130,7 +73156,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75237
+        "tokIdx": 75261
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, hennissement."
@@ -73141,7 +73167,7 @@
       {
         "text": "sklitoér",
         "italic": true,
-        "tokIdx": 75245
+        "tokIdx": 75269
       }
     ],
     "body": "<i>m.</i> pl. <b>ieu</b>, écritoire, encrier ;"
@@ -73152,7 +73178,7 @@
       {
         "text": "skroui-",
         "italic": true,
-        "tokIdx": 75253
+        "tokIdx": 75277
       }
     ],
     "body": "<i>m.</i> pl. <b>ieu</b>, écriture ; <i>er Skritur</i>, l’Écriture (<i>sakret</i> ou <i>santél</i>, sainte) ; <b>skriù</b>, <i>m</i>. pl. <b>eu</b>, (un) écrit, <i>dré skriù</i>, par écrit ;"
@@ -73163,12 +73189,12 @@
       {
         "text": "skriùein",
         "italic": false,
-        "tokIdx": 75275
+        "tokIdx": 75299
       },
       {
         "text": "skroui-",
         "italic": true,
-        "tokIdx": 75277
+        "tokIdx": 75301
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> écrire ;"
@@ -73184,7 +73210,7 @@
       {
         "text": "skrouein",
         "italic": true,
-        "tokIdx": 75293
+        "tokIdx": 75317
       }
     ],
     "body": "<i>v. a.</i> fourbir\u0002987\u0002, écurer\u0002988\u0002 ;"
@@ -73195,7 +73221,7 @@
       {
         "text": "skribel",
         "italic": true,
-        "tokIdx": 75299
+        "tokIdx": 75323
       }
     ],
     "body": "<i>f.</i> pl <b>-lleu</b>, étrille\u0002989\u0002 ;"
@@ -73206,7 +73232,7 @@
       {
         "text": "-llein",
         "italic": false,
-        "tokIdx": 75307
+        "tokIdx": 75331
       }
     ],
     "body": "<i>v. a.</i> étriller, panser un cheval ;"
@@ -73217,7 +73243,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75313
+        "tokIdx": 75337
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, fourbissure\u0002990\u0002."
@@ -73238,7 +73264,7 @@
       {
         "text": "skuér",
         "italic": false,
-        "tokIdx": 75335
+        "tokIdx": 75359
       }
     ],
     "body": "<i>f.</i> pl. <b>ieu</b>, <b>eu</b>, équerre ; modèle, exemple ; <i>eit skuir</i>, par exemple ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> p. <b>-et</b>, tracer avec l’équerre, équarrir\u0002992\u0002 ;",
@@ -73265,17 +73291,17 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75369
+        "tokIdx": 75393
       },
       {
         "text": "skultereh",
         "italic": false,
-        "tokIdx": 75371
+        "tokIdx": 75395
       },
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75373
+        "tokIdx": 75397
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de sculpter, statuaire ;"
@@ -73291,7 +73317,7 @@
       {
         "text": "skuiriein",
         "italic": true,
-        "tokIdx": 75387
+        "tokIdx": 75411
       }
     ],
     "body": "<i>v. a.</i> fourbir\u0002993\u0002, écurer\u0002994\u0002."
@@ -73343,7 +73369,7 @@
       {
         "text": "soliein",
         "italic": false,
-        "tokIdx": 75469
+        "tokIdx": 75493
       }
     ],
     "body": "<i>v. a.</i>, ressemeler."
@@ -73402,7 +73428,7 @@
       {
         "text": "son",
         "italic": false,
-        "tokIdx": 75549
+        "tokIdx": 75573
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> sonner, résonner ; bourdonner ; jouer (<i>get</i>, de) ; faire retentir (un instrument, etc ;), chanter ; <i>ne soñnet grik</i>, ne dites mot (l’A.), voir <i>sañnein</i> ;"
@@ -73423,7 +73449,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75577
+        "tokIdx": 75601
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, action de sonner, sonnerie."
@@ -73450,12 +73476,12 @@
       {
         "text": "sontein",
         "italic": false,
-        "tokIdx": 75607
+        "tokIdx": 75631
       },
       {
         "text": "sondein",
         "italic": true,
-        "tokIdx": 75609
+        "tokIdx": 75633
       }
     ],
     "body": "<i>v.</i> <i>a.</i> sonder."
@@ -73466,7 +73492,7 @@
       {
         "text": "soutil",
         "italic": true,
-        "tokIdx": 75617
+        "tokIdx": 75641
       }
     ],
     "body": "<i>adj.</i> subtil, prompt, agile ; souple ; intelligent, rusé ; (pensée) secrète ; <i>adv.</i> subtilement, <i>sontil mat</i>, id. ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> subtiliser\u0002997\u0002, raffiner,",
@@ -73534,7 +73560,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75703
+        "tokIdx": 75727
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, ensorcellement, sortilège, sorcellerie ;"
@@ -73550,7 +73576,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 75729
+        "tokIdx": 75753
       }
     ],
     "body": "<i>v. n.</i> sortir."
@@ -73566,7 +73592,7 @@
       {
         "text": "sotein",
         "italic": false,
-        "tokIdx": 75739
+        "tokIdx": 75763
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p."
@@ -73625,7 +73651,7 @@
       {
         "text": "soupl",
         "italic": false,
-        "tokIdx": 75825
+        "tokIdx": 75849
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, inclination, révérence ; <b>-ein</b>, <i>v. a. </i>et <i>n.</i>, incliner, fléchir, baisser ; soumettre ; s’incliner, courber la tête, se prosterner, se soumettre (<i>édan</i>, à).",
@@ -73665,7 +73691,7 @@
       {
         "text": "sondén",
         "italic": true,
-        "tokIdx": 75871
+        "tokIdx": 75895
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> soudain, subit ; subitement, aussitôt, tout de suite, tout à l’heure <b>-ik</b>, <i>adv.</i> à l’instant, bientôt.",
@@ -73680,7 +73706,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 75883
+        "tokIdx": 75907
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de souder."
@@ -73691,12 +73717,12 @@
       {
         "text": "souheh",
         "italic": true,
-        "tokIdx": 75891
+        "tokIdx": 75915
       },
       {
         "text": "suéh",
         "italic": true,
-        "tokIdx": 75893
+        "tokIdx": 75917
       }
     ],
     "body": "<i>m.</i> étonnement, sujet d’étonnement ; chose étonnante ; <i>souéh bras</i>, admiration, exclamation ; <i>adj.</i> étonnant, merveilleux ; -"
@@ -73707,7 +73733,7 @@
       {
         "text": "souhein",
         "italic": false,
-        "tokIdx": 75903
+        "tokIdx": 75927
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> étonner, stupéfier, surprendre ; s’étonner ;"
@@ -73718,7 +73744,7 @@
       {
         "text": "suéhus",
         "italic": true,
-        "tokIdx": 75911
+        "tokIdx": 75935
       }
     ],
     "body": "<i>adj.</i> étonnant, surprenant, curieux ; admirable."
@@ -73729,7 +73755,7 @@
       {
         "text": "choufr",
         "italic": false,
-        "tokIdx": 75917
+        "tokIdx": 75941
       }
     ],
     "body": "<i>m.</i> du soufre."
@@ -73740,7 +73766,7 @@
       {
         "text": "choufrans",
         "italic": true,
-        "tokIdx": 75923
+        "tokIdx": 75947
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, souffrance ;"
@@ -73756,12 +73782,12 @@
       {
         "text": "choufrein",
         "italic": false,
-        "tokIdx": 75935
+        "tokIdx": 75959
       },
       {
         "text": "souflein",
         "italic": true,
-        "tokIdx": 75937
+        "tokIdx": 75961
       }
     ],
     "body": "<i>v. a.</i> soufrer."
@@ -73817,12 +73843,12 @@
       {
         "text": "sourberchet",
         "italic": false,
-        "tokIdx": 75987
+        "tokIdx": 76011
       },
       {
         "text": "kar",
         "italic": true,
-        "tokIdx": 75989
+        "tokIdx": 76013
       }
     ],
     "body": "<i>s.</i>, chartil\u00021001\u0002, charrette disposée pour charroyer du foin (l’A.)."
@@ -73856,7 +73882,7 @@
       {
         "text": "soulgrisk",
         "italic": true,
-        "tokIdx": 76021
+        "tokIdx": 76045
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, surcroît,"
@@ -73935,7 +73961,7 @@
       {
         "text": "chourjel",
         "italic": true,
-        "tokIdx": 76089
+        "tokIdx": 76113
       }
     ],
     "body": "<i>f.</i> pl. <b>-lleu</b>, surjet, rentrait\u00021006\u0002, rentraiture\u00021007\u0002 ; <b>-ein</b>, <i>v. a.</i> rentraire ;",
@@ -73978,7 +74004,7 @@
       {
         "text": "susped",
         "italic": false,
-        "tokIdx": 76147
+        "tokIdx": 76171
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>. soupçon, défiance ; <b>-petein</b>, <i>v. a.</i> soupçonner, se défier de, pressentir ; <b>-petus</b>, <i>adj.</i> soupçonneux, défiant.",
@@ -73995,7 +74021,7 @@
       {
         "text": "souténen",
         "italic": true,
-        "tokIdx": 76163
+        "tokIdx": 76187
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, soutane."
@@ -74043,12 +74069,12 @@
       {
         "text": "spaouein",
         "italic": false,
-        "tokIdx": 76237
+        "tokIdx": 76261
       },
       {
         "text": "spaùein",
         "italic": true,
-        "tokIdx": 76239
+        "tokIdx": 76263
       }
     ],
     "body": "<i>v. a.</i> châtrer, chaponner ;"
@@ -74059,7 +74085,7 @@
       {
         "text": "spaouér",
         "italic": false,
-        "tokIdx": 76245
+        "tokIdx": 76269
       }
     ],
     "body": "<i>m.</i> pl. <b>-herion</b>, <b>-ouerion</b>, châtreur."
@@ -74075,17 +74101,17 @@
       {
         "text": "splaouér",
         "italic": false,
-        "tokIdx": 76261
+        "tokIdx": 76285
       },
       {
         "text": "splañouér",
         "italic": true,
-        "tokIdx": 76263
+        "tokIdx": 76287
       },
       {
         "text": "sparhuél",
         "italic": true,
-        "tokIdx": 76265
+        "tokIdx": 76289
       }
     ],
     "body": "<i>m.</i> pl.<b> ed</b>, <b>ion</b>, épervier ; <i>spalouér bras</i>, aigle."
@@ -74127,7 +74153,7 @@
       {
         "text": "spéalhus",
         "italic": false,
-        "tokIdx": 76313
+        "tokIdx": 76337
       }
     ],
     "body": "<i>adj.</i> (vent, temps) brûlant, qui dessèche."
@@ -74143,7 +74169,7 @@
       {
         "text": "spred",
         "italic": true,
-        "tokIdx": 76323
+        "tokIdx": 76347
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, esprit, <i>Spered-Santél</i>, <i>Spéred-glan</i>, Saint-Esprit ;"
@@ -74159,7 +74185,7 @@
       {
         "text": "speuren",
         "italic": true,
-        "tokIdx": 76339
+        "tokIdx": 76363
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, clôture , fermeture , cloison (de planches) (Ch. ms.)."
@@ -74185,7 +74211,7 @@
       {
         "text": "spéz",
         "italic": true,
-        "tokIdx": 76375
+        "tokIdx": 76399
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> comp. <i>spésoh</i>, <i>spisoh</i>. (Son) clair, distinct, bruyant ; voir <i>spis</i>."
@@ -74216,7 +74242,7 @@
       {
         "text": "ein",
         "italic": false,
-        "tokIdx": 76421
+        "tokIdx": 76445
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> être à l’affût, épier, guetter, surveiller, observer, apercevoir (quelqu’un) ; faire attention (<i>doh</i>, a) ;"
@@ -74232,7 +74258,7 @@
       {
         "text": "spegn",
         "italic": true,
-        "tokIdx": 76433
+        "tokIdx": 76457
       }
     ],
     "body": "<i>s.</i> : <i>é spign</i>, en suspens, suspendu (<i>doh</i> ou <i>de</i>, à) ; <b>-et</b>, <i>part.</i> attaché, suspendu.",
@@ -74281,7 +74307,7 @@
       {
         "text": "spinah",
         "italic": false,
-        "tokIdx": 76485
+        "tokIdx": 76509
       }
     ],
     "body": "<i>m.</i> temps sec, sécheresse ; gerçure par l’effet du froid ;"
@@ -74307,12 +74333,12 @@
       {
         "text": "spérein",
         "italic": true,
-        "tokIdx": 76507
+        "tokIdx": 76531
       },
       {
         "text": "spiein",
         "italic": true,
-        "tokIdx": 76509
+        "tokIdx": 76533
       }
     ],
     "body": "<i>v. n.</i> suffire, être suffisant ; paraître, faire de l’effet ; <i>petra e spirou en dra-sen aveit kement a dud ?</i> qu’est-ce que si peu de choses pour tant de gens ? (<i>H. s.</i> 98) ; <i>ne spirant ket</i>, (ces années) sont peu de chose (auprès de celles de mes pères) (26) ; <i>ne spiramb ket ni étal-dé</i>, nous ne sommes rien, nous sommes trop faibles pour eux (35) ; <i>ne spir ket</i>, cela ne suffit pas, tant s’en faut (Bul.)."
@@ -74323,7 +74349,7 @@
       {
         "text": "spés",
         "italic": false,
-        "tokIdx": 76525
+        "tokIdx": 76549
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> (son) clair, distinct, bruyant ; (liqueur) claire, pure ; (objet) lumineux, brillant, radieux ; beau (temps) ; (œil) clairvoyant, <i>spis a zeulagad</i>, aux yeux vifs ; <i>spis guél</i>, clairvoyance (l’A.) ; <i>dén spis</i>, homme intelligent ; (voir) clair, clairement, (entendre) nettement, distinctement ; <b>-at</b>, <i>v. n.</i> p.",
@@ -74358,7 +74384,7 @@
       {
         "text": "-nein",
         "italic": false,
-        "tokIdx": 76563
+        "tokIdx": 76587
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p."
@@ -74374,7 +74400,7 @@
       {
         "text": "splannzér",
         "italic": true,
-        "tokIdx": 76575
+        "tokIdx": 76599
       }
     ],
     "body": "<i>m.</i> illumination, lumière, éclat, splendeur ;"
@@ -74390,7 +74416,7 @@
       {
         "text": "splañouér",
         "italic": true,
-        "tokIdx": 76585
+        "tokIdx": 76609
       }
     ],
     "body": "<i>m.</i> pl.<b> ed</b>, <b>ion</b>, épervier. Voir <i>spalouér</i>."
@@ -74419,7 +74445,7 @@
       {
         "text": "spleitabl",
         "italic": false,
-        "tokIdx": 76625
+        "tokIdx": 76649
       }
     ],
     "body": "<i>adj.</i> avantageux, confortable\u00021021\u0002."
@@ -74450,7 +74476,7 @@
       {
         "text": "spoué",
         "italic": false,
-        "tokIdx": 76661
+        "tokIdx": 76685
       }
     ],
     "body": "<i>m.</i> liège ; éponge ; bouchon ; <i>spoué stoubennek</i>, éponge (l’A.) ;"
@@ -74504,7 +74530,7 @@
       {
         "text": "sprumantein",
         "italic": true,
-        "tokIdx": 76729
+        "tokIdx": 76753
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> apercevoir, s’apercevoir ; poindre ; prévoir, reconnaître d’avance (à quelque signe)."
@@ -74565,7 +74591,7 @@
       {
         "text": "iein",
         "italic": true,
-        "tokIdx": 76807
+        "tokIdx": 76831
       }
     ],
     "body": "<i>v. a.</i> étaler (une marchandise, une vanité) ; établir (une proposition) ; <i>hum stalein</i>, s’installer (<i>doh un daul</i>, à une table) ;"
@@ -74581,7 +74607,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 76823
+        "tokIdx": 76847
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, étalage ;"
@@ -74612,7 +74638,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 76855
+        "tokIdx": 76879
       }
     ],
     "body": "<i>m.</i> pl <b>eu</b>, étalonnement (l’A.)."
@@ -74623,7 +74649,7 @@
       {
         "text": "stanf",
         "italic": false,
-        "tokIdx": 76863
+        "tokIdx": 76887
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, palais de la bouche."
@@ -74769,12 +74795,12 @@
       {
         "text": "steuf",
         "italic": true,
-        "tokIdx": 77033
+        "tokIdx": 77057
       },
       {
         "text": "steù",
         "italic": true,
-        "tokIdx": 77035
+        "tokIdx": 77059
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, bouchon ; <b>-ein</b>, <i>v. a.</i> boucher.",
@@ -74825,7 +74851,7 @@
       {
         "text": "-nein",
         "italic": false,
-        "tokIdx": 77081
+        "tokIdx": 77105
       }
     ],
     "body": "<i>v. a.</i> étamer ;"
@@ -74836,7 +74862,7 @@
       {
         "text": "sténour",
         "italic": false,
-        "tokIdx": 77087
+        "tokIdx": 77111
       }
     ],
     "body": "<i>m.</i> pl. <b>-nerion</b>, étameur (l’A.)."
@@ -74857,7 +74883,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 77107
+        "tokIdx": 77131
       }
     ],
     "body": "<i>m.</i> action de tendre (des filets) ;"
@@ -74878,7 +74904,7 @@
       {
         "text": "stéùailh",
         "italic": false,
-        "tokIdx": 77123
+        "tokIdx": 77147
       }
     ],
     "body": "pl.<b> eu</b>, ourdissoir\u00021033\u0002,"
@@ -74889,7 +74915,7 @@
       {
         "text": "stéùein",
         "italic": false,
-        "tokIdx": 77129
+        "tokIdx": 77153
       }
     ],
     "body": "<i>v. a.</i> ourdir\u00021034\u0002 ; tendre (le fi1 sur le métier de tisserand) ;"
@@ -74900,7 +74926,7 @@
       {
         "text": "stéùen",
         "italic": false,
-        "tokIdx": 77135
+        "tokIdx": 77159
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, chaîne ourdie, trame, <i>steñùen gloan</i>, les filets de laine étendus sur le métier, pour tisser ; <i>tabiseu a steñùen krean</i>, tapisserie de haute lisse\u00021035\u0002 (l’A.) ;"
@@ -74911,12 +74937,12 @@
       {
         "text": "stéùereh",
         "italic": false,
-        "tokIdx": 77147
+        "tokIdx": 77171
       },
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 77149
+        "tokIdx": 77173
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, ourdissure\u00021036\u0002, action d’ourdir."
@@ -74958,7 +74984,7 @@
       {
         "text": "sterligennad",
         "italic": true,
-        "tokIdx": 77209
+        "tokIdx": 77233
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, séquelle\u00021037\u0002, tirade, assemblage de choses serrées, longue suite ; enchaînement, liaison des choses ; <i>sterdigennad stired</i>, constellation (l’A.)."
@@ -74977,7 +75003,7 @@
       {
         "text": "-tein",
         "italic": false,
-        "tokIdx": 77231
+        "tokIdx": 77255
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> p."
@@ -75013,7 +75039,7 @@
       {
         "text": "stér-",
         "italic": false,
-        "tokIdx": 77257
+        "tokIdx": 77281
       }
     ],
     "body": "<i>v. a.</i> étinceler,"
@@ -75029,7 +75055,7 @@
       {
         "text": "stéren",
         "italic": false,
-        "tokIdx": 77269
+        "tokIdx": 77293
       }
     ],
     "body": "<i>f.</i> pl. <b>stir</b>, <b>stired</b>, <i>stéred</i>, <i>stirenneu</i>, étoile, astre ; <i>gouil er stiren</i>, épiphanie ; <i>stiren er hi</i>, Sirius ; <i>stiren er hreisnoz</i>, étoile polaire ; <i>stiren lostek</i>, comète ; <i>stiren rid</i>, planète ; <i>ébr karget a stir gan</i>, ciel étoilé ;"
@@ -75040,7 +75066,7 @@
       {
         "text": "stér-",
         "italic": false,
-        "tokIdx": 77295
+        "tokIdx": 77319
       }
     ],
     "body": "<i>v. n.</i> étinceler ;"
@@ -75056,7 +75082,7 @@
       {
         "text": "stérgañnek",
         "italic": false,
-        "tokIdx": 77305
+        "tokIdx": 77329
       }
     ],
     "body": "<i>adj.</i> (temps, ciel) étoilé."
@@ -75067,12 +75093,12 @@
       {
         "text": "stiùaj",
         "italic": false,
-        "tokIdx": 77311
+        "tokIdx": 77335
       },
       {
         "text": "stivaj",
         "italic": true,
-        "tokIdx": 77313
+        "tokIdx": 77337
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, cloison, compartiment pour séparer la charge d’un navire ;"
@@ -75096,7 +75122,7 @@
       {
         "text": "stlagel",
         "italic": true,
-        "tokIdx": 77337
+        "tokIdx": 77361
       }
     ],
     "body": "<i>v. a.</i> claquer (<i>en dent</i>, des dents),"
@@ -75117,12 +75143,12 @@
       {
         "text": "stleaug",
         "italic": false,
-        "tokIdx": 77357
+        "tokIdx": 77381
       },
       {
         "text": "stlog",
         "italic": false,
-        "tokIdx": 77359
+        "tokIdx": 77383
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, étrier ;"
@@ -75138,12 +75164,12 @@
       {
         "text": "stleñj",
         "italic": true,
-        "tokIdx": 77369
+        "tokIdx": 77393
       },
       {
         "text": "skléj",
         "italic": true,
-        "tokIdx": 77371
+        "tokIdx": 77395
       }
     ],
     "body": "<i>m.</i> chevalet pour porter la charrue par les chemins ; <i>a stléj</i>, rampant, <i>bout a stléj</i>, ramper ; <i>adj.</i> <i>roued stléj</i>, filet traînant ; <b>-ajel</b>, <i>f.</i> carcasse, vieille personne maigre (l’A.) ;",
@@ -75159,12 +75185,12 @@
       {
         "text": "-jein",
         "italic": false,
-        "tokIdx": 77389
+        "tokIdx": 77413
       },
       {
         "text": "skleijal",
         "italic": true,
-        "tokIdx": 77391
+        "tokIdx": 77415
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> traîner, tirer, tirailler, entraîner ; être languissant ;"
@@ -75190,7 +75216,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 77418
+        "tokIdx": 77442
       }
     ],
     "body": "<i>m.</i> action de se traîner, de ramper ;"
@@ -75226,7 +75252,7 @@
       {
         "text": "-kein",
         "italic": false,
-        "tokIdx": 77458
+        "tokIdx": 77482
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> choquer, frapper, <i>ind e stokou ou dehorn</i>, ils se frapperont les mains (pour conclure un marché) (<i>F. V.</i> 22) ; heurter (<i>ar en or</i>, à la porte) ; toucher (<i>doh</i>, à, contre) ;"
@@ -75255,7 +75281,7 @@
       {
         "text": "stoupein",
         "italic": true,
-        "tokIdx": 77502
+        "tokIdx": 77526
       }
     ],
     "body": "<i>v. a.</i> étouper, garnir d’étoupe ;"
@@ -75294,12 +75320,12 @@
       {
         "text": "stouein",
         "italic": false,
-        "tokIdx": 77546
+        "tokIdx": 77570
       },
       {
         "text": "stuiein",
         "italic": true,
-        "tokIdx": 77548
+        "tokIdx": 77572
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> incliner, fléchir ; se prosterner, s’incliner, se mettre a genoux."
@@ -75348,7 +75374,7 @@
       {
         "text": "strih",
         "italic": false,
-        "tokIdx": 77596
+        "tokIdx": 77620
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> étroit, serré ; étroitement ; <b>-adur</b>, <i>m.</i> pl.<b> eu</b>, étrécissement, restriction ; <i>stréhadur en nerhenneu</i>, crampe ;",
@@ -75363,7 +75389,7 @@
       {
         "text": "strihein",
         "italic": false,
-        "tokIdx": 77612
+        "tokIdx": 77636
       }
     ],
     "body": "<i>v. a.</i> étrécir, serrer, <i>hum slréhein</i>, se ratatiner ;"
@@ -75397,7 +75423,7 @@
       {
         "text": "streaù",
         "italic": false,
-        "tokIdx": 77646
+        "tokIdx": 77670
       }
     ],
     "body": "épars ; <i>s.</i> : <i>a strèu</i>, épars ; <b>-ed</b>, <i>s.</i> pl.<b> eu</b>, litière qu’on met dans la cour et dans les chemins, à pourrir pour faire du fumier (Gr.) ;",
@@ -75412,22 +75438,22 @@
       {
         "text": "streaùein",
         "italic": false,
-        "tokIdx": 77660
+        "tokIdx": 77684
       },
       {
         "text": "strèu",
         "italic": false,
-        "tokIdx": 77662
+        "tokIdx": 77686
       },
       {
         "text": "streaù",
         "italic": false,
-        "tokIdx": 77664
+        "tokIdx": 77688
       },
       {
         "text": "streahein",
         "italic": true,
-        "tokIdx": 77666
+        "tokIdx": 77690
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> éparpiller, disséminer, parsemer, jeter de tout côté, disperser ; étendre, répandre, semer ; dissiper (son bien) ; se disperser, se répandre ; <i>strèuet</i>, <i>streaùet</i>, (narines) élargies."
@@ -75490,7 +75516,7 @@
       {
         "text": "strinkein",
         "italic": false,
-        "tokIdx": 77746
+        "tokIdx": 77770
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> seringuer\u00021054\u0002 ; darder, lancer ; rejaillir ;"
@@ -75526,12 +75552,12 @@
       {
         "text": "-ùal",
         "italic": false,
-        "tokIdx": 77786
+        "tokIdx": 77810
       },
       {
         "text": "streùial",
         "italic": false,
-        "tokIdx": 77788
+        "tokIdx": 77812
       }
     ],
     "body": "(b. v. <i>chtrèùein</i>, Loth), <i>v. n.</i> éternuer."
@@ -75593,7 +75619,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 77860
+        "tokIdx": 77884
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, rancissure (l’A.)."
@@ -75634,17 +75660,17 @@
       {
         "text": "soaonn",
         "italic": false,
-        "tokIdx": 77904
+        "tokIdx": 77928
       },
       {
         "text": "soeven",
         "italic": true,
-        "tokIdx": 77906
+        "tokIdx": 77930
       },
       {
         "text": "saonn",
         "italic": true,
-        "tokIdx": 77908
+        "tokIdx": 77932
       }
     ],
     "body": "<i>m.</i> savon,"
@@ -75665,7 +75691,7 @@
       {
         "text": "soèu",
         "italic": true,
-        "tokIdx": 77926
+        "tokIdx": 77950
       }
     ],
     "body": "<i>m.</i> suif,"
@@ -75676,7 +75702,7 @@
       {
         "text": "soèuein",
         "italic": true,
-        "tokIdx": 77932
+        "tokIdx": 77956
       }
     ],
     "body": "<i>v. a.</i> suiver\u00021058\u0002, enduire de suif ;"
@@ -75687,7 +75713,7 @@
       {
         "text": "soèuen",
         "italic": true,
-        "tokIdx": 77938
+        "tokIdx": 77962
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, pain de suif."
@@ -75716,7 +75742,7 @@
       {
         "text": "pl.",
         "italic": true,
-        "tokIdx": 77970
+        "tokIdx": 77994
       }
     ],
     "body": "traits d’une voiture ou d’une charrue (Gr.)."
@@ -75727,7 +75753,7 @@
       {
         "text": "souilh",
         "italic": false,
-        "tokIdx": 77974
+        "tokIdx": 77998
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, taie d’oreiller."
@@ -75738,7 +75764,7 @@
       {
         "text": "souilh",
         "italic": false,
-        "tokIdx": 77982
+        "tokIdx": 78006
       }
     ],
     "body": "<i>m.</i> action de passer au feu (un linge sale) (l’A.) ;"
@@ -75749,7 +75775,7 @@
       {
         "text": "souilhein",
         "italic": false,
-        "tokIdx": 77988
+        "tokIdx": 78012
       }
     ],
     "body": "<i>v. a.</i> brûler légèrement, flamber (de la volaille), hâler, chauffer trop ;"
@@ -75765,12 +75791,12 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 77998
+        "tokIdx": 78022
       },
       {
         "text": "sujidigeh",
         "italic": true,
-        "tokIdx": 78000
+        "tokIdx": 78024
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, sujétion, dépendance ;"
@@ -75791,7 +75817,7 @@
       {
         "text": "sujité",
         "italic": false,
-        "tokIdx": 78024
+        "tokIdx": 78048
       }
     ],
     "body": "<i>s.</i> sujétion, domination ;"
@@ -75812,7 +75838,7 @@
       {
         "text": "sunk",
         "italic": true,
-        "tokIdx": 78040
+        "tokIdx": 78064
       }
     ],
     "body": "<i>m.</i> sucre ;"
@@ -75846,7 +75872,7 @@
       {
         "text": "solér",
         "italic": true,
-        "tokIdx": 78074
+        "tokIdx": 78098
       }
     ],
     "body": "(b.-van. <i>julér</i>, Loth), <i>m.</i> pl. <b>ieu</b>, grenier, galetas\u00021060\u0002, fenil."
@@ -75862,12 +75888,12 @@
       {
         "text": "Sulieg",
         "italic": false,
-        "tokIdx": 78090
+        "tokIdx": 78114
       },
       {
         "text": "n. de lieu",
         "italic": true,
-        "tokIdx": 78092
+        "tokIdx": 78116
       }
     ],
     "body": "Sulniac."
@@ -75883,7 +75909,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 78100
+        "tokIdx": 78124
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, sucement, action de sucer."
@@ -75904,7 +75930,7 @@
       {
         "text": "n. de lieu",
         "italic": true,
-        "tokIdx": 78122
+        "tokIdx": 78146
       }
     ],
     "body": "Surzur."
@@ -75935,7 +75961,7 @@
       {
         "text": "substantein",
         "italic": true,
-        "tokIdx": 78144
+        "tokIdx": 78168
       }
     ],
     "body": "<i>v. a.</i> sustenter, nourrir."
@@ -75971,7 +75997,7 @@
       {
         "text": "-nak",
         "italic": false,
-        "tokIdx": 78192
+        "tokIdx": 78216
       }
     ],
     "body": "<i>m.</i> pl. <b>-kleu</b>, tabernacle."
@@ -75982,7 +76008,7 @@
       {
         "text": "tapis",
         "italic": false,
-        "tokIdx": 78200
+        "tokIdx": 78224
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, tapis, <b>-at</b>, <b>-ein</b>, <i>v. a.</i> tapisser ; <i>kartezen tabiset</i>, carte marquante\u00021062\u0002 ;",
@@ -76012,7 +76038,7 @@
       {
         "text": "pl.",
         "italic": true,
-        "tokIdx": 78234
+        "tokIdx": 78258
       }
     ],
     "body": "tablettes\u00021063\u0002 ;"
@@ -76033,7 +76059,7 @@
       {
         "text": "-reaù",
         "italic": false,
-        "tokIdx": 78254
+        "tokIdx": 78278
       }
     ],
     "body": "<i>m.</i> escabeau, tabouret; <b>tabouret</b>, <i>s.</i> id. (Ch.) ;",
@@ -76047,7 +76073,7 @@
       {
         "text": "tañboureñ",
         "italic": true,
-        "tokIdx": 78264
+        "tokIdx": 78288
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, tambour, tambourin ; tympan (de l’oreille) (l’A.) ;"
@@ -76063,7 +76089,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 78276
+        "tokIdx": 78300
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, battement ou batterie de tambour ;"
@@ -76079,7 +76105,7 @@
       {
         "text": "m",
         "italic": true,
-        "tokIdx": 78290
+        "tokIdx": 78314
       }
     ],
     "body": "pl.<b> eu</b>, tapage, grabuge, bruit, querelle, <b>-al</b>, <i>v. n.</i> faire du bruit, gronder, tabutour, <i>m.</i> pl. <b>-ion</b>, <b>-terion</b>, querelleur, grondeur, <i>f.</i> <b>-teréz</b>, pl.<b> ed</b>.",
@@ -76117,7 +76143,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 78356
+        "tokIdx": 78380
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, clouterie ;"
@@ -76178,7 +76204,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 78434
+        "tokIdx": 78458
       }
     ],
     "body": "<i>m.</i> pl . <b>-eu</b>, action d’étrangler.",
@@ -76193,12 +76219,12 @@
       {
         "text": "tign",
         "italic": false,
-        "tokIdx": 78442
+        "tokIdx": 78466
       },
       {
         "text": "tegn",
         "italic": false,
-        "tokIdx": 78444
+        "tokIdx": 78468
       }
     ],
     "body": "<i>m.</i> teigne\u00021067\u0002 ; <b>-ereh</b>, <b>-reah</b>, <i>m.</i> teignerie\u00021068\u0002, lieu où l’on panse les teigneux ;",
@@ -76214,7 +76240,7 @@
       {
         "text": "-gnus",
         "italic": false,
-        "tokIdx": 78456
+        "tokIdx": 78480
       }
     ],
     "body": "<i>adj.</i> teigneux, <i>f.</i> <b>ouzel</b>."
@@ -76235,7 +76261,7 @@
       {
         "text": "-oñned",
         "italic": false,
-        "tokIdx": 78478
+        "tokIdx": 78502
       }
     ],
     "body": "taon (l’A.)."
@@ -76286,7 +76312,7 @@
       {
         "text": "-éein",
         "italic": false,
-        "tokIdx": 78531
+        "tokIdx": 78555
       }
     ],
     "body": "<i>v. n.</i> ruminer ; repasser dans son esprit ;"
@@ -76297,7 +76323,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 78537
+        "tokIdx": 78561
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de ruminer ;"
@@ -76328,7 +76354,7 @@
       {
         "text": "-nein",
         "italic": false,
-        "tokIdx": 78563
+        "tokIdx": 78587
       }
     ],
     "body": "<i>v. a.</i> rapiécer, raccommoder, rapetasser ;"
@@ -76339,7 +76365,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 78569
+        "tokIdx": 78593
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, rhabillage\u00021074\u0002 ;"
@@ -76365,7 +76391,7 @@
       {
         "text": "daradur",
         "italic": true,
-        "tokIdx": 78621
+        "tokIdx": 78645
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, doloire, herminette."
@@ -76416,12 +76442,12 @@
       {
         "text": "talvoudigeh",
         "italic": false,
-        "tokIdx": 78671
+        "tokIdx": 78695
       },
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 78673
+        "tokIdx": 78697
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, prix, valeur ; profit;"
@@ -76442,7 +76468,7 @@
       {
         "text": "taloudus",
         "italic": false,
-        "tokIdx": 78695
+        "tokIdx": 78719
       }
     ],
     "body": "<i>adj.</i> utile, précieux."
@@ -76468,7 +76494,7 @@
       {
         "text": "tranch",
         "italic": true,
-        "tokIdx": 78749
+        "tokIdx": 78773
       }
     ],
     "body": "<i>m.</i> pl. <b>ed</b>, tanche."
@@ -76499,7 +76525,7 @@
       {
         "text": "tanouein",
         "italic": false,
-        "tokIdx": 78773
+        "tokIdx": 78797
       }
     ],
     "body": "<i>v. a.</i> p."
@@ -76515,7 +76541,7 @@
       {
         "text": "tañouéz",
         "italic": false,
-        "tokIdx": 78781
+        "tokIdx": 78805
       }
     ],
     "body": "(b.-v. <i>tañws</i>, <i>tans</i>, Loth), <i>m.</i> pl. <b>eu</b>, sas\u00021078\u0002, tamis ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> sasser\u00021079\u0002, tamiser ;",
@@ -76530,7 +76556,7 @@
       {
         "text": "taouézig",
         "italic": true,
-        "tokIdx": 78799
+        "tokIdx": 78823
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, petit tamis, tamis fin. (<i>Est</i>, 75.)"
@@ -76546,7 +76572,7 @@
       {
         "text": "teumpest",
         "italic": true,
-        "tokIdx": 78813
+        "tokIdx": 78837
       }
     ],
     "body": "<i>m. </i>pl. <b>eu</b>, tempête."
@@ -76557,7 +76583,7 @@
       {
         "text": "tampi",
         "italic": false,
-        "tokIdx": 78821
+        "tokIdx": 78845
       }
     ],
     "body": "<i>adv.</i> à l'envi."
@@ -76583,7 +76609,7 @@
       {
         "text": "-izadur",
         "italic": false,
-        "tokIdx": 78849
+        "tokIdx": 78873
       }
     ],
     "body": "pl. <b>eu</b>, action de temporiser,"
@@ -76594,7 +76620,7 @@
       {
         "text": "-izein",
         "italic": false,
-        "tokIdx": 78855
+        "tokIdx": 78879
       }
     ],
     "body": "<i>v. n.</i> temporiser, tempérer ;"
@@ -76605,7 +76631,7 @@
       {
         "text": "-izour",
         "italic": false,
-        "tokIdx": 78861
+        "tokIdx": 78885
       }
     ],
     "body": "<i>m.</i> pl. <b>-erion</b>, temporiseur (l’A.)."
@@ -76669,7 +76695,7 @@
       {
         "text": "-ñnein",
         "italic": false,
-        "tokIdx": 78945
+        "tokIdx": 78969
       }
     ],
     "body": "<i>v. n.</i> faire du bruit, du tapage (à Guidel <i>toronein</i>, radoter)."
@@ -76680,12 +76706,12 @@
       {
         "text": "trask",
         "italic": true,
-        "tokIdx": 78953
+        "tokIdx": 78977
       },
       {
         "text": "drask",
         "italic": true,
-        "tokIdx": 78955
+        "tokIdx": 78979
       }
     ],
     "body": "<i>f.</i> pl. <b>ed</b>, <b>i</b>, grive."
@@ -76716,12 +76742,12 @@
       {
         "text": "terèr",
         "italic": false,
-        "tokIdx": 78989
+        "tokIdx": 79013
       },
       {
         "text": "talèr",
         "italic": false,
-        "tokIdx": 78991
+        "tokIdx": 79015
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, <b>ieu</b>, tarière\u00021081\u0002 ; <i>t. trouér</i>, vilebrequin (l’A.), <i>tarèr-tro</i>, (Gr.) ;"
@@ -76732,7 +76758,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 79005
+        "tokIdx": 79029
       }
     ],
     "body": "<i>m.</i> action de perforer."
@@ -76771,7 +76797,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 79069
+        "tokIdx": 79093
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, action de claquer, de craquer, <i>tarhereh dent</i>, grincement de dents ;"
@@ -76807,7 +76833,7 @@
       {
         "text": "terù",
         "italic": true,
-        "tokIdx": 79101
+        "tokIdx": 79125
       }
     ],
     "body": "<i>m.</i> pl. <b>terùi</b>, taureau, <i>kohlé tarù</i>, id."
@@ -76818,7 +76844,7 @@
       {
         "text": "taks",
         "italic": false,
-        "tokIdx": 79111
+        "tokIdx": 79135
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, taxe, impôt, tribut."
@@ -76837,7 +76863,7 @@
       {
         "text": "taksein",
         "italic": false,
-        "tokIdx": 79131
+        "tokIdx": 79155
       }
     ],
     "body": "<i>v. a.</i> taxer."
@@ -76853,7 +76879,7 @@
       {
         "text": "tastourn",
         "italic": false,
-        "tokIdx": 79143
+        "tokIdx": 79167
       }
     ],
     "body": "<i>s.</i> : <i>a dastorn</i>, à tâtons ;"
@@ -76864,12 +76890,12 @@
       {
         "text": "tastornein",
         "italic": false,
-        "tokIdx": 79151
+        "tokIdx": 79175
       },
       {
         "text": "tastournein",
         "italic": false,
-        "tokIdx": 79153
+        "tokIdx": 79177
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> tâter, tâtonner, manier, toucher ; traîner, lanterner ;"
@@ -76880,7 +76906,7 @@
       {
         "text": "-ournér",
         "italic": false,
-        "tokIdx": 79161
+        "tokIdx": 79185
       }
     ],
     "body": "<i>m.</i> pl. <b>-nerion</b>, tâtonneur, tâteur ; lambin ; rêveur ;"
@@ -76891,12 +76917,12 @@
       {
         "text": "-ournereh",
         "italic": false,
-        "tokIdx": 79169
+        "tokIdx": 79193
       },
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 79171
+        "tokIdx": 79195
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, tâtonnement, action de tâter ; maniement ; rêverie."
@@ -76927,12 +76953,12 @@
       {
         "text": "turel",
         "italic": false,
-        "tokIdx": 79259
+        "tokIdx": 79283
       },
       {
         "text": "turul",
         "italic": true,
-        "tokIdx": 79261
+        "tokIdx": 79285
       }
     ],
     "body": "(b. van. <i>toler</i>, Loth) <i>v. a.</i> p. <b>taulet</b>, jeter (<i>ér méz</i>, dehors), lancer ; verser ; <i>t. sklerdér</i>, jeter de la lumière, de l’éclat ; <i>t. </i> <i>ar</i>, enchérir sur ; <i>t. diar er galon</i>, vomir, rejeter ; <i>hum d. de</i>, s’abandonner, s’adonner, s’appliquer, se livrer à (la joie, l’idolâtrie, la pénitence... ) ; <i>taulet de, doh,</i> ou <i>get</i>, porté, enclin à (la gourmandise) ; <i>taulet get er bed</i>, mondain ;"
@@ -76973,12 +76999,12 @@
       {
         "text": "teùel",
         "italic": false,
-        "tokIdx": 79333
+        "tokIdx": 79357
       },
       {
         "text": "taouein",
         "italic": true,
-        "tokIdx": 79335
+        "tokIdx": 79359
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> se taire, cesser ; faire cesser, apaiser : <i>n’hé des chet hoah taùet</i>, elle n’a pas encore cessé de parler (<i>L. el l.</i> 26) ; <i>taùet é er glaù</i>, la pluie a cessé ; <i>taùein kounar</i>, apaiser la colère (de Dieu, <i>H. s.</i> 80) ;"
@@ -76994,7 +77020,7 @@
       {
         "text": "reah",
         "italic": false,
-        "tokIdx": 79357
+        "tokIdx": 79381
       }
     ],
     "body": "<i>m.</i> taciturnité (l’A.)."
@@ -77063,7 +77089,7 @@
       {
         "text": "teiad",
         "italic": true,
-        "tokIdx": 79471
+        "tokIdx": 79495
       }
     ],
     "body": "(b. van. <i>tèd</i>, Loth) <i>m.</i> pl.<b> eu</b>, langue, organe de la parole et du goût ; <i>tead ijon</i>, buglosse\u00021096\u0002 ; <i>tead kah</i>, langue de chat, poisson ;"
@@ -77084,7 +77110,7 @@
       {
         "text": "teiadur",
         "italic": true,
-        "tokIdx": 79497
+        "tokIdx": 79521
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, fusion."
@@ -77100,7 +77126,7 @@
       {
         "text": "téein",
         "italic": false,
-        "tokIdx": 79509
+        "tokIdx": 79533
       }
     ],
     "body": "<i>v. a.</i> tutoyer (Gr.)."
@@ -77111,7 +77137,7 @@
       {
         "text": "teich",
         "italic": true,
-        "tokIdx": 79515
+        "tokIdx": 79539
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, défaut, habitude fâcheuse ; tic (d’un cheval) (l’A.) ; inclination au mal, <i>téch fal</i>, tic, <i>fal déch</i>, mauvais penchant, <i>kavet ur goal déch én hou</i>, lui trouver un défaut, le trouver en faute (<i>H.</i> <i>s.</i> 110) ; <i>ur hrechén en des técheu, hag er lon en des sieu</i>, une personne a des vices, et un animal des tares, (Bul.) ; <i>téch</i>,"
@@ -77132,7 +77158,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 79561
+        "tokIdx": 79585
       }
     ],
     "body": "pl. <b>eu</b>, fonderie, fonte (l’A.)."
@@ -77158,7 +77184,7 @@
       {
         "text": "teeh",
         "italic": true,
-        "tokIdx": 79585
+        "tokIdx": 79609
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, <i>ieu</i>, pis, tétine, trayon, mamelle des bêtes."
@@ -77174,12 +77200,12 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 79601
+        "tokIdx": 79625
       },
       {
         "text": "-el",
         "italic": false,
-        "tokIdx": 79603
+        "tokIdx": 79627
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> fuir, se retirer, battre en retraite."
@@ -77190,7 +77216,7 @@
       {
         "text": "tihout",
         "italic": false,
-        "tokIdx": 79613
+        "tokIdx": 79637
       }
     ],
     "body": "<i>v.</i> <i>a.</i> arriver à, avoir le temps de ; voir <i>tihein</i>."
@@ -77209,7 +77235,7 @@
       {
         "text": "teiliadur",
         "italic": true,
-        "tokIdx": 79647
+        "tokIdx": 79671
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, engraissement, fumure (des terres),"
@@ -77235,7 +77261,7 @@
       {
         "text": "-sein",
         "italic": false,
-        "tokIdx": 79673
+        "tokIdx": 79697
       }
     ],
     "body": "<i>v. a.</i> travaillër au métier, tisser,"
@@ -77256,7 +77282,7 @@
       {
         "text": "-en",
         "italic": false,
-        "tokIdx": 79691
+        "tokIdx": 79715
       }
     ],
     "body": "<i>f.</i> tranche (de jambon) (1’A)."
@@ -77277,12 +77303,12 @@
       {
         "text": "tamal",
         "italic": false,
-        "tokIdx": 79711
+        "tokIdx": 79735
       },
       {
         "text": "-llein",
         "italic": false,
-        "tokIdx": 79713
+        "tokIdx": 79737
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> blâmer, reprocher, imputer ; gronder, se plaindre, murmurer ;"
@@ -77351,12 +77377,12 @@
       {
         "text": "tenein",
         "italic": true,
-        "tokIdx": 79795
+        "tokIdx": 79819
       },
       {
         "text": "ten",
         "italic": false,
-        "tokIdx": 79797
+        "tokIdx": 79821
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> tirer, retirer, soustraire, arracher (une dent) ; obtenir (<i>get</i> <i>unan benak</i>, de quelqu’un) ; attirer, causer (<i>droug</i>, du mal), faire venir (<i>argand én ti</i>, l’argent à la maison, <i>Est</i> 6, <i>karanté</i>… <i>ar</i>, concilier à… l’amour de <i>H. s.</i> 68 ; <i>en t. ér péhed</i>, l’amener à pécher ; 93) ; ressembler (<i>de</i>, à) ; <i>t. doh er marù</i>, être sur le point de mourir (<i>L. bug. M.</i> 3), <i>t. aben d’er marù</i>, id. (Bul.) ; traduire (<i>é brehoneg</i>, en breton (<i>Mart. Cast.</i> 3, etc.) ; <i>t. d’er bilheu</i>, tirer au sort, à la courte paille (l’A.) ; <i>n’en des chet hoah tennet</i>, il n’a pas encore tiré au sort, pour la conscription ; <i>t. ardran</i>, reculer, se retirer ; <i>hum d.</i>, id. ; se libérer, se faire exempter ; se tirer (<i>a</i>, de) ;"
@@ -77367,7 +77393,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 79847
+        "tokIdx": 79871
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, tir, tirage, tirerie\u00021107\u0002, action de tirer ;"
@@ -77398,7 +77424,7 @@
       {
         "text": "tologal",
         "italic": false,
-        "tokIdx": 79881
+        "tokIdx": 79905
       }
     ],
     "body": "<i>adj.</i> et <i>s.</i> <i>m.</i> pl. <b>ed</b>, théologal ;"
@@ -77419,7 +77445,7 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 79905
+        "tokIdx": 79929
       }
     ],
     "body": "<i>s.</i> obscurcissement, obscurité ;"
@@ -77435,7 +77461,7 @@
       {
         "text": "téiour",
         "italic": false,
-        "tokIdx": 79917
+        "tokIdx": 79941
       }
     ],
     "body": "<i>m.</i> pl. <b>ion</b>, <b>-erion</b>, fondeur."
@@ -77489,27 +77515,27 @@
       {
         "text": "terénein",
         "italic": false,
-        "tokIdx": 79973
+        "tokIdx": 79997
       },
       {
         "text": "derén",
         "italic": true,
-        "tokIdx": 79975
+        "tokIdx": 79999
       },
       {
         "text": "-ein",
         "italic": true,
-        "tokIdx": 79977
+        "tokIdx": 80001
       },
       {
         "text": "v",
         "italic": true,
-        "tokIdx": 79979
+        "tokIdx": 80003
       },
       {
         "text": "a.",
         "italic": true,
-        "tokIdx": 79981
+        "tokIdx": 80005
       }
     ],
     "body": "et <i>n.</i> tarder, retarder, différer, attendre, remettre à plus tard ; traîner, agir lentement ; gagner du temps."
@@ -77530,22 +77556,22 @@
       {
         "text": "terhien",
         "italic": false,
-        "tokIdx": 80001
+        "tokIdx": 80025
       },
       {
         "text": "tarhian",
         "italic": true,
-        "tokIdx": 80003
+        "tokIdx": 80027
       },
       {
         "text": "terhen",
         "italic": true,
-        "tokIdx": 80005
+        "tokIdx": 80029
       },
       {
         "text": "darian",
         "italic": true,
-        "tokIdx": 80007
+        "tokIdx": 80031
       }
     ],
     "body": "(b. v. <i>terhien</i>, Loth), <i>f.</i> pl. <b>-añneu</b>, <b>-enneu</b>, fièvre ; <b>-añnek</b>, <i>adj.</i> fiévreux,",
@@ -77581,7 +77607,7 @@
       {
         "text": "mein",
         "italic": false,
-        "tokIdx": 80047
+        "tokIdx": 80071
       }
     ],
     "body": "<i>v. n.</i> haleter, prendre peine, gémir, geindre, se plaindre."
@@ -77592,7 +77618,7 @@
       {
         "text": "tremén",
         "italic": true,
-        "tokIdx": 80053
+        "tokIdx": 80077
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, <i>ieu</i>, <i>termegneu</i>, terme, fin ; délai, répit ; <i>de d. er goleu-dé</i>, sur le point du jour ; <i>turul termén de</i>, attendre pour (faire) ; <i>termén-varù</i>, dernier soupir, agonie (Ch.) ;"
@@ -77657,7 +77683,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 80147
+        "tokIdx": 80171
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action d’entasser, empilement (l’A.)."
@@ -77693,7 +77719,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 80181
+        "tokIdx": 80205
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de glaner ;"
@@ -77714,7 +77740,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 80207
+        "tokIdx": 80231
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de glaner,"
@@ -77735,7 +77761,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 80231
+        "tokIdx": 80255
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de glaner, ne (finirez-vous pas cette) glane (l’A.)."
@@ -77751,7 +77777,7 @@
       {
         "text": "trespleg",
         "italic": false,
-        "tokIdx": 80245
+        "tokIdx": 80269
       }
     ],
     "body": "<i>m.</i> chevet\u00021111\u0002."
@@ -77767,7 +77793,7 @@
       {
         "text": "testemant",
         "italic": false,
-        "tokIdx": 80263
+        "tokIdx": 80287
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, (l’Ancien, le Nouveau) Testament ;"
@@ -77778,7 +77804,7 @@
       {
         "text": "testoni",
         "italic": false,
-        "tokIdx": 80271
+        "tokIdx": 80295
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, témoignage, attestation, preuve ;"
@@ -77794,7 +77820,7 @@
       {
         "text": "-ndein",
         "italic": true,
-        "tokIdx": 80283
+        "tokIdx": 80307
       }
     ],
     "body": "<i>v. a.</i>, léguer ;"
@@ -77840,7 +77866,7 @@
       {
         "text": "tés",
         "italic": true,
-        "tokIdx": 80329
+        "tokIdx": 80353
       }
     ],
     "body": "m. pl.<b> eu</b>, toise\u00021113\u0002, mesure, 4mq ; <i>bah-téz</i>, bois pour toiser (l’A.) ;"
@@ -77901,17 +77927,17 @@
       {
         "text": "tiegeah",
         "italic": false,
-        "tokIdx": 80421
+        "tokIdx": 80445
       },
       {
         "text": "tigeah",
         "italic": true,
-        "tokIdx": 80423
+        "tokIdx": 80447
       },
       {
         "text": "tiegiah",
         "italic": true,
-        "tokIdx": 80425
+        "tokIdx": 80449
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, ménage, famille ;"
@@ -77922,12 +77948,12 @@
       {
         "text": "tiegeahour",
         "italic": false,
-        "tokIdx": 80433
+        "tokIdx": 80457
       },
       {
         "text": "tigeahour",
         "italic": false,
-        "tokIdx": 80435
+        "tokIdx": 80459
       }
     ],
     "body": "<i>m.</i> pl. -<b>herion</b>, cultivateur ;"
@@ -77966,22 +77992,22 @@
       {
         "text": "tihout",
         "italic": false,
-        "tokIdx": 80475
+        "tokIdx": 80499
       },
       {
         "text": "téhein",
         "italic": false,
-        "tokIdx": 80477
+        "tokIdx": 80501
       },
       {
         "text": "tiuein",
         "italic": true,
-        "tokIdx": 80479
+        "tokIdx": 80503
       },
       {
         "text": "tiuout",
         "italic": true,
-        "tokIdx": 80481
+        "tokIdx": 80505
       }
     ],
     "body": "<i>v. a.</i> atteindre, attraper, surpendre ; tromper ; fournir à une besogne, arriver à, avoir le temps de ; suffire : <i>téhein e hrei dehou</i> il aura le temps ; <i>ne déhé ket dehou</i>, il ne pouvait suffire (Bul.) ; <i>ne dih ket</i> ou <i>ne déh ket d’ein</i>, <i>ne dihan ket</i>, <i>ne déhan ket dihankein</i>, je n’ai pas le temps de fournir (Gr.) ; <i>ne déh ket d’emb konz nameit a</i>, nous n’avons le temps de parler que de..."
@@ -77997,7 +78023,7 @@
       {
         "text": "tig",
         "italic": true,
-        "tokIdx": 80507
+        "tokIdx": 80531
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, <b>tiérigeu</b>, maisonnette."
@@ -78028,7 +78054,7 @@
       {
         "text": "teilh",
         "italic": true,
-        "tokIdx": 80537
+        "tokIdx": 80561
       }
     ],
     "body": "<i>m.</i> teille\u00021116\u0002 (<i>koarh</i> ou <i>lin</i>, de chanvre ou de lin)."
@@ -78062,7 +78088,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 80575
+        "tokIdx": 80599
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de teiller (l’A.)."
@@ -78078,7 +78104,7 @@
       {
         "text": "tinmat",
         "italic": true,
-        "tokIdx": 80587
+        "tokIdx": 80611
       }
     ],
     "body": "<i>adv.</i> promptement, prestement, à la hâte (Gr., l’A.)."
@@ -78127,7 +78153,7 @@
       {
         "text": "tenér",
         "italic": false,
-        "tokIdx": 80637
+        "tokIdx": 80661
       }
     ],
     "body": "<i>adj.</i> tendre, délicat ; très jeune (âge) ; douces (larmes) ; sensible (<i>doh</i>, à) ; <i>t. a gonsians</i>, timoré ; <i>en t., en </i>"
@@ -78143,7 +78169,7 @@
       {
         "text": "rein",
         "italic": false,
-        "tokIdx": 80652
+        "tokIdx": 80676
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> p."
@@ -78164,7 +78190,7 @@
       {
         "text": "geah",
         "italic": false,
-        "tokIdx": 80668
+        "tokIdx": 80692
       }
     ],
     "body": "<i>s.</i> pl. <b>eu</b>, attendrissement."
@@ -78188,12 +78214,12 @@
       {
         "text": "téoél",
         "italic": false,
-        "tokIdx": 80694
+        "tokIdx": 80718
       },
       {
         "text": "tihoél",
         "italic": false,
-        "tokIdx": 80696
+        "tokIdx": 80720
       }
     ],
     "body": "(b. v. <i>tañouél</i> Loth), <i>adj.</i> sombre, obscur, ténébreux, qui n’est pas clair ; nébuleux, opaque ; terni, noir ; triste, lugubre ; <b>-adur</b>, <i>m.</i> pl.<b> eu</b>, obscurcissement ;",
@@ -78209,12 +78235,12 @@
       {
         "text": "tihoélat",
         "italic": false,
-        "tokIdx": 80710
+        "tokIdx": 80734
       },
       {
         "text": "-lein",
         "italic": false,
-        "tokIdx": 80712
+        "tokIdx": 80736
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> p."
@@ -78230,12 +78256,12 @@
       {
         "text": "téoelded",
         "italic": false,
-        "tokIdx": 80722
+        "tokIdx": 80746
       },
       {
         "text": "tihoélded",
         "italic": false,
-        "tokIdx": 80724
+        "tokIdx": 80748
       }
     ],
     "body": "<i>m.</i> obscurité; <b>tioélision</b>, <b>téoélizion</b>, <b>tihoélizion</b>, <i>m.</i> id.",
@@ -78261,7 +78287,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 80748
+        "tokIdx": 80772
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, tyrannie ;"
@@ -78272,7 +78298,7 @@
       {
         "text": "-ieh",
         "italic": false,
-        "tokIdx": 80756
+        "tokIdx": 80780
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, tyrannie ;"
@@ -78319,7 +78345,7 @@
       {
         "text": "téù",
         "italic": false,
-        "tokIdx": 80808
+        "tokIdx": 80832
       }
     ],
     "body": "(b. v. <i>téñù</i>, Loth), <i>adj.</i> épais, gros, grossier, opaque, trapu ; <b>-adur</b>, <i>m. </i>pl. <b>eu</b>, congélation (Ch. ms.) ;",
@@ -78334,7 +78360,7 @@
       {
         "text": "téuaj",
         "italic": false,
-        "tokIdx": 80822
+        "tokIdx": 80846
       }
     ],
     "body": "<i>m.</i> dépôt au fond d’un verre (l’A.) ;"
@@ -78345,17 +78371,17 @@
       {
         "text": "téuat",
         "italic": false,
-        "tokIdx": 80828
+        "tokIdx": 80852
       },
       {
         "text": "-ùal",
         "italic": false,
-        "tokIdx": 80830
+        "tokIdx": 80854
       },
       {
         "text": "-ùein",
         "italic": false,
-        "tokIdx": 80832
+        "tokIdx": 80856
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> part. <b>eit</b>, épaissir, figer, grossir, s’épaissir ;"
@@ -78366,7 +78392,7 @@
       {
         "text": "téùded",
         "italic": false,
-        "tokIdx": 80842
+        "tokIdx": 80866
       }
     ],
     "body": "<i>m.</i> épaisseur, grosseur ;"
@@ -78382,7 +78408,7 @@
       {
         "text": "tévl",
         "italic": false,
-        "tokIdx": 80852
+        "tokIdx": 80876
       }
     ],
     "body": "<i>m.</i> de la tuile (<i>-tou</i>, à couvrir) ; <b>-ein</b>, <i>v. a.</i> tuiler, couvrir de tuiles ;",
@@ -78397,7 +78423,7 @@
       {
         "text": "tévlen",
         "italic": false,
-        "tokIdx": 80864
+        "tokIdx": 80888
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, tuile, brique ;"
@@ -78408,12 +78434,12 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 80872
+        "tokIdx": 80896
       },
       {
         "text": "tévl-",
         "italic": false,
-        "tokIdx": 80874
+        "tokIdx": 80898
       }
     ],
     "body": "<i>m. </i>pl. <b>eu</b>, tuilerie, briqueterie ;"
@@ -78424,7 +78450,7 @@
       {
         "text": "tévlour",
         "italic": false,
-        "tokIdx": 80882
+        "tokIdx": 80906
       }
     ],
     "body": "<i>m. </i>pl. <b>-lerion</b>, tuilier, briquetier."
@@ -78440,7 +78466,7 @@
       {
         "text": "tou",
         "italic": false,
-        "tokIdx": 80894
+        "tokIdx": 80918
       }
     ],
     "body": "<i>s.</i> couverture de maison ; ne s’emploie qu’adjectivement : <i>plouz to</i>, paille à couvrir, etc., <i>mein-to</i>, ardoises."
@@ -78456,7 +78482,7 @@
       {
         "text": "touein",
         "italic": false,
-        "tokIdx": 80910
+        "tokIdx": 80934
       }
     ],
     "body": "<i>v. a.</i> couvrir une maison ;"
@@ -78467,7 +78493,7 @@
       {
         "text": "touen",
         "italic": false,
-        "tokIdx": 80916
+        "tokIdx": 80940
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, toit ;"
@@ -78478,12 +78504,12 @@
       {
         "text": "touér",
         "italic": false,
-        "tokIdx": 80924
+        "tokIdx": 80948
       },
       {
         "text": "toéour",
         "italic": true,
-        "tokIdx": 80926
+        "tokIdx": 80950
       }
     ],
     "body": "<i>m. </i>pl. <b>-erion</b>, couvreur (<i>plouz</i>, en paille, <i>mein-glas</i>, en ardoise)."
@@ -78499,7 +78525,7 @@
       {
         "text": "a.",
         "italic": true,
-        "tokIdx": 80944
+        "tokIdx": 80968
       }
     ],
     "body": "empâter\u00021126\u0002 ;"
@@ -78619,7 +78645,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 81078
+        "tokIdx": 81102
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, tonnellerie; <b>tonnelleri</b>, <i>f.</i> pl. <b>eu</b>, id. ;",
@@ -78671,7 +78697,7 @@
       {
         "text": "-éein",
         "italic": false,
-        "tokIdx": 81154
+        "tokIdx": 81178
       }
     ],
     "body": "<i>v. n.</i> se coucher sur le ventre, se rouler, se vautrer."
@@ -78740,7 +78766,7 @@
       {
         "text": "torvenial",
         "italic": true,
-        "tokIdx": 81236
+        "tokIdx": 81260
       }
     ],
     "body": "<i>v. n.</i> se coucher sur le ventre."
@@ -78779,12 +78805,12 @@
       {
         "text": "-llein",
         "italic": false,
-        "tokIdx": 81270
+        "tokIdx": 81294
       },
       {
         "text": "torri-",
         "italic": true,
-        "tokIdx": 81272
+        "tokIdx": 81296
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> rouler, tomber par terre, se rouler, gambiller\u00021134\u0002, se vautrer ; se précipiter ; renverser, précipiter."
@@ -78868,7 +78894,7 @@
       {
         "text": "-tuilhein",
         "italic": true,
-        "tokIdx": 81360
+        "tokIdx": 81384
       }
     ],
     "body": "<i>v. a.</i> tortiller (Gr.) ;"
@@ -78907,7 +78933,7 @@
       {
         "text": "tost",
         "italic": false,
-        "tokIdx": 81412
+        "tokIdx": 81436
       }
     ],
     "body": "approcher (<i>de</i>, de) ;"
@@ -78918,7 +78944,7 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 81418
+        "tokIdx": 81442
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action d’approcher ; connexion\u00021141\u0002 (l’A.)."
@@ -78929,7 +78955,7 @@
       {
         "text": "tosen",
         "italic": false,
-        "tokIdx": 81426
+        "tokIdx": 81450
       }
     ],
     "body": "pl. <b>-nneu</b>, côte à monter, colline."
@@ -78958,7 +78984,7 @@
       {
         "text": "tuchant",
         "italic": false,
-        "tokIdx": 81460
+        "tokIdx": 81484
       }
     ],
     "body": "<i>adv.</i> aussitôt (après), tout à l’heure (il était ici) ; bientôt, maintenant (l’A.), tantôt…, tantôt ; <i>deu vlé </i><i>zou t.</i> il y a bientôt deux ans ;"
@@ -78969,7 +78995,7 @@
       {
         "text": "-ndik",
         "italic": true,
-        "tokIdx": 81469
+        "tokIdx": 81493
       }
     ],
     "body": "<i>adv.</i> naguère\u00021143\u0002 ;"
@@ -78980,7 +79006,7 @@
       {
         "text": "-chal",
         "italic": false,
-        "tokIdx": 81475
+        "tokIdx": 81499
       }
     ],
     "body": "<i>v. a.</i> toucher effleurer, manier ; impressionner, émouvoir ;"
@@ -79006,12 +79032,12 @@
       {
         "text": "touesk",
         "italic": false,
-        "tokIdx": 81495
+        "tokIdx": 81519
       },
       {
         "text": "é t.",
         "italic": true,
-        "tokIdx": 81497
+        "tokIdx": 81521
       }
     ],
     "body": "<i>prép.</i> parmi (Gr.). Voir <i>tueh</i>."
@@ -79027,12 +79053,12 @@
       {
         "text": "touéadel",
         "italic": false,
-        "tokIdx": 81511
+        "tokIdx": 81535
       },
       {
         "text": "touadel",
         "italic": false,
-        "tokIdx": 81513
+        "tokIdx": 81537
       }
     ],
     "body": "<i>f.</i> pl. <b>lleu</b>, jurement, juron, blasphème ; serment ;"
@@ -79043,12 +79069,12 @@
       {
         "text": "touéereh",
         "italic": false,
-        "tokIdx": 81521
+        "tokIdx": 81545
       },
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 81523
+        "tokIdx": 81547
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de jurer ;"
@@ -79059,17 +79085,17 @@
       {
         "text": "touiein",
         "italic": false,
-        "tokIdx": 81531
+        "tokIdx": 81555
       },
       {
         "text": "touiet",
         "italic": false,
-        "tokIdx": 81533
+        "tokIdx": 81557
       },
       {
         "text": "touein",
         "italic": false,
-        "tokIdx": 81535
+        "tokIdx": 81559
       }
     ],
     "body": "(b.-van. <i>toeiein</i>, Loth), <i>v. a.</i> et <i>n.</i> jurer, affirmer par serment ; jurer, promettre par serment (<i>é varù</i>, sa mort ; <i>gobér</i>, de faire) ; blasphémer, jeter des imprécations (<i>get</i>, contre) ; <i>un dén touiet</i>, un juré (l’A.)."
@@ -79085,12 +79111,12 @@
       {
         "text": "touéour",
         "italic": false,
-        "tokIdx": 81559
+        "tokIdx": 81583
       },
       {
         "text": "touér",
         "italic": false,
-        "tokIdx": 81561
+        "tokIdx": 81585
       }
     ],
     "body": "<i>m.</i> pl. <b>-erion</b>, jureur, <i>f.</i> <b>-eréz</b>, pl.<b> ed</b>."
@@ -79131,7 +79157,7 @@
       {
         "text": "-lour",
         "italic": false,
-        "tokIdx": 81623
+        "tokIdx": 81647
       }
     ],
     "body": "<i>m.</i> pl. <b>-lerion</b>, celui qui creuse ;"
@@ -79142,7 +79168,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 81631
+        "tokIdx": 81655
       }
     ],
     "body": "<i>m. </i>pl. <b>eu</b>, percement, action de percer."
@@ -79204,12 +79230,12 @@
       {
         "text": "turchal",
         "italic": false,
-        "tokIdx": 81709
+        "tokIdx": 81733
       },
       {
         "text": "-chein",
         "italic": false,
-        "tokIdx": 81711
+        "tokIdx": 81735
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> heurter, frapper, en parl. des animaux cornus ; se battre à coups de cornes ;"
@@ -79220,7 +79246,7 @@
       {
         "text": "turchereah",
         "italic": false,
-        "tokIdx": 81721
+        "tokIdx": 81745
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, joute (de béliers)."
@@ -79290,7 +79316,7 @@
       {
         "text": "-zour",
         "italic": false,
-        "tokIdx": 81803
+        "tokIdx": 81827
       }
     ],
     "body": "<i>m.</i> pl. <b>-zerion</b>, tondeur ; celui qui pèle ;"
@@ -79301,7 +79327,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 81811
+        "tokIdx": 81835
       }
     ],
     "body": "<i>m. </i>pl. <b>eu</b>, tonsure, action de tondre ; <i>t. diar er péh e rinkér</i>, lésine (l’A.). <b>tra</b>, (b. v. <i>tra</i>, mais <i>en trè-man</i>, <i>en trè-zé</i> Loth ; dial. de B. <i>treo</i>, <i>tro</i>), pl. <b>treu</b>, chose ; mot traité comme fém. seulement pour la mutation après les articles : <i>en dra souéhus-sé e vé laret a</i>[<i>ar</i> so]<i> nehou</i>, cette chose merveilleuse s’appelle (<i>H. s.</i> 124) ; <i>er haeran tra</i>, la plus belle chose (51) ; <i>un dra vat</i>, une bonne chose ; <i>a dra sur</i>, certainement ; <i>bihan dra é</i>, c’est peu de chose (Ch. ms.) ; <i>er heah tra</i>, la pauvre créature, le pauvre homme (<i>F. V.</i> 8), <i>er hoh treu</i>, les bêtes (chevaux) de rebut (19) ; <i>treu</i>, effets, hardes, nippes ; <i>tra’hoalh</i>, assez (2, 30), <i>treu erhoalh</i> (<i>treu erhoal</i>, <i>treu arhoal</i>), id., <i>treu erhoalh a zoustér</i>, assez d’humidité (<i>Est</i> 82) ; <i>treu’diegeh</i>, <i>treu-digeh</i>, ustensiles, objets de ménage ;"
@@ -79317,12 +79343,12 @@
       {
         "text": "trajidi",
         "italic": false,
-        "tokIdx": 81881
+        "tokIdx": 81905
       },
       {
         "text": "trajeris",
         "italic": true,
-        "tokIdx": 81883
+        "tokIdx": 81907
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, tragédie."
@@ -79371,7 +79397,7 @@
       {
         "text": "drantal",
         "italic": false,
-        "tokIdx": 81933
+        "tokIdx": 81957
       }
     ],
     "body": "<i>v. n.</i> courir de maison en maison pour boire du cidre, à Brandivy."
@@ -79392,7 +79418,7 @@
       {
         "text": "-llein",
         "italic": false,
-        "tokIdx": 81953
+        "tokIdx": 81977
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> piétiner, aller et venir."
@@ -79436,7 +79462,7 @@
       {
         "text": "tréh",
         "italic": false,
-        "tokIdx": 82045
+        "tokIdx": 82069
       }
     ],
     "body": "(à Sarz. <i>tri</i>), <i>m.</i> reflux, basse mer ; <i>tré e zou</i>, la mer baisse, descend."
@@ -79447,12 +79473,12 @@
       {
         "text": "troeh",
         "italic": false,
-        "tokIdx": 82055
+        "tokIdx": 82079
       },
       {
         "text": "treh",
         "italic": true,
-        "tokIdx": 82057
+        "tokIdx": 82081
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, urine ; <b>-ein</b>, <i>v. a.</i> uriner,",
@@ -79473,7 +79499,7 @@
       {
         "text": "trank",
         "italic": true,
-        "tokIdx": 82081
+        "tokIdx": 82105
       }
     ],
     "body": "<i>adj.</i> aigre, acide. Voir <i>trenk</i>."
@@ -79547,12 +79573,12 @@
       {
         "text": "terderann",
         "italic": true,
-        "tokIdx": 82159
+        "tokIdx": 82183
       },
       {
         "text": "terdrann",
         "italic": true,
-        "tokIdx": 82161
+        "tokIdx": 82185
       }
     ],
     "body": "pl. <b>-nneu</b>, tiers ; douaire\u00021154\u0002 ; <b>-nnein</b>, <i>v. n.</i> tiercer\u00021155\u0002 ;",
@@ -79568,12 +79594,12 @@
       {
         "text": "trederennour",
         "italic": false,
-        "tokIdx": 82171
+        "tokIdx": 82195
       },
       {
         "text": "terderannour",
         "italic": false,
-        "tokIdx": 82173
+        "tokIdx": 82197
       }
     ],
     "body": "<i>m.</i> pl. <b>-nerion</b>, terciaire\u00021156\u0002, <i>f.</i> <b>-nneréz</b>, pl.<b> ed</b>, douairière\u00021157\u0002."
@@ -79599,12 +79625,12 @@
       {
         "text": "tréhein",
         "italic": false,
-        "tokIdx": 82203
+        "tokIdx": 82227
       },
       {
         "text": "treh",
         "italic": false,
-        "tokIdx": 82205
+        "tokIdx": 82229
       }
     ],
     "body": "<i>v. n.</i> baisser, on parle de la mer : <i>t. e hra</i>, la marée descend."
@@ -79625,7 +79651,7 @@
       {
         "text": "tergas",
         "italic": true,
-        "tokIdx": 82223
+        "tokIdx": 82247
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, tracas, inquiétude, embarras, <i>t. e oé ar ou fen</i>, ils étaient inquiets (<i>H. s.</i> 148) ; id et <b>-ein</b>, <i>v. a.</i> tracasser ;",
@@ -79670,7 +79696,7 @@
       {
         "text": "treih",
         "italic": false,
-        "tokIdx": 82273
+        "tokIdx": 82297
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, passage par eau, traversée, trajet ; entrée (de soldats par des échelles dans une ville ennemie) (l’A.) ; passage, détroit ; bateau de passage ; <b>-aj</b>, <i>m.</i> droit de passage, batelage ;",
@@ -79685,7 +79711,7 @@
       {
         "text": "-hein",
         "italic": false,
-        "tokIdx": 82285
+        "tokIdx": 82309
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> prés. <b>-a</b>, passer ou faire passer de l’autre côté de l’eau.",
@@ -79700,7 +79726,7 @@
       {
         "text": "treihein",
         "italic": false,
-        "tokIdx": 82297
+        "tokIdx": 82321
       }
     ],
     "body": "<i>v. n.</i>, avoir trait, rapport (<i>de</i>, à) (l’A.)."
@@ -79716,7 +79742,7 @@
       {
         "text": "treihig",
         "italic": false,
-        "tokIdx": 82309
+        "tokIdx": 82333
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, bachot\u00021160\u0002, petit bac."
@@ -79732,7 +79758,7 @@
       {
         "text": "treihour",
         "italic": false,
-        "tokIdx": 82321
+        "tokIdx": 82345
       }
     ],
     "body": "<i>m.</i> pl. <b>-herion</b>, passeur, batelier ; passager\u00021161\u0002 (Ch.)."
@@ -79788,7 +79814,7 @@
       {
         "text": "trahisein",
         "italic": false,
-        "tokIdx": 82383
+        "tokIdx": 82407
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> trahir, tromper ;"
@@ -79799,7 +79825,7 @@
       {
         "text": "traisoni",
         "italic": true,
-        "tokIdx": 82391
+        "tokIdx": 82415
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, trahison (<i>H. s.</i> 129) ;"
@@ -79825,7 +79851,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 82429
+        "tokIdx": 82453
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, traîtrise, trahison, déloyauté."
@@ -79849,7 +79875,7 @@
       {
         "text": "terlat",
         "italic": true,
-        "tokIdx": 82451
+        "tokIdx": 82475
       }
     ],
     "body": "<i>s.</i> délire ; traduction, version ; <b>-ein</b>, <i>v.</i> <i>a.</i> et <i>n.</i> affoler, rendre ou devenir fou ; travestir ; traduire ;",
@@ -79869,7 +79895,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 82469
+        "tokIdx": 82493
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, traduction,"
@@ -79910,7 +79936,7 @@
       {
         "text": "tremein",
         "italic": false,
-        "tokIdx": 82517
+        "tokIdx": 82541
       }
     ],
     "body": "<i>v. n.</i> hésiter (l’A.)."
@@ -79926,7 +79952,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 82529
+        "tokIdx": 82553
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> passer, franchir, traverser (un chemin ; le temps) ; surpasser (les autres) trépasser, mourir (<i>t. ag er bed-men</i>, id.) ; se passer, arriver ; suffire (l’A.) ; <i>en un dremén</i>, en passant, superficiellement (Ch.) ; <i>en neùétedeu e dremén ér hartér</i>, les nouvelles, ce qui se passe au quartier ; <i>chonj ag en treu treménet dehou-ean</i>, souvenir de ce qui est arrivé à quelqu’un (l’A.) ; <i>arlerh ma oé treménet</i>, après qu’il fut passé (<i>H. s.</i> 58) ; <i>er ré t.</i>, les trépassés ; <i>en ineañneu t.</i>, les âmes des morts ; <i>relégeu unan t.</i>, les ossements d’un mort ; treménadur, <i>m.</i> pl.<b> eu</b>, action de faire passer ; suffisance (l’A.) ;"
@@ -79960,7 +79986,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 82599
+        "tokIdx": 82623
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, trempement (l’A.)."
@@ -79976,12 +80002,12 @@
       {
         "text": "treank",
         "italic": false,
-        "tokIdx": 82613
+        "tokIdx": 82637
       },
       {
         "text": "trank",
         "italic": false,
-        "tokIdx": 82615
+        "tokIdx": 82639
       }
     ],
     "body": "(b. v. <i>tringnk</i>, Loth), <i>adj.</i> aigre, acide, (lait) caillé ; <b>-adur</b>, <b>-ngadur</b>, <i>m.</i> pl.<b> eu</b>, aigreur ;",
@@ -79997,12 +80023,12 @@
       {
         "text": "treankein",
         "italic": false,
-        "tokIdx": 82631
+        "tokIdx": 82655
       },
       {
         "text": "-ngein",
         "italic": false,
-        "tokIdx": 82633
+        "tokIdx": 82657
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> aigrir, rendre ou devenir aigre."
@@ -80013,7 +80039,7 @@
       {
         "text": "ternoz",
         "italic": true,
-        "tokIdx": 82641
+        "tokIdx": 82665
       }
     ],
     "body": "<i>m.</i> (le) lendemain ; <i>eil t.</i>, surlendemain (l’A.) ; <i>en t. arhoah</i>, après-demain."
@@ -80024,12 +80050,12 @@
       {
         "text": "trébé",
         "italic": false,
-        "tokIdx": 82651
+        "tokIdx": 82675
       },
       {
         "text": "strebi",
         "italic": true,
-        "tokIdx": 82653
+        "tokIdx": 82677
       }
     ],
     "body": "<i>m.</i> pl. <b>trepéieu</b>, etc. trépied."
@@ -80040,7 +80066,7 @@
       {
         "text": "-kial",
         "italic": false,
-        "tokIdx": 82661
+        "tokIdx": 82685
       }
     ],
     "body": "<i>v. n.</i> trépigner\u00021176\u0002, se trémousser\u00021177\u0002 ;"
@@ -80051,7 +80077,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 82667
+        "tokIdx": 82691
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, trépignement; <b>treppadur</b>, <i>m.</i> pl.<b> eu</b>, id. ;",
@@ -80070,7 +80096,7 @@
       {
         "text": "tras",
         "italic": false,
-        "tokIdx": 82683
+        "tokIdx": 82707
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, trace, piste, vestige ; <b>-adur</b>, <i>m.</i> pl.<b> eu</b>, tracement,",
@@ -80085,7 +80111,7 @@
       {
         "text": "trasein",
         "italic": false,
-        "tokIdx": 82697
+        "tokIdx": 82721
       }
     ],
     "body": "<i>v. a.</i> tracer."
@@ -80096,7 +80122,7 @@
       {
         "text": "tresak",
         "italic": false,
-        "tokIdx": 82703
+        "tokIdx": 82727
       }
     ],
     "body": "<i>prép. </i>vers (Gr.)."
@@ -80117,7 +80143,7 @@
       {
         "text": "trechil",
         "italic": false,
-        "tokIdx": 82721
+        "tokIdx": 82745
       }
     ],
     "body": "<i>s.</i> : <i>a dreskil</i>, <i>a drechil</i>, (tomber) à la renverse ;"
@@ -80144,7 +80170,7 @@
       {
         "text": "tespleg",
         "italic": false,
-        "tokIdx": 82749
+        "tokIdx": 82773
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, oreiller, chevet\u00021178\u0002 ;"
@@ -80155,12 +80181,12 @@
       {
         "text": "tresplun",
         "italic": false,
-        "tokIdx": 82757
+        "tokIdx": 82781
       },
       {
         "text": "tresplueg",
         "italic": false,
-        "tokIdx": 82759
+        "tokIdx": 82783
       }
     ],
     "body": "<i>m.</i> id., traversin, coussin."
@@ -80189,12 +80215,12 @@
       {
         "text": "tretein",
         "italic": false,
-        "tokIdx": 82789
+        "tokIdx": 82813
       },
       {
         "text": "tredein",
         "italic": true,
-        "tokIdx": 82791
+        "tokIdx": 82815
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> p. <b>-teit</b>, rendre ou devenir maigre, plus maigre.",
@@ -80210,7 +80236,7 @@
       {
         "text": "pl.",
         "italic": true,
-        "tokIdx": 82801
+        "tokIdx": 82825
       }
     ],
     "body": "échasses, à Kervignac."
@@ -80226,12 +80252,12 @@
       {
         "text": "tré",
         "italic": true,
-        "tokIdx": 82811
+        "tokIdx": 82835
       },
       {
         "text": "dreaù",
         "italic": true,
-        "tokIdx": 82813
+        "tokIdx": 82837
       }
     ],
     "body": "<i>f.</i> pl. <b>trèueu</b>, <b>trèuieu</b>, <i>dreaùeu</i>, succursale\u00021179\u0002, aide, annexe de paroisse ; <i>iliz t.</i>, église succursale."
@@ -80293,7 +80319,7 @@
       {
         "text": "trezor",
         "italic": true,
-        "tokIdx": 82907
+        "tokIdx": 82931
       }
     ],
     "body": "<i>m.</i> pl. <b>ieu</b> trésor ; <b>-ér</b>, <i>m.</i> pl. <b>-erion</b>, trésorier, <i>f.</i> <b>-eréz</b>, pl. <b>ed</b>, <b>trezolereh</b>, <b>-reah</b>, <i>m.</i> pl.<b> eu</b>, trésorerie.",
@@ -80364,7 +80390,7 @@
       {
         "text": "trechein",
         "italic": true,
-        "tokIdx": 82997
+        "tokIdx": 83021
       }
     ],
     "body": "<i>v. n.</i> tricher,"
@@ -80375,7 +80401,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 83003
+        "tokIdx": 83027
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, fraude, tromperie, tricherie ;"
@@ -80396,7 +80422,7 @@
       {
         "text": "trizoubl",
         "italic": true,
-        "tokIdx": 83027
+        "tokIdx": 83051
       }
     ],
     "body": "<i>adj.</i> triple (Gr.) ;"
@@ -80457,7 +80483,7 @@
       {
         "text": "trionf",
         "italic": false,
-        "tokIdx": 83081
+        "tokIdx": 83105
       }
     ],
     "body": "<i>m.</i> triomphe, <b>-nfal</b>, <b>-nflein</b>, <b>-nfein</b>, <i>v. n.</i> triompher ;",
@@ -80472,7 +80498,7 @@
       {
         "text": "-nfour",
         "italic": false,
-        "tokIdx": 83095
+        "tokIdx": 83119
       }
     ],
     "body": "<i>m.</i> pl. <b>-erion</b>, triomphateur,"
@@ -80483,7 +80509,7 @@
       {
         "text": "-nfus",
         "italic": false,
-        "tokIdx": 83103
+        "tokIdx": 83127
       }
     ],
     "body": "<i>adj.</i> triomphant."
@@ -80512,12 +80538,12 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 83133
+        "tokIdx": 83157
       },
       {
         "text": "tristidigiah",
         "italic": true,
-        "tokIdx": 83135
+        "tokIdx": 83159
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, tristesse, mélancolie, misère ;"
@@ -80573,7 +80599,7 @@
       {
         "text": "trou",
         "italic": true,
-        "tokIdx": 83201
+        "tokIdx": 83225
       }
     ],
     "body": "<i>adj.</i> tourné ; <i>leah tro</i>, petit-lait ; lait tourné, aigri (à Vannes) ; lait caillé artificiellement (dans l’Argoed) ;"
@@ -80644,7 +80670,7 @@
       {
         "text": "trouein",
         "italic": true,
-        "tokIdx": 83341
+        "tokIdx": 83365
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i>, p."
@@ -80675,7 +80701,7 @@
       {
         "text": "trouh",
         "italic": true,
-        "tokIdx": 83381
+        "tokIdx": 83405
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, entaille, incision, coupure ; coupe (d’un tailleur), <i>un troh</i>, une grande quantité, beaucoup ; <i>én un troh</i>, tout à la fois ; à forfait\u00021186\u0002 (l’A.), <b>-adur</b>, <i>m.</i> pl.<b> eu</b>, coupure, taillade ;",
@@ -80744,7 +80770,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 83473
+        "tokIdx": 83497
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, manigance (l’A.)."
@@ -80755,12 +80781,12 @@
       {
         "text": "trokour",
         "italic": false,
-        "tokIdx": 83481
+        "tokIdx": 83505
       },
       {
         "text": "tronkér",
         "italic": true,
-        "tokIdx": 83483
+        "tokIdx": 83507
       }
     ],
     "body": "<i>m.</i> pl. <b>-kerion</b>, troqueur, brocanteur, saunier\u00021187\u0002."
@@ -80794,7 +80820,7 @@
       {
         "text": "-pour",
         "italic": false,
-        "tokIdx": 83523
+        "tokIdx": 83547
       }
     ],
     "body": "<i>m.</i> pl. <b>-perion</b>, <i>-ian</i>, trompeur, <i>f.</i> <b>-peréz</b>, pl. <b>-ed</b> ;"
@@ -80805,7 +80831,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 83539
+        "tokIdx": 83563
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, tromperie ;"
@@ -80826,7 +80852,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 83559
+        "tokIdx": 83583
       }
     ],
     "body": "<i>s.</i> pl.<b> eu</b>, son, jeu de la trompette (Gr.) ;"
@@ -80847,7 +80873,7 @@
       {
         "text": "trous",
         "italic": false,
-        "tokIdx": 83575
+        "tokIdx": 83599
       }
     ],
     "body": "<i>m.</i> retroussis\u00021189\u0002 (d’un chapeau) (l’A.), troussis\u00021190\u0002 (Gr.) ;"
@@ -80858,7 +80884,7 @@
       {
         "text": "trousad",
         "italic": false,
-        "tokIdx": 83581
+        "tokIdx": 83605
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, trousse\u00021191\u0002, faisceau d’objets ; <i>t. bireu</i>, carquois plein de flèches (Gr.),"
@@ -80869,12 +80895,12 @@
       {
         "text": "trousal",
         "italic": false,
-        "tokIdx": 83591
+        "tokIdx": 83615
       },
       {
         "text": "-sein",
         "italic": false,
-        "tokIdx": 83593
+        "tokIdx": 83617
       }
     ],
     "body": "<i>v. a. </i>retrousser, relever ;"
@@ -80885,7 +80911,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 83599
+        "tokIdx": 83623
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, retroussement ; <i>trons-lost</i>, <i>m.</i> trousse-queue\u00021192\u0002 (l’A.)"
@@ -80909,7 +80935,7 @@
       {
         "text": "-tour",
         "italic": false,
-        "tokIdx": 83629
+        "tokIdx": 83653
       }
     ],
     "body": "<i>m.</i> pl. <b>-terion</b>, trotteur ;"
@@ -80920,7 +80946,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 83637
+        "tokIdx": 83661
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, action de trotter."
@@ -80963,12 +80989,12 @@
       {
         "text": "-tein",
         "italic": false,
-        "tokIdx": 83696
+        "tokIdx": 83720
       },
       {
         "text": "turantal",
         "italic": true,
-        "tokIdx": 83698
+        "tokIdx": 83722
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> gueuser\u00021196\u0002, écornifler\u00021197\u0002, mendier."
@@ -80979,7 +81005,7 @@
       {
         "text": "-chein",
         "italic": false,
-        "tokIdx": 83706
+        "tokIdx": 83730
       }
     ],
     "body": "<i>v. n.</i> mendier ;"
@@ -80990,7 +81016,7 @@
       {
         "text": "-chour",
         "italic": false,
-        "tokIdx": 83712
+        "tokIdx": 83736
       }
     ],
     "body": "<i>m.</i> pl. <b>ion</b>, <i>ian</i>, mendiant, <i>f.</i> <b>-cheréz</b>, pl.<b> ed</b>."
@@ -81011,7 +81037,7 @@
       {
         "text": "trugaré",
         "italic": false,
-        "tokIdx": 83742
+        "tokIdx": 83766
       }
     ],
     "body": "(b. v. <i>trougéré</i>, Loth), <i>m.</i> pl. <b>eu</b>, et <i>adv.</i> miséricorde ; merci ; remercîment, reconnaissance, <i>t. d’is</i>, je te remercie, <i>t. Doué</i>, Dieu merci, grâce à Dieu, <i>mil t.</i>, mille remercîments ;"
@@ -81022,12 +81048,12 @@
       {
         "text": "rikat",
         "italic": true,
-        "tokIdx": 83760
+        "tokIdx": 83784
       },
       {
         "text": "trugarekat",
         "italic": false,
-        "tokIdx": 83762
+        "tokIdx": 83786
       }
     ],
     "body": "(b. v. <i>trougèrékat</i>, Loth), <i>v. a.</i> p."
@@ -81053,7 +81079,7 @@
       {
         "text": "geah",
         "italic": false,
-        "tokIdx": 83794
+        "tokIdx": 83818
       }
     ],
     "body": "<i>f.</i> pl. <b>eu</b>, misère, <i>guet paud a d.</i>, bien piteusement ;"
@@ -81069,7 +81095,7 @@
       {
         "text": "truheak",
         "italic": true,
-        "tokIdx": 83808
+        "tokIdx": 83832
       }
     ],
     "body": "<i>adj.</i> et <i>adv.</i> piteux, pitoyable, digne de pitié, misérable, triste, malheureux, chétif, mauvais, piteusement, mal : <i>n’en dé het truhek</i>, ce n’est pas mal (Bul.) ;"
@@ -81100,7 +81126,7 @@
       {
         "text": "-tour",
         "italic": false,
-        "tokIdx": 83852
+        "tokIdx": 83876
       }
     ],
     "body": "<i>m.</i> pl. <b>-terion</b>, écornifleur\u00021201\u0002, <b>-teréz</b>, pl <b>-ed</b> (Ch. ms.).",
@@ -81120,7 +81146,7 @@
       {
         "text": "Tudal",
         "italic": false,
-        "tokIdx": 83904
+        "tokIdx": 83928
       }
     ],
     "body": "<i>n. pr.</i> Tugdual."
@@ -81131,7 +81157,7 @@
       {
         "text": "touchant",
         "italic": false,
-        "tokIdx": 83910
+        "tokIdx": 83934
       }
     ],
     "body": "<i>adv.</i> aussitôt, tout à l’heure, bientôt."
@@ -81142,12 +81168,12 @@
       {
         "text": "tudchentil",
         "italic": false,
-        "tokIdx": 83916
+        "tokIdx": 83940
       },
       {
         "text": "tuchentiled",
         "italic": true,
-        "tokIdx": 83918
+        "tokIdx": 83942
       }
     ],
     "body": "pl. <i>m.</i> gentilshommes, seigneurs ; messieurs, bourgeois ;"
@@ -81173,12 +81199,12 @@
       {
         "text": "teuh",
         "italic": true,
-        "tokIdx": 83938
+        "tokIdx": 83962
       },
       {
         "text": "toues",
         "italic": true,
-        "tokIdx": 83940
+        "tokIdx": 83964
       }
     ],
     "body": "<i>s.</i> : <i>én hou tueh</i>, au milieu de vous, parmi vous ; <i>bout e zou koed kam én é deuh</i>, il n’agit pas loyalement (Kervignac)."
@@ -81199,7 +81225,7 @@
       {
         "text": "tuemzér",
         "italic": true,
-        "tokIdx": 83970
+        "tokIdx": 83994
       }
     ],
     "body": "<i>m.</i> pl. <b>ieu</b>, chaleur ; rut ;"
@@ -81210,12 +81236,12 @@
       {
         "text": "-mmet",
         "italic": false,
-        "tokIdx": 83978
+        "tokIdx": 84002
       },
       {
         "text": "teumein",
         "italic": true,
-        "tokIdx": 83980
+        "tokIdx": 84004
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> se chauffer, être chaud ; chauffer, échauder, réchauffer ; <i>a pe </i><i>oé tuemmet dehou</i>, (à la fin du repas), comme il était excité (<i>H. s.</i> 65), <i>tuemmein</i>, se vermouler\u00021202\u0002 (l’A.) ;"
@@ -81231,7 +81257,7 @@
       {
         "text": "tuaden",
         "italic": true,
-        "tokIdx": 84003
+        "tokIdx": 84027
       }
     ],
     "body": "(Ch. ms.), <i>f.</i> pl. <b>tuad</b>, douvelle\u00021203\u0002 de barrique (Ch.) ; douve\u00021204\u0002, merrain\u00021205\u0002 ; <i>t. de douein</i>, bardeau\u00021206\u0002, pour couvrir les maisons (A.)."
@@ -81242,12 +81268,12 @@
       {
         "text": "touen",
         "italic": false,
-        "tokIdx": 84013
+        "tokIdx": 84037
       },
       {
         "text": "toen",
         "italic": false,
-        "tokIdx": 84015
+        "tokIdx": 84039
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, toit."
@@ -81258,17 +81284,17 @@
       {
         "text": "toézatat",
         "italic": true,
-        "tokIdx": 84023
+        "tokIdx": 84047
       },
       {
         "text": "tézatat",
         "italic": true,
-        "tokIdx": 84025
+        "tokIdx": 84049
       },
       {
         "text": "-tein",
         "italic": true,
-        "tokIdx": 84027
+        "tokIdx": 84051
       }
     ],
     "body": "<i>v. n.</i> p."
@@ -81284,7 +81310,7 @@
       {
         "text": "toézen",
         "italic": true,
-        "tokIdx": 84035
+        "tokIdx": 84059
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, <b>tuézad</b>, épi ; tuyau de l’épi."
@@ -81300,12 +81326,12 @@
       {
         "text": "tufourek",
         "italic": false,
-        "tokIdx": 84049
+        "tokIdx": 84073
       },
       {
         "text": "tuferek",
         "italic": true,
-        "tokIdx": 84051
+        "tokIdx": 84075
       }
     ],
     "body": "<i>adj.</i> id., <i>t. é</i>, il fait une touffeur\u00021207\u0002 (Ch. ms.) ;"
@@ -81349,12 +81375,12 @@
       {
         "text": "turul",
         "italic": true,
-        "tokIdx": 84101
+        "tokIdx": 84125
       },
       {
         "text": "trul",
         "italic": true,
-        "tokIdx": 84103
+        "tokIdx": 84127
       }
     ],
     "body": "<i>v. a.</i> part. <b>taulet</b>, jeter ; donner (sa bénédiction) (<i>H.</i> <i>s.</i> 20). Voir <i>taulein</i>."
@@ -81365,7 +81391,7 @@
       {
         "text": "truhunel",
         "italic": false,
-        "tokIdx": 84117
+        "tokIdx": 84141
       }
     ],
     "body": "<i>f.</i> pl. <b>-lled</b>, <b>-lli</b>, <b>-lleu</b>, tourterelle ; <i>pichon t.</i>, tourtereau."
@@ -81417,7 +81443,7 @@
       {
         "text": "-nour",
         "italic": false,
-        "tokIdx": 84189
+        "tokIdx": 84213
       }
     ],
     "body": "<i>m.</i> pl. <b>-nerion</b>, <b>-nourion</b>, tourneur ;"
@@ -81428,7 +81454,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 84199
+        "tokIdx": 84223
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, tournure, action de faire au tour."
@@ -81449,7 +81475,7 @@
       {
         "text": "udein",
         "italic": false,
-        "tokIdx": 84217
+        "tokIdx": 84241
       }
     ],
     "body": "(<b>hudal</b>, <i>hudein</i>, <i>iudal</i>, <i>judal</i> Gr.), <i>v. n.</i>, prés. <b>udé</b> (l’A-), hurler, rugir ;"
@@ -81460,7 +81486,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 84233
+        "tokIdx": 84257
       }
     ],
     "body": "(<b>hudereh</b>, <i>iudereh</i>, Gr.), <i>m.</i> pl. <b>eu</b>, hurlement, rugissement,"
@@ -81476,12 +81502,12 @@
       {
         "text": "uled",
         "italic": true,
-        "tokIdx": 84249
+        "tokIdx": 84273
       },
       {
         "text": "ouelèd",
         "italic": true,
-        "tokIdx": 84251
+        "tokIdx": 84275
       }
     ],
     "body": "<i>f.</i> pl., <b>eu</b>, foyer."
@@ -81492,7 +81518,7 @@
       {
         "text": "euheh",
         "italic": false,
-        "tokIdx": 84259
+        "tokIdx": 84283
       }
     ],
     "body": "<i>m.</i> quelqu’un dont on ne peut venir à bout. Voir <i>oheh</i>."
@@ -81503,7 +81529,7 @@
       {
         "text": "u",
         "italic": true,
-        "tokIdx": 84267
+        "tokIdx": 84291
       }
     ],
     "body": "<i>m.</i> pl. <b>uieu</b>, œuf,"
@@ -81519,12 +81545,12 @@
       {
         "text": "ugent",
         "italic": false,
-        "tokIdx": 84279
+        "tokIdx": 84303
       },
       {
         "text": "uigen",
         "italic": true,
-        "tokIdx": 84281
+        "tokIdx": 84305
       }
     ],
     "body": "<i>n. de n.</i> vingt, <i>un u.</i> une vingtaine ; <i>deu-u.</i> 40, <i>tri-u.</i> 60, <i>pear-u.</i> 80, <i>huéh-u.</i> 120, <i>seih-u.</i> 140. etc. ; <b>-ad</b>, <i>s.</i> vingtaine ;",
@@ -81545,7 +81571,7 @@
       {
         "text": "unek",
         "italic": false,
-        "tokIdx": 84311
+        "tokIdx": 84335
       }
     ],
     "body": "(b. van. <i>ùenek</i>, Loth), <i>n. de n.</i> onze, <b>-ved</b>, <i>m.</i> (un) onzième,",
@@ -81580,12 +81606,12 @@
       {
         "text": "unon",
         "italic": true,
-        "tokIdx": 84417
+        "tokIdx": 84441
       },
       {
         "text": "uenan",
         "italic": true,
-        "tokIdx": 84419
+        "tokIdx": 84443
       }
     ],
     "body": "(b.-v. <i>inoñn</i> Loth), <i>n. de n.</i> et <i>pron.</i> un, (deux, trois) ; (j’en ai) un, <i>unan kaer</i>, un beau ; <i>kas unan marù d’en doar</i>, porter un mort en terre (<i>H. s.</i> 58) ; <i>unan benak</i>, quelqu’un ; <i>a-unan</i>, ensemble, unanimement ; <i>de unan get</i>, d’accord avec ; <i>a gaus d’ur péhed é unan</i>, à cause d’un seul péché ; <i>én é unan</i>, (il ne fit pas cela) seul, (ne fut pas le seul qui fit cela) (<i>F. V.</i> 8) ; <i>istim a nehou é unan</i>, estime de soi-même (l’A.) ; <i>mestroni d’unan é unan drest er réal ol</i>, autorité d’un seul sur tous les autres (l’A.) ; <i>me unan</i>, moi-même, ou moi seul ; <i>é unan-kaer</i>, lui seul, ou de lui-même ; <i>é unan-pen</i>, tout seul, ou de lui-même ;"
@@ -81611,12 +81637,12 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 84473
+        "tokIdx": 84497
       },
       {
         "text": "-giah",
         "italic": true,
-        "tokIdx": 84475
+        "tokIdx": 84499
       }
     ],
     "body": "<i>f.</i> unité (l’A.) ;"
@@ -81642,7 +81668,7 @@
       {
         "text": "eurh",
         "italic": true,
-        "tokIdx": 84497
+        "tokIdx": 84521
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, ordre, commandement (Gr.) ; ordre, sacrement ; société religieuse, ou de chevalerie ; ordination."
@@ -81653,12 +81679,12 @@
       {
         "text": "hurisin",
         "italic": true,
-        "tokIdx": 84505
+        "tokIdx": 84529
       },
       {
         "text": "urusin",
         "italic": true,
-        "tokIdx": 84507
+        "tokIdx": 84531
       }
     ],
     "body": "<i>m.</i> pl. <b>ed</b>, devin, astrologue, <i>f.</i> <b>-éz</b>, pl. <b>ed</b> ; <b>-aj</b>, <i>m.</i> pl. <b>eu</b>, sorcellerie, astrologie\u00021211\u0002 judiciaire, géomancie\u00021212\u0002 ;",
@@ -81679,7 +81705,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 84533
+        "tokIdx": 84557
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, auspice\u00021213\u0002, présage, divination, prédiction ;"
@@ -81705,7 +81731,7 @@
       {
         "text": "Europ",
         "italic": false,
-        "tokIdx": 84557
+        "tokIdx": 84581
       }
     ],
     "body": "<i>n. géog.</i> <i>m.</i> Europe."
@@ -81734,7 +81760,7 @@
       {
         "text": "uzeaù",
         "italic": false,
-        "tokIdx": 84599
+        "tokIdx": 84623
       }
     ],
     "body": "(et <i>judèu</i> Gr.), <i>m.</i> pl. <b>-ion</b>, <b>uzeion</b> juif, <i>f.</i> <b>-éz</b>, pl.<b> ed</b>."
@@ -81750,7 +81776,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 84623
+        "tokIdx": 84647
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, usure ;"
@@ -81781,7 +81807,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 84675
+        "tokIdx": 84699
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, syncope, défaillance."
@@ -81813,7 +81839,7 @@
       {
         "text": "-gians",
         "italic": false,
-        "tokIdx": 84713
+        "tokIdx": 84737
       }
     ],
     "body": "<i>f.</i> inconstance, mobilité, variation ;"
@@ -81824,12 +81850,12 @@
       {
         "text": "-giant",
         "italic": false,
-        "tokIdx": 84719
+        "tokIdx": 84743
       },
       {
         "text": "-gan",
         "italic": true,
-        "tokIdx": 84721
+        "tokIdx": 84745
       }
     ],
     "body": "<i>adj.</i> inconstant, changeant, variable, muable ; <i>kentel v. ag ul livr</i>, variante, dans un texte (l’A.) ; (cheval) rétif (<i>F. V.</i> 9, 29) ;"
@@ -81840,7 +81866,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 84731
+        "tokIdx": 84755
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, inconstance (l’A.)."
@@ -81856,7 +81882,7 @@
       {
         "text": "vejans",
         "italic": false,
-        "tokIdx": 84747
+        "tokIdx": 84771
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, vengeance, <b>-ius</b>, <i>adj.</i> vindicatif ;",
@@ -81871,7 +81897,7 @@
       {
         "text": "vejein",
         "italic": false,
-        "tokIdx": 84759
+        "tokIdx": 84783
       }
     ],
     "body": "<i>v.</i> <i>a.</i> venger,"
@@ -81922,12 +81948,12 @@
       {
         "text": "véj",
         "italic": false,
-        "tokIdx": 84823
+        "tokIdx": 84847
       },
       {
         "text": "voiaj",
         "italic": true,
-        "tokIdx": 84825
+        "tokIdx": 84849
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, voyage ;"
@@ -81938,7 +81964,7 @@
       {
         "text": "véjad",
         "italic": false,
-        "tokIdx": 84833
+        "tokIdx": 84857
       }
     ],
     "body": "<i>s.</i> voiture\u00021218\u0002, transport (Ch.), action de transporter ;"
@@ -81949,7 +81975,7 @@
       {
         "text": "voiajour",
         "italic": true,
-        "tokIdx": 84839
+        "tokIdx": 84863
       }
     ],
     "body": "<i>m.</i> pl., <b>-jerion</b>, voyageur."
@@ -81970,7 +81996,7 @@
       {
         "text": "beilh",
         "italic": false,
-        "tokIdx": 84861
+        "tokIdx": 84885
       }
     ],
     "body": "<i>f.</i> pl.<b> eu</b>, veille, veillée,"
@@ -81981,7 +82007,7 @@
       {
         "text": "-ein",
         "italic": false,
-        "tokIdx": 84869
+        "tokIdx": 84893
       }
     ],
     "body": "<i>v. n.</i> et <i>a.</i> veiller."
@@ -82007,7 +82033,7 @@
       {
         "text": "hum vellein",
         "italic": true,
-        "tokIdx": 84903
+        "tokIdx": 84927
       }
     ],
     "body": "se mêler. Voir <i>mellein</i>."
@@ -82018,7 +82044,7 @@
       {
         "text": "voulouz",
         "italic": false,
-        "tokIdx": 84909
+        "tokIdx": 84933
       }
     ],
     "body": "<i>m.</i> du velours ; <b>-ein</b>, <i>v. a.</i> velouter\u00021219\u0002 ; velouzen, <i>f.</i> un velours.",
@@ -82046,7 +82072,7 @@
       {
         "text": "-nein",
         "italic": false,
-        "tokIdx": 84951
+        "tokIdx": 84975
       }
     ],
     "body": "<i>v. a.</i> et <i>n.</i> p."
@@ -82090,7 +82116,7 @@
       {
         "text": "-geah",
         "italic": false,
-        "tokIdx": 84993
+        "tokIdx": 85017
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, désir, volonté,"
@@ -82101,7 +82127,7 @@
       {
         "text": "mennein",
         "italic": false,
-        "tokIdx": 85001
+        "tokIdx": 85025
       }
     ],
     "body": "<i>v.</i> <i>a.</i> et <i>n.</i> vouloir."
@@ -82127,7 +82153,7 @@
       {
         "text": "bernein",
         "italic": false,
-        "tokIdx": 85029
+        "tokIdx": 85053
       }
     ],
     "body": "<i>v. n.</i> importer ; <i>ne vern</i>, n’importe."
@@ -82174,7 +82200,7 @@
       {
         "text": "vistr",
         "italic": true,
-        "tokIdx": 85093
+        "tokIdx": 85117
       }
     ],
     "body": "<i>f.</i> fiel."
@@ -82203,7 +82229,7 @@
       {
         "text": "vit",
         "italic": false,
-        "tokIdx": 85121
+        "tokIdx": 85145
       }
     ],
     "body": "<i>f.</i> dysenterie, dévoiement\u00021225\u0002, mal de ventre."
@@ -82242,12 +82268,12 @@
       {
         "text": "-tuér",
         "italic": true,
-        "tokIdx": 85169
+        "tokIdx": 85193
       },
       {
         "text": "-tor",
         "italic": true,
-        "tokIdx": 85171
+        "tokIdx": 85195
       }
     ],
     "body": "<i>f.</i> pl. <b>ieu</b>, victoire."
@@ -82273,7 +82299,7 @@
       {
         "text": "vilté",
         "italic": false,
-        "tokIdx": 85211
+        "tokIdx": 85235
       }
     ],
     "body": "<i>f.</i> indignité ; immondice, laideur ;"
@@ -82294,7 +82320,7 @@
       {
         "text": "vilipein",
         "italic": false,
-        "tokIdx": 85225
+        "tokIdx": 85249
       }
     ],
     "body": "<i>v. a.</i> vilipender, à Riantec ;"
@@ -82344,7 +82370,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 85279
+        "tokIdx": 85303
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, violation, viol."
@@ -82365,7 +82391,7 @@
       {
         "text": "vibér",
         "italic": false,
-        "tokIdx": 85299
+        "tokIdx": 85323
       }
     ],
     "body": "<i>s.</i> vipère."
@@ -82409,7 +82435,7 @@
       {
         "text": "-reah",
         "italic": false,
-        "tokIdx": 85359
+        "tokIdx": 85383
       }
     ],
     "body": "<i>m.</i> pl. <b>eu</b>, visée (l’A.) ;"
@@ -82450,7 +82476,7 @@
       {
         "text": "blaz",
         "italic": false,
-        "tokIdx": 85403
+        "tokIdx": 85427
       }
     ],
     "body": "<i>s.</i> goût, odeur ; <b>-ein</b>, <i>v. n.</i> sentir mauvais. Voir <i>blaz</i>.",
@@ -82465,7 +82491,7 @@
       {
         "text": "boéh",
         "italic": false,
-        "tokIdx": 85415
+        "tokIdx": 85439
       }
     ],
     "body": "<i>f.</i> pl. <b>ieu</b>, voix ;"
@@ -82476,7 +82502,7 @@
       {
         "text": "vogalen",
         "italic": false,
-        "tokIdx": 85423
+        "tokIdx": 85447
       }
     ],
     "body": "<i>f.</i> pl. <b>-nneu</b>, voyelle (l’A.); <b>voéhel</b>, <i>vohel</i>, <i>f.</i> pl. <b>-lleu</b>, id.",
@@ -82501,7 +82527,7 @@
       {
         "text": "votur",
         "italic": false,
-        "tokIdx": 85447
+        "tokIdx": 85471
       }
     ],
     "body": "<i>f.</i> pl. <b>ieu</b>, voiture (<i>F. V.</i> 20, 32)."
@@ -82512,12 +82538,12 @@
       {
         "text": "volonté",
         "italic": true,
-        "tokIdx": 85457
+        "tokIdx": 85481
       },
       {
         "text": "bolanté",
         "italic": true,
-        "tokIdx": 85459
+        "tokIdx": 85483
       }
     ],
     "body": "<i>f.</i> volonté, <i>a volanté</i>, volontiers ; <i>volanté vat</i>, bonne volonté, <i>a volanté vat</i>, de son plein gré ; <b>-us</b>, <i>adj.</i> et <i>adv.</i> volontaire ; volontiers ;",
@@ -82556,7 +82582,7 @@
       {
         "text": "vrigeval",
         "italic": true,
-        "tokIdx": 85511
+        "tokIdx": 85535
       }
     ],
     "body": "<i>m.</i> pl.<b> eu</b>, brimbale\u00021232\u0002, tapecul\u00021233\u0002 ; <i>v. er bonp</i>, piston, <i>v. beginieu</i>, branloire\u00021234\u0002 (l’A.)."
@@ -82587,7 +82613,7 @@
       {
         "text": "-ezen",
         "italic": false,
-        "tokIdx": 85551
+        "tokIdx": 85575
       }
     ],
     "body": "1re pers. sing. de conditionnel passé : <i>karzen</i>, j’aurais aimé, j’aurais voulu ; les autres sont : <i>-zes</i>, <i>-zé</i> (<i>H. s.</i> 106) ; <i>-zemb</i>, <i>-zeh</i>, <i>-zent</i> ; voir <i>-zet</i>."
@@ -82613,7 +82639,7 @@
       {
         "text": "sou",
         "italic": false,
-        "tokIdx": 85587
+        "tokIdx": 85611
       }
     ],
     "body": "<i>v. au prés.</i> (il) est : <i>digoéhet zou ur burhud</i>, il est arrivé un miracle ; <i>ur braù a zén iouank, ker braù èl zou ér bed</i>, un brave jeune homme, aussi beau qu’il en soit au monde ; <i>kement bro zou</i>, tous les pays."
