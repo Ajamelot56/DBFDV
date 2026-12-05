@@ -314,6 +314,33 @@ function extract(content) {
     const boldIdxs = [];
     tokens.forEach((t, i) => { if (t.type === 'b') boldIdxs.push(i); });
 
+    // régions de parenthèses : une position est « inClosed » si elle est dans
+    // la région d'une parenthèse bien formée (refermée avant la fin du
+    // paragraphe). Les coquilles — parenthèses jamais refermées, ex.
+    // « (divergondiz, d'indépendance outrée (l'A.) » — n'y comptent pas : le
+    // texte placé sous elles reste du texte ordinaire, frontières comprises.
+    // En revanche « (prononcez <b>-oñ</b>, comme toute finale en <b>on</b>) »
+    // est une région bien formée : aucune frontière n'y ouvre d'article.
+    const inClosed = new Uint8Array(content.length + 1);
+    {
+        const match = new Int32Array(content.length).fill(-1);
+        const st = [];
+        for (let i = 0; i < content.length; i++) {
+            const ch = content[i];
+            if (ch === '\u0001') { st.length = 0; continue; }
+            if (ch === '(') st.push(i);
+            else if (ch === ')' && st.length) match[st.pop()] = i;
+        }
+        const st2 = [];
+        for (let i = 0; i < content.length; i++) {
+            const ch = content[i];
+            if (ch === '\u0001') { st2.length = 0; continue; }
+            inClosed[i] = st2.length ? st2[st2.length - 1] : 0;
+            if (ch === '(') st2.push(match[i] === -1 ? 0 : 1);
+            else if (ch === ')' && st2.length) st2.pop();
+        }
+    }
+
     const starts = [];
     const consumed = new Set();
 
@@ -376,36 +403,53 @@ function extract(content) {
                 continue;
             }
             styledAdj = false;
-            // la sentinelle ¶ referme l'article : on ne scanne que la fin du
-            // token, après la dernière sentinelle (les parenthèses situées
-            // avant une frontière ne peuvent plus concerner la vedette)
-            const lastSep = t.text.lastIndexOf('\u0001');
-            const tx = (lastSep >= 0 ? t.text.slice(lastSep + 1) : t.text).replace(/\u0001/g, ' ').replace(MARK_RE, '');
-            if (lastSep >= 0) break;   // la frontière ¶ sera atteinte : l'article s'ouvre
-            for (let k = tx.length - 1; k >= 0; k--) {
-                if (tx[k] === ')') depth++;
-                else if (tx[k] === '(') {
-                    if (depth > 0) depth--;
-                    else {
-                        // parenthèse jamais refermée (coquille de la source, ex.
-                        // « (Bul 1. », « (on lui a fait… ») : on ne saute la
-                        // vedette que si rien ne referme la notice entre la
-                        // parenthèse et elle (frontière forte, guillemet clos,
-                        // ¶). « (bas van. <b>fritat</b> » reste absorbé.
-                        const rest = tx.slice(k + 1);
-                        if (/»\s*[;.:!?]?\s*$/.test(rest.trim())
-                            || /(^|[\s»”"'])([\p{L}’]{4,}|\d{2,})\s*[;.:!?]\s/u.test(rest)
-                            || /\u0001/.test(rest)) {
-                            midNotice = false; depth = 0; break;
-                        }
-                        midNotice = true;
-                    }   // « (et jibé) » : fermeture devant nous
+            // parcours arrière caractère par caractère (indices absolus, pour
+            // inClosed) : les frontières (¶, ; . , ! ?) ne referment l'article
+            // que hors des régions de parenthèses bien formées —
+            // « (prononcez <b>-oñ</b>, … <b>on</b>) » n'ouvre pas d'article sur
+            // « on », mais une coquille (« (divergondiz… (l'A.) ; ») ne protège
+            // pas ses frontières ; l'ancre de note \u0002N\u0002 est transparente
+            let opened = false;
+            for (let k = t.text.length - 1; k >= 0; k--) {
+                const ch = t.text[k];
+                const abs = t.start + k;
+                if (ch === '\u0001') { opened = true; break; }   // ¶ : l'article s'ouvre
+                if (ch === '\u0002') {   // ancre de note : transparente
+                    const open = t.text.lastIndexOf('\u0002', k - 1);
+                    k = open >= 0 ? open + 1 : 0;   // le for décrémentera
+                    continue;
                 }
+                if (ch === ')') { depth++; continue; }
+                if (ch === '(') {
+                    if (depth > 0) { depth--; continue; }   // « (et jibé) » : fermeture devant nous
+                    // parenthèse jamais refermée (coquille de la source, ex.
+                    // « (Bul 1. », « (on lui a fait… ») : la vedette n'est
+                    // absorbée que si rien ne referme la notice entre la
+                    // parenthèse et elle (frontière forte, guillemet clos).
+                    // « (bas van. <b>fritat</b> » reste absorbé.
+                    const rest = t.text.slice(k + 1).replace(/\u0002[^\u0002]*\u0002/g, '');
+                    if (/»\s*[;.:!?]?\s*$/.test(rest.trim())
+                        || /(^|[\s»”"'])([\p{L}’]{4,}|\d{2,})\s*[;.:!?]\s/u.test(rest)) {
+                        opened = true; break;
+                    }
+                    midNotice = true; break;
+                }
+                if (depth === 0 && !inClosed[abs]
+                    && /[;.:!?,]/.test(ch)
+                    && (k === t.text.length - 1 || /\s/.test(t.text[k + 1]))) { opened = true; break; }
             }
+            if (opened) break;
             if (midNotice) break;
-            if (/\bid\./i.test(tx)) break;
-            if (/[;.:!?,]\s/.test(tx) || /[;.:!?,]$/.test(tx.trim())) break;
-            const words = tx.trim().split(/\s+/).filter(Boolean);
+            // mots pleins hors des régions bien formées = notice en cours ; le
+            // texte placé dans une parenthèse bien formée (inClosed > 0) ne
+            // compte pas, celui sous une coquille si
+            let tx0 = '';
+            for (let k = 0; k < t.text.length; k++) {
+                if (!inClosed[t.start + k]) tx0 += t.text[k];
+            }
+            tx0 = tx0.replace(/\u0002[^\u0002]*\u0002/g, '').replace(/\u0001/g, ' ');
+            if (/\bid\./i.test(tx0)) break;
+            const words = tx0.trim().split(/\s+/).filter(Boolean);
             const meaningful = words.filter(w => /[^\s(),;:«»…'’–—.*!?0-9-]/.test(w) && !/^(et|ou|et\/ou)$/i.test(w));
             if (meaningful.length) { midNotice = true; break; }
         }
@@ -703,16 +747,34 @@ function generateHTML(articles, notes) {
         }
         if (orphans) console.log(`Notes sans ancre ni contexte retrouvé : ${orphans}`);
     }
-    const noteHtml = cit => {
-        let inner = byCit.get(cit) || '';
-        inner = inner.replace(/\u0002([^\u0002]+)\u0002/g, (mm, c2) =>
-            ' <sup>(' + c2 + ')</sup>');   // note imbriquée : renvoi simple
-        return '<span class="fn" tabindex="0"><span class="fn-m">' + cit + '</span>'
-             + '<span class="fn-tip">' + inner + '</span></span>';
-    };
     const entries = articles.map((a, i) => {
-        const body = a.body.replace(/\u0002([^\u0002]+)\u0002/g, (m, cit) => noteHtml(cit))
-            .replace(SO_RE, function(m, inner) {
+        // notes de bas de page : renumérotées par article — l'ordre des appels
+        // définit 1, 2, 3… ; le contenu reste associé à la citation d'origine
+        // (clé byCit) ; les marqueurs \u0002cit\u0002 deviennent des appels
+        // <sup class="fn"> pointant vers le bloc de notes de l'article
+        const numMap = new Map();
+        let nn = 0;
+        let body = a.body.replace(/\u0002([^\u0002]+)\u0002/g, (m, cit) => {
+            if (!numMap.has(cit)) numMap.set(cit, ++nn);
+            return '\u0003' + numMap.get(cit) + '\u0003';
+        });
+        const noteItems = [];
+        for (const [cit, n] of numMap) {
+            let inner = byCit.get(cit) || '';
+            inner = inner.replace(/\u0002([^\u0002]+)\u0002/g, (mm, c2) =>
+                ' <sup>(' + c2 + ')</sup>');   // note imbriquée : renvoi simple
+            noteItems.push({ n: n, html: inner });
+        }
+        body = body.replace(/\u0003(\d+)\u0003/g,
+            '<sup class="fn" tabindex="0" data-n="$1">$1</sup>');
+        // bloc de notes, visible d'office en fin d'article
+        const notesHtml = noteItems.map(it =>
+            '<div class="note" data-n="' + it.n + '"><span class="n-n">' + it.n + '</span>'
+            + it.html + '</div>').join('');
+        const notesPlain = noteItems.map(it => it.html.replace(/<[^>]+>/g, ' '))
+            .join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+        body = body.replace(SO_RE, function(m, inner) {
             return '<span class="so" tabindex="0"><span class="so-m">*</span>'
                  + '<span class="so-tip"><i>skrid orin</i> : ' + inner.trim() + '</span></span>';
         });
@@ -731,11 +793,13 @@ function generateHTML(articles, notes) {
             vedetteHtml: a.vedetteHtml || '',
             variants: a.variants || [],
             body,
+            notesHtml,
+            notesPlain,
             heads: heads,
             boldSegs: boldSegs,
             // l'index de recherche est calculé sur le corps original, ancres de
-            // notes et bulles exclus : ni les numéros ni le contenu des bulles
-            // (libellé « skrid orin », texte ancien) n'y entrent
+            // notes exclus : le contenu des notes est indexé à part
+            // (notesPlain), avec un niveau de priorité inférieur au corps
             plain: a.body.replace(MARK_RE, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase()
         };
     });
@@ -773,6 +837,8 @@ function generateHTML(articles, notes) {
     .zone-head { border-left-color: #4e2a0e; }
     .zone-bold { border-left-color: #b98a5d; }
     .zone-body { border-left-color: #a8a8a8; }
+    /* notes : priorité de recherche la plus basse, liseré plus pâle encore */
+    .zone-notes { border-left-color: #d6d6d6; }
     /* annotations « skrid orin » : astérisque discret, bulle au survol/focus/toucher */
     .so { position: relative; }
     .so-m { color: #b98a5d; font-size: .72em; vertical-align: super; cursor: help; }
@@ -783,17 +849,16 @@ function generateHTML(articles, notes) {
     .so:hover .so-tip, .so:focus .so-tip, .so.open .so-tip { display: block; }
     .so:focus { outline: none; }
     .so:focus .so-m, .so.open .so-m { text-decoration: underline; }
-    /* notes de bas de page : même principe, marqueur = numéro d'origine */
-    .fn { position: relative; }
-    .fn-m { color: #8B4513; font-size: .68em; vertical-align: super; cursor: help; padding: 0 1px; }
-    .fn-tip { display: none; position: absolute; left: 0; bottom: 140%; z-index: 10;
-        background: #fffdf2; border: 1px solid #8B4513; border-radius: 4px;
-        padding: 5px 9px; font-size: .85em; font-style: normal; color: #333;
-        width: max-content; max-width: 300px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-    .fn-tip b { color: #8B4513; }
-    .fn:hover .fn-tip, .fn:focus .fn-tip, .fn.open .fn-tip { display: block; }
+    /* appel de note : exposant renvoyant au bloc de notes de l'article */
+    .fn { color: #8B4513; cursor: pointer; font-size: .68em; padding: 0 1px; }
+    .fn:hover, .fn:focus { text-decoration: underline; }
     .fn:focus { outline: none; }
-    .fn:focus .fn-m, .fn.open .fn-m { text-decoration: underline; }
+    /* bloc de notes, visible d'office en fin d'article, police réduite */
+    .notes { margin-top: 6px; padding-top: 4px; border-top: 1px dotted #c9b8a0;
+        font-size: .85em; color: #555; line-height: 1.4; }
+    .note { margin: 2px 0; }
+    .n-n { color: #8B4513; font-weight: bold; margin-right: 4px; }
+    .note b { color: #8B4513; }
 </style>
 </head>
 <body>
@@ -865,9 +930,10 @@ function displayVedette(e) {
 // dans une vedette composée (95) ; mot complet en gras dans le corps, hors
 // terminaisons (90) ; préfixe de vedette (85) ; mot complet dans le corps, bonifié
 // s'il est proche du début (75/70) ; correspondance interne vedette (60) ;
-// correspondance interne corps (30). Critère secondaire : densité du terme
-// (occurrences rapportées à la longueur de la zone où le mot est trouvé :
-// vedette pour une correspondance de tête, corps sinon), puis ordre alphabétique.
+// correspondance interne corps (30) ; correspondance dans les notes (20).
+// Critère secondaire : densité du terme (occurrences rapportées à la longueur
+// de la zone où le mot est trouvé : vedette pour une correspondance de tête,
+// notes pour une correspondance de note, corps sinon), puis ordre alphabétique.
 function search() {
     currentTerm = document.getElementById('inputTextArea').value.trim().toLowerCase();
     termShown = currentTerm;
@@ -887,8 +953,10 @@ function search() {
         if (!sc) { const pos = findWord(e.plain, currentTerm); if (pos !== -1) sc = pos < 100 ? 75 : 70; }
         if (!sc) for (const h of e.heads) { if (h.indexOf(currentTerm) !== -1) { sc = 60; break; } }
         if (!sc && e.plain.indexOf(currentTerm) !== -1) sc = 30;
+        if (!sc && e.notesPlain && e.notesPlain.indexOf(currentTerm) !== -1) sc = 20;
         if (sc) {
-            const zone = (sc === 100 || sc === 95 || sc === 85) ? 'head' : (sc === 90 ? 'bold' : 'body');
+            const zone = (sc === 100 || sc === 95 || sc === 85) ? 'head'
+                : (sc === 90 ? 'bold' : (sc === 20 ? 'notes' : 'body'));
             // mot complet (vedette, gras, corps) ou partie de mot (préfixe de
             // vedette, correspondance interne) : détermine le mode de surlignage
             const whole = (sc === 100 || sc === 95 || sc === 90 || sc === 75 || sc === 70);
@@ -901,6 +969,8 @@ function search() {
                     e._headText = (e.vedette + ' ' + e.variants.map(function(v) { return v.text; }).join(' ')).toLowerCase();
                 }
                 densSrc = e._headText;
+            } else if (zone === 'notes') {
+                densSrc = e.notesPlain || '';
             } else {
                 densSrc = e.plain;
             }
@@ -929,7 +999,11 @@ function renderResults() {
     for (const s of lastResults.slice(0, shown)) {
         html += '<div class="entry zone-' + s.zone + '"><div class="vedette">'
              + highlight(displayVedette(s.e), currentTerm, s.whole) + '</div>'
-             + '<div class="body">' + highlight(s.e.body, currentTerm, s.whole) + '</div></div>';
+             + '<div class="body">' + highlight(s.e.body, currentTerm, s.whole) + '</div>'
+             + (s.e.notesHtml
+                 ? '<div class="notes">' + highlight(s.e.notesHtml, currentTerm, s.whole) + '</div>'
+                 : '')
+             + '</div>';
     }
     if (shown < lastResults.length) {
         html += '<div style="text-align:center;margin:15px;"><button id="moreBtn">Afficher plus de résultats ('
@@ -941,14 +1015,28 @@ function renderResults() {
         shown = Math.min(shown + PAGE, lastResults.length);
         renderResults();
     });
-    // bulles (annotations « skrid orin », notes) : ouverture au toucher (les
-    // écrans tactiles n'ont pas de survol) ; un toucher ailleurs referme
-    out.querySelectorAll('.so, .fn').forEach(function(sp) {
+    // bulles « skrid orin » : ouverture au toucher (les écrans tactiles n'ont
+    // pas de survol) ; un toucher ailleurs referme la bulle ouverte
+    out.querySelectorAll('.so').forEach(function(sp) {
         sp.addEventListener('click', function(ev) {
             ev.stopPropagation();
             const was = sp.classList.contains('open');
             out.querySelectorAll('.so.open').forEach(function(o) { o.classList.remove('open'); });
             if (!was) sp.classList.add('open');
+        });
+    });
+    // appels de note : le clic (ou Entrée au clavier) amène à la note
+    // correspondante dans le bloc de notes de l'article
+    out.querySelectorAll('.fn').forEach(function(sp) {
+        const go = function(ev) {
+            ev.stopPropagation();
+            const entry = sp.closest('.entry');
+            const note = entry && entry.querySelector('.note[data-n="' + sp.getAttribute('data-n') + '"]');
+            if (note) note.scrollIntoView({ block: 'nearest' });
+        };
+        sp.addEventListener('click', go);
+        sp.addEventListener('keydown', function(ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); }
         });
     });
 }
@@ -958,7 +1046,7 @@ document.getElementById('searchForm').addEventListener('submit', function(e) {
     search();
 });
 document.addEventListener('click', function() {
-    document.querySelectorAll('.so.open, .fn.open').forEach(function(o) { o.classList.remove('open'); });
+    document.querySelectorAll('.so.open').forEach(function(o) { o.classList.remove('open'); });
 });
 </script>
 </body>
