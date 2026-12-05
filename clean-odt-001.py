@@ -147,6 +147,14 @@ def render_inline(el, smap, notes, note_ctx):
             out.append(' ' * int(ch.get(q('text', 'c'), '1') or '1'))
         elif tag in (q('text', 'tab'), q('text', 'line-break')):
             out.append(' ')
+        elif tag in (q('text', 'p'), q('text', 'h')):
+            # paragraphe imbriqué : corps de note à plusieurs paragraphes
+            # (75 cas — note de l'annotateur insérée avant la note d'origine,
+            # ex. note 663 « oxycrat ») — séparateur \u0005, rendu en retour
+            # à la ligne dans l'application
+            if out:
+                out.append('\u0005')
+            out.append(render_inline(ch, smap, notes, note_ctx))
         elif len(ch):
             out.append(render_inline(ch, smap, notes, note_ctx))
         elif ch.text:
@@ -225,6 +233,7 @@ def main():
         # numéros d'homonymes en tête d'entrée (« 2. <b>bah</b>… ») : la lignée
         # HTML les retirait avec les <li data-list-text> ; même traitement ici
         html = re.sub(r'^\d+[.]?\s+(?=<b>)', '', html)
+        html = html.replace('\u0005', ' ')   # par sécurité : pas de \u0005 dans le flux
         parts.append(html)
 
     flow = ' \u0001 '.join(parts)

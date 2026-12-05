@@ -761,6 +761,9 @@ function generateHTML(articles, notes) {
         const noteItems = [];
         for (const [cit, n] of numMap) {
             let inner = byCit.get(cit) || '';
+            // note à plusieurs paragraphes (note de l'annotateur insérée
+            // avant la note d'origine) : un retour à la ligne entre eux
+            inner = inner.replace(/\u0005/g, '<br>');
             inner = inner.replace(/\u0002([^\u0002]+)\u0002/g, (mm, c2) =>
                 ' <sup>(' + c2 + ')</sup>');   // note imbriquée : renvoi simple
             noteItems.push({ n: n, html: inner });
@@ -771,7 +774,7 @@ function generateHTML(articles, notes) {
         const notesHtml = noteItems.map(it =>
             '<div class="note" data-n="' + it.n + '"><span class="n-n">' + it.n + '</span>'
             + it.html + '</div>').join('');
-        const notesPlain = noteItems.map(it => it.html.replace(/<[^>]+>/g, ' '))
+        const notesPlain = noteItems.map(it => it.html.replace(/\u0005/g, ' ').replace(/<[^>]+>/g, ' '))
             .join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
         body = body.replace(SO_RE, function(m, inner) {
