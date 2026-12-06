@@ -89,6 +89,13 @@ function isNotice(text) {
     // labels de métalangage sans point final : « -a, infinitifs, marquant… »,
     // « -a, radical de verbes… » (articles de suffixes)
     if (/^(infinitifs?|radical)$/i.test(s)) return true;
+    // étiquettes à mot plein sans point final : « n. de nombre », « n. de lieu »,
+    // « n. pr. de lieu », « pron. indéfini », « v. défectif », « n. abstraits »,
+    // « pers. sing. indic. prés. : karan »… Une forme bretonne (vedette ou
+    // variante) ne contient jamais de point suivi d'une espace, donc un token
+    // stylé qui commence par une abréviation et continue par autre chose est
+    // une étiquette, jamais une forme fléchie ni une variante
+    if (/^\p{L}+\./u.test(s) && !/^[\p{L}’'-]+\.$/u.test(s)) return true;
     const toks = s.split(' ');
     for (const tok of toks) {
         if (/[.,;]$/.test(tok)) continue;
@@ -280,7 +287,10 @@ function groupTest(content, tokens, bi) {
         if (coordSep || chunkOk(before)) {
             // une virgule stylée isolée (comme dans les <h1>) n'est pas une variante
             const cand = t.text.replace(/\s+/g, ' ').trim();
-            if (/^[\p{L}0-9’'-]/u.test(cand) && /[\p{L}0-9]/u.test(cand)) {
+            // fragments d'étiquettes coupées par le style (« 3 » + « e » = 3e,
+            // « 1 » + « re » = 1re) : jamais des variantes
+            if (/^[\p{L}0-9’'-]/u.test(cand) && /[\p{L}0-9]/u.test(cand)
+                && !/^(?:\d+|\d*\s*r?e|ers?|es?|èmes?)$/i.test(cand)) {
                 variants.push({ text: cand, italic: t.type === 'i', tokIdx: i });
             }
             coordSep = false;
