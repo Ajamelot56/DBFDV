@@ -176,6 +176,46 @@ NOTE_STYLES = {'P5', 'P6', 'P7', 'P8', 'P19', 'P20', 'P21', 'P22'}  # notes de l
 LIST_STYLE = 'P4'   # entrées en liste numérotée : retirer le numéro littéral
 MARKER_RE = r'^\s*\[DBFV[^\]]*\]\s*'
 
+def _pre_char(s, i):
+    """Caractère significatif avant la position i (sentinelles \\u0006 et
+    balises HTML sautées)."""
+    j = i - 1
+    while j >= 0:
+        c = s[j]
+        if c == '\u0006':
+            j -= 1
+        elif c == '>':
+            k = s.rfind('<', 0, j)
+            j = (k - 1) if k != -1 else -1
+        else:
+            return c
+    return ' '
+
+def _post_char(s, i):
+    """Caractère significatif après la position i (sentinelles \\u0006 et
+    balises HTML sautées)."""
+    j, n = i, len(s)
+    while j < n:
+        c = s[j]
+        if c == '\u0006':
+            j += 1
+        elif c == '<':
+            k = s.find('>', j)
+            j = (k + 1) if k != -1 else n
+        else:
+            return c
+    return ' '
+
+def strip_page_marker(m):
+    """Marqueur de page [DBFV, p. N] : remplacé par une espace, sauf s'il est
+    collé des deux côtés à un caractère de mot — il est alors inséré à
+    l'intérieur d'un mot coupé par un saut de page (« spagno[DBFV, p. 213]
+    ligiah ») et doit être retiré sans espace, pour rejoindre le mot."""
+    pre = _pre_char(m.string, m.start())
+    post = _post_char(m.string, m.end())
+    glued = re.match(r'[\w’\u00a0-]', pre) and re.match(r'[\w\u00a0-]', post)
+    return '' if glued else ' '
+
 def fix_skrid_orin(html, stats):
     """Rétablit la mention « so » des annotations « skrid orin » qui en sont
     dépourvues, d'après la sentinelle \\u0004 (texte masqué italique), puis
@@ -240,10 +280,12 @@ def main():
         # marques de pages masquées : « [\u0006DBFV, \u0006p. 412]\u0006 » —
         # les sentinelles à l'intérieur des crochets cassent les regex simples
         # ci-dessous ; retrait d'abord, sentinelles comprises (à supprimer
-        # comme les marques de pages non masquées)
-        html = re.sub(r'\u0006?\[\u0006?DBFV[^\]]*\]\u0006?', ' ', html)
+        # comme les marques de pages non masquées). Le marqueur peut être
+        # inséré à l'intérieur d'un mot (saut de page) : strip_page_marker
+        # décide entre retrait pur et remplacement par une espace.
+        html = re.sub(r'\u0006?\[\u0006?DBFV[^\]]*\]\u0006?', strip_page_marker, html)
         html = re.sub(MARKER_RE, '', html)
-        html = re.sub(r'\s*\[DBFV[^\]]*\]\s*', ' ', html)   # marques de pages en milieu de texte
+        html = re.sub(r'\s*\[DBFV[^\]]*\]\s*', strip_page_marker, html)   # marques de pages en milieu de texte
         # numéros d'homonymes en tête d'entrée (« 2. <b>bah</b>… ») : la lignée
         # HTML les retirait avec les <li data-list-text> ; même traitement ici
         html = re.sub(r'^\d+[.]?\s+(?=<b>)', '', html)

@@ -478,9 +478,29 @@ function extract(content) {
         if (isInflected(tokens, bi)) continue;
         const g = groupTest(content, tokens, bi);
         if (!g) continue;
+        // vedette composée dont le premier mot est en italique (« ki
+        // Spagnolig », le gras ne couvrant que le second mot) : l'italique,
+        // s'il est un simple mot non-notice non fléchi, séparé du gras par
+        // une espace seule, appartient à la vedette
+        let preHead = -1;
+        {
+            const it = tokens[bi - 2], sp = tokens[bi - 1];
+            // « hum » (et autres abréviations sans point final) marque le sens,
+            // il ne fait pas partie de l'expression
+            const itw = it && it.type === 'i' ? it.text.trim().replace(/\.$/, '') : '';
+            if (it && it.type === 'i' && sp && sp.type === 'text'
+                && /^[ \u00a0]+$/.test(sp.text) && !/\u0001/.test(sp.text)
+                && /^[\p{L}’'-]+$/u.test(it.text.trim()) && !isNotice(it.text)
+                && !ABBR.has(itw.toLowerCase() + '.')
+                && !isInflected(tokens, bi - 2)) {
+                preHead = bi - 2;
+                consumed.add(preHead);
+            }
+        }
         starts.push({
-            pos: tok.start,
+            pos: preHead >= 0 ? tokens[preHead].start : tok.start,
             boldTok: bi,
+            preHead,
             headEnd: g.headEnd,
             noticeIdx: extendNotice(tokens, g.noticeIdx),
             variants: g.variants.map(v => ({ text: v.text, italic: v.italic, tokIdx: v.tokIdx }))
@@ -510,10 +530,11 @@ function extract(content) {
             });
             continue;
         }
-        // vedette étendue : concaténation des segments (gras + italique collé)
+        // vedette étendue : concaténation des segments (italique absorbé en
+        // tête + gras + italique collé)
         let vedette = '';
         let vedetteHtml = '';
-        for (let k = s.boldTok; k <= (s.headEnd || s.boldTok); k++) {
+        for (let k = s.preHead >= 0 ? s.preHead : s.boldTok; k <= (s.headEnd || s.boldTok); k++) {
             const t = tokens[k];
             vedette += t.text;
             vedetteHtml += t.type === 'b' ? '<b>' + t.text + '</b>' : t.type === 'i' ? '<i>' + t.text + '</i>' : t.text;
