@@ -751,7 +751,8 @@
             "text": "ahurtans",
             "italic": true
           }
-        ]
+        ],
+        "sep": "et"
       }
     ],
     "body": "etc., entêtement, acharnement, mutinerie\u000216\u0002 ;"
@@ -779,7 +780,8 @@
             "text": "hum -",
             "italic": false
           }
-        ]
+        ],
+        "sep": "et"
       }
     ],
     "body": "<i>v. n.</i> et <i>réfl</i>. s’opiniâtrer, s’obstiner ;"
@@ -5231,7 +5233,8 @@
             "text": "Maria",
             "italic": false
           }
-        ]
+        ],
+        "sep": "ou"
       }
     ],
     "body": "<i>m.</i> Avé ; dim. <i>un</i> <b>avé</b> <b>Mariaig</b> <i>benak </i>quelques petits Avé. (L. bug. M. 20)."
@@ -5843,7 +5846,8 @@
             "text": "zrebi",
             "italic": false
           }
-        ]
+        ],
+        "sep": "ou"
       }
     ],
     "body": "<i>prép. </i>depuis (cet endroit ; cette époque)."
@@ -9729,7 +9733,8 @@
             "text": "blasfémour",
             "italic": false
           }
-        ]
+        ],
+        "sep": "et"
       }
     ],
     "body": "<i>m.</i> pl. <b>-merion</b>, blasphémateur."
@@ -11201,12 +11206,7 @@
   {
     "vedette": "botel",
     "variants": [],
-    "body": "<i>f.</i> pl. <b>-lleu</b> et"
-  },
-  {
-    "vedette": "botellen",
-    "variants": [],
-    "body": "<i>f.</i> pl. <b>-nneu</b>, botte (de foin, d’asperges),"
+    "body": "<i>f.</i> pl. <b>-lleu</b> et <b>botellen</b>, <i>f.</i> pl. <b>-nneu</b>, botte (de foin, d’asperges),"
   },
   {
     "vedette": "botellein",
@@ -13055,7 +13055,8 @@
             "text": "brahata",
             "italic": false
           }
-        ]
+        ],
+        "sep": "et"
       }
     ],
     "body": "etc., <i>v. a.</i> part. <b>eit</b> et <b>et</b> embrasser ;"
@@ -24599,7 +24600,8 @@
             "text": "dioe-",
             "italic": false
           }
-        ]
+        ],
+        "sep": "et"
       }
     ],
     "body": "<i>m.</i> hémorragie, flux de sang, <i>lezeuen en dihoed</i>, sanguine, herbe (l’A.) ;"
@@ -25455,7 +25457,8 @@
             "text": "Jil diloj",
             "italic": true
           }
-        ]
+        ],
+        "sep": "ou"
       }
     ],
     "body": "il a fait gilles\u0002195\u0002, il est parti en cachette (Ch. ms.) ; <b>-ein</b>, <i>v. n.</i> déloger, s’en aller ;",
@@ -25797,10 +25800,7 @@
   {
     "vedette": "diorblour",
     "variants": [],
-    "body": "<i>m.</i>pl. <b>-lerion</b>, émondeur ;",
-    "aliases": [
-      "diorblourlerion"
-    ]
+    "body": "<i>m.</i>pl. <b>-lerion</b>, émondeur ;"
   },
   {
     "vedette": "diolbradur",
@@ -30608,12 +30608,7 @@
   {
     "vedette": "druat",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "engraisser, rendre ou devenir gras, abondant, en bon état; <b>druein</b>, id.",
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, engraisser, rendre ou devenir gras, abondant, en bon état; <b>druein</b>, id.",
     "aliases": [
       "druein"
     ]
@@ -30759,7 +30754,8 @@
             "text": "et",
             "italic": false
           }
-        ]
+        ],
+        "sep": "et"
       }
     ],
     "body": "noircir, rendre ou devenir noir, sombre ; <i>duein get en nan</i>, mourir de faim."
@@ -38493,12 +38489,7 @@
   {
     "vedette": "genel",
     "variants": [],
-    "body": "<i>v. n.</i> et <i>a.</i> p."
-  },
-  {
-    "vedette": "gañnet",
-    "variants": [],
-    "body": "naître ; enfanter."
+    "body": "<i>v. n.</i> et <i>a.</i> p. <b>gañnet</b>, naître ; enfanter."
   },
   {
     "vedette": "geneu",
@@ -39661,11 +39652,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> et <i>a.</i> p. <b>-eit</b>, empirer ; <i>goahat e hra dehou</i>, il va plus mal.",
-    "aliases": [
-      "goahateit",
-      "-heineit"
-    ]
+    "body": "<i>v. n.</i> et <i>a.</i> p. <b>-eit</b>, empirer ; <i>goahat e hra dehou</i>, il va plus mal."
   },
   {
     "vedette": "goahek",
@@ -40006,15 +39993,10 @@
   {
     "vedette": "goal-obér",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "goal-hroeit",
-    "variants": [],
-    "body": "malfaire ; <b>-our</b>, <i>m.</i> pl. <b>-erion</b>, malfaiteur, malfaisant, <b>-éz</b>, pl. <b>ed</b> ;",
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>goal-hroeit</b>, malfaire ; <b>-our</b>, <i>m.</i> pl. <b>-erion</b>, malfaiteur, malfaisant, <b>-éz</b>, pl. <b>ed</b> ;",
     "aliases": [
-      "goal-hroeitour",
-      "goal-hroeitéz"
+      "goal-obérour",
+      "goal-obéréz"
     ]
   },
   {
@@ -40235,12 +40217,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "affaiblir, s’affaiblir ; tomber, parl. du vent ; <i>ne venné ket m’hé devehé goanneit a viret lézen Doué</i>, il ne voulait pas qu’elle se relâchat dans l’observance de la religion, (<i>Hist. sant</i>, 68) ;"
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, affaiblir, s’affaiblir ; tomber, parl. du vent ; <i>ne venné ket m’hé devehé goanneit a viret lézen Doué</i>, il ne voulait pas qu’elle se relâchat dans l’observance de la religion, (<i>Hist. sant</i>, 68) ;"
   },
   {
     "vedette": "goannded",
@@ -41196,12 +41173,7 @@
   {
     "vedette": "goprat",
     "variants": [],
-    "body": "<i>v. n.</i> et <i>a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "gager, louer, prendre à gages ; se gager."
+    "body": "<i>v. n.</i> et <i>a.</i> p. <b>eit</b>, gager, louer, prendre à gages ; se gager."
   },
   {
     "vedette": "gor",
@@ -42655,12 +42627,7 @@
   {
     "vedette": "gout",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "gouiet",
-    "variants": [],
-    "body": "savoir ; <i>hemb gout de</i>, à l’insu de ; <i>gout grad de</i>, savoir gré à."
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>gouiet</b>, savoir ; <i>hemb gout de</i>, à l’insu de ; <i>gout grad de</i>, savoir gré à."
   },
   {
     "vedette": "gouteu",
@@ -43009,12 +42976,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "grateit",
-    "variants": [],
-    "body": "promettre ; annoncer, prédire ;"
+    "body": "<i>v. a.</i> p. <b>grateit</b>, promettre ; annoncer, prédire ;"
   },
   {
     "vedette": "gratereh",
@@ -43282,7 +43244,8 @@
             "text": "gernad",
             "italic": true
           }
-        ]
+        ],
+        "sep": "ou"
       }
     ],
     "body": "<i>m.</i> grenade, fruit ; <b>-en</b>, <i>f.</i> pl. <b>grenad</b>, <b>gernad</b>, grenade, pièce d’artillerie ;",
@@ -43981,10 +43944,7 @@
   {
     "vedette": "groumeten",
     "variants": [],
-    "body": "<i>f.</i>pl. <b>-nneu</b>, gourmette\u0002285\u0002 de bride.",
-    "aliases": [
-      "groumetennneu"
-    ]
+    "body": "<i>f.</i>pl. <b>-nneu</b>, gourmette\u0002285\u0002 de bride."
   },
   {
     "vedette": "groumiellet",
@@ -44404,23 +44364,11 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>,"
   },
   {
-    "vedette": "eit",
-    "variants": [
-      {
-        "text": "et",
-        "italic": false,
-        "tokIdx": 34618,
-        "parts": [
-          {
-            "text": "et",
-            "italic": false
-          }
-        ]
-      }
-    ],
+    "vedette": "et",
+    "variants": [],
     "body": "blanchir, rendre ou devenir blanc ; laver, purifier (son âme) ; justifier ;"
   },
   {
@@ -45134,15 +45082,10 @@
   {
     "vedette": "guin",
     "variants": [],
-    "body": "<i>m.</i> pl. <b>eu</b>, vin, <i>guin-ardant</i>, eau-de-vie ; <b>-at</b>, <b>guinein</b>, <i>v. a.</i> p.",
+    "body": "<i>m.</i> pl. <b>eu</b>, vin, <i>guin-ardant</i>, eau-de-vie ; <b>-at</b>, <b>guinein</b>, <i>v. a.</i> p. <b>eit</b>, enviner, aviner ; <i>barrik hum huineit</i>, tonneau enviné (l’A.).",
     "aliases": [
       "guinat"
     ]
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "enviner, aviner ; <i>barrik hum huineit</i>, tonneau enviné (l’A.)."
   },
   {
     "vedette": "guindas",
@@ -45588,7 +45531,8 @@
             "text": "has",
             "italic": false
           }
-        ]
+        ],
+        "sep": "et"
       }
     ],
     "body": "devant voyelle ou h muet, <i>adj. poss.</i>, qui adoucit l’initiale muable. Ton ; <i>ha zorn</i>, ta main, <i>ha hanù</i>, <i>has hanù</i>, ton nom."
@@ -46907,12 +46851,7 @@
   {
     "vedette": "hetat",
     "variants": [],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "activer, faire marcher vite, faire courir (par exemple un animal en foire) (Bul.),"
+    "body": "<i>v. a.</i> p. <b>eit</b>, activer, faire marcher vite, faire courir (par exemple un animal en foire) (Bul.),"
   },
   {
     "vedette": "hetein",
@@ -47248,15 +47187,10 @@
   {
     "vedette": "hir",
     "variants": [],
-    "body": "<i>adj.</i> qui se met avant le nom, et affaiblit l’initiale forte. Long ; <i>hir amzér</i>, longtemps ; <i>hir basianted</i>, longue patience, longanimité\u0002311\u0002 ; <i>hir bedenneu</i>, longues prières ; <i>én hir</i>, (fendre) en long, en longueur ; <i>dré hir amzér</i>, à force de temps, à la longue (Bul.) ; <i>dré hir gortoz</i>, à force d’attendre ; <i>dré hir derhel de labourat</i>, à force de travailler constamment ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> p.",
+    "body": "<i>adj.</i> qui se met avant le nom, et affaiblit l’initiale forte. Long ; <i>hir amzér</i>, longtemps ; <i>hir basianted</i>, longue patience, longanimité\u0002311\u0002 ; <i>hir bedenneu</i>, longues prières ; <i>én hir</i>, (fendre) en long, en longueur ; <i>dré hir amzér</i>, à force de temps, à la longue (Bul.) ; <i>dré hir gortoz</i>, à force d’attendre ; <i>dré hir derhel de labourat</i>, à force de travailler constamment ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> p. <b>eit</b>, allonger ;",
     "aliases": [
       "hirat"
     ]
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "allonger ;"
   },
   {
     "vedette": "hirded",
@@ -47482,11 +47416,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> p. <b>-eit</b>, désirer, souhaiter, convoiter ;",
-    "aliases": [
-      "hoantateit",
-      "-teineit"
-    ]
+    "body": "<i>v. a.</i> p. <b>-eit</b>, désirer, souhaiter, convoiter ;"
   },
   {
     "vedette": "hoantus",
@@ -49361,12 +49291,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> et <i>a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "devenir ou rendre haut, élever, exalter, hausser, monter ;"
+    "body": "<i>v. n.</i> et <i>a.</i> p. <b>eit</b>, devenir ou rendre haut, élever, exalter, hausser, monter ;"
   },
   {
     "vedette": "ihuélded",
@@ -50403,12 +50328,7 @@
         ]
       }
     ],
-    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "avancer, devancer."
+    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p. <b>eit</b>, avancer, devancer."
   },
   {
     "vedette": "insahein",
@@ -50652,17 +50572,12 @@
         ]
       }
     ],
-    "body": "<i>adj.</i> jeune ; non marié, célibataire ; <i>a iouank</i>, dès la jeunesse ; <i>iouank-flam</i>, tout jeune ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> et <i>n.</i> p.",
+    "body": "<i>adj.</i> jeune ; non marié, célibataire ; <i>a iouank</i>, dès la jeunesse ; <i>iouank-flam</i>, tout jeune ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> et <i>n.</i> p. <b>eit</b>, rajeunir, rendre ou devenir jeune, requinquer ;",
     "aliases": [
       "iouankat",
       "iaouankat",
       "ievankat"
     ]
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "rajeunir, rendre ou devenir jeune, requinquer ;"
   },
   {
     "vedette": "iouankik",
@@ -51245,16 +51160,11 @@
         ]
       }
     ],
-    "body": "<i>adj.</i> bas, <i>doar izél</i>, terre basse, vallée ; <i>Breih-izél</i>, basse Bretagne ; <i>er vro izél</i>, le pays breton ; <i>aùél izél</i>, vent d’aval (Ch. ms.) ; <b>-at</b>, <i>v. a.</i> et <i>n.</i> p.",
+    "body": "<i>adj.</i> bas, <i>doar izél</i>, terre basse, vallée ; <i>Breih-izél</i>, basse Bretagne ; <i>er vro izél</i>, le pays breton ; <i>aùél izél</i>, vent d’aval (Ch. ms.) ; <b>-at</b>, <i>v. a.</i> et <i>n.</i> p. <b>eit</b>, abaisser, s’abaisser ;",
     "aliases": [
       "izélat",
       "inzélat"
     ]
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "abaisser, s’abaisser ;"
   },
   {
     "vedette": "izélded",
@@ -55221,14 +55131,9 @@
   {
     "vedette": "keneta",
     "variants": [],
-    "body": "<i>v. n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "ramasser du bois ; <b>-taour</b>, <i>m.</i> pl. <b>-arion</b>, celui qui ramasse du bois, <i>f.</i> <b>-éz</b>, pl.<b> ed</b>.",
+    "body": "<i>v. n.</i> p. <b>eit</b>, ramasser du bois ; <b>-taour</b>, <i>m.</i> pl. <b>-arion</b>, celui qui ramasse du bois, <i>f.</i> <b>-éz</b>, pl.<b> ed</b>.",
     "aliases": [
-      "eittaour"
+      "kenetataour"
     ]
   },
   {
@@ -56413,11 +56318,7 @@
         ]
       }
     ],
-    "body": "<i>v.</i> <i>a.</i> p. <b>-llet</b>, ciseler ;",
-    "aliases": [
-      "kizellatllet",
-      "kizelleinllet"
-    ]
+    "body": "<i>v.</i> <i>a.</i> p. <b>-llet</b>, ciseler ;"
   },
   {
     "vedette": "kizelladur",
@@ -57098,10 +56999,7 @@
   {
     "vedette": "klotal",
     "variants": [],
-    "body": "<i>v. n.</i> p. <b>-tet</b>, glousser.",
-    "aliases": [
-      "klotaltet"
-    ]
+    "body": "<i>v. n.</i> p. <b>-tet</b>, glousser."
   },
   {
     "vedette": "klouér",
@@ -57161,10 +57059,7 @@
   {
     "vedette": "klouératat",
     "variants": [],
-    "body": "<i>v.</i> <i>a.</i> p. <b>-teit</b>, cribler, nettoyer (Ch.) ;",
-    "aliases": [
-      "klouératatteit"
-    ]
+    "body": "<i>v.</i> <i>a.</i> p. <b>-teit</b>, cribler, nettoyer (Ch.) ;"
   },
   {
     "vedette": "klouérig",
@@ -57727,12 +57622,7 @@
   {
     "vedette": "koérat",
     "variants": [],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "cirer."
+    "body": "<i>v. a.</i> p. <b>eit</b>, cirer."
   },
   {
     "vedette": "koérad",
@@ -57762,12 +57652,7 @@
   {
     "vedette": "koetat",
     "variants": [],
-    "body": "<i>v. n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "ramasser du bois ; <i>v. a.</i>, p."
+    "body": "<i>v. n.</i> p. <b>eit</b>, ramasser du bois ; <i>v. a.</i>, p."
   },
   {
     "vedette": "eit",
@@ -57897,11 +57782,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> et <i>a.</i> p. <b>-heit</b>, vieillir, devenir suranné ; devenir ou rendre vieux.",
-    "aliases": [
-      "kohatheit",
-      "koheinheit"
-    ]
+    "body": "<i>v. n.</i> et <i>a.</i> p. <b>-heit</b>, vieillir, devenir suranné ; devenir ou rendre vieux."
   },
   {
     "vedette": "kohet",
@@ -59465,11 +59346,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> et <i>a.</i> p. <b>-heit</b>, vieillir, devenir suranné ; devenir ou rendre vieux ;",
-    "aliases": [
-      "kouhatheit",
-      "-heinheit"
-    ]
+    "body": "<i>v. n.</i> et <i>a.</i> p. <b>-heit</b>, vieillir, devenir suranné ; devenir ou rendre vieux ;"
   },
   {
     "vedette": "kouhoni",
@@ -60191,10 +60068,7 @@
   {
     "vedette": "kovesat",
     "variants": [],
-    "body": "<i>v. a.</i> p. <b>-seit</b>, confesser ; avouer ;",
-    "aliases": [
-      "kovesatseit"
-    ]
+    "body": "<i>v. a.</i> p. <b>-seit</b>, confesser ; avouer ;"
   },
   {
     "vedette": "kovézion",
@@ -60922,12 +60796,7 @@
   {
     "vedette": "kreskat",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "croitre, accroître, augmenter, se multiplier, rendre ou devenir plus grand ;"
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, croitre, accroître, augmenter, se multiplier, rendre ou devenir plus grand ;"
   },
   {
     "vedette": "kreskein",
@@ -60947,12 +60816,7 @@
   {
     "vedette": "kretat",
     "variants": [],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "cautionner, garantir."
+    "body": "<i>v. a.</i> p. <b>eit</b>, cautionner, garantir."
   },
   {
     "vedette": "kreu",
@@ -62128,24 +61992,7 @@
   {
     "vedette": "kuitans",
     "variants": [],
-    "body": "<i>f.</i> pl.<b> eu</b>, quittance, exemption ; kuitat, <i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [
-      {
-        "text": "et",
-        "italic": false,
-        "tokIdx": 49617,
-        "parts": [
-          {
-            "text": "et",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "laisser, quitter ; partir, sortir."
+    "body": "<i>f.</i> pl.<b> eu</b>, quittance, exemption ; kuitat, <i>v. a.</i> et <i>n.</i> p. <b>eit</b> et <b>et</b>, laisser, quitter ; partir, sortir."
   },
   {
     "vedette": "kul",
@@ -62258,23 +62105,11 @@
   {
     "vedette": "kunal",
     "variants": [],
-    "body": "<i>v. a.</i> p."
+    "body": "<i>v. a.</i> p. <b>et</b>, prés."
   },
   {
-    "vedette": "et",
-    "variants": [
-      {
-        "text": "a",
-        "italic": false,
-        "tokIdx": 49695,
-        "parts": [
-          {
-            "text": "a",
-            "italic": false
-          }
-        ]
-      }
-    ],
+    "vedette": "a",
+    "variants": [],
     "body": "apprivoiser(l’A.)."
   },
   {
@@ -62428,12 +62263,7 @@
   {
     "vedette": "labousetat",
     "variants": [],
-    "body": "<i>v. n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "chasser aux oiseaux."
+    "body": "<i>v. n.</i> p. <b>eit</b>, chasser aux oiseaux."
   },
   {
     "vedette": "lach",
@@ -63278,12 +63108,7 @@
   {
     "vedette": "lartat",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "engraisser, s’engraisser."
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, engraisser, s’engraisser."
   },
   {
     "vedette": "las",
@@ -63369,24 +63194,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "lausket",
-    "variants": [
-      {
-        "text": "lesket",
-        "italic": true,
-        "tokIdx": 50664,
-        "parts": [
-          {
-            "text": "lesket",
-            "italic": true
-          }
-        ]
-      }
-    ],
-    "body": "lâcher, relâcher ; laisser ; <i>de</i>, laisser, permettre de (faire)."
+    "body": "<i>v. a.</i> p. <b>lausket</b>, <i>lesket</i>, lâcher, relâcher ; laisser ; <i>de</i>, laisser, permettre de (faire)."
   },
   {
     "vedette": "lavagnon",
@@ -63522,11 +63330,11 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> p. <b>-het</b>, <b>-ha</b>, allaiter ;",
+    "body": "<i>v. a.</i> p. <b>-het</b>, prés. <b>-ha</b>, allaiter ;",
     "aliases": [
-      "leahathet",
-      "-heinhet",
-      "lèhahet"
+      "leahatha",
+      "-heinha",
+      "lèhaha"
     ]
   },
   {
@@ -63721,12 +63529,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> et <i>a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "élargir, agrandir, raréfier ; s’élargir ;"
+    "body": "<i>v. n.</i> et <i>a.</i> p. <b>eit</b>, élargir, agrandir, raréfier ; s’élargir ;"
   },
   {
     "vedette": "ledañnereh",
@@ -63776,12 +63579,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "ledet",
-    "variants": [],
-    "body": "tendre, étendre, coucher."
+    "body": "<i>v. a.</i> p. <b>ledet</b>, tendre, étendre, coucher."
   },
   {
     "vedette": "légad",
@@ -64006,10 +63804,7 @@
   {
     "vedette": "leihein",
     "variants": [],
-    "body": "<i>v. a.</i> prés. <b>-ha</b>, humecter.",
-    "aliases": [
-      "leiheinha"
-    ]
+    "body": "<i>v. a.</i> prés. <b>-ha</b>, humecter."
   },
   {
     "vedette": "lein",
@@ -64286,12 +64081,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> p. <b>-anùet</b>, surnommer.",
-    "aliases": [
-      "leshanùeinanùet",
-      "leshenùelanùet",
-      "lishanùeinanùet"
-    ]
+    "body": "<i>v. a.</i> p. <b>-anùet</b>, surnommer."
   },
   {
     "vedette": "lestr",
@@ -65829,10 +65619,7 @@
   {
     "vedette": "logotat",
     "variants": [],
-    "body": "<i>v. n.</i> prés. <b>-a</b>, chasser les souris ;",
-    "aliases": [
-      "logotata"
-    ]
+    "body": "<i>v. n.</i> prés. <b>-a</b>, chasser les souris ;"
   },
   {
     "vedette": "logoteréz",
@@ -66325,12 +66112,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> et <i>a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "devenir ou rendre lourd, paresseux ; condenser."
+    "body": "<i>v. n.</i> et <i>a.</i> p. <b>eit</b>, devenir ou rendre lourd, paresseux ; condenser."
   },
   {
     "vedette": "lous",
@@ -70422,12 +70204,7 @@
   {
     "vedette": "mérat",
     "variants": [],
-    "body": "<i>v. a.</i> prés."
-  },
-  {
-    "vedette": "a",
-    "variants": [],
-    "body": "pétrir. Voir <i>méat</i>."
+    "body": "<i>v. a.</i> prés. <b>a</b>, pétrir. Voir <i>méat</i>."
   },
   {
     "vedette": "merboriein",
@@ -70639,7 +70416,7 @@
     "variants": [],
     "body": "<i>m.</i> p. <b>-ion</b>, <b>-ian</b>, martyr, <i>f.</i> <b>-éz</b>, pl.<b> ed</b>, en bas van. (Gr.).",
     "aliases": [
-      "merhérion"
+      "merhérian"
     ]
   },
   {
@@ -71587,12 +71364,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> et <i>n.</i> prés. <b>-én</b>, <b>-éna</b>, jaunir, rendre ou devenir jaune ; pâlir ;",
-    "aliases": [
-      "milénatén",
-      "mélenatén",
-      "-neinén"
-    ]
+    "body": "<i>v. a.</i> et <i>n.</i> prés. <b>-én</b>, et <b>-éna</b>, jaunir, rendre ou devenir jaune ; pâlir ;"
   },
   {
     "vedette": "milénig",
@@ -72277,15 +72049,10 @@
   {
     "vedette": "moel",
     "variants": [],
-    "body": "<i>adj.</i> chauve (Gr.), <b>-at</b>, <i>v. n.</i> p.",
+    "body": "<i>adj.</i> chauve (Gr.), <b>-at</b>, <i>v. n.</i> p. <b>eit</b>, devenir chauve.",
     "aliases": [
       "moelat"
     ]
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "devenir chauve."
   },
   {
     "vedette": "moén",
@@ -75303,12 +75070,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "dégarnir, dépouiller, mettre à nu."
+    "body": "<i>v. a.</i> p. <b>eit</b>, dégarnir, dépouiller, mettre à nu."
   },
   {
     "vedette": "o",
@@ -75335,14 +75097,10 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "groeit",
-    "variants": [],
-    "body": "faire ; <i>en devout d’obér get</i>, avoir des rapports sexuels avec ; <i>s. m.</i> pl. <b>eu</b>, œuvre, ouvrage ; opération ; <b>-at</b>, <i>adj.</i> (jour) ouvrier\u0002660\u0002, sur semaine ; <i>en obérad</i>, les jours ouvriers ;",
+    "body": "<i>v. a.</i> p. <b>groeit</b>, faire ; <i>en devout d’obér get</i>, avoir des rapports sexuels avec ; <i>s. m.</i> pl. <b>eu</b>, œuvre, ouvrage ; opération ; <b>-at</b>, <i>adj.</i> (jour) ouvrier\u0002660\u0002, sur semaine ; <i>en obérad</i>, les jours ouvriers ;",
     "aliases": [
-      "groeitat"
+      "obérat",
+      "gobérat"
     ]
   },
   {
@@ -76261,17 +76019,12 @@
         ]
       }
     ],
-    "body": "<i>f.</i> pl <b>-nneu</b>, messe ; <b>-nnein</b>, <i>v. n.</i> prés.",
+    "body": "<i>f.</i> pl <b>-nneu</b>, messe ; <b>-nnein</b>, <i>v. n.</i> prés. <b>a</b>, dire la messe.",
     "aliases": [
       "overennnein",
       "ovrennnein",
       "ofernnnein"
     ]
-  },
-  {
-    "vedette": "a",
-    "variants": [],
-    "body": "dire la messe."
   },
   {
     "vedette": "pab",
@@ -76815,10 +76568,7 @@
   {
     "vedette": "pansionér",
     "variants": [],
-    "body": "<i>m.</i>pl. <b>-nerion</b>, pensionnaire.",
-    "aliases": [
-      "pansionérnerion"
-    ]
+    "body": "<i>m.</i>pl. <b>-nerion</b>, pensionnaire."
   },
   {
     "vedette": "pantekoust",
@@ -76956,24 +76706,7 @@
   {
     "vedette": "parat",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> prés."
-  },
-  {
-    "vedette": "a",
-    "variants": [
-      {
-        "text": "et",
-        "italic": false,
-        "tokIdx": 62354,
-        "parts": [
-          {
-            "text": "et",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "apparier ; s’accoupler, frayer."
+    "body": "<i>v. a.</i> et <i>n.</i> prés. <b>a</b>, part. <b>et</b>, apparier ; s’accoupler, frayer."
   },
   {
     "vedette": "paralizi",
@@ -77144,12 +76877,7 @@
   {
     "vedette": "parfétat",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "affermir, s’affermir."
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, affermir, s’affermir."
   },
   {
     "vedette": "parfors",
@@ -77383,12 +77111,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> prés."
-  },
-  {
-    "vedette": "a",
-    "variants": [],
-    "body": "tousser."
+    "body": "<i>v. n.</i> prés. <b>a</b>, tousser."
   },
   {
     "vedette": "pased",
@@ -80478,24 +80201,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> et <i>a.</i> prés."
-  },
-  {
-    "vedette": "a",
-    "variants": [
-      {
-        "text": "eit",
-        "italic": false,
-        "tokIdx": 65470,
-        "parts": [
-          {
-            "text": "eit",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "pêcher ;"
+    "body": "<i>v. n.</i> et <i>a.</i> prés. <b>a</b>, part. <b>eit</b>, pêcher ;"
   },
   {
     "vedette": "pisketaour",
@@ -81864,12 +81570,7 @@
   {
     "vedette": "polinat",
     "variants": [],
-    "body": "<i>v. n.</i> prés."
-  },
-  {
-    "vedette": "a",
-    "variants": [],
-    "body": "godiller, mener un petit canot avec un aviron à son arrière (l’A.)."
+    "body": "<i>v. n.</i> prés. <b>a</b>, godiller, mener un petit canot avec un aviron à son arrière (l’A.)."
   },
   {
     "vedette": "polpegan",
@@ -81954,16 +81655,11 @@
         ]
       }
     ],
-    "body": "<i>adj.</i> et <i>adv.</i> lourd, pesant ; grave, sérieux, dangereux ; indigeste ; (odeur) forte, désagréable, lourdement ; <b>-at</b>, <i>v.</i> <i>a.</i> et <i>n.</i> p.",
+    "body": "<i>adj.</i> et <i>adv.</i> lourd, pesant ; grave, sérieux, dangereux ; indigeste ; (odeur) forte, désagréable, lourdement ; <b>-at</b>, <i>v.</i> <i>a.</i> et <i>n.</i> p. <b>eit</b>, alourdir, rendre ou devenir lourd, grave ; appesantir\u0002822\u0002, s’appesantir\u0002823\u0002 ;",
     "aliases": [
       "ponnérat",
       "ponérat"
     ]
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "alourdir, rendre ou devenir lourd, grave ; appesantir\u0002822\u0002, s’appesantir\u0002823\u0002 ;"
   },
   {
     "vedette": "ponnérded",
@@ -84657,12 +84353,7 @@
         ]
       }
     ],
-    "body": "<i>v.</i> <i>a.</i> prés."
-  },
-  {
-    "vedette": "a",
-    "variants": [],
-    "body": "ranger."
+    "body": "<i>v.</i> <i>a.</i> prés. <b>a</b>, ranger."
   },
   {
     "vedette": "ranku",
@@ -87452,11 +87143,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> prés. <b>-is</b>, <b>isa</b>, arrondir.",
-    "aliases": [
-      "rondisalis",
-      "-seinis"
-    ]
+    "body": "<i>v. a.</i> prés. <b>-is</b> et <b>isa</b>, arrondir."
   },
   {
     "vedette": "ronsed",
@@ -88115,15 +87802,10 @@
   {
     "vedette": "rust",
     "variants": [],
-    "body": "<i>adj.</i> et <i>adv.</i> âpre, escarpé ; rude, dur, sévère ; (maladie) grave, terrible ; (air) hagard ; rudement, sévèrement ; <b>-at</b>, <b>-ein</b>, <i>v.</i> <i>a.</i> et <i>n.</i> p.",
+    "body": "<i>adj.</i> et <i>adv.</i> âpre, escarpé ; rude, dur, sévère ; (maladie) grave, terrible ; (air) hagard ; rudement, sévèrement ; <b>-at</b>, <b>-ein</b>, <i>v.</i> <i>a.</i> et <i>n.</i> p. <b>eit</b>, rendre ou devenir dur, outrer\u0002907\u0002 ;",
     "aliases": [
       "rustat"
     ]
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "rendre ou devenir dur, outrer\u0002907\u0002 ;"
   },
   {
     "vedette": "rustaud",
@@ -90120,15 +89802,10 @@
   {
     "vedette": "seul",
     "variants": [],
-    "body": "<i>m.</i> pl.<b> eu</b>, chaume ; <b>-at</b>, <b>-ein</b>, <i>v. n.</i> prés.",
+    "body": "<i>m.</i> pl.<b> eu</b>, chaume ; <b>-at</b>, <b>-ein</b>, <i>v. n.</i> prés. <b>a</b>, couper ou arracher le chaume ;",
     "aliases": [
       "seulat"
     ]
-  },
-  {
-    "vedette": "a",
-    "variants": [],
-    "body": "couper ou arracher le chaume ;"
   },
   {
     "vedette": "seuleg",
@@ -90570,12 +90247,7 @@
   {
     "vedette": "skañnat",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "alléger, rendre plus léger ; soulager (des peines) ; devenir léger,"
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, alléger, rendre plus léger ; soulager (des peines) ; devenir léger,"
   },
   {
     "vedette": "skañnen",
@@ -91380,12 +91052,7 @@
   {
     "vedette": "skoein",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "skoeit",
-    "variants": [],
-    "body": "frapper (<i>u. b.</i> ou <i>get u.</i> <i>b.</i>, qlqn) ; heurter, se heurter, donner (<i>doh</i>, contre) ; <i>skoein ar en annean</i>, battre l’enclume ; <i>skoein ar er sabl</i> : échouer sur le sable ; <i>skoeit é er vag</i>, le bateau est échoué."
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>skoeit</b>, frapper (<i>u. b.</i> ou <i>get u.</i> <i>b.</i>, qlqn) ; heurter, se heurter, donner (<i>doh</i>, contre) ; <i>skoein ar en annean</i>, battre l’enclume ; <i>skoein ar er sabl</i> : échouer sur le sable ; <i>skoeit é er vag</i>, le bateau est échoué."
   },
   {
     "vedette": "skoharn",
@@ -91413,12 +91080,7 @@
   {
     "vedette": "skolat",
     "variants": [],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "instruire ;"
+    "body": "<i>v. a.</i> p. <b>eit</b>, instruire ;"
   },
   {
     "vedette": "skoliein",
@@ -91435,12 +91097,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> et <i>a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "tenir école ; enseigner, instruire ;"
+    "body": "<i>v. n.</i> et <i>a.</i> p. <b>eit</b>, tenir école ; enseigner, instruire ;"
   },
   {
     "vedette": "skolietat",
@@ -92234,9 +91891,7 @@
     "body": "<i>f.</i> pl. <b>ieu</b>, <b>eu</b>, équerre ; modèle, exemple ; <i>eit skuir</i>, par exemple ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> p. <b>-et</b>, tracer avec l’équerre, équarrir\u0002992\u0002 ;",
     "aliases": [
       "skuirat",
-      "skuérat",
-      "skuiret",
-      "skuéret"
+      "skuérat"
     ]
   },
   {
@@ -92409,12 +92064,7 @@
   {
     "vedette": "sonnat",
     "variants": [],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "affermir, fixer ; rendre ou devenir solide."
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, affermir, fixer ; rendre ou devenir solide."
   },
   {
     "vedette": "soñnein",
@@ -92637,12 +92287,7 @@
         ]
       }
     ],
-    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "rendre ou devenir sot ; sotis, <i>f.</i> pl.<b> eu</b>, sottise, ânerie, folie."
+    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p. <b>eit</b>, rendre ou devenir sot ; sotis, <i>f.</i> pl.<b> eu</b>, sottise, ânerie, folie."
   },
   {
     "vedette": "sou",
@@ -93593,16 +93238,11 @@
         ]
       }
     ],
-    "body": "<i>adj.</i> et <i>adv.</i> (son) clair, distinct, bruyant ; (liqueur) claire, pure ; (objet) lumineux, brillant, radieux ; beau (temps) ; (œil) clairvoyant, <i>spis a zeulagad</i>, aux yeux vifs ; <i>spis guél</i>, clairvoyance (l’A.) ; <i>dén spis</i>, homme intelligent ; (voir) clair, clairement, (entendre) nettement, distinctement ; <b>-at</b>, <i>v. n.</i> p.",
+    "body": "<i>adj.</i> et <i>adv.</i> (son) clair, distinct, bruyant ; (liqueur) claire, pure ; (objet) lumineux, brillant, radieux ; beau (temps) ; (œil) clairvoyant, <i>spis a zeulagad</i>, aux yeux vifs ; <i>spis guél</i>, clairvoyance (l’A.) ; <i>dén spis</i>, homme intelligent ; (voir) clair, clairement, (entendre) nettement, distinctement ; <b>-at</b>, <i>v. n.</i> p. <b>eit</b>, devenir clair ;",
     "aliases": [
       "spisat",
       "spésat"
     ]
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "devenir clair ;"
   },
   {
     "vedette": "spisein",
@@ -93634,12 +93274,7 @@
         ]
       }
     ],
-    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "rendre clair, démêler ; s’éclaircir ; devenir évident ;"
+    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p. <b>eit</b>, rendre clair, démêler ; s’éclaircir ; devenir évident ;"
   },
   {
     "vedette": "splanndér",
@@ -93993,12 +93628,7 @@
   {
     "vedette": "stankat",
     "variants": [],
-    "body": "<i>v. n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "devenir serré, nombreux ;"
+    "body": "<i>v. n.</i> p. <b>eit</b>, devenir serré, nombreux ;"
   },
   {
     "vedette": "stankein",
@@ -94379,12 +94009,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "rendre on devenir plus serré, ou ferme, solide ; astreindre, serrer ;"
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, rendre on devenir plus serré, ou ferme, solide ; astreindre, serrer ;"
   },
   {
     "vedette": "stertour",
@@ -96310,12 +95935,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "goûter."
+    "body": "<i>v. a.</i> p. <b>eit</b>, goûter."
   },
   {
     "vedette": "tañouiz",
@@ -96893,12 +96513,7 @@
         ]
       }
     ],
-    "body": "(b. van. <i>toler</i>, Loth) <i>v. a.</i> p."
-  },
-  {
-    "vedette": "taulet",
-    "variants": [],
-    "body": "jeter (<i>ér méz</i>, dehors), lancer ; verser ; <i>t. sklerdér</i>, jeter de la lumière, de l’éclat ; <i>t. </i> <i>ar</i>, enchérir sur ; <i>t. diar er galon</i>, vomir, rejeter ; <i>hum d. de</i>, s’abandonner, s’adonner, s’appliquer, se livrer à (la joie, l’idolâtrie, la pénitence... ) ; <i>taulet de, doh,</i> ou <i>get</i>, porté, enclin à (la gourmandise) ; <i>taulet get er bed</i>, mondain ;"
+    "body": "(b. van. <i>toler</i>, Loth) <i>v. a.</i> p. <b>taulet</b>, jeter (<i>ér méz</i>, dehors), lancer ; verser ; <i>t. sklerdér</i>, jeter de la lumière, de l’éclat ; <i>t. </i> <i>ar</i>, enchérir sur ; <i>t. diar er galon</i>, vomir, rejeter ; <i>hum d. de</i>, s’abandonner, s’adonner, s’appliquer, se livrer à (la joie, l’idolâtrie, la pénitence... ) ; <i>taulet de, doh,</i> ou <i>get</i>, porté, enclin à (la gourmandise) ; <i>taulet get er bed</i>, mondain ;"
   },
   {
     "vedette": "taulen",
@@ -97365,15 +96980,10 @@
   {
     "vedette": "tenaù",
     "variants": [],
-    "body": "<i>adj.</i> et <i>adv.</i> mince, menu, fin, délié\u00021103\u0002, grêle, ténu, de peu d’épaisseur ; rare ; rarement ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> et <i>n.</i> p.",
+    "body": "<i>adj.</i> et <i>adv.</i> mince, menu, fin, délié\u00021103\u0002, grêle, ténu, de peu d’épaisseur ; rare ; rarement ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> et <i>n.</i> p. <b>eit</b>, rendre ou devenir moins épais, amincir ; s’éclaircir\u00021104\u0002 ;",
     "aliases": [
       "tenaùat"
     ]
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "rendre ou devenir moins épais, amincir ; s’éclaircir\u00021104\u0002 ;"
   },
   {
     "vedette": "tenaùik",
@@ -97607,7 +97217,8 @@
             "text": "derén",
             "italic": true
           }
-        ]
+        ],
+        "sep": "et"
       },
       {
         "text": "-ein",
@@ -98191,12 +97802,7 @@
   {
     "vedette": "tiekat",
     "variants": [],
-    "body": "<i>v. n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "id. (l’A.)."
+    "body": "<i>v. n.</i> p. <b>eit</b>, id. (l’A.)."
   },
   {
     "vedette": "tignol",
@@ -98457,12 +98063,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "attendrir, amollir, rendre ou devenir tendre ; s’émouvoir ; affiler (le tranchant d’une faux, <i>Est</i> 8) ;"
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, attendrir, amollir, rendre ou devenir tendre ; s’émouvoir ; affiler (le tranchant d’une faux, <i>Est</i> 8) ;"
   },
   {
     "vedette": "tinerded",
@@ -98558,12 +98159,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "obscurcir ; s’assombrir, s’obscurcir ;"
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b>, obscurcir ; s’assombrir, s’obscurcir ;"
   },
   {
     "vedette": "tioélded",
@@ -99402,24 +98998,7 @@
   {
     "vedette": "tostat",
     "variants": [],
-    "body": "<i>v. n.</i> prés."
-  },
-  {
-    "vedette": "tosta",
-    "variants": [
-      {
-        "text": "tost",
-        "italic": false,
-        "tokIdx": 81428,
-        "parts": [
-          {
-            "text": "tost",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "approcher (<i>de</i>, de) ;"
+    "body": "<i>v. n.</i> prés. <b>tosta</b> et <b>tost</b>, approcher (<i>de</i>, de) ;"
   },
   {
     "vedette": "tostedigeh",
@@ -100437,11 +100016,7 @@
         ]
       }
     ],
-    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> prés. <b>-a</b>, passer ou faire passer de l’autre côté de l’eau.",
-    "aliases": [
-      "tréhata",
-      "-heina"
-    ]
+    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> prés. <b>-a</b>, passer ou faire passer de l’autre côté de l’eau."
   },
   {
     "vedette": "tréhein",
@@ -101120,12 +100695,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> et <i>n.</i> p. <b>-teit</b>, rendre ou devenir maigre, plus maigre.",
-    "aliases": [
-      "tretatteit",
-      "treteinteit",
-      "tredeinteit"
-    ]
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>-teit</b>, rendre ou devenir maigre, plus maigre."
   },
   {
     "vedette": "tretouzeu",
@@ -102163,12 +101733,7 @@
         ]
       }
     ],
-    "body": "(b. v. <i>trougèrékat</i>, Loth), <i>v. a.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "remercier ; <i>t.</i>, ou <i>hou t.</i>, merci ;"
+    "body": "(b. v. <i>trougèrékat</i>, Loth), <i>v. a.</i> p. <b>eit</b>, remercier ; <i>t.</i>, ou <i>hou t.</i>, merci ;"
   },
   {
     "vedette": "truhé",
@@ -102443,6 +102008,7 @@
             "italic": true
           }
         ],
+        "sep": "et",
         "mention": "(Ch. ms.)"
       }
     ],
@@ -102513,12 +102079,7 @@
         ]
       }
     ],
-    "body": "<i>v. n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "glaner ;"
+    "body": "<i>v. n.</i> p. <b>eit</b>, glaner ;"
   },
   {
     "vedette": "tuézen",
@@ -103555,12 +103116,7 @@
         ]
       }
     ],
-    "body": "<i>v. a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "affaiblir, s’affaiblir ; tomber en faiblesse."
+    "body": "<i>v. a.</i> et <i>n.</i> p. <b>eit</b> affaiblir, s’affaiblir ; tomber en faiblesse."
   },
   {
     "vedette": "vendem",
@@ -103808,12 +103364,7 @@
   {
     "vedette": "vilat",
     "variants": [],
-    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p."
-  },
-  {
-    "vedette": "eit",
-    "variants": [],
-    "body": "rendre ou devenir vilain, rendre laid, gâter ;"
+    "body": "<i>v.</i> <i>a.</i> et <i>n.</i> p. <b>eit</b>, rendre ou devenir vilain, rendre laid, gâter ;"
   },
   {
     "vedette": "vileté",

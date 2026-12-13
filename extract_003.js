@@ -169,6 +169,14 @@ const ABBR = new Set(['part.', 'prés.', 'pl.', 'sg.', 'f.', 'm.', 'n.', 's.', '
     'affaibl.', 'dér.', 'c.', 'cf.', 'comp.', 'contr.', 'dial.', 'b.', 'a.',
     'van.', 'h.', 'haut.', 'bas.', 'dim.']);
 
+// une tranche de texte réduite à des abréviations grammaticales (« p. »,
+// « v. a. p. ») : fragment de notice, jamais une fin de phrase
+function allAbbr(s) {
+    const toks = s.replace(/\u0002[^\u0002]*\u0002/g, ' ').replace(/\u0006[^\u0006]*\u0006/g, ' ')
+        .trim().split(/\s+/).filter(Boolean);
+    return toks.length > 0 && toks.every(w => ABBR.has(w.toLowerCase()));
+}
+
 function groupTest(content, tokens, bi) {
     const variants = [];
     const headPara = tokens[bi].paraStart;
@@ -308,21 +316,26 @@ function groupTest(content, tokens, bi) {
                 && !/^(?:\d+|\d*\s*r?e|ers?|es?|èmes?)$/i.test(cand)) {
                 // segments d'une même forme séparés par une simple espace
                 // (« hum hoal-gonportein » en deux gras) : une seule variante,
-                // dont chaque segment garde son style ; tout autre séparateur
-                // (virgule, « ou », « et », frontière de paragraphe) ou une
-                // mention « à X » en attente ouvrent une nouvelle forme
+                // dont chaque segment garde son style ; une conjonction seule
+                // (« ou », « et ») entre deux formes ouvre une nouvelle
+                // variante, mais la conjonction est conservée (champ sep) et
+                // rendue à la place de la virgule ; tout autre séparateur
+                // (virgule, frontière de paragraphe) ou une mention « à X »
+                // en attente ouvre une nouvelle forme sans conjonction
+                const sepM = /^\s*[,;]?\s*((?:et|ou)(?:\s+bien)?|et\/ou)\s*$/i.exec(before);
                 const sameForm = variants.length && !coordSep && !pendingLead
                     && /^\s*$/.test(before);
                 if (sameForm) {
                     const pv = variants[variants.length - 1];
-                    (pv.parts = pv.parts || [{ text: pv.text, italic: pv.italic, tokIdx: pv.tokIdx }])
-                        .push({ text: cand, italic: t.type === 'i', tokIdx: i });
+                    pv.parts = pv.parts || [{ text: pv.text, italic: pv.italic, tokIdx: pv.tokIdx }];
+                    pv.parts.push({ text: cand, italic: t.type === 'i', tokIdx: i });
                     pv.text = pv.parts.map(p => p.text).join(' ');
                     pv.lastTokIdx = i;
                     groupTest.mergedParts = (groupTest.mergedParts || 0) + 1;
                 } else {
                     const v = { text: cand, italic: t.type === 'i', tokIdx: i,
                         parts: [{ text: cand, italic: t.type === 'i', tokIdx: i }] };
+                    if (sepM && !coordSep && !pendingLead) v.sep = sepM[1];
                     if (pendingLead) v.mention = pendingLead;
                     variants.push(v);
                     pendingLead = null;
@@ -452,6 +465,11 @@ function extract(content) {
                 continue;
             }
             styledAdj = false;
+            // abréviations grammaticales seules (« p. » dans « v. a. p.
+            // <b>lausket</b> », le participe) : fragments de la notice, jamais
+            // des fins de phrase — transparentes pour le parcours arrière ;
+            // « id. » reste une frontière (voir plus bas)
+            if (t.text.trim().toLowerCase() !== 'id.' && allAbbr(t.text)) continue;
             // parcours arrière caractère par caractère (indices absolus, pour
             // inClosed) : les frontières (¶, ; . , ! ?) ne referment l'article
             // que hors des régions de parenthèses bien formées —
@@ -544,6 +562,7 @@ function extract(content) {
                 const o = { text: v.text, italic: v.italic, tokIdx: v.tokIdx };
                 if (v.lastTokIdx) o.lastTokIdx = v.lastTokIdx;
                 if (v.parts) o.parts = v.parts.map(p => ({ text: p.text, italic: p.italic }));
+                if (v.sep) o.sep = v.sep;
                 if (v.mention) o.mention = v.mention;
                 return o;
             })
@@ -731,9 +750,10 @@ function mergeSuffixEntries(articles, content) {
                 // dérivé élidé : fusion dans l'article précédent
                 const sep = /\s$/.test(prev.body) ? '' : ' ';
                 const vhtml = (a.variants || []).map(v => {
-                    const st = v.parts
-                        ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
-                        : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
+                    const st = (v.sep ? v.sep + ' ' : '')
+                        + (v.parts
+                            ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
+                            : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>'));
                     if (!v.mention) return st;
                     return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
                 }).join(', ');
@@ -794,9 +814,10 @@ function mergeIdEntries(articles) {
             mergeIdEntries.log = mergeIdEntries.log || [];
             mergeIdEntries.log.push(prev.vedette + ' + ' + a.vedette + ' :: ' + plain.slice(0, 60));
             const vhtml = (a.variants || []).map(v => {
-                    const st = v.parts
-                        ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
-                        : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
+                    const st = (v.sep ? v.sep + ' ' : '')
+                        + (v.parts
+                            ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
+                            : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>'));
                     if (!v.mention) return st;
                     return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
                 }).join(', ');
@@ -1058,16 +1079,18 @@ function displayVedette(e) {
     if (e.vedetteItalic) out = '<i>' + out + '</i>';
     if (e.vedetteMention) out += ' <span class="mention">' + e.vedetteMention + '</span>';
     if (e.variants.length) {
-        out += ', ' + e.variants.map(function(v) {
+        e.variants.forEach(function(v, idx) {
+            // une conjonction d'origine (« ou », « et ») remplace la virgule
+            out += (idx > 0 && v.sep ? ' ' + v.sep + ' ' : ', ');
             const st = v.parts
                 ? v.parts.map(function(p) { return p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>'; }).join(' ')
                 : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
-            if (!v.mention) return st;
+            if (!v.mention) { out += st; return; }
             // la mention garde sa place d'origine : avant (« à Sarzeau ») ou
             // après (« (Baud) ») ; en maigre, comme dans le texte original
             const men = '<span class="mention">' + v.mention + '</span>';
-            return /^[(]/.test(v.mention) ? st + ' ' + men : men + ' ' + st;
-        }).join(', ');
+            out += /^[(]/.test(v.mention) ? st + ' ' + men : men + ' ' + st;
+        });
     }
     return out;
 }
