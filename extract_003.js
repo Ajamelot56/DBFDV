@@ -28,9 +28,8 @@ const path = require('path');
 const SOURCE = process.argv[2]
     ? path.resolve(process.argv[2])
     : path.join(__dirname, 'DBFV-cleaned-003.html');
-const GEN = process.argv[3] || '008';
-const OUT_JSON = path.join(__dirname, 'dictionnaire-vannetais-' + GEN + '.json');
-const OUT_HTML = path.join(__dirname, 'dictionnaire-vannetais-' + GEN + '.html');
+const OUT_JSON = path.join(__dirname, 'dictionnaire-vannetais.json');
+const OUT_HTML = path.join(__dirname, 'dictionnaire-vannetais.html');
 
 // ---------------------------------------------------------------- utilities
 
@@ -307,10 +306,27 @@ function groupTest(content, tokens, bi) {
             // « 1 » + « re » = 1re) : jamais des variantes
             if (/^[\p{L}0-9’'-]/u.test(cand) && /[\p{L}0-9]/u.test(cand)
                 && !/^(?:\d+|\d*\s*r?e|ers?|es?|èmes?)$/i.test(cand)) {
-                const v = { text: cand, italic: t.type === 'i', tokIdx: i };
-                if (pendingLead) v.mention = pendingLead;
-                variants.push(v);
-                pendingLead = null;
+                // segments d'une même forme séparés par une simple espace
+                // (« hum hoal-gonportein » en deux gras) : une seule variante,
+                // dont chaque segment garde son style ; tout autre séparateur
+                // (virgule, « ou », « et », frontière de paragraphe) ou une
+                // mention « à X » en attente ouvrent une nouvelle forme
+                const sameForm = variants.length && !coordSep && !pendingLead
+                    && /^\s*$/.test(before);
+                if (sameForm) {
+                    const pv = variants[variants.length - 1];
+                    (pv.parts = pv.parts || [{ text: pv.text, italic: pv.italic, tokIdx: pv.tokIdx }])
+                        .push({ text: cand, italic: t.type === 'i', tokIdx: i });
+                    pv.text = pv.parts.map(p => p.text).join(' ');
+                    pv.lastTokIdx = i;
+                    groupTest.mergedParts = (groupTest.mergedParts || 0) + 1;
+                } else {
+                    const v = { text: cand, italic: t.type === 'i', tokIdx: i,
+                        parts: [{ text: cand, italic: t.type === 'i', tokIdx: i }] };
+                    if (pendingLead) v.mention = pendingLead;
+                    variants.push(v);
+                    pendingLead = null;
+                }
             }
             coordSep = false;
             scan += t.text.length;
@@ -524,9 +540,15 @@ function extract(content) {
             noticeIdx: extendNotice(tokens, g.noticeIdx),
             headMention: g.headMention,
             leadLost: g.leadLost,
-            variants: g.variants.map(v => ({ text: v.text, italic: v.italic, tokIdx: v.tokIdx, ...(v.mention ? { mention: v.mention } : {}) }))
+            variants: g.variants.map(function (v) {
+                const o = { text: v.text, italic: v.italic, tokIdx: v.tokIdx };
+                if (v.lastTokIdx) o.lastTokIdx = v.lastTokIdx;
+                if (v.parts) o.parts = v.parts.map(p => ({ text: p.text, italic: p.italic }));
+                if (v.mention) o.mention = v.mention;
+                return o;
+            })
         });
-        for (const v of g.variants) if (!v.italic) consumed.add(v.tokIdx);
+        for (const v of g.variants) for (const p of v.parts) if (!p.italic) consumed.add(p.tokIdx);
         // les segments de la vedette étendue ne peuvent pas rouvrir un article
         for (let k = bi; k <= (g.headEnd || bi); k++) {
             if (tokens[k].type === 'b') consumed.add(k);
@@ -564,7 +586,7 @@ function extract(content) {
         vedetteHtml = vedetteHtml.replace(/\s+/g, ' ').trim();
         // le corps commence après la dernière variante (ou la vedette) : la notice grammaticale reste dans le corps
         const groupEnd = s.variants.length
-            ? tokens[s.variants[s.variants.length - 1].tokIdx].end
+            ? tokens[s.variants[s.variants.length - 1].lastTokIdx || s.variants[s.variants.length - 1].tokIdx].end
             : tokens[s.headEnd || s.boldTok].end;
         let body = content.slice(groupEnd, end).replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
         body = body.replace(/^[\s,;:]+/, '');
@@ -709,7 +731,9 @@ function mergeSuffixEntries(articles, content) {
                 // dérivé élidé : fusion dans l'article précédent
                 const sep = /\s$/.test(prev.body) ? '' : ' ';
                 const vhtml = (a.variants || []).map(v => {
-                    const st = v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>';
+                    const st = v.parts
+                        ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
+                        : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
                     if (!v.mention) return st;
                     return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
                 }).join(', ');
@@ -770,7 +794,9 @@ function mergeIdEntries(articles) {
             mergeIdEntries.log = mergeIdEntries.log || [];
             mergeIdEntries.log.push(prev.vedette + ' + ' + a.vedette + ' :: ' + plain.slice(0, 60));
             const vhtml = (a.variants || []).map(v => {
-                    const st = v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>';
+                    const st = v.parts
+                        ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
+                        : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
                     if (!v.mention) return st;
                     return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
                 }).join(', ');
@@ -1033,7 +1059,9 @@ function displayVedette(e) {
     if (e.vedetteMention) out += ' <span class="mention">' + e.vedetteMention + '</span>';
     if (e.variants.length) {
         out += ', ' + e.variants.map(function(v) {
-            const st = v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>';
+            const st = v.parts
+                ? v.parts.map(function(p) { return p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>'; }).join(' ')
+                : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
             if (!v.mention) return st;
             // la mention garde sa place d'origine : avant (« à Sarzeau ») ou
             // après (« (Baud) ») ; en maigre, comme dans le texte original
@@ -1198,6 +1226,7 @@ function main() {
     console.log(`   fusions par énumération/id. : ${(mergeSuffixEntries.continuationMerges || []).length}`);
     console.log(`   fragments de saut de page fondus : ${(mergePageBreakFragments.log || []).length}`);
     console.log(`   articles « id. » fondus dans le précédent : ${mergeIdEntries.nbMerged || 0}`);
+    console.log(`   segments de variante recollés (même forme, espace seule) : ${groupTest.mergedParts || 0}`);
     const withVariants = articles.filter(a => a.variants && a.variants.length > 0);
     console.log(`Avec variantes : ${withVariants.length}`);
     const maxVar = withVariants.reduce((m, a) => Math.max(m, a.variants.length), 0);
