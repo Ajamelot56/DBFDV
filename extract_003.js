@@ -143,6 +143,10 @@ function chunkOk(rawSep) {
     // mention de variante dialectale avant une forme : « à Sarzeau Roan-doar », « à Sarz. Roan-mor »
     // (ponctuation initiale admise : la tranche vient après « Roèuon, »)
     if (/^[,;]?\s*à\s+[\p{L}’']+\.?$/u.test(sep)) return true;
+    // mention dialectale parenthétisée après une forme : « inojen (Lorient,
+    // Hennebont), inorzen (Baud) », « (Ch. ms.) » — traversée, puis rattachée
+    // par groupTest à la forme qu'elle décrit (jamais perdue)
+    if (/^(?:\([^()]*\))+[,;:]?$/.test(sep)) return true;
     if (sep.length > 100) return false;
     if (/;\s/.test(sep)) return false;
     for (const tok of sep.split(/\s+/)) {
@@ -204,6 +208,10 @@ function groupTest(content, tokens, bi) {
     let i = headEnd + 1;
     let scan = 0;
     let coordSep = false;   // un préambule « et plus souvent » précède la forme suivante
+    // mentions dialectales traversées : une parenthèse décrit la forme qui la
+    // précède (tête ou dernière variante), « à X » précède la forme suivante
+    let headTrail = null;
+    let pendingLead = null;
     while (i < tokens.length) {
         if (scan > 500) return null;
         const t = tokens[i];
@@ -230,18 +238,26 @@ function groupTest(content, tokens, bi) {
                 // (variantes déstylées) puis de la notice, d'une fin de
                 // paragraphe ou d'une autre vedette — le groupe est valide
                 if (headFree) {
-                    if (/\u0001/.test(t.text)) return { variants, noticeIdx: i, headEnd };
+                    if (/\u0001/.test(t.text)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
                     for (let k = i + 1; k <= i + 8 && k < tokens.length; k++) {
                         const tk = tokens[k];
                         if (tk.type === 'text') {
-                            if (/\u0001/.test(tk.text)) return { variants, noticeIdx: i, headEnd };
+                            if (/\u0001/.test(tk.text)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
                         } else {
-                            if (isNotice(tk.text)) return { variants, noticeIdx: k, headEnd };
-                            if (tk.paraStart) return { variants, noticeIdx: i, headEnd };
+                            if (isNotice(tk.text)) return { variants, noticeIdx: k, headEnd, headMention: headTrail, leadLost: pendingLead };
+                            if (tk.paraStart) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
                         }
                     }
                 }
                 return null;
+            }
+            // capture des mentions traversées (chunkOk les a admises)
+            if (/^(?:\([^()]*\))+[,;:]?$/.test(tr)) {
+                const mention = tr.replace(/[\s,;:]+$/, '');
+                if (variants.length) variants[variants.length - 1].mention = mention;
+                else headTrail = mention;
+            } else if (/^[(,;]?\s*à\s+[\p{L}’']+\.?$/u.test(tr)) {
+                pendingLead = tr.replace(/^[,;]\s*/, '');
             }
             scan += t.text.length;
             i++;
@@ -252,7 +268,7 @@ function groupTest(content, tokens, bi) {
         const before = prevTok && prevTok.type === 'text' ? prevTok.text : '';
         if (isNotice(t.text)) {
             if (parenDepth > 0) { scan += t.text.length; i++; continue; }
-            if (coordSep || chunkOk(before)) return { variants, noticeIdx: i, headEnd };
+            if (coordSep || chunkOk(before)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
             return null;
         }
         if (parenDepth > 0) { scan += t.text.length; i++; continue; }
@@ -263,7 +279,7 @@ function groupTest(content, tokens, bi) {
         // accumulées étaient en fait de la définition, on les rend au corps
         // en gardant la fin de groupe juste après la vedette
         if (t.paraStart && !coordSep) {
-            if (headFree) return { variants: [], noticeIdx: i, headEnd };
+            if (headFree) return { variants: [], noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
             return null;
         }
         if (isInflected(tokens, i)) {
@@ -271,14 +287,14 @@ function groupTest(content, tokens, bi) {
             // de paragraphe (classe <h1> de l'ancienne lignée), la suite reste
             // la définition de l'article : même rattrapage qu'à l'échec de lecture
             if (headFree) {
-                if (/\u0001/.test((tokens[i - 1] && tokens[i - 1].text) || '')) return { variants, noticeIdx: i, headEnd };
+                if (/\u0001/.test((tokens[i - 1] && tokens[i - 1].text) || '')) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
                 for (let k = i + 1; k <= i + 8 && k < tokens.length; k++) {
                     const tk = tokens[k];
                     if (tk.type === 'text') {
-                        if (/\u0001/.test(tk.text)) return { variants, noticeIdx: i, headEnd };
+                        if (/\u0001/.test(tk.text)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
                     } else {
-                        if (isNotice(tk.text)) return { variants, noticeIdx: k, headEnd };
-                        if (tk.paraStart) return { variants, noticeIdx: i, headEnd };
+                        if (isNotice(tk.text)) return { variants, noticeIdx: k, headEnd, headMention: headTrail, leadLost: pendingLead };
+                        if (tk.paraStart) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
                     }
                 }
             }
@@ -291,7 +307,10 @@ function groupTest(content, tokens, bi) {
             // « 1 » + « re » = 1re) : jamais des variantes
             if (/^[\p{L}0-9’'-]/u.test(cand) && /[\p{L}0-9]/u.test(cand)
                 && !/^(?:\d+|\d*\s*r?e|ers?|es?|èmes?)$/i.test(cand)) {
-                variants.push({ text: cand, italic: t.type === 'i', tokIdx: i });
+                const v = { text: cand, italic: t.type === 'i', tokIdx: i };
+                if (pendingLead) v.mention = pendingLead;
+                variants.push(v);
+                pendingLead = null;
             }
             coordSep = false;
             scan += t.text.length;
@@ -485,13 +504,13 @@ function extract(content) {
         let preHead = -1;
         {
             const it = tokens[bi - 2], sp = tokens[bi - 1];
-            // « hum » (et autres abréviations sans point final) marque le sens,
-            // il ne fait pas partie de l'expression
+            // « hum » n'est pas une abréviation mais le pronom réfléchi
+            // vannetais : il fait partie de l'expression (« hum ansoéhein »)
             const itw = it && it.type === 'i' ? it.text.trim().replace(/\.$/, '') : '';
             if (it && it.type === 'i' && sp && sp.type === 'text'
                 && /^[ \u00a0]+$/.test(sp.text) && !/\u0001/.test(sp.text)
                 && /^[\p{L}’'-]+$/u.test(it.text.trim()) && !isNotice(it.text)
-                && !ABBR.has(itw.toLowerCase() + '.')
+                && !(ABBR.has(itw.toLowerCase() + '.') && itw.toLowerCase() !== 'hum')
                 && !isInflected(tokens, bi - 2)) {
                 preHead = bi - 2;
                 consumed.add(preHead);
@@ -503,7 +522,9 @@ function extract(content) {
             preHead,
             headEnd: g.headEnd,
             noticeIdx: extendNotice(tokens, g.noticeIdx),
-            variants: g.variants.map(v => ({ text: v.text, italic: v.italic, tokIdx: v.tokIdx }))
+            headMention: g.headMention,
+            leadLost: g.leadLost,
+            variants: g.variants.map(v => ({ text: v.text, italic: v.italic, tokIdx: v.tokIdx, ...(v.mention ? { mention: v.mention } : {}) }))
         });
         for (const v of g.variants) if (!v.italic) consumed.add(v.tokIdx);
         // les segments de la vedette étendue ne peuvent pas rouvrir un article
@@ -549,9 +570,30 @@ function extract(content) {
         body = body.replace(/^[\s,;:]+/, '');
         body = body.replace(/^\.\s+/, '');   // point résiduel d'une étiquette coupée (« <i>int</i>. qui… »)
         body = body.replace(/^(<i>)\s*[,;:]\s*/, '$1');   // « <i>, interj. </i> » : virgule avalée par l'étiquette
+        // mention « à X » traversée juste avant la notice : elle fait déjà
+        // partie de la tranche de corps (leadLost sert de garantie de
+        // non-perte) — la retirer pour ne pas la dupliquer
+        if (s.leadLost) {
+            const esc = s.leadLost.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const rx = new RegExp('^' + esc + '[\\s,;:]*');
+            if (rx.test(body)) body = body.replace(rx, '');
+            else body = s.leadLost + ' ' + body;
+        }
+        // mention parenthétique rattachée à la dernière forme (ou à la
+        // vedette s'il n'y a pas de variante) : retirer celle du corps,
+        // elle est désormais rendue dans la ligne de vedette
+        const lastV = s.variants.length ? s.variants[s.variants.length - 1] : null;
+        const trailMention = lastV && lastV.mention ? lastV.mention
+            : (!s.variants.length && s.headMention ? s.headMention : null);
+        if (trailMention && /^[(]/.test(trailMention)) {
+            const esc2 = trailMention.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const rx2 = new RegExp('^' + esc2 + '[\\s,;:]*');
+            if (rx2.test(body)) body = body.replace(rx2, '');
+        }
         if (!vedette || !body) continue;
         const rec = { vedette, variants: s.variants, body, startPos: s.pos };
         if (s.headEnd > s.boldTok) rec.vedetteHtml = vedetteHtml;
+        if (s.headMention) rec.vedetteMention = s.headMention;
         articles.push(rec);
     }
     const merged = mergeSuffixEntries(articles, content);
@@ -663,7 +705,11 @@ function mergeSuffixEntries(articles, content) {
                 }
                 // dérivé élidé : fusion dans l'article précédent
                 const sep = /\s$/.test(prev.body) ? '' : ' ';
-                const vhtml = (a.variants || []).map(v => v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>').join(', ');
+                const vhtml = (a.variants || []).map(v => {
+                    const st = v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>';
+                    if (!v.mention) return st;
+                    return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
+                }).join(', ');
                 prev.body += sep + '<b>' + a.vedette + '</b>'
                     + (vhtml ? ', ' + vhtml : '')
                     + (a.body ? ', ' + a.body : '');
@@ -720,7 +766,11 @@ function mergeIdEntries(articles) {
         if (prev && isIdOnlyBody(plain)) {
             mergeIdEntries.log = mergeIdEntries.log || [];
             mergeIdEntries.log.push(prev.vedette + ' + ' + a.vedette + ' :: ' + plain.slice(0, 60));
-            const vhtml = (a.variants || []).map(v => v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>').join(', ');
+            const vhtml = (a.variants || []).map(v => {
+                    const st = v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>';
+                    if (!v.mention) return st;
+                    return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
+                }).join(', ');
             const sameHead = a.vedette.toLowerCase() === prev.vedette.toLowerCase() && !vhtml;
             prev.body = prev.body.replace(/[\s,;:]+$/, '');
             if (!sameHead) prev.body += '; <b>' + a.vedette + '</b>' + (vhtml ? ', ' + vhtml : '');
@@ -839,6 +889,7 @@ function generateHTML(articles, notes) {
             vedette: a.vedette,
             vedetteItalic: !!a.vedetteItalic,
             vedetteHtml: a.vedetteHtml || '',
+            vedetteMention: a.vedetteMention || '',
             variants: a.variants || [],
             body,
             notesHtml,
@@ -848,7 +899,12 @@ function generateHTML(articles, notes) {
             // l'index de recherche est calculé sur le corps original, ancres de
             // notes exclus : le contenu des notes est indexé à part
             // (notesPlain), avec un niveau de priorité inférieur au corps
-            plain: a.body.replace(MARK_RE, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase()
+            // l'index inclut les mentions dialectales (quittées au profit de
+            // la ligne de vedette) : la recherche doit continuer à les trouver
+            plain: ((a.vedetteMention || '')
+                + ' ' + (a.variants || []).map(v => v.mention || '').join(' ')
+                + ' ' + a.body.replace(MARK_RE, '').replace(/<[^>]+>/g, ' '))
+                .replace(/\s+/g, ' ').trim().toLowerCase()
         };
     });
 
@@ -970,9 +1026,13 @@ function highlight(html, term, wholeOnly) {
 function displayVedette(e) {
     let out = e.vedetteHtml ? e.vedetteHtml : '<b>' + e.vedette + '</b>';
     if (e.vedetteItalic) out = '<i>' + out + '</i>';
+    if (e.vedetteMention) out += ' ' + e.vedetteMention;
     if (e.variants.length) {
         out += ', ' + e.variants.map(function(v) {
-            return v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>';
+            const st = v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>';
+            if (!v.mention) return st;
+            // la mention garde sa place d'origine : avant (« à Sarzeau ») ou après (« (Baud) »)
+            return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
         }).join(', ');
     }
     return out;
