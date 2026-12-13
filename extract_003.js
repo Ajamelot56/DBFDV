@@ -592,7 +592,10 @@ function extract(content) {
         }
         if (!vedette || !body) continue;
         const rec = { vedette, variants: s.variants, body, startPos: s.pos };
-        if (s.headEnd > s.boldTok) rec.vedetteHtml = vedetteHtml;
+        // conserver le style d'origine de la vedette : segments multiples
+        // (gras+italique) ou premier mot italique absorbé (« ki Spagnolig ») —
+        // l'italique distingue les formes bas-vannetaises
+        if (s.headEnd > s.boldTok || s.preHead >= 0) rec.vedetteHtml = vedetteHtml;
         if (s.headMention) rec.vedetteMention = s.headMention;
         articles.push(rec);
     }
@@ -624,7 +627,7 @@ function mergePageBreakFragments(articles) {
             : a.body;
         next.body = (addition + ' ' + next.body).replace(/^[\s,;:]+/, '');
         if (!next.variants.some(v => v.text.toLowerCase() === a.vedette.toLowerCase())) {
-            next.variants.unshift({ text: a.vedette, italic: false });
+            next.variants.unshift({ text: a.vedette, italic: !!a.vedetteItalic });
         }
         mergePageBreakFragments.log.push(a.vedette + ' -> ' + next.vedette);
         articles.splice(i, 1);
@@ -710,7 +713,7 @@ function mergeSuffixEntries(articles, content) {
                     if (!v.mention) return st;
                     return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
                 }).join(', ');
-                prev.body += sep + '<b>' + a.vedette + '</b>'
+                prev.body += sep + (a.vedetteItalic ? '<i>' + a.vedette + '</i>' : '<b>' + a.vedette + '</b>')
                     + (vhtml ? ', ' + vhtml : '')
                     + (a.body ? ', ' + a.body : '');
                 if (!prev.aliases) prev.aliases = [];
@@ -773,7 +776,7 @@ function mergeIdEntries(articles) {
                 }).join(', ');
             const sameHead = a.vedette.toLowerCase() === prev.vedette.toLowerCase() && !vhtml;
             prev.body = prev.body.replace(/[\s,;:]+$/, '');
-            if (!sameHead) prev.body += '; <b>' + a.vedette + '</b>' + (vhtml ? ', ' + vhtml : '');
+            if (!sameHead) prev.body += '; ' + (a.vedetteItalic ? '<i>' + a.vedette + '</i>' : '<b>' + a.vedette + '</b>') + (vhtml ? ', ' + vhtml : '');
             prev.body += ', ' + a.body.replace(/^[\s,;:]+/, '');
             if (!prev.aliases) prev.aliases = [];
             for (const f of [a.vedette, ...(a.variants || []).map(v => v.text)]) {
