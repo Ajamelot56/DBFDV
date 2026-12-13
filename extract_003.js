@@ -978,7 +978,11 @@ function generateHTML(articles, notes) {
     .hint { margin-top: 10px; font-size: 0.9em; color: #666; }
     .entry { margin-bottom: 15px; padding: 10px; background-color: white;
         border-left: 4px solid #8B4513; border-radius: 0 4px 4px 0; }
-    .vedette { font-weight: bold; font-size: 1.1em; color: #8B4513; margin-bottom: 5px; }
+    /* la ligne de vedette est en graisse normale : seul le gras d'origine
+       (éléments <b>) est gras ; les segments italiques (bas-vannetais) et les
+       conjonctions restent en maigre, comme dans la source */
+    .vedette { font-weight: normal; font-size: 1.1em; color: #8B4513; margin-bottom: 5px; }
+    .vedette b { font-weight: bold; }
     .vedette .mention { font-weight: normal; }
     .vedette i { color: #8B4513; }
     .body { margin-left: 10px; line-height: 1.5; }
