@@ -932,6 +932,7 @@ function generateHTML(articles, notes) {
     .entry { margin-bottom: 15px; padding: 10px; background-color: white;
         border-left: 4px solid #8B4513; border-radius: 0 4px 4px 0; }
     .vedette { font-weight: bold; font-size: 1.1em; color: #8B4513; margin-bottom: 5px; }
+    .vedette .mention { font-weight: normal; }
     .vedette i { color: #8B4513; }
     .body { margin-left: 10px; line-height: 1.5; }
     .body b, .body strong { color: #8B4513; }
@@ -1029,13 +1030,15 @@ function highlight(html, term, wholeOnly) {
 function displayVedette(e) {
     let out = e.vedetteHtml ? e.vedetteHtml : '<b>' + e.vedette + '</b>';
     if (e.vedetteItalic) out = '<i>' + out + '</i>';
-    if (e.vedetteMention) out += ' ' + e.vedetteMention;
+    if (e.vedetteMention) out += ' <span class="mention">' + e.vedetteMention + '</span>';
     if (e.variants.length) {
         out += ', ' + e.variants.map(function(v) {
             const st = v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>';
             if (!v.mention) return st;
-            // la mention garde sa place d'origine : avant (« à Sarzeau ») ou après (« (Baud) »)
-            return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
+            // la mention garde sa place d'origine : avant (« à Sarzeau ») ou
+            // après (« (Baud) ») ; en maigre, comme dans le texte original
+            const men = '<span class="mention">' + v.mention + '</span>';
+            return /^[(]/.test(v.mention) ? st + ' ' + men : men + ' ' + st;
         }).join(', ');
     }
     return out;
