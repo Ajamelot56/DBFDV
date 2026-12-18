@@ -10,8 +10,7 @@ italique = bas-vannetais) ; les notes de bas de page et les annotations de corre
 
 Le site est servi par **GitHub Pages** depuis le dossier `docs/` de la branche `master` :
 
-- `docs/index.html` — page d'accueil ;
-- `docs/dictionnaire.html` — l'application de consultation (générée, voir ci-dessous) ;
+- `docs/index.html` — l'application de consultation (générée, voir ci-dessous) ;
 - `docs/remerciements.html` — page de remerciements.
 
 Après chaque modification du dictionnaire, régénérer puis pousser :
@@ -50,7 +49,7 @@ dans `tests/test-regression.js`.
 | `DBFV-cleaned-odt-001.html`, `notes-odt-001.json` | source nettoyée et notes |
 | `extract_003.js` | extraction des articles + génération de l'application |
 | `dictionnaire-vannetais.{html,json}` | application et données générées |
-| `build-site.py` | construction de `docs/dictionnaire.html` |
+| `build-site.py` | construction de `docs/index.html` |
 | `tests/test-regression.js` | suite de régression (60 tests) |
 | `anomalies-source.md` | rapport d'erreurs pour le numériseur (non suivi par Git) |
 
