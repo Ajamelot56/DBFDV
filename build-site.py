@@ -15,7 +15,7 @@ FOOTER = ('<footer style="margin-top:40px;padding-top:10px;border-top:1px solid 
           'text-align:center;font-size:.9em;color:#666">'
           '<a href="remerciements.html" style="color:#8B4513">Remerciements</a> · '
           '<a href="https://github.com/Ajamelot56/DBFDV" style="color:#8B4513">'
-          "Code source et signalement d'erreurs</a></footer>")
+          "Github</a></footer>")
 
 html = SRC.read_text(encoding='utf8')
 if '</body>' not in html:
