@@ -1,0 +1,218 @@
+// Tests régressifs du dictionnaire vannetais — cible : dictionnaire-vannetais.html
+// Usage : node test-regression-009.js
+const fs = require('fs');
+const path = '/home/antoine/Bureau/Projets/DBFDV/dictionnaire-vannetais.html';
+const html = fs.readFileSync(path, 'utf8');
+const js = html.match(/<script>([\s\S]*)<\/script>/)[1];
+
+// stub DOM minimal
+const elements = {};
+function el(id) {
+  if (!elements[id]) elements[id] = {
+    innerHTML: '', value: '',
+    listeners: {},
+    addEventListener(ev, fn) { this.listeners[ev] = fn; },
+    querySelectorAll() { return []; }
+  };
+  return elements[id];
+}
+const document = { getElementById: el, addEventListener() {}, querySelectorAll() { return []; } };
+
+const run = new Function('document', js + '\n;return { search, entries, getResults: () => lastResults, PAGE };')(document);
+
+function q(term) {
+  el('inputTextArea').value = term;
+  run.search();
+  return { n: run.getResults().length, html: el('results').innerHTML, results: run.getResults() };
+}
+
+let fails = 0;
+function check(name, cond, info) {
+  console.log((cond ? 'OK   ' : 'ÉCHEC') + '  ' + name + (cond ? '' : '  — ' + info));
+  if (!cond) fails++;
+}
+
+// 1. rennes → Roan/Roehon en tête (l'ordre relatif est départagé par la densité)
+const r1 = q('rennes');
+const titles1 = r1.results.slice(0, 6).map(s => s.e.vedette);
+check('rennes : 6 résultats', r1.n === 6, 'n=' + r1.n);
+check('rennes : Roan ou Roehon en tête', titles1[0] === 'Roan' || titles1[0] === 'Roehon', titles1.join(' | '));
+check('rennes : Roehon et Roan dans les 2 premiers', ['Roan', 'Roehon'].every(t => titles1.slice(0, 2).includes(t)), titles1.join(' | '));
+
+// 2. cheleu : article mot complet en tête (100), cheleueréz en préfixe de vedette (85)
+const r2 = q('cheleu');
+check('cheleu : 2 résultats (cheleu puis cheleueréz)', r2.n === 2 && r2.results[0].e.vedette === 'cheleu' && r2.results[1].e.vedette === 'cheleueréz',
+  'n=' + r2.n + ' ' + r2.results.map(s => s.sc + ':' + s.e.vedette).join(','));
+check('cheleu : <mark> dans la vedette', r2.html.includes('<mark>cheleu</mark>'), r2.html.slice(0, 200));
+
+// 2 bis. bara → vedette exacte au-dessus des vedettes composées, même plus denses
+const rb2 = q('bara');
+const vt2 = rb2.results.map(s => s.e.vedette.replace(/<[^>]+>/g, ''));
+check('bara : « bara » en 1er', vt2[0] === 'bara', rb2.results.slice(0, 3).map(s => s.sc + ':' + s.e.vedette).join(', '));
+check('bara : digourhennadurig bara et digreùen er bara après', vt2.indexOf('digourhennadurig bara') > 0 && vt2.indexOf('digreùen er bara') > 0, vt2.slice(0, 4).join(' | '));
+
+// 3. articles clés
+const r3 = q('tennaj');
+check('tennaj : trouvé', r3.n > 0 && r3.results.some(s => /tennaj/.test(s.e.vedette + JSON.stringify(s.e.heads))), 'aucun');
+const r4 = q('biùandér');
+check('biùandér : 1er = biùandér', r4.results[0] && r4.results[0].e.vedette === 'biùandér', r4.results.slice(0, 3).map(s => s.e.vedette).join(','));
+const r5 = q('abiet ged er guin');
+check('« abiet ged er guin » : trouvé', r5.n > 0 && r5.results.some(s => s.e.vedette === 'abiet ged er guin'), 'aucun');
+const r6 = q('kahaden');
+check('kahaden → kahadel en tête', r6.results[0] && r6.results[0].e.vedette === 'kahadel', r6.results.slice(0, 3).map(s => s.e.vedette).join(','));
+const r7 = q('kanneréz');
+check('kanneréz : présent', r7.n > 0, 'aucun');
+
+// 4. « a » paginé (bouton)
+const r8 = q('a');
+check('« a » : paginé (bouton plus)', r8.html.includes('moreBtn'), 'pas de bouton');
+check('« a » : 50 affichés', (r8.html.match(/class="entry/g) || []).length === 50, String((r8.html.match(/class="entry/g) || []).length));
+
+// 5. intégrité du corpus
+check('0 article sans corps', run.entries.every(e => e.body && e.body.length > 0), run.entries.filter(e => !e.body).length + ' vides');
+check('pas de sentinelle \\u0001', run.entries.every(e => !/\u0001/.test(e.body + e.vedette)), '');
+check('toutes vedettes non vides', run.entries.every(e => e.vedette && e.vedette.trim()), '');
+
+// 6. zones
+const z1 = q('roan');
+check('roan : zones head+head+body', JSON.stringify(z1.results.slice(0, 3).map(s => s.zone)) === JSON.stringify(['head', 'head', 'body']), z1.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
+const z2 = q('amoèdel');
+check('amoèdel : zone bold', z2.results[0] && z2.results[0].zone === 'bold', z2.results.slice(0, 2).map(s => s.zone + ':' + s.e.vedette).join(', '));
+const z3 = q('behiér');
+check('behiér : zone bold', z3.results[0] && z3.results[0].zone === 'bold', z3.results.slice(0, 2).map(s => s.zone + ':' + s.e.vedette).join(', '));
+
+// 7. articles du chantier d'extraction
+for (const w of ['-a', 'greilh', 'meurbet', 'rehadein', 'askornet', 'ankoéhenek', 'diskourrein', 'unañnik']) {
+  const r = q(w);
+  check('recherche « ' + w + ' » : 1er = ' + w, r.results[0] && r.results[0].e.vedette === w, r.results.slice(0, 2).map(s => s.zone + ':' + s.e.vedette).join(', '));
+}
+const rDih = q('dihaud');
+check('dihaud : contient désentraver', rDih.results[0] && /désentraver/.test(rDih.results[0].e.body), rDih.results[0] ? rDih.results[0].e.body.slice(-80) : 'aucun');
+const rSans = q('sans');
+check('sans : au moins 1 résultat', rSans.n > 0, '0');
+
+// 9. notes de bas de page : appel ancré + bloc de notes visible en fin d'article
+const rfn = q('abafein');
+check('abafein : appel de note 1 ancré après « s’abattre »', /s’abattre<sup class="fn"[^>]* data-n="1">1<\/sup>/.test(rfn.html), 'pas d\'appel');
+check('abafein : bloc de notes visible avec le contenu (Littré)', /class="notes"><div class="note" data-n="1"><span class="n-n">1<\/span><b>abattre<\/b>[^]*Littré/.test(rfn.html), 'bloc absent');
+check('abafein : la note est cherchable (zone notes)', rfn.results.some(s => s.zone === 'notes') || /class="notes"/.test(rfn.html), 'zone notes absente');
+// recherche dans les notes : un mot présent seulement dans une note doit renvoyer
+// l'article, en zone « notes » (20), sous tout résultat du corps
+const rnLittré = q('ressentiment');   // présent dans la note d'abafein, pas dans son corps
+check('ressentiment : trouvé via les notes', rnLittré.results.length > 0 && rnLittré.results.some(s => s.e.vedette === 'abafein' && s.zone === 'notes'), rnLittré.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
+const rnCorps = q('abattre');   // dans le corps ET la note : le corps prime
+const rankAbafein = rnCorps.results.find(s => s.e.vedette === 'abafein');
+check('abattre : l\'article au corps (30) prime sur la note (20)', rankAbafein && rankAbafein.sc >= 30, rankAbafein ? String(rankAbafein.sc) : 'absent');
+check('aucun marqueur \\u0002 résiduel', run.entries.every(e => !/\u0002/.test(e.body + e.plain)), '');
+// renumérotation par article : les numéros des appels d'un article multi-notes
+// redémarrent à 1 et suivent l'ordre des appels
+const multiEntry = run.entries.find(e => (e.notesHtml.match(/class="note"/g) || []).length >= 2);
+check('renumérotation : numéros 1..n dans l\'ordre', (() => {
+  if (!multiEntry) return false;
+  const nums = [...multiEntry.notesHtml.matchAll(/data-n="(\d+)"/g)].map(m => +m[1]);
+  const calls = [...multiEntry.body.matchAll(/data-n="(\d+)"/g)].map(m => +m[1]);
+  return nums.join(',') === nums.map((_, i) => i + 1).join(',') && calls.join(',') === nums.join(',');
+})(), multiEntry ? multiEntry.vedette : 'aucun article multi-notes');
+
+// 8. surlignage : mot complet vs partie de mot
+// « cheleu » : préfixe de vedette (85) → mode partie de mot : préfixe surligné
+// dans la vedette de cheleueréz ; l'article cheleu (mot complet, 100) sans marque interne
+const rc = q('cheleu');
+check('cheleu : partie de mot surlignée (<mark>cheleu</mark>eréz)', /<mark>cheleu<\/mark>eréz/.test(rc.html), 'pas de marque de préfixe');
+// « cheleuer » : préfixe de vedette (85) → partie de mot surlignée
+const rcs = q('cheleuer');
+check('cheleuer : 1 résultat, score 85', rcs.n === 1 && rcs.results[0].sc === 85, rcs.results.slice(0, 3).map(s => s.sc + ':' + s.e.vedette).join(', '));
+check('cheleuer : partie de mot surlignée (<mark>cheleuer</mark>éz)', /<mark>cheleuer<\/mark>éz/.test(rcs.html), rcs.html.slice(0, 200));
+// « ren » : rankad (préfixe 85) → préfixe surligné dans la vedette (variante renkad)
+const rr = q('ren');
+const rk = rr.results.find(s => s.e.vedette === 'rankad');
+check('ren : rankad score 85', !!rk, rr.results.slice(0, 3).map(s => s.sc + ':' + s.e.vedette).join(', '));
+const rkHtml = rr.html.split('class="entry').filter(x => x.includes('rankad'))[0] || '';
+check('ren : préfixe surligné dans la vedette de rankad', /<mark>ren<\/mark>/.test(rkHtml), rkHtml.slice(0, 150));
+// « rennes » → Roan/Roehon (75, whole) : marque en mot entier seulement ;
+// dereu/kuign (30, partial) : marque interne dans « étrennes »
+const r1b = q('rennes');
+const roan = r1b.html.split('<div class="entry zone-').filter(x => x.startsWith('head'));
+check('rennes : Roan/Roehon sans marque interne', roan.every(x => !/[\p{L}]<mark>|<mark>[^<]*<\/mark>[\p{L}]/u.test(x)), 'marque interne dans une entrée whole');
+const dereu = r1b.html.split('<div class="entry zone-').filter(x => x.startsWith('body') && x.includes('dereu'))[0] || '';
+check('rennes : dereu marque ét<mark>rennes</mark> en interne', /ét<mark>rennes<\/mark>/.test(dereu), dereu.slice(0, 150));
+
+// 10. variantes à segments multiples : « hum hoal-gonportein » est UNE variante
+// (deux gras séparés par une espace), jamais « hum, hoal-gonportein »
+const humEntry = run.entries.find(e => e.vedette === 'hum hoal-gonduiein');
+check('hum hoal-gonduiein : variante unique « hum hoal-gonportein »', !!humEntry
+  && JSON.stringify(humEntry.variants.map(v => v.text)) === JSON.stringify(['hum hoal-gonportein']),
+  humEntry ? JSON.stringify(humEntry.variants.map(v => v.text)) : 'article absent');
+check('hum hoal-gonduiein : rendu sans virgule parasite', (() => {
+  if (!humEntry) return false;
+  el('inputTextArea').value = 'hum hoal';
+  run.search();
+  const out = el('results').innerHTML;
+  return out.indexOf('hum, hoal-gonportein') === -1
+    && /<b>hum<\/b> <b>hoal-gonportein<\/b>/.test(out);
+})(), 'rendu inattendu');
+
+// 11. participe en gras après abréviation (« v. a. p. lausket ») : pas d'article
+// parasite ; lauskein garde ses variantes et son corps complet
+const rLau = q('lauskein');
+check('lauskein : 1er article, corps complet', rLau.n >= 1 && rLau.results[0].e.vedette === 'lauskein'
+  && /lausket<\/b>, <i>lesket<\/i>, lâcher, relâcher/.test(rLau.results[0].e.body),
+  rLau.results.map(s => s.e.vedette).join(','));
+check('lausket : jamais vedette', !run.entries.some(e => e.vedette === 'lausket'), 'vedette parasite');
+// 12. conjonction entre variantes conservée (champ sep), rendue à la place de la virgule
+const diloj = run.entries.find(e => e.vedette === 'diloj');
+check('diloj : deux variantes avec sep « ou »', !!diloj
+  && JSON.stringify(diloj.variants.map(v => v.text)) === JSON.stringify(['groeit en des Jak diloj', 'Jil diloj'])
+  && diloj.variants[1].sep === 'ou', diloj ? JSON.stringify(diloj.variants) : 'article absent');
+check('diloj : rendu « … ou … » sans virgule', (() => {
+  el('inputTextArea').value = 'diloj';
+  run.search();
+  const out = el('results').innerHTML;
+  return /groeit en des Jak <mark>diloj<\/mark><\/i> ou <i>Jil <mark>diloj<\/mark>/.test(out)
+    && out.indexOf('diloj</i>, Jil') === -1;
+})(), 'rendu inattendu');
+// recherche exacte sur une variante coordonnée
+const rJil = q('Jil diloj');
+check('« Jil diloj » : diloj en tête (vedette exacte de variante)', rJil.results[0] && rJil.results[0].e.vedette === 'diloj', rJil.results.slice(0, 2).map(s => s.e.vedette).join(','));
+// 13. pluriels coordonnés : « botellen » est une forme de botel, pas un article
+check('botellen : pas de vedette propre', !run.entries.some(e => e.vedette === 'botellen'), 'vedette parasite');
+const rBot = q('botellen');
+check('botellen : retrouvé via botel', rBot.results.length > 0 && rBot.results[0].e.vedette === 'botel', rBot.results.slice(0, 2).map(s => s.e.vedette).join(','));
+
+// 14. empreinte du corpus : toute modification du texte (vedettes,
+// variantes, corps) ou du nombre d'articles doit être intentionnelle
+const crypto = require('crypto');
+let corpus = '';
+for (const e of run.entries) {
+  corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',') + '|' + e.body + '\n';
+}
+check('corpus : 11504 articles', run.entries.length === 11504, String(run.entries.length));
+check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
+  === '9fa478161716e449b2c1280bff9b2a6803fce621584dcf63ad7fab229db96982',
+  crypto.createHash('sha256').update(corpus).digest('hex'));
+
+// 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
+// segments italiques et conjonctions maigres (comme dans la source)
+check('CSS : .vedette en graisse normale + .vedette b en gras',
+  /\.vedette \{ font-weight: normal;/.test(html) && /\.vedette b \{ font-weight: bold; \}/.test(html), 'règles absentes');
+const rLau2 = q('lauskein');
+check('lauskein : variante italique non enveloppée en gras',
+  /<b><mark>lauskein<\/mark><\/b>, <i>laukein<\/i>, <b>leskel<\/b>/.test(rLau2.html), rLau2.html.slice(0, 250));
+const rIno = q('inojen');
+check('inojen : mention dialectale en span.mention (maigre)',
+  /<span class="mention">\(Lorient, Hennebont\)<\/span>/.test(rIno.html), rIno.html.slice(0, 300));
+
+// 16. participes et formes coordonnées absorbés : jamais de vedette propre,
+// contenu retrouvé dans l'article de base
+const parasites = ['lausket', 'gañnet', 'goal-hroeit', 'gouiet', 'grateit', 'ledet', 'skoeit', 'taulet', 'tosta', 'botellen'];
+check('participes/formes coordonnées : pas de vedette parasite',
+  parasites.every(p => !run.entries.some(e => e.vedette === p)),
+  parasites.filter(p => run.entries.some(e => e.vedette === p)).join(','));
+const parents = { gañnet: 'genel', tosta: 'tostat', botellen: 'botel', grateit: 'gratat' };
+check('contenu retrouvé dans le corps de l\'article de base', Object.entries(parents).every(([p, b]) => {
+  const a = run.entries.find(e => e.vedette === b);
+  return a && a.body.includes(p);
+}), JSON.stringify(parents));
+
+console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
+process.exit(fails ? 1 : 0);
