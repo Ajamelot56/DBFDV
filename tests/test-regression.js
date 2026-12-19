@@ -188,7 +188,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11504 articles', run.entries.length === 11504, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '9fa478161716e449b2c1280bff9b2a6803fce621584dcf63ad7fab229db96982',
+  === 'a988806ce443acc6bb2505d91928c9cb35650e7fd82d24b362f17e36534d5113',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -213,6 +213,28 @@ check('contenu retrouvé dans le corps de l\'article de base', Object.entries(pa
   const a = run.entries.find(e => e.vedette === b);
   return a && a.body.includes(p);
 }), JSON.stringify(parents));
+
+// 17. coordination dans une définition : « humbl mat, et humblemant » reste
+// dans l'article humbl (pas de vedette humblemant parasite)
+const humbl = run.entries.find(e => e.vedette === 'humbl');
+check('humbl : corps complet avec humblemant', !!humbl
+  && /humbl mat<\/i>, et <b>humblemant<\/b>, <i>adv.<\/i> humblement\./.test(humbl.body),
+  humbl ? humbl.body : 'article absent');
+check('humblemant : pas de vedette propre', !run.entries.some(e => e.vedette === 'humblemant'), 'vedette parasite');
+// 18. article de suffixe à tiret hors du gras : « -<b>ig</b> » après ieùek
+const igArt = run.entries.find(e => e.vedette === '-ig');
+check('-ig : article propre avec tiret maigre', !!igArt && igArt.vedetteHtml === '-<b>ig</b>'
+  && /diminutifs de noms/.test(igArt.body), igArt ? igArt.vedetteHtml : 'article absent');
+const ieuek = run.entries.find(e => e.vedette === 'ieùek');
+check('ieùek : corps épuré', !!ieuek && /casanier\.$/.test(ieuek.body.replace(/<[^>]+>/g, '')), ieuek ? ieuek.body : 'absent');
+const rIg = q('-ig');
+check('-ig : retrouvé par la recherche', rIg.results.some(s => s.e.vedette === '-ig'), rIg.results.slice(0, 3).map(s => s.e.vedette).join(','));
+// 19. participe après abréviation avec ponctuation (« , p. -seit ») : pas de
+// article de suffixe parasite, kasat inchangé
+check('kasat : participe -seit dans le corps', (() => {
+  const k = run.entries.find(e => e.vedette === 'kasat');
+  return k && /p\. -<b>seit<\/b>, haïr\./.test(k.body) && !k.aliases;
+})(), 'kasat modifié');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

@@ -48702,12 +48702,7 @@
         ]
       }
     ],
-    "body": "<i>adj.</i> et <i>adv.</i> humble, humblement ; <i>humbl mat</i>, et"
-  },
-  {
-    "vedette": "humblemant",
-    "variants": [],
-    "body": "<i>adv.</i> humblement."
+    "body": "<i>adj.</i> et <i>adv.</i> humble, humblement ; <i>humbl mat</i>, et <b>humblemant</b>, <i>adv.</i> humblement."
   },
   {
     "vedette": "humein",
@@ -49209,7 +49204,13 @@
   {
     "vedette": "ieùek",
     "variants": [],
-    "body": "<i>adj.</i> paresseux, casanier. -<b>ig</b>, (même genre que dans te simple), pl. <b>-igeu</b>, <i>-egeu</i>, diminutifs de noms : <i>friponig</i>, petit fripon ; <i>a nebedigeu</i>, petit à petit. On dit familièrement <i>duhontigeu</i>, là-bas, de <i>duhont</i>, etc."
+    "body": "<i>adj.</i> paresseux, casanier."
+  },
+  {
+    "vedette": "-ig",
+    "variants": [],
+    "body": "(même genre que dans te simple), pl. <b>-igeu</b>, <i>-egeu</i>, diminutifs de noms : <i>friponig</i>, petit fripon ; <i>a nebedigeu</i>, petit à petit. On dit familièrement <i>duhontigeu</i>, là-bas, de <i>duhont</i>, etc.",
+    "vedetteHtml": "-<b>ig</b>"
   },
   {
     "vedette": "-igeah",

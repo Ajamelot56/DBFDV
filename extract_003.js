@@ -177,8 +177,40 @@ function allAbbr(s) {
     return toks.length > 0 && toks.every(w => ABBR.has(w.toLowerCase()));
 }
 
+// Tiret de suffixe en texte simple (« -<b>ig</b> », le tiret hors du gras) :
+// position du tiret si le jeton texte qui précède le gras se TERMINE par un
+// tiret précédé d'une phrase close ou d'un paragraphe ; -1 sinon. Sont exclus :
+// les formes fléchies (« pl. -<b>terion</b> », abréviation avant le tiret) et
+// les énumérations de dérivés élidés (« ; -<b>ein</b> », « , -<b>ig</b> »).
+function suffixHyphenPos(tokens, bi) {
+    const t = tokens[bi - 1];
+    if (!t || t.type !== 'text') return -1;
+    const hm = /([-–—])\s*$/.exec(t.text);
+    if (!hm) return -1;
+    const clean = s => s.replace(/\u0002[^\u0002]*\u0002/g, '').replace(/\u0006[^\u0006]*\u0006/g, '');
+    let before = clean(t.text.slice(0, hm.index));
+    if (!before.trim()) {   // jeton réduit au tiret : regarder le jeton précédent
+        const p = tokens[bi - 2];
+        if (!p || p.type !== 'text') return -1;
+        before = clean(p.text);
+    }   // jeton réduit au tiret : regarder le jeton précédent
+    // abréviation avant le tiret (« pl. -<b>terion</b> », « , p. -<b>seit</b> ») :
+    // forme fléchie, pas un article de suffixe (la ponctuation est ignorée)
+    const words = before.trim().split(/\s+/).filter(w => /[\p{L}]/u.test(w));
+    if (words.length && words.every(w => ABBR.has(w.toLowerCase()))) return -1;
+    if (!/(?:\u0001|\.)\s*$/.test(before)) return -1;
+    return t.start + hm.index;
+}
+
 function groupTest(content, tokens, bi) {
     const variants = [];
+    // article de suffixe à tiret hors du gras (« -<b>ig</b> ») : la vedette est
+    // le tiret + le gras, sans variantes ; le corps court jusqu'à l'article
+    // suivant (le métalangage du suffixe peut être long, au-delà de la fenêtre
+    // de rattrapage)
+    if (suffixHyphenPos(tokens, bi) >= 0) {
+        return { variants, noticeIdx: bi + 1, headEnd: bi, headMention: null, leadLost: null };
+    }
     const headPara = tokens[bi].paraStart;
     // Frontière forte avant la vedette (¶, ou ponctuation fermante) : les mêmes
     // rattrapages s'appliquent qu'aux vedettes de début de paragraphe — l'ODT
@@ -447,6 +479,7 @@ function extract(content) {
         // « , », et « id. » (« … f. id. ¶ <b>keul</b> » ouvre un article).
         let midNotice = false;
         let depth = 0;
+        let inDef = false;   // coordination « , et/ou <b>X</b> » dans une définition en cours
         let styledAdj = true;   // le token stylé est-il « immédiatement » avant (espaces isolées admises) ?
         for (let j = bi - 1; j >= 0; j--) {
             const t = tokens[j];
@@ -480,7 +513,7 @@ function extract(content) {
             for (let k = t.text.length - 1; k >= 0; k--) {
                 const ch = t.text[k];
                 const abs = t.start + k;
-                if (ch === '\u0001') { opened = true; break; }   // ¶ : l'article s'ouvre
+                if (ch === '\u0001') { if (inDef) continue; opened = true; break; }   // ¶ : l'article s'ouvre
                 if (ch === '\u0002' || ch === '\u0006') {   // ancre de note ou masqué : transparent
                     // k > 0 requis : lastIndexOf avec fromIndex négatif est
                     // borné à 0 et se retournerait lui-même (boucle infinie)
@@ -505,7 +538,29 @@ function extract(content) {
                 }
                 if (depth === 0 && !inClosed[abs]
                     && /[;.:!?,]/.test(ch)
-                    && (k === t.text.length - 1 || /\s/.test(t.text[k + 1]))) { opened = true; break; }
+                    && (k === t.text.length - 1 || /\s/.test(t.text[k + 1]))) {
+                    if (ch === ',' && !inDef) {
+                        // « … , et <b>X</b> » / « … , ou <b>X</b> » : coordination
+                        // à l'intérieur d'une définition, PAS une coordination de
+                        // vedettes (« affront, m. pl. eu, et afrontaj »). On ne la
+                        // retient que si la virgule suit un exemple stylé en
+                        // plusieurs mots (« humbl mat, et humblemant »)
+                        const rest = t.text.slice(k + 1).replace(/\u0002[^\u0002]*\u0002/g, '')
+                            .replace(/\u0006[^\u0006]*\u0006/g, '').trim();
+                        if (/^(et|ou|et\/ou)$/i.test(rest)) {
+                            let q = j - 1;
+                            while (q >= 0 && tokens[q].type === 'text'
+                                && (/^\s+$/.test(tokens[q].text) || allAbbr(tokens[q].text))) q--;
+                            const pt = tokens[q];
+                            if (pt && pt.type !== 'text' && !isNotice(pt.text)
+                                && pt.text.trim().split(/\s+/).length >= 2) {
+                                inDef = true; continue;
+                            }
+                        }
+                    }
+                    if (inDef) continue;   // dans une définition : les frontières ne coupent pas
+                    opened = true; break;
+                }
             }
             if (opened) break;
             if (midNotice) break;
@@ -550,8 +605,10 @@ function extract(content) {
                 consumed.add(preHead);
             }
         }
+        const shPos = suffixHyphenPos(tokens, bi);
         starts.push({
-            pos: preHead >= 0 ? tokens[preHead].start : tok.start,
+            pos: shPos >= 0 ? shPos : (preHead >= 0 ? tokens[preHead].start : tok.start),
+            suffixHyphen: shPos >= 0 ? tokens[bi - 1].text.match(/[-–—]/)[0] : '',
             boldTok: bi,
             preHead,
             headEnd: g.headEnd,
@@ -603,6 +660,9 @@ function extract(content) {
         }
         vedette = vedette.replace(/\s+/g, ' ').trim();
         vedetteHtml = vedetteHtml.replace(/\s+/g, ' ').trim();
+        // article de suffixe à tiret hors du gras (« -<b>ig</b> ») : le tiret,
+        // en texte simple dans la source, précède la vedette (en maigre)
+        if (s.suffixHyphen) { vedette = s.suffixHyphen + vedette; vedetteHtml = s.suffixHyphen + vedetteHtml; }
         // le corps commence après la dernière variante (ou la vedette) : la notice grammaticale reste dans le corps
         const groupEnd = s.variants.length
             ? tokens[s.variants[s.variants.length - 1].lastTokIdx || s.variants[s.variants.length - 1].tokIdx].end
@@ -636,7 +696,7 @@ function extract(content) {
         // conserver le style d'origine de la vedette : segments multiples
         // (gras+italique) ou premier mot italique absorbé (« ki Spagnolig ») —
         // l'italique distingue les formes bas-vannetaises
-        if (s.headEnd > s.boldTok || s.preHead >= 0) rec.vedetteHtml = vedetteHtml;
+        if (s.headEnd > s.boldTok || s.preHead >= 0 || s.suffixHyphen) rec.vedetteHtml = vedetteHtml;
         if (s.headMention) rec.vedetteMention = s.headMention;
         articles.push(rec);
     }
