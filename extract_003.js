@@ -1025,16 +1025,22 @@ function generateHTML(articles, notes) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dictionnaire Breton-Français (Vannetais)</title>
+<title>Dictionnaire breton-français du dialecte de Vannes — Émile Ernault (1904)</title>
 <style>
     body { font-family: Georgia, serif; max-width: 900px; margin: 0 auto; padding: 20px;
            background-color: #f8f5e8; color: #333; }
-    h1 { color: #8B4513; text-align: center; border-bottom: 2px solid #8B4513; padding-bottom: 10px; }
+    h1 { color: #8B4513; text-align: center; border-bottom: 2px solid #8B4513; padding-bottom: 10px;
+        font-size: 1.4em; }
+    h1 .auteur { display: block; font-size: 0.72em; font-weight: normal; margin-top: 6px; }
     .search-box { margin: 20px 0; text-align: center; }
-    .search-box input[type="text"] { padding: 8px 12px; font-size: 16px; width: 320px;
+    /* champ + bouton côte à côte sur grand écran, bouton en dessous avec un
+       espace vertical sur petit écran (le champ ne dépasse jamais la largeur) */
+    .search-box form { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .search-box input[type="text"] { padding: 8px 12px; font-size: 16px;
+        flex: 1 1 200px; min-width: 0; max-width: 320px; box-sizing: border-box;
         border: 2px solid #8B4513; border-radius: 4px; }
     .search-box button { padding: 8px 20px; font-size: 16px; background-color: #8B4513; color: white;
-        border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+        border: none; border-radius: 4px; cursor: pointer; flex: 0 0 auto; }
     .hint { margin-top: 10px; font-size: 0.9em; color: #666; }
     .entry { margin-bottom: 15px; padding: 10px; background-color: white;
         border-left: 4px solid #8B4513; border-radius: 0 4px 4px 0; }
@@ -1085,7 +1091,7 @@ function generateHTML(articles, notes) {
 </style>
 </head>
 <body>
-<h1>Dictionnaire Breton-Français (Vannetais)</h1>
+<h1>Dictionnaire breton-français du dialecte de Vannes<span class="auteur">par Émile Ernault (1904)</span></h1>
 <div class="search-box">
     <form id="searchForm">
         <input type="text" id="inputTextArea" placeholder="Entrez un terme..." autofocus>
@@ -1281,6 +1287,9 @@ function renderResults() {
 document.getElementById('searchForm').addEventListener('submit', function(e) {
     e.preventDefault();
     search();
+    // masquer le clavier tactile pour voir les résultats directement
+    var inp = document.getElementById('inputTextArea');
+    if (inp && inp.blur) inp.blur();
 });
 document.addEventListener('click', function() {
     document.querySelectorAll('.so.open').forEach(function(o) { o.classList.remove('open'); });
