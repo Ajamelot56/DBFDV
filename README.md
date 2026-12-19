@@ -11,7 +11,8 @@ italique = bas-vannetais) ; les notes de bas de page et les annotations de corre
 Le site est servi par **GitHub Pages** depuis le dossier `docs/` de la branche `master` :
 
 - `docs/index.html` — l'application de consultation (générée, voir ci-dessous) ;
-- `docs/remerciements.html` — page de remerciements.
+- `docs/a-propos.html` — page « À propos » (source, numérisation, crédits) ;
+- `docs/aide.html` — page « Aide » (mode d'emploi de la recherche).
 
 Après chaque modification du dictionnaire, régénérer puis pousser :
 
