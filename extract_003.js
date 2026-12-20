@@ -212,6 +212,14 @@ function groupTest(content, tokens, bi) {
         return { variants, noticeIdx: bi + 1, headEnd: bi, headMention: null, leadLost: null };
     }
     const headPara = tokens[bi].paraStart;
+    // Fenêtre de rattrapage élargie pour une vedette en début de paragraphe dont
+    // le précédent se termine par une phrase close (« … plante épineuse. ¶
+    // <b>un</b> … ») : la notice peut être absente et le ¶ suivant très lointain
+    // (l’article « un » fait 151 jetons). Ailleurs, la fenêtre reste courte pour
+    // ne pas valider des paragraphes de continuation.
+    const wide = headPara && /[.!?;»”"']\s*\u0001\s*$/.test(
+        content.slice(Math.max(0, tokens[bi].start - 300), tokens[bi].start).replace(/<[^>]+>/g, ''));
+    const LIM = wide ? 200 : 8;
     // Frontière forte avant la vedette (¶, ou ponctuation fermante) : les mêmes
     // rattrapages s'appliquent qu'aux vedettes de début de paragraphe — l'ODT
     // place parfois plusieurs articles dans un même paragraphe (« … lacer ;
@@ -278,7 +286,7 @@ function groupTest(content, tokens, bi) {
                 // paragraphe ou d'une autre vedette — le groupe est valide
                 if (headFree) {
                     if (/\u0001/.test(t.text)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
-                    for (let k = i + 1; k <= i + 8 && k < tokens.length; k++) {
+                    for (let k = i + 1; k <= i + LIM && k < tokens.length; k++) {
                         const tk = tokens[k];
                         if (tk.type === 'text') {
                             if (/\u0001/.test(tk.text)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
@@ -327,7 +335,7 @@ function groupTest(content, tokens, bi) {
             // la définition de l'article : même rattrapage qu'à l'échec de lecture
             if (headFree) {
                 if (/\u0001/.test((tokens[i - 1] && tokens[i - 1].text) || '')) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
-                for (let k = i + 1; k <= i + 8 && k < tokens.length; k++) {
+                for (let k = i + 1; k <= i + LIM && k < tokens.length; k++) {
                     const tk = tokens[k];
                     if (tk.type === 'text') {
                         if (/\u0001/.test(tk.text)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };

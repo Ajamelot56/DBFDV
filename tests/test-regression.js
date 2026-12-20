@@ -186,9 +186,9 @@ let corpus = '';
 for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',') + '|' + e.body + '\n';
 }
-check('corpus : 11504 articles', run.entries.length === 11504, String(run.entries.length));
+check('corpus : 11528 articles', run.entries.length === 11528, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'a988806ce443acc6bb2505d91928c9cb35650e7fd82d24b362f17e36534d5113',
+  === 'e0d0b2cce2be8379f4abd1471607abce78f22f970eddfa02e95a933a9e568368',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -235,6 +235,22 @@ check('kasat : participe -seit dans le corps', (() => {
   const k = run.entries.find(e => e.vedette === 'kasat');
   return k && /p\. -<b>seit<\/b>, haïr\./.test(k.body) && !k.aliases;
 })(), 'kasat modifié');
+
+// 20. vedette en début de paragraphe sans notice et article long : « un »
+// ne doit plus être absorbé dans uloh ; fenêtre de rattrapage élargie
+check('un : article propre (article indéfini)', (() => {
+  const a = run.entries.find(e => e.vedette === 'un');
+  const plain = a ? a.body.replace(/<[^>]+>/g, '') : '';
+  return a && /Article indéf\./.test(plain) && /ul, ur/.test(plain);
+})(), 'article un absent ou incomplet');
+const uloh = run.entries.find(e => e.vedette === 'uloh');
+check('uloh : corps épuré', !!uloh && /épineuse\.$/.test(uloh.body.replace(/<[^>]+>/g, '')), uloh ? uloh.body : 'absent');
+// 21. articles restaurés par la même correction
+check('groeit : article alphabétique restauré', (() => {
+  const a = run.entries.find(e => e.vedette === 'groeit');
+  return a && /accoutumé/.test(a.body);
+})(), 'groeit absent');
+check('ken : article restauré', run.entries.some(e => e.vedette === 'ken'), 'ken absent');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

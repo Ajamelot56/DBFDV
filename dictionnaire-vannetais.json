@@ -2,7 +2,12 @@
   {
     "vedette": "a",
     "variants": [],
-    "body": "<i>prép. </i>qui adoucit d’ordinairement la consonne muable suivante, sauf dans <i>me</i>, <i>te</i>, et quelquefois <i>monet</i>. || De, depuis, dès. || Dans beaucoup de locutions, ce mot se traduit : à, par ; ou bien il forme des adverbes : <i>a dri blank er livr</i>, à trois sous la livre ; <i>a hoahan ma hell</i>, (il fait) le plus mal qu’il peut ; <i>a rid kaer</i>, en courant ; <i>braù a jau</i>, un beau cheval ! <i>seih a vugalé</i>, sept enfants ; <i>nen des ket a dostat</i>, il n’y a pas moyen d’approcher. – Ce mot est quelquefois omis : <i>‘ben</i> ou <i>aben</i>, tout droit. <b>a</b>, sans mutation, dans des locutions françaises : <i>a kosté</i>, à part, de côté ; <i>a bloh</i>, en bloc, en tout ; <i>a selfin</i>, à cette fin ; || et pour <i>ha</i>, dans <i>a pa</i>, puisque, quand ; <i>hag a pe ien</i>, et quand j’allais."
+    "body": "<i>prép. </i>qui adoucit d’ordinairement la consonne muable suivante, sauf dans <i>me</i>, <i>te</i>, et quelquefois <i>monet</i>. || De, depuis, dès. || Dans beaucoup de locutions, ce mot se traduit : à, par ; ou bien il forme des adverbes : <i>a dri blank er livr</i>, à trois sous la livre ; <i>a hoahan ma hell</i>, (il fait) le plus mal qu’il peut ; <i>a rid kaer</i>, en courant ; <i>braù a jau</i>, un beau cheval ! <i>seih a vugalé</i>, sept enfants ; <i>nen des ket a dostat</i>, il n’y a pas moyen d’approcher. – Ce mot est quelquefois omis : <i>‘ben</i> ou <i>aben</i>, tout droit."
+  },
+  {
+    "vedette": "a",
+    "variants": [],
+    "body": "sans mutation, dans des locutions françaises : <i>a kosté</i>, à part, de côté ; <i>a bloh</i>, en bloc, en tout ; <i>a selfin</i>, à cette fin ; || et pour <i>ha</i>, dans <i>a pa</i>, puisque, quand ; <i>hag a pe ien</i>, et quand j’allais."
   },
   {
     "vedette": "-a",
@@ -387,7 +392,24 @@
         ]
       }
     ],
-    "body": "<i>v. a. </i>et <i>n.</i> achever, finir. <b>-ad</b>, <i>suff</i>. de collectifs : <i>grouiad</i>, les racines d’un arbre, sing. <i>grouien</i>, une racine ; pl. <i>grouienneu</i>, plusieurs racines ; la distinction n’est pas toujours observée : <i>kerdad, </i>des cordes ; <i>ruskad</i> et <i>ruskenneu</i>, des ruches. Ce suffixe, avec plur."
+    "body": "<i>v. a. </i>et <i>n.</i> achever, finir."
+  },
+  {
+    "vedette": "-ad",
+    "variants": [
+      {
+        "text": "suff",
+        "italic": true,
+        "tokIdx": 455,
+        "parts": [
+          {
+            "text": "suff",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "body": "de collectifs : <i>grouiad</i>, les racines d’un arbre, sing. <i>grouien</i>, une racine ; pl. <i>grouienneu</i>, plusieurs racines ; la distinction n’est pas toujours observée : <i>kerdad, </i>des cordes ; <i>ruskad</i> et <i>ruskenneu</i>, des ruches. Ce suffixe, avec plur."
   },
   {
     "vedette": "eu",
@@ -460,9 +482,14 @@
   {
     "vedette": "adoué",
     "variants": [],
-    "body": "<i>f.</i> pl. <b>ieu</b>, aiguille ; voir <i>nadoué.</i> <b>-adour</b>, noms d’agent : <i>goastadour</i>, pionnier\u000210\u0002 ; <i>torradour</i>, infracteur\u000211\u0002. – Noms dérivés de <b>-ad</b>, <b>-adein</b>, <i>tézad</i>, longueur d’une toise ; <i>tézadein</i>, toiser ; <i>tézadour</i>, toiseur.",
+    "body": "<i>f.</i> pl. <b>ieu</b>, aiguille ; voir <i>nadoué.</i>"
+  },
+  {
+    "vedette": "-adour",
+    "variants": [],
+    "body": "noms d’agent : <i>goastadour</i>, pionnier\u000210\u0002 ; <i>torradour</i>, infracteur\u000211\u0002. – Noms dérivés de <b>-ad</b>, <b>-adein</b>, <i>tézad</i>, longueur d’une toise ; <i>tézadein</i>, toiser ; <i>tézadour</i>, toiseur.",
     "aliases": [
-      "adouéadein"
+      "-adouradein"
     ]
   },
   {
@@ -801,7 +828,35 @@
         ]
       }
     ],
-    "body": "<i>adj.</i> obstiné, entêté, opiniâtre, endurci. <b>ahoé</b>, <b>añhoé</b>, <i>m</i>. pl <b>ieu</b>, repos du bétail ou des personnes, vers midi ; méridienne\u000217\u0002 ; milieu du jour : <i>gobér añhoé</i>, faire la sieste ; <i>kent añhoé</i>, matinée ;"
+    "body": "<i>adj.</i> obstiné, entêté, opiniâtre, endurci."
+  },
+  {
+    "vedette": "ahoé",
+    "variants": [
+      {
+        "text": "añhoé",
+        "italic": false,
+        "tokIdx": 928,
+        "parts": [
+          {
+            "text": "añhoé",
+            "italic": false
+          }
+        ]
+      },
+      {
+        "text": "m",
+        "italic": true,
+        "tokIdx": 930,
+        "parts": [
+          {
+            "text": "m",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "body": "pl <b>ieu</b>, repos du bétail ou des personnes, vers midi ; méridienne\u000217\u0002 ; milieu du jour : <i>gobér añhoé</i>, faire la sieste ; <i>kent añhoé</i>, matinée ;"
   },
   {
     "vedette": "ahoéat",
@@ -882,8 +937,13 @@
   {
     "vedette": "ai ! aiau ! aiou !",
     "variants": [],
-    "body": "<i>interj</i>. de douleur : aïe ! ah ! <i>aiau ‘ta !</i> aïe ! <i>aiou me fen</i>, ah ! ma tête (Ch. ms.). <b>-aill</b>, qui s’écrit mieux <b>-ailh</b>, pl.<b> eu</b>, suff. ayant d’ordinaire une nuance de mépris : <i>kohailheu</i>, vieilleries ; <i>gergailh</i>, <i>m.</i> rocaille ; <i>festailheu</i>, festin de noces.",
+    "body": "<i>interj</i>. de douleur : aïe ! ah ! <i>aiau ‘ta !</i> aïe ! <i>aiou me fen</i>, ah ! ma tête (Ch. ms.).",
     "vedetteHtml": "<b>ai</b> ! <b>aiau</b> ! <b>aiou</b> !"
+  },
+  {
+    "vedette": "-aill",
+    "variants": [],
+    "body": "qui s’écrit mieux <b>-ailh</b>, pl.<b> eu</b>, suff. ayant d’ordinaire une nuance de mépris : <i>kohailheu</i>, vieilleries ; <i>gergailh</i>, <i>m.</i> rocaille ; <i>festailheu</i>, festin de noces."
   },
   {
     "vedette": "-aillein",
@@ -910,7 +970,12 @@
         ]
       }
     ],
-    "body": "<i>f.</i> avives\u000218\u0002. <b>-aj</b>, pl.<b> eu</b>, noms d’ordinaire masc., qui indiquent principalement : 1° ce qui doit servir à un travail : <i>fritaj</i>, choses bonnes à frire, ce qui fera une friture ; <i>guernaj</i>, de quoi faire des mâts ; || 2° des collectifs : <i>leahaj</i>, laitage ; <i>kleùaj</i>, ferrements d’une charrue ; <i>gouiùaj</i>, gibier ; <i>meùelaj</i>, la domesticité, les domestiques (d’une maison) ; <i>léieuaj</i>, les veaux (d’une année) ; || 3° des termes abstraits, souvent avec sens dépréciatif : <i>gouiùaj</i>, sauvagerie, férocité ; <i>personaj</i>, <i>f.</i> cure, charge d’un curé."
+    "body": "<i>f.</i> avives\u000218\u0002."
+  },
+  {
+    "vedette": "-aj",
+    "variants": [],
+    "body": "pl.<b> eu</b>, noms d’ordinaire masc., qui indiquent principalement : 1° ce qui doit servir à un travail : <i>fritaj</i>, choses bonnes à frire, ce qui fera une friture ; <i>guernaj</i>, de quoi faire des mâts ; || 2° des collectifs : <i>leahaj</i>, laitage ; <i>kleùaj</i>, ferrements d’une charrue ; <i>gouiùaj</i>, gibier ; <i>meùelaj</i>, la domesticité, les domestiques (d’une maison) ; <i>léieuaj</i>, les veaux (d’une année) ; || 3° des termes abstraits, souvent avec sens dépréciatif : <i>gouiùaj</i>, sauvagerie, férocité ; <i>personaj</i>, <i>f.</i> cure, charge d’un curé."
   },
   {
     "vedette": "ajel",
@@ -29581,7 +29646,24 @@
   {
     "vedette": "domino",
     "variants": [],
-    "body": "<i>m.</i> pl. <b>eu</b>, domino, camail des prêtres. <b>don</b>, v. : <i>a pen don</i>, quand je suis, 2e pers. <i>dous</i>, 3e, <i>dé</i>, pl. <i>domb</i>, <i>doh</i>, <i>dint</i>."
+    "body": "<i>m.</i> pl. <b>eu</b>, domino, camail des prêtres."
+  },
+  {
+    "vedette": "don",
+    "variants": [
+      {
+        "text": "a pen don",
+        "italic": true,
+        "tokIdx": 22339,
+        "parts": [
+          {
+            "text": "a pen don",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "body": "quand je suis, 2e pers. <i>dous</i>, 3e, <i>dé</i>, pl. <i>domb</i>, <i>doh</i>, <i>dint</i>."
   },
   {
     "vedette": "don",
@@ -30938,7 +31020,12 @@
   {
     "vedette": "e",
     "variants": [],
-    "body": "<i>pron. rel.</i> qui, que ; <i>koustet e goustou</i>, coûte que coûte ; particule qu’on ne traduit pas, et qui se met après le sujet, devant le verbe ou un pronom complément. <b>-e</b>, (ë mi-muet du franç. <i>monde</i>) terminaison de noms d’origine française, qui se trouve aussi à la 3e pers. sing. de l’ind. prés., à la 2e sing. de l’impér., et à l’infinitif, surtout dans les verbes finissant par deux consonnes : <i>m’anemiz e glaske me feahein</i>, mon ennemi cherche à me vaincre ; <i>diskare</i>, il abat ; abats ! abattre. En général, on évite ce gallicisme : <i>klask</i>, <i>diskar</i>."
+    "body": "<i>pron. rel.</i> qui, que ; <i>koustet e goustou</i>, coûte que coûte ; particule qu’on ne traduit pas, et qui se met après le sujet, devant le verbe ou un pronom complément."
+  },
+  {
+    "vedette": "-e",
+    "variants": [],
+    "body": "(ë mi-muet du franç. <i>monde</i>) terminaison de noms d’origine française, qui se trouve aussi à la 3e pers. sing. de l’ind. prés., à la 2e sing. de l’impér., et à l’infinitif, surtout dans les verbes finissant par deux consonnes : <i>m’anemiz e glaske me feahein</i>, mon ennemi cherche à me vaincre ; <i>diskare</i>, il abat ; abats ! abattre. En général, on évite ce gallicisme : <i>klask</i>, <i>diskar</i>."
   },
   {
     "vedette": "eah",
@@ -31471,7 +31558,12 @@
   {
     "vedette": "-ein",
     "variants": [],
-    "body": "fut. 1re pers. sing. : <i>karein</i>, j’aimerai. <b>ein</b>, pron. pers, après une prép., moi : <i>d’ein</i> à moi ; <i>genein</i> avec moi ; quelquefois : <i>én ein</i>, <i>aveit ein</i>, <i>a zoh ein</i>."
+    "body": "fut. 1re pers. sing. : <i>karein</i>, j’aimerai."
+  },
+  {
+    "vedette": "ein",
+    "variants": [],
+    "body": "pron. pers, après une prép., moi : <i>d’ein</i> à moi ; <i>genein</i> avec moi ; quelquefois : <i>én ein</i>, <i>aveit ein</i>, <i>a zoh ein</i>."
   },
   {
     "vedette": "ein",
@@ -31880,7 +31972,24 @@
         ]
       }
     ],
-    "body": "le, la, les. <b>en</b>, <i>pronom pers.</i> le, lui : <i>en tennein</i>, le tirer ; <i>ind en taulas</i>, ils le jetèrent ; le, cela : <i>en Iliz en akord</i>, l’Eglise le permet ; qui le : <i>er péhour en ofans</i>, le pécheur qui l’offense ; à lui, dans le verbe <i>en devout</i>, <i>en dout</i>, avoir, quelquefois employé pour le plur. ou pour d’autres personnes : <i>mar da demb merùel kent en dout</i> (mieux <i>hur bout</i>) <i>hum goveseit</i>, si nous mourons avant de nous être confessés ; <i>eid omb en des hé hleùet</i>, pour nous qui l’avons entendue. Explétif avec les verbes[<i>verbe</i> so] être, aller : <i>nen dé ket</i>, il n’est pas ; <i>a pen dehé</i>, s’il venait ; et devant un pron. régime ou le réfléchi <i>hum</i> : <i>perak en em hlaskeh hui?</i> pourquoi me cherchiez-vous ? <i>sellet penaus en er haré</i>, voyez comme il l’aimait ; <i>nag en hou lauskehé ol er réral</i>, quand tous les autres vous abandonneraient ; <i>el las en hum cher</i>, le lacet se resserre ; que : <i>eit madeu distér en hur bou disprizet</i>, pour des biens chétifs que nous aurons méprisés."
+    "body": "le, la, les."
+  },
+  {
+    "vedette": "en",
+    "variants": [
+      {
+        "text": "pronom pers.",
+        "italic": true,
+        "tokIdx": 24476,
+        "parts": [
+          {
+            "text": "pronom pers.",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "body": "le, lui : <i>en tennein</i>, le tirer ; <i>ind en taulas</i>, ils le jetèrent ; le, cela : <i>en Iliz en akord</i>, l’Eglise le permet ; qui le : <i>er péhour en ofans</i>, le pécheur qui l’offense ; à lui, dans le verbe <i>en devout</i>, <i>en dout</i>, avoir, quelquefois employé pour le plur. ou pour d’autres personnes : <i>mar da demb merùel kent en dout</i> (mieux <i>hur bout</i>) <i>hum goveseit</i>, si nous mourons avant de nous être confessés ; <i>eid omb en des hé hleùet</i>, pour nous qui l’avons entendue. Explétif avec les verbes[<i>verbe</i> so] être, aller : <i>nen dé ket</i>, il n’est pas ; <i>a pen dehé</i>, s’il venait ; et devant un pron. régime ou le réfléchi <i>hum</i> : <i>perak en em hlaskeh hui?</i> pourquoi me cherchiez-vous ? <i>sellet penaus en er haré</i>, voyez comme il l’aimait ; <i>nag en hou lauskehé ol er réral</i>, quand tous les autres vous abandonneraient ; <i>el las en hum cher</i>, le lacet se resserre ; que : <i>eit madeu distér en hur bou disprizet</i>, pour des biens chétifs que nous aurons méprisés."
   },
   {
     "vedette": "én",
@@ -34825,11 +34934,16 @@
         ]
       }
     ],
-    "body": "<i>m.</i> pl. <b>eu</b>, boucle (pour le groin d’un porc) ; <b>-ein</b>, <i>v. a.</i> boucler, emmuseler (un pourceau). <b>fin</b>, pl. <b>ieu</b>, <b>eu</b>, fin ; <i>fin vat</i>, succès, réussite ; <i>hemb fin</i>, sans fin, infini ; <i>dré fin klask</i>, à force de chercher ; <i>ér fin</i>, enfin ; <i>adj.</i> fin, ténu ; rusé ; <i>adv.</i> finement, délicatement.",
+    "body": "<i>m.</i> pl. <b>eu</b>, boucle (pour le groin d’un porc) ; <b>-ein</b>, <i>v. a.</i> boucler, emmuseler (un pourceau).",
     "aliases": [
       "fimblein",
       "fiblein"
     ]
+  },
+  {
+    "vedette": "fin",
+    "variants": [],
+    "body": "pl. <b>ieu</b>, <b>eu</b>, fin ; <i>fin vat</i>, succès, réussite ; <i>hemb fin</i>, sans fin, infini ; <i>dré fin klask</i>, à force de chercher ; <i>ér fin</i>, enfin ; <i>adj.</i> fin, ténu ; rusé ; <i>adv.</i> finement, délicatement."
   },
   {
     "vedette": "finant",
@@ -43610,7 +43724,24 @@
   {
     "vedette": "ed",
     "variants": [],
-    "body": "(Gr.). ciron\u0002282\u0002. <b>groeit</b>. <i>p.</i> fait ; accoutumé (<i>doh</i>, à) ; fut. <i>groei</i>, il fera ; si, si fait. Voir <i>groa</i> ; <i>gobér</i> et par abus <i>groein</i>, faire."
+    "body": "(Gr.). ciron\u0002282\u0002."
+  },
+  {
+    "vedette": "groeit",
+    "variants": [
+      {
+        "text": "p.",
+        "italic": true,
+        "tokIdx": 34020,
+        "parts": [
+          {
+            "text": "p.",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "body": "fait ; accoutumé (<i>doh</i>, à) ; fut. <i>groei</i>, il fera ; si, si fait. Voir <i>groa</i> ; <i>gobér</i> et par abus <i>groein</i>, faire."
   },
   {
     "vedette": "Groéis",
@@ -45540,7 +45671,12 @@
   {
     "vedette": "ha",
     "variants": [],
-    "body": "<i>pron. poss.</i>, qui renforce l’initiale muable. A toi, te : <i>ha pou</i>, tu auras ; <i>ha lahein</i>, te tuer. <b>ha</b> devant consonnes, ordinairement <b>hag</b> devant voyelles, conj. Et. <i>D’em zud hag amied</i>, à mes parents et amis, <i>be zou iliz hag iliz</i>, le mot « église » a deux sens ; <i>en dra men hag en dra</i>, telle et telle chose ; <i>dé ha dé</i>, (croître) de jour en jour ; <i>blé ha blé</i>, d’une année à l’autre ; <i>deu ha deu</i>, deux à deux ; <i>tam ha tam</i>, par morceaux ; <i>taul ha taul</i>, de temps à autre. <i>Mar dant ha displij</i>, s’ils viennent à déplaire. <i>Un dén hag e gar é nésan</i>, un homme qui aime son prochain. <i>Hag é teliehen merùel</i>, quand même je devrais mourir. Interrogatif : <i>Ha hui e zou klan ?</i> est-ce que vous êtes malade ? <i>Hag hou nan e zou torret ?</i> est-ce que votre faim est apaisée?"
+    "body": "<i>pron. poss.</i>, qui renforce l’initiale muable. A toi, te : <i>ha pou</i>, tu auras ; <i>ha lahein</i>, te tuer."
+  },
+  {
+    "vedette": "ha",
+    "variants": [],
+    "body": "devant consonnes, ordinairement <b>hag</b> devant voyelles, conj. Et. <i>D’em zud hag amied</i>, à mes parents et amis, <i>be zou iliz hag iliz</i>, le mot « église » a deux sens ; <i>en dra men hag en dra</i>, telle et telle chose ; <i>dé ha dé</i>, (croître) de jour en jour ; <i>blé ha blé</i>, d’une année à l’autre ; <i>deu ha deu</i>, deux à deux ; <i>tam ha tam</i>, par morceaux ; <i>taul ha taul</i>, de temps à autre. <i>Mar dant ha displij</i>, s’ils viennent à déplaire. <i>Un dén hag e gar é nésan</i>, un homme qui aime son prochain. <i>Hag é teliehen merùel</i>, quand même je devrais mourir. Interrogatif : <i>Ha hui e zou klan ?</i> est-ce que vous êtes malade ? <i>Hag hou nan e zou torret ?</i> est-ce que votre faim est apaisée?"
   },
   {
     "vedette": "habaskat",
@@ -48743,7 +48879,12 @@
   {
     "vedette": "humilité",
     "variants": [],
-    "body": "<i>f.</i> humilité. <b>hun</b>, (devant voy. et consonnes) ; <b>hur</b>, devant cons., sauf <i>d</i>, <i>n</i>, <i>t</i>, (change <i>k</i> en <i>h</i>) ;"
+    "body": "<i>f.</i> humilité."
+  },
+  {
+    "vedette": "hun",
+    "variants": [],
+    "body": "(devant voy. et consonnes) ; <b>hur</b>, devant cons., sauf <i>d</i>, <i>n</i>, <i>t</i>, (change <i>k</i> en <i>h</i>) ;"
   },
   {
     "vedette": "hul",
@@ -55024,7 +55165,12 @@
   {
     "vedette": "kemérour",
     "variants": [],
-    "body": "<i>m.</i> pl. <b>-rerion</b>, preneur. <b>ken</b>, devant <i>t</i>, <i>d</i> et les voyelles ;"
+    "body": "<i>m.</i> pl. <b>-rerion</b>, preneur."
+  },
+  {
+    "vedette": "ken",
+    "variants": [],
+    "body": "devant <i>t</i>, <i>d</i> et les voyelles ;"
   },
   {
     "vedette": "ker",
@@ -57744,7 +57890,35 @@
         ]
       }
     ],
-    "body": "<i>adj.</i> vieux, âgé, ancien (après, quelquefois avant le nom) ; mauvais, méchant (avant le nom) ; <i>ur goh vantel</i>, un méchant manteau ; <i>er goh lézen</i>, l’ancienne Loi ; <i>koh tud</i>, de mauvaises gens ; <i>é zroed a vab kohan</i>, son droit d’aînesse ; <i>tad koh</i>, grand-père ; <i>mam goh</i>, grand’mère ; <i>adv.</i> anciennement ; <i>koh doaret</i>, enterré depuis longtemps. <b>kohad</b>, <b>koahad</b>, b. van. <i>koehad</i>, pl.<b> eu</b>, accès violent, mal soudain ; <i>kohad tan</i>, traînée de feu, tourbillon de feu, brasier ; <i>kohad glaù</i>, ondée ; <i>kohad tefour</i> ou <i>fal amzér</i>, orage, coup de vent violent ; <i>kohad droug dent</i>, rage de dents."
+    "body": "<i>adj.</i> vieux, âgé, ancien (après, quelquefois avant le nom) ; mauvais, méchant (avant le nom) ; <i>ur goh vantel</i>, un méchant manteau ; <i>er goh lézen</i>, l’ancienne Loi ; <i>koh tud</i>, de mauvaises gens ; <i>é zroed a vab kohan</i>, son droit d’aînesse ; <i>tad koh</i>, grand-père ; <i>mam goh</i>, grand’mère ; <i>adv.</i> anciennement ; <i>koh doaret</i>, enterré depuis longtemps."
+  },
+  {
+    "vedette": "kohad",
+    "variants": [
+      {
+        "text": "koahad",
+        "italic": false,
+        "tokIdx": 46223,
+        "parts": [
+          {
+            "text": "koahad",
+            "italic": false
+          }
+        ]
+      },
+      {
+        "text": "koehad",
+        "italic": true,
+        "tokIdx": 46225,
+        "parts": [
+          {
+            "text": "koehad",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "body": "pl.<b> eu</b>, accès violent, mal soudain ; <i>kohad tan</i>, traînée de feu, tourbillon de feu, brasier ; <i>kohad glaù</i>, ondée ; <i>kohad tefour</i> ou <i>fal amzér</i>, orage, coup de vent violent ; <i>kohad droug dent</i>, rage de dents."
   },
   {
     "vedette": "kohailheu",
@@ -75340,7 +75514,12 @@
   {
     "vedette": "oh",
     "variants": [],
-    "body": "<i>v.</i> au prés. Vous êtes. <b>-oh</b>, suff. de comparatif ; <i>tret</i>, maigre, <i>tretoh</i>, plus maigre ; <i>braùoh braù</i>, de plus en plus beau ; l’A. écrit (<i>donet de vout</i>) <i>fin-oh-fin</i>, devenir de plus en plus fin, se raffiner."
+    "body": "<i>v.</i> au prés. Vous êtes."
+  },
+  {
+    "vedette": "-oh",
+    "variants": [],
+    "body": "suff. de comparatif ; <i>tret</i>, maigre, <i>tretoh</i>, plus maigre ; <i>braùoh braù</i>, de plus en plus beau ; l’A. écrit (<i>donet de vout</i>) <i>fin-oh-fin</i>, devenir de plus en plus fin, se raffiner."
   },
   {
     "vedette": "-oh",
@@ -75802,7 +75981,12 @@
   {
     "vedette": "oskalen",
     "variants": [],
-    "body": "<i>f.</i> pl. <b>oskal</b>, un chardon. <b>ou</b>, mot qui fait aspirer <i>p</i>, <i>k</i>, <i>t</i> en <i>f</i>, <i>h</i>, <i>z</i>, <i>adj. poss.</i> leur, leurs ; <i>pron. pers.</i> régime avant le verbe. Les, eux."
+    "body": "<i>f.</i> pl. <b>oskal</b>, un chardon."
+  },
+  {
+    "vedette": "ou",
+    "variants": [],
+    "body": "mot qui fait aspirer <i>p</i>, <i>k</i>, <i>t</i> en <i>f</i>, <i>h</i>, <i>z</i>, <i>adj. poss.</i> leur, leurs ; <i>pron. pers.</i> régime avant le verbe. Les, eux."
   },
   {
     "vedette": "-ou",
@@ -84585,7 +84769,35 @@
         ]
       }
     ],
-    "body": "<i>s.</i> : <i>a r.</i>, à bon escient (Gr.). <b>raug</b>, <i>s</i> : <i>ér raug</i>, en avant ; <i>é raug</i>, <i>érauk</i>, devant, avant (<i>monet</i>, d’aller) ; <i>érauk</i>, <i>é raug ma</i>, avant que ; <i>ém raug</i>, devant moi, etc."
+    "body": "<i>s.</i> : <i>a r.</i>, à bon escient (Gr.)."
+  },
+  {
+    "vedette": "raug",
+    "variants": [
+      {
+        "text": "s",
+        "italic": true,
+        "tokIdx": 69048,
+        "parts": [
+          {
+            "text": "s",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "text": "ér raug",
+        "italic": true,
+        "tokIdx": 69050,
+        "parts": [
+          {
+            "text": "ér raug",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "body": "en avant ; <i>é raug</i>, <i>érauk</i>, devant, avant (<i>monet</i>, d’aller) ; <i>érauk</i>, <i>é raug ma</i>, avant que ; <i>ém raug</i>, devant moi, etc."
   },
   {
     "vedette": "ravaj",
@@ -88981,7 +89193,46 @@
         ]
       }
     ],
-    "body": "<i>f.</i> pl. <b>séieu</b> (b. vann. <i>zéiaou</i>, Loth), robe d’enfant, habit, veste. <b>-sé</b>, <b>-zé</b> et devant voyelle <b>-sen</b>, <b>-zen</b>, suffixe démonstratif, là : <i>en dé-sé</i>, ce jour-là ; <i>en dra-zé</i>, cela ; <i>er groéz-sé ponnér</i>, cette lourde croix ; <i>santeleah-sé en Eutru-Doué</i>, cette sainteté de Dieu (<i>Miz Mari</i> 32) ; <i>ker pèl-sé</i>, (il ne va pas) si loin que cela, si loin."
+    "body": "<i>f.</i> pl. <b>séieu</b> (b. vann. <i>zéiaou</i>, Loth), robe d’enfant, habit, veste."
+  },
+  {
+    "vedette": "-sé",
+    "variants": [
+      {
+        "text": "-zé",
+        "italic": false,
+        "tokIdx": 72836,
+        "parts": [
+          {
+            "text": "-zé",
+            "italic": false
+          }
+        ]
+      },
+      {
+        "text": "-sen",
+        "italic": false,
+        "tokIdx": 72838,
+        "parts": [
+          {
+            "text": "-sen",
+            "italic": false
+          }
+        ]
+      },
+      {
+        "text": "-zen",
+        "italic": false,
+        "tokIdx": 72840,
+        "parts": [
+          {
+            "text": "-zen",
+            "italic": false
+          }
+        ]
+      }
+    ],
+    "body": "suffixe démonstratif, là : <i>en dé-sé</i>, ce jour-là ; <i>en dra-zé</i>, cela ; <i>er groéz-sé ponnér</i>, cette lourde croix ; <i>santeleah-sé en Eutru-Doué</i>, cette sainteté de Dieu (<i>Miz Mari</i> 32) ; <i>ker pèl-sé</i>, (il ne va pas) si loin que cela, si loin."
   },
   {
     "vedette": "seah",
@@ -95249,7 +95500,12 @@
   {
     "vedette": "suzon",
     "variants": [],
-    "body": "<i>m.</i> pl.<b> ed</b>, lamproie, à Gâvres[<i>Gesrâv</i> so]. Cette lettre finale peut disparaître dans la prononciation, surtout devant une consonne. <b>‘t</b> comme <b>-et</b> dans les verbes : <i>lart</i>, <i>laret</i>, dites ; <i>poést</i>, arrêtez ; <i>kemert</i>, pris."
+    "body": "<i>m.</i> pl.<b> ed</b>, lamproie, à Gâvres[<i>Gesrâv</i> so]. Cette lettre finale peut disparaître dans la prononciation, surtout devant une consonne."
+  },
+  {
+    "vedette": "‘t",
+    "variants": [],
+    "body": "comme <b>-et</b> dans les verbes : <i>lart</i>, <i>laret</i>, dites ; <i>poést</i>, arrêtez ; <i>kemert</i>, pris."
   },
   {
     "vedette": "ta",
@@ -99531,7 +99787,12 @@
         ]
       }
     ],
-    "body": "<i>m. </i>pl. <b>eu</b>, tonsure, action de tondre ; <i>t. diar er péh e rinkér</i>, lésine (l’A.). <b>tra</b>, (b. v. <i>tra</i>, mais <i>en trè-man</i>, <i>en trè-zé</i> Loth ; dial. de B. <i>treo</i>, <i>tro</i>), pl. <b>treu</b>, chose ; mot traité comme fém. seulement pour la mutation après les articles : <i>en dra souéhus-sé e vé laret a</i>[<i>ar</i> so]<i> nehou</i>, cette chose merveilleuse s’appelle (<i>H. s.</i> 124) ; <i>er haeran tra</i>, la plus belle chose (51) ; <i>un dra vat</i>, une bonne chose ; <i>a dra sur</i>, certainement ; <i>bihan dra é</i>, c’est peu de chose (Ch. ms.) ; <i>er heah tra</i>, la pauvre créature, le pauvre homme (<i>F. V.</i> 8), <i>er hoh treu</i>, les bêtes (chevaux) de rebut (19) ; <i>treu</i>, effets, hardes, nippes ; <i>tra’hoalh</i>, assez (2, 30), <i>treu erhoalh</i> (<i>treu erhoal</i>, <i>treu arhoal</i>), id., <i>treu erhoalh a zoustér</i>, assez d’humidité (<i>Est</i> 82) ; <i>treu’diegeh</i>, <i>treu-digeh</i>, ustensiles, objets de ménage ;"
+    "body": "<i>m. </i>pl. <b>eu</b>, tonsure, action de tondre ; <i>t. diar er péh e rinkér</i>, lésine (l’A.)."
+  },
+  {
+    "vedette": "tra",
+    "variants": [],
+    "body": "(b. v. <i>tra</i>, mais <i>en trè-man</i>, <i>en trè-zé</i> Loth ; dial. de B. <i>treo</i>, <i>tro</i>), pl. <b>treu</b>, chose ; mot traité comme fém. seulement pour la mutation après les articles : <i>en dra souéhus-sé e vé laret a</i>[<i>ar</i> so]<i> nehou</i>, cette chose merveilleuse s’appelle (<i>H. s.</i> 124) ; <i>er haeran tra</i>, la plus belle chose (51) ; <i>un dra vat</i>, une bonne chose ; <i>a dra sur</i>, certainement ; <i>bihan dra é</i>, c’est peu de chose (Ch. ms.) ; <i>er heah tra</i>, la pauvre créature, le pauvre homme (<i>F. V.</i> 8), <i>er hoh treu</i>, les bêtes (chevaux) de rebut (19) ; <i>treu</i>, effets, hardes, nippes ; <i>tra’hoalh</i>, assez (2, 30), <i>treu erhoalh</i> (<i>treu erhoal</i>, <i>treu arhoal</i>), id., <i>treu erhoalh a zoustér</i>, assez d’humidité (<i>Est</i> 82) ; <i>treu’diegeh</i>, <i>treu-digeh</i>, ustensiles, objets de ménage ;"
   },
   {
     "vedette": "traig",
@@ -102478,7 +102739,12 @@
   {
     "vedette": "uloh",
     "variants": [],
-    "body": "<i>s.</i> sorte de plante épineuse. <b>un</b> dev. voyelles et <i>t</i>, <i>d</i> ; <b>ul</b>, <i>ur</i>, devant <i>l</i> ; <b>ur</b> devant les autres consonnes. Article indéf. un, une ; avec adj. : <i>ur haer a di</i>, une belle maison ; <i>en ti-zé zou bet ur haer</i>, cette maison a été belle ; <i>nen doh ket mui ur vraù</i>, vous n’êtes plus belle ; avec un plur. : <i>ardro ur pemzek dé</i>, environ quinze jours (<i>Est</i> 49) ; <i>un deu gant paz benak</i>, deux centaines de pas (<i>F. V.</i> 29). Les noms (et adj.) fém. adoucissent après <i>un</i>, l’initiale <i>t</i> ; et après <i>ur</i>, toutes les autres muables (Ch. donne même <i>ur zrézen</i>, une ronce, pour <i>un drézen</i>) ; <i>én un</i>, ou <i>én ur</i>, signe du participe prés., adoucit, même le <i>d</i> en <i>z</i> (alors on met <i>én ur</i>) ; <i>én ur</i> peut se trouver même dev. voyelle. <i>Én un drouzal</i>, en faisant du bruit (<i>Est</i> 70), <i>én ur drouzal</i>, 51 ; <i>én ur zichen</i>, en descendant (62), <i>én ur ivet</i>, en buvant (37) ; <i>én un arriù</i>, en arrivant ; devant <i>l</i> on peut mettre <i>ur</i> et <i>ul</i> : <i>én ur laret</i> ou <i>én ul laret</i>, en disant ;"
+    "body": "<i>s.</i> sorte de plante épineuse."
+  },
+  {
+    "vedette": "un",
+    "variants": [],
+    "body": "dev. voyelles et <i>t</i>, <i>d</i> ; <b>ul</b>, <i>ur</i>, devant <i>l</i> ; <b>ur</b> devant les autres consonnes. Article indéf. un, une ; avec adj. : <i>ur haer a di</i>, une belle maison ; <i>en ti-zé zou bet ur haer</i>, cette maison a été belle ; <i>nen doh ket mui ur vraù</i>, vous n’êtes plus belle ; avec un plur. : <i>ardro ur pemzek dé</i>, environ quinze jours (<i>Est</i> 49) ; <i>un deu gant paz benak</i>, deux centaines de pas (<i>F. V.</i> 29). Les noms (et adj.) fém. adoucissent après <i>un</i>, l’initiale <i>t</i> ; et après <i>ur</i>, toutes les autres muables (Ch. donne même <i>ur zrézen</i>, une ronce, pour <i>un drézen</i>) ; <i>én un</i>, ou <i>én ur</i>, signe du participe prés., adoucit, même le <i>d</i> en <i>z</i> (alors on met <i>én ur</i>) ; <i>én ur</i> peut se trouver même dev. voyelle. <i>Én un drouzal</i>, en faisant du bruit (<i>Est</i> 70), <i>én ur drouzal</i>, 51 ; <i>én ur zichen</i>, en descendant (62), <i>én ur ivet</i>, en buvant (37) ; <i>én un arriù</i>, en arrivant ; devant <i>l</i> on peut mettre <i>ur</i> et <i>ul</i> : <i>én ur laret</i> ou <i>én ul laret</i>, en disant ;"
   },
   {
     "vedette": "unan",
@@ -103741,7 +104007,12 @@
   {
     "vedette": "er vureh",
     "variants": [],
-    "body": "la chaleur très forte produite par un foyer intense ou par la réverbération (Bul.). Voir <i>bureh</i>. <b>z</b> initial peut être une variante de <i>s</i>, ou une mutation de <i>s</i> ou surtout de <i>d</i>. Voir aussi <i>a</i>, pour certaines expressions composées comme <i>a-zevri</i> dont la seconde partie n’existe pas seule."
+    "body": "la chaleur très forte produite par un foyer intense ou par la réverbération (Bul.). Voir <i>bureh</i>."
+  },
+  {
+    "vedette": "z",
+    "variants": [],
+    "body": "initial peut être une variante de <i>s</i>, ou une mutation de <i>s</i> ou surtout de <i>d</i>. Voir aussi <i>a</i>, pour certaines expressions composées comme <i>a-zevri</i> dont la seconde partie n’existe pas seule."
   },
   {
     "vedette": "-zen",
