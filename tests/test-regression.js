@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11431 articles', run.entries.length === 11431, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '4dacecadcc0b3e36ab99985832b5ce746bcf0e4f71bb84e9f36d84ca6e0986e4',
+  === '70f421e4760855eaa67896e12fee481ecc93bd2993d937e501baf9ce8dc59cc0',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -605,6 +605,17 @@ check('kir : « p. eit » reste au corps (verbe dérivé mentionné)', (() => {
   const a = run.entries.find(e => e.vedette === 'kir');
   return a && /p\. <b>eit<\/b>/.test(a.body) && !/p\. <span class="form">/.test(a.headHtml || '');
 })(), 'kir modifié');
+
+// 41. liens « Voir X » dans le corps, même quand la mention n'en est pas la
+// totalité, et couleur des liens (brun de la charte, pas de bleu)
+check('corps : « Voir X » en milieu d’article rend le mot cliquable', (() => {
+  const pairs = { amhél: 'arhmél', berpet: 'perpet', bert: 'bretat', bailhog: 'mailhog' };
+  return Object.entries(pairs).every(([v, t]) => {
+    const a = run.entries.find(e => e.vedette === v);
+    return a && (a.body || '').includes('data-q="' + t + '"');
+  });
+})(), 'lien absent');
+check('CSS : liens en brun (#8B4513)', /a \{ color: #8B4513; \}/.test(html), 'règle absente');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

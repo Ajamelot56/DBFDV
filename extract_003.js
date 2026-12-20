@@ -969,6 +969,23 @@ function applyManualFixes(articles) {
 function annotateRefs(articles) {
     let nbRefs = 0, nbEtcHead = 0;
     const log = s => { annotateRefs.log = annotateRefs.log || []; annotateRefs.log.push(s); };
+    // « Voir X » où X est une vedette du dictionnaire : le mot breton est
+    // rendu cliquable, où que se trouve la mention dans le corps (pas seulement
+    // quand elle en est la totalité). Le balisage d'origine est conservé
+    // (« Voir <i>groui</i> » → lien à l'intérieur du <i>).
+    const vedetteMap = new Map();
+    for (const a of articles) {
+        const key = a.vedette.toLowerCase();
+        if (!vedetteMap.has(key)) vedetteMap.set(key, a.vedette);
+    }
+    for (const a of articles) {
+        a.body = a.body.replace(/(\b[Vv]oir\s+)((?:<[^>]+>)*)(-?\p{L}[\p{L}'’\-]*)((?:<\/[^>]+>)*)/gu,
+            (m, voir, openTags, word, closeTags) => {
+                const target = vedetteMap.get(word.toLowerCase());
+                if (!target) return m;
+                return voir + openTags + linkTo(target) + closeTags;
+            });
+    }
     // articles par paragraphe, dans l'ordre du document
     const paras = new Map();
     for (const a of articles) {
@@ -980,25 +997,17 @@ function annotateRefs(articles) {
         for (let i = 0; i < list.length; i++) {
             const a = list[i];
             const plain = a.body.replace(/<[^>]+>/g, '').trim();
-            // 1. entrée de renvoi « Voir Y. » / « Voir Y, etc. »
+            // 1. entrée de renvoi « Voir Y. » / « Voir Y, etc. » : le mot est
+            // déjà cliquable (passage général ci-dessus) ; la mention
+            // « → voir Y » n'apparaît que si un « etc. » indique que toute la
+            // série est concernée (« gouri. Voir groui, etc. »)
             const voir = plain.match(/^voir\s+([a-zà-ÿ’'\- ]+?)[,.]?\s*(etc\.?)?$/i);
             if (voir) {
                 const name = voir[1].trim().toLowerCase();
                 const target = articles.find(x => x.vedette.toLowerCase() === name);
-                if (target && target !== a) {
-                    // le mot est rendu cliquable dans le corps, balises
-                    // d'origine conservées (« Voir <i>groui</i> » → lien dans
-                    // le <i>)
-                    const idx = a.body.indexOf(target.vedette);
-                    if (idx !== -1) {
-                        a.body = a.body.slice(0, idx) + linkTo(target.vedette)
-                            + a.body.slice(idx + target.vedette.length);
-                    }
-                    // la mention « → voir » n'apparaît que avec un « etc. »
-                    if (voir[2]) {
-                        a.redirectHtml = '→ voir ' + linkTo(target.vedette);
-                        nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
-                    }
+                if (target && target !== a && voir[2]) {
+                    a.redirectHtml = '→ voir ' + linkTo(target.vedette);
+                    nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
                 }
                 continue;
             }
@@ -1635,6 +1644,7 @@ function generateHTML(articles, notes) {
     .body { margin-left: 10px; line-height: 1.5; }
     .body b, .body strong { color: #8B4513; }
     mark { background-color: #ffe28a; padding: 0 1px; }
+    a { color: #8B4513; }
     a:hover { text-decoration: none; }
     .no-results { text-align: center; color: #666; font-style: italic; margin-top: 20px; }
     .stats { text-align: center; color: #666; font-size: 0.9em; margin-top: 20px; }
@@ -1861,10 +1871,10 @@ function renderResults() {
             if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); }
         });
     });
-    // redirections (« id. », « etc. ») : le clic lance la recherche de
-    // l'article cible sans recharger la page (le href « ?q=… » assure le repli
-    // avec rechargement)
-    out.querySelectorAll('.redirect a').forEach(function(l) {
+    // redirections et liens « Voir X » du corps : le clic lance la recherche
+    // de l'article cible sans recharger la page (le href « ?q=… » assure le
+    // repli avec rechargement)
+    out.querySelectorAll('.redirect a, .body a[href^="?q="]').forEach(function(l) {
         l.addEventListener('click', function(ev) {
             ev.preventDefault();
             var inp = document.getElementById('inputTextArea');
