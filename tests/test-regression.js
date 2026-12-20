@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11450 articles', run.entries.length === 11450, String(run.entries.length));
+check('corpus : 11458 articles', run.entries.length === 11458, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'e078edcfc37e977bf5fdaef8b676ba8937b4ae9eb8f0d9d4ccfbdb2daf4d72f8',
+  === '28aeca70bbbb160cb37798d920c0e8412a6f6274884fd3d99d70cd2131640144',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -457,37 +457,43 @@ check('dariù : dérivé à tiret « -ein » fusionné avec alias', (() => {
   return a && (a.heads || []).includes('dariùein') && /id\. et -ein/.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'dariù modifié');
 
-// 35. renvois « id. » et séries « etc. » : un article réduit à un renvoi
-// (« id. », « etc. ») perd son sens isolément ; il est fondu dans l'article de
-// référence en conservant texte et style de la source, sa vedette devenant un
-// alias cherchable. Cible : racine de la série pour « etc. », entrée de la
-// catégorie visée pour « id. » précédé d'une notice de catégorie (« s. id. »),
-// radical pour « id. » précédé d'une notice de genre (« m. id. »)
-check('bastardiah : fondu dans bastardiaj (« s. id. » → bâtardise)', (() => {
-  const a = run.entries.find(e => e.vedette === 'bastardiaj');
-  return a && /bastardiah/.test(a.body) && (a.heads || []).includes('bastardiah')
-    && !run.entries.some(e => e.vedette === 'bastardiah');
-})(), 'bastardiaj incomplet');
-check('breinanté : fondu dans brein (« m. id. » → brein, pas breinadur)', (() => {
-  const a = run.entries.find(e => e.vedette === 'brein');
-  const b = run.entries.find(e => e.vedette === 'breinadur');
-  return a && /breinanté/.test(a.body) && (a.heads || []).includes('breinanté')
-    && !run.entries.some(e => e.vedette === 'breinanté')
-    && b && !/breinanté/.test(b.body);
-})(), 'brein incomplet');
-check('renvois id./etc. : pas de vedette parasite',
-  !['bastardiah', 'breinanté', 'bahailh', 'dournad', 'dianat', 'displantadur', 'diskumein', 'diolbradur'].some(v =>
-    run.entries.some(e => e.vedette === v)),
-  'vedette résiduelle');
-const rBastardiah = q('bastardiah');
-check('« bastardiah » : retrouvé via bastardiaj', rBastardiah.results[0] && rBastardiah.results[0].e.vedette === 'bastardiaj',
-  rBastardiah.results.slice(0, 2).map(s => s.e.vedette).join(','));
-check('breinein et chakellereh : définitions propres conservées en articles', (() => {
-  const b = run.entries.find(e => e.vedette === 'breinein');
-  const c = run.entries.find(e => e.vedette === 'chakellereh');
-  return b && /pourrir/.test(b.body.replace(/<[^>]+>/g, ''))
-    && c && /mâcher/.test(c.body.replace(/<[^>]+>/g, ''));
-})(), 'articles perdus');
+// 35. renvois « id. » et séries « etc. » : l'article réduit à un renvoi garde
+// son article et son texte d'origine ; le renvoi devient une redirection
+// cliquable (« id. » seul → article précédent du paragraphe, « etc. » → série
+// de la racine), et chaque article relie les autres articles de son
+// paragraphe via une ligne « Série »
+check('bastardiah : article conservé, redirection vers bastardiaj', (() => {
+  const a = run.entries.find(e => e.vedette === 'bastardiah');
+  return a && /id\./.test(a.body.replace(/<[^>]+>/g, ''))
+    && /bastardiah/.test(a.headHtml)
+    && /href="\?q=bastardiaj"/.test(a.redirectHtml || '');
+})(), 'redirection absente');
+check('breinanté : redirection vers breinadur', (() => {
+  const a = run.entries.find(e => e.vedette === 'breinanté');
+  return a && /href="\?q=breinadur"/.test(a.redirectHtml || '');
+})(), 'redirection absente');
+check('bahailh : redirection vers la série de badailh', (() => {
+  const a = run.entries.find(e => e.vedette === 'bahailh');
+  return a && /href="\?q=badailh"/.test(a.redirectHtml || '') && /série de/.test(a.redirectHtml || '');
+})(), 'redirection absente');
+check('displantadur : redirection vers la série de diblantadur', (() => {
+  const a = run.entries.find(e => e.vedette === 'displantadur');
+  return a && /href="\?q=diblantadur"/.test(a.redirectHtml || '') && /série de/.test(a.redirectHtml || '');
+})(), 'redirection absente');
+check('ligne Série : breinadur relie les articles de son paragraphe', (() => {
+  const a = run.entries.find(e => e.vedette === 'breinadur');
+  return a && /data-q="brein"/.test(a.serieHtml || '') && /data-q="breinanté"/.test(a.serieHtml || '')
+    && /data-q="breinein"/.test(a.serieHtml || '');
+})(), 'ligne Série absente');
+check('ligne Série : badailh relie bahailh et ses dérivés', (() => {
+  const a = run.entries.find(e => e.vedette === 'badailh');
+  return a && /data-q="bahailh"/.test(a.serieHtml || '');
+})(), 'ligne Série absente');
+const rBastardiah2 = q('bastardiah');
+check('« bastardiah » : article propre en tête de recherche', rBastardiah2.results[0] && rBastardiah2.results[0].e.vedette === 'bastardiah',
+  rBastardiah2.results.slice(0, 2).map(s => s.e.vedette).join(','));
+check('redirections et séries : CSS présent',
+  /\.redirect \{/.test(html) && /\.serie \{/.test(html), 'règles absentes');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
