@@ -974,10 +974,35 @@ function applyManualFixes(articles) {
         h.annotationsPlain = (h.annotationsPlain ? h.annotationsPlain + ' ' : '')
             + 'et brehoneu, berhoneu etc.';
     }
+    // Marques de participe perdues dans la vedette, restaurées d'après la
+    // source (pattern de derhel « part. dalhet ») : amhéliat « p. -et »,
+    // kanderhel « p. -dalhet », liénein « part. et ». (« degemér » et
+    // « hoarhein » n'ont pas de marque dans leur source : variantes simples.)
+    const am = articles.find(x => x.vedette === 'amhéliat');
+    if (am && am.headHtml === '<b>amhéliat</b><span class="sep">, </span><b>-et</b>') {
+        am.headHtml = '<b>amhéliat</b><span class="sep">, </span><span class="anno">'
+            + '<i>amhéliein ur vuoh, v. a. p.</i> <span class="form"><b>-et</b></span></span>';
+        am.body = am.body.replace(/^<i><\/i>/, '');
+        am.variants = [
+            { text: 'amhéliein ur vuoh', italic: true },
+            { text: '-et', italic: false }
+        ];
+        am.annotationsPlain = 'amhéliein ur vuoh, v. a. p. -et';
+    }
+    const ka = articles.find(x => x.vedette === 'kanderhel');
+    if (ka && ka.headHtml.includes('<b>-dalhet</b>') && !/p\.<\/i>/.test(ka.headHtml)) {
+        ka.headHtml = ka.headHtml.replace('<b>-dalhet</b>',
+            '<span class="anno"><i>p.</i> <span class="form"><b>-dalhet</b></span></span>');
+        ka.annotationsPlain = 'p. -dalhet, ' + (ka.annotationsPlain || '');
+    }
+    const li = articles.find(x => x.vedette === 'liénein');
+    if (li && li.headHtml.includes('<b>et</b>') && !/part\.<\/i>/.test(li.headHtml)) {
+        li.headHtml = li.headHtml.replace('<b>et</b>',
+            '<span class="anno"><i>part.</i> <span class="form"><b>et</b></span></span>');
+        li.annotationsPlain = 'part. et, ' + (li.annotationsPlain || '');
+    }
     return articles;
 }
-
-// ------------------------------------------------------- renvois, « etc. » et « Voir Y »
 // Règles générales, sans exception vedette par vedette. Le texte d'origine
 // est toujours conservé (un « etc. » déplacé en ligne de vedette y est
 // réinjecté ; un mot rendu cliquable garde son balisage d'origine) :

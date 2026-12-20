@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11431 articles', run.entries.length === 11431, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '94381d946a56fc697607a86e185ba5cdc4e62708449aada79fad74861d7f3eda',
+  === '75a084cc105918416dc8c1f741cc418baa849cfa9ec76c658b065697cf8d191f',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -631,6 +631,36 @@ check('nettoyage « etc. » : benaleg et displantadur', (() => {
     && d && /^id\.$/.test(d.body.replace(/<[^>]+>/g, '').trim())
     && /href="\?q=diblantadur"/.test(d.redirectHtml || '');
 })(), 'nettoyage incorrect');
+
+// 43. participes et formes coordination perdues de la vedette : « part. »,
+// « p. » et les formes qui les suivent doivent rester dans le titre, avec
+// leurs notices grammaticales ; les articles sans marque « p. » dans la
+// source (degemér, hoarhein) ne sont pas touchés
+check('liénein : « part. et, prés. a, v. a. » en tête, glose au corps', (() => {
+  const e = run.entries.find(x => x.vedette === 'liénein');
+  const head = (e.headHtml || '').replace(/<[^>]+>/g, '');
+  return e && head === 'liénein, part. et, prés. a, v. a.'
+    && e.body.replace(/<[^>]+>/g, '').trim() === 'ensevelir.'
+    && /part\./.test(e.annotationsPlain || '');
+})(), 'liénein mal restauré');
+check('kanderhel : « p. -dalhet, v. a. et n. » en tête', (() => {
+  const e = run.entries.find(x => x.vedette === 'kanderhel');
+  const head = (e.headHtml || '').replace(/<[^>]+>/g, '');
+  return e && head === 'kanderhel, p. -dalhet, v. a. et n.'
+    && /^maintenir/.test(e.body.replace(/<[^>]+>/g, ''));
+})(), 'kanderhel mal restauré');
+check('amhéliat : formes et notices restaurées, corps non vide', (() => {
+  const e = run.entries.find(x => x.vedette === 'amhéliat');
+  const head = (e.headHtml || '').replace(/<[^>]+>/g, '');
+  return e && head === 'amhéliat, amhéliein ur vuoh, v. a. p. -et'
+    && /^conduire une vache/.test(e.body.replace(/<[^>]+>/g, ''));
+})(), 'amhéliat mal restauré');
+check('degemér et hoarhein : inchangés (pas de marque « p. » dans la source)', (() => {
+  const d = run.entries.find(x => x.vedette === 'degemér');
+  const h = run.entries.find(x => x.vedette === 'hoarhein');
+  return d && d.headHtml.replace(/<[^>]+>/g, '') === 'degemér, digemér, m.'
+    && h && h.headHtml.replace(/<[^>]+>/g, '') === 'hoarhein, -het, v. n.';
+})(), 'articles sans marque modifiés');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
