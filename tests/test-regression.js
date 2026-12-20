@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11431 articles', run.entries.length === 11431, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '70f421e4760855eaa67896e12fee481ecc93bd2993d937e501baf9ce8dc59cc0',
+  === '94381d946a56fc697607a86e185ba5cdc4e62708449aada79fad74861d7f3eda',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -522,7 +522,8 @@ check('bregasour : redirection vers bregas (radical du paragraphe)', (() => {
   const a = run.entries.find(e => e.vedette === 'bregasour');
   return a && /href="\?q=bregas"/.test(a.redirectHtml || '')
     && !/bregasein/.test(a.redirectHtml || '')
-    && /etc\.\s*m\.\s*roteur/.test(a.body.replace(/<[^>]+>/g, ''));
+    && /^roteur\.$/.test(a.body.replace(/<[^>]+>/g, '').trim())
+    && /etc\., <i>m\.<\/i>/.test(a.headHtml || '');
 })(), 'redirection incorrecte');
 check('gouri : redirection vers groui (article principal)', (() => {
   const a = run.entries.find(e => e.vedette === 'gouri');
@@ -616,6 +617,20 @@ check('corps : « Voir X » en milieu d’article rend le mot cliquable', (() =>
   });
 })(), 'lien absent');
 check('CSS : liens en brun (#8B4513)', /a \{ color: #8B4513; \}/.test(html), 'règle absente');
+
+// 42. nettoyage des « etc. » en tête de corps : aucun corps ne commence plus
+// par « etc. » ; la mention et les notices rejoignent la vedette, la glose
+// (ou « id. ») reste au corps, les redirections sont conservées
+check('aucun corps ne commence par « etc. »', run.entries.every(e =>
+  !/^etc\.,?\s/i.test(e.body.replace(/<[^>]+>/g, ''))), 'corps résiduel');
+check('nettoyage « etc. » : benaleg et displantadur', (() => {
+  const b = run.entries.find(e => e.vedette === 'benaleg');
+  const d = run.entries.find(e => e.vedette === 'displantadur');
+  return b && /etc\., <i>f\.<\/i> pl\./.test(b.headHtml || '')
+    && /^champ de genêt/.test(b.body.replace(/<[^>]+>/g, ''))
+    && d && /^id\.$/.test(d.body.replace(/<[^>]+>/g, '').trim())
+    && /href="\?q=diblantadur"/.test(d.redirectHtml || '');
+})(), 'nettoyage incorrect');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

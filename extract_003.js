@@ -854,9 +854,36 @@ function extract(content) {
     }
     extract.nbSplit = nbSplit;
     extract.nbKeptWhole = nbKeptWhole;
-    // corrections ciblées de segmentation, harmonisation des participes, puis
-    // règles générales de renvois
-    return annotateRefs(harmonizeParticiples(applyManualFixes(final)));
+    // corrections ciblées de segmentation, harmonisation des participes,
+    // règles générales de renvois, puis nettoyage des « etc. » en tête de corps
+    return cleanupEtcBodies(annotateRefs(harmonizeParticiples(applyManualFixes(final))));
+}
+
+// ------------------------------------------------------- nettoyage « etc. » en tête de corps
+// Un corps d'article ne doit pas commencer par « etc. » : dans la source, cet
+// « etc. » énumère les formes et précède la notice et la définition — il
+// rejoint la ligne de vedette avec la notice (comme pour trepé, chasplouzen,
+// bouitat), et le corps ne garde que la glose (ou « id. » pour les renvois).
+// Les redirections déjà établies sont conservées.
+function cleanupEtcBodies(articles) {
+    let nb = 0;
+    for (const a of articles) {
+        if (!/^etc\.,?\s/i.test(a.body)) continue;
+        const m = a.body.match(/^etc\.,?\s*((?:<i>[^<]*<\/i>|<b>[^<]*<\/b>|pl\.|et\b|,|\s)*)/);
+        if (!m) continue;
+        const notice = m[1].trim().replace(/,\s*$/, '');
+        const rest = a.body.slice(m[0].length);
+        if (!rest) continue;   // ne pas vider le corps
+        a.headHtml += '<span class="sep">, </span><span class="anno">etc.'
+            + (notice ? ', ' + notice : '') + '</span>';
+        const noticePlain = notice.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        a.annotationsPlain = ((a.annotationsPlain ? a.annotationsPlain + ' ' : '')
+            + 'etc.' + (noticePlain ? ' ' + noticePlain : '')).trim();
+        a.body = rest;
+        nb++;
+    }
+    cleanupEtcBodies.nb = nb;
+    return articles;
 }
 
 // ------------------------------------------------------- harmonisation des participes
@@ -1991,6 +2018,6 @@ function main() {
     console.log(`Écrit : ${OUT_HTML}`);
 }
 
-module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateRefs, applyManualFixes, harmonizeParticiples };
+module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateRefs, applyManualFixes, harmonizeParticiples, cleanupEtcBodies };
 
 if (require.main === module) main();

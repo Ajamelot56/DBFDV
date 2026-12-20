@@ -3733,8 +3733,9 @@
         ]
       }
     ],
-    "body": "etc., <i>adj.</i> frileux ;",
-    "headHtml": "<b>anouidek</b><span class=\"sep\">, </span><b>aneoédek</b>",
+    "body": "frileux ;",
+    "headHtml": "<b>anouidek</b><span class=\"sep\">, </span><b>aneoédek</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>adj.</i></span>",
+    "annotationsPlain": "etc. adj.",
     "redirectHtml": "→ voir <a href=\"?q=anouid\" data-q=\"anouid\">anouid</a>"
   },
   {
@@ -10746,15 +10747,17 @@
   {
     "vedette": "benaleg",
     "variants": [],
-    "body": "etc., <i>f.</i> pl. <b>i</b>, champ de genêt ;",
-    "headHtml": "<b>benaleg</b>",
+    "body": "champ de genêt ;",
+    "headHtml": "<b>benaleg</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>f.</i> pl. <b>i</b></span>",
+    "annotationsPlain": "etc. f. pl. i",
     "redirectHtml": "→ voir <a href=\"?q=benal\" data-q=\"benal\">benal</a>"
   },
   {
     "vedette": "benalen",
     "variants": [],
-    "body": "etc., <i>f.</i> pl. <b>-nneu</b>, plant ou verge de genêt.",
-    "headHtml": "<b>benalen</b>",
+    "body": "plant ou verge de genêt.",
+    "headHtml": "<b>benalen</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>f.</i> pl. <b>-nneu</b></span>",
+    "annotationsPlain": "etc. f. pl. -nneu",
     "redirectHtml": "→ voir <a href=\"?q=benal\" data-q=\"benal\">benal</a>"
   },
   {
@@ -14353,8 +14356,9 @@
         ]
       }
     ],
-    "body": "etc., <i>f.</i> pl. <b>eu</b>, hachette, hachereau.",
-    "headHtml": "<b>bohalig</b><span class=\"sep\">, </span><b>bohelig</b>",
+    "body": "hachette, hachereau.",
+    "headHtml": "<b>bohalig</b><span class=\"sep\">, </span><b>bohelig</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>f.</i> pl. <b>eu</b></span>",
+    "annotationsPlain": "etc. f. pl. eu",
     "redirectHtml": "→ voir <a href=\"?q=bohal\" data-q=\"bohal\">bohal</a>"
   },
   {
@@ -14429,15 +14433,17 @@
   {
     "vedette": "boiajein",
     "variants": [],
-    "body": "etc. <i>v. n.</i>, voyager ;",
-    "headHtml": "<b>boiajein</b>",
+    "body": "voyager ;",
+    "headHtml": "<b>boiajein</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>v. n.</i></span>",
+    "annotationsPlain": "etc. v. n.",
     "redirectHtml": "→ voir <a href=\"?q=boiaj\" data-q=\"boiaj\">boiaj</a>"
   },
   {
     "vedette": "boiajour",
     "variants": [],
-    "body": "etc., <i>m.</i> pl. <b>-jerion</b>, voyageur.",
-    "headHtml": "<b>boiajour</b>",
+    "body": "voyageur.",
+    "headHtml": "<b>boiajour</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>m.</i> pl. <b>-jerion</b></span>",
+    "annotationsPlain": "etc. m. pl. -jerion",
     "redirectHtml": "→ voir <a href=\"?q=boiaj\" data-q=\"boiaj\">boiaj</a>"
   },
   {
@@ -17458,8 +17464,9 @@
   {
     "vedette": "bregasour",
     "variants": [],
-    "body": "etc. <i>m.</i> roteur.",
-    "headHtml": "<b>bregasour</b>",
+    "body": "roteur.",
+    "headHtml": "<b>bregasour</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>m.</i></span>",
+    "annotationsPlain": "etc. m.",
     "redirectHtml": "→ voir <a href=\"?q=bregas\" data-q=\"bregas\">bregas</a>"
   },
   {
@@ -18044,8 +18051,9 @@
         ]
       }
     ],
-    "body": "etc., <i>m.</i> comme <i>brehonadur</i>.",
-    "headHtml": "<b>brehonereh</b><span class=\"sep\">, </span><b>berhonereh</b>",
+    "body": "comme <i>brehonadur</i>.",
+    "headHtml": "<b>brehonereh</b><span class=\"sep\">, </span><b>berhonereh</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>m.</i></span>",
+    "annotationsPlain": "etc. m.",
     "redirectHtml": "→ voir <a href=\"?q=brehonadur\" data-q=\"brehonadur\">brehonadur</a>"
   },
   {
@@ -18608,8 +18616,9 @@
         ]
       }
     ],
-    "body": "etc., <i>m.</i> plaidoirie, plaidoyer ; piaillerie.",
-    "headHtml": "<b>bretereh</b><span class=\"sep\">, </span><b>brentereh</b><span class=\"sep\">, </span><b>bertereh</b>",
+    "body": "plaidoirie, plaidoyer ; piaillerie.",
+    "headHtml": "<b>bretereh</b><span class=\"sep\">, </span><b>brentereh</b><span class=\"sep\">, </span><b>bertereh</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>m.</i></span>",
+    "annotationsPlain": "etc. m.",
     "redirectHtml": "→ voir <a href=\"?q=bretat\" data-q=\"bretat\">bretat</a>"
   },
   {
@@ -19745,8 +19754,9 @@
   {
     "vedette": "bruhellereh",
     "variants": [],
-    "body": "etc., <i>m.</i> pl. <b>eu</b>, mugissement, beuglement, rugissement.",
-    "headHtml": "<b>bruhellereh</b>",
+    "body": "mugissement, beuglement, rugissement.",
+    "headHtml": "<b>bruhellereh</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>m.</i> pl. <b>eu</b></span>",
+    "annotationsPlain": "etc. m. pl. eu",
     "redirectHtml": "→ voir <a href=\"?q=bruhellat\" data-q=\"bruhellat\">bruhellat</a>"
   },
   {
@@ -20590,8 +20600,9 @@
   {
     "vedette": "busellereh",
     "variants": [],
-    "body": "etc., <i>m.</i> pl. <b>eu</b>, beuglement, mugissement.",
-    "headHtml": "<b>busellereh</b>",
+    "body": "beuglement, mugissement.",
+    "headHtml": "<b>busellereh</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>m.</i> pl. <b>eu</b></span>",
+    "annotationsPlain": "etc. m. pl. eu",
     "redirectHtml": "→ voir <a href=\"?q=busellat\" data-q=\"busellat\">busellat</a>"
   },
   {
@@ -26329,10 +26340,10 @@
   {
     "vedette": "dérennig",
     "variants": [],
-    "body": "etc., pl. <b>eu</b>, petit rayon (voir <i><a href=\"?q=t%C3%A9ren\" data-q=\"téren\">téren</a></i>).",
-    "headHtml": "<b>dérennig</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i>, <span class=\"form\"><b>tirennig</b></span>, <i>f.</i></span>",
+    "body": "petit rayon (voir <i><a href=\"?q=t%C3%A9ren\" data-q=\"téren\">téren</a></i>).",
+    "headHtml": "<b>dérennig</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i>, <span class=\"form\"><b>tirennig</b></span>, <i>f.</i></span><span class=\"sep\">, </span><span class=\"anno\">etc., pl. <b>eu</b></span>",
     "annotationsHtml": "<i>m.</i>, <span class=\"form\"><b>tirennig</b></span>, <i>f.</i>",
-    "annotationsPlain": "m., tirennig, f.",
+    "annotationsPlain": "m., tirennig, f. etc. pl. eu",
     "redirectHtml": "→ voir <a href=\"?q=d%C3%A9ren\" data-q=\"déren\">déren</a>"
   },
   {
@@ -28802,8 +28813,9 @@
         ]
       }
     ],
-    "body": "etc., id.",
-    "headHtml": "<b>displantadur</b><span class=\"sep\">, </span><b>-tein</b>",
+    "body": "id.",
+    "headHtml": "<b>displantadur</b><span class=\"sep\">, </span><b>-tein</b><span class=\"sep\">, </span><span class=\"anno\">etc.</span>",
+    "annotationsPlain": "etc.",
     "redirectHtml": "→ voir <a href=\"?q=diblantadur\" data-q=\"diblantadur\">diblantadur</a>, <a href=\"?q=diblantein\" data-q=\"diblantein\">diblantein</a>, <a href=\"?q=diblantereh\" data-q=\"diblantereh\">diblantereh</a>, <a href=\"?q=diblantour\" data-q=\"diblantour\">diblantour</a>"
   },
   {
@@ -28970,8 +28982,9 @@
         ]
       }
     ],
-    "body": "etc., <i>m.</i> épluchoir.",
-    "headHtml": "<b>dibluchér</b><span class=\"sep\">, </span><b>dibleskér</b>",
+    "body": "épluchoir.",
+    "headHtml": "<b>dibluchér</b><span class=\"sep\">, </span><b>dibleskér</b><span class=\"sep\">, </span><span class=\"anno\">etc., <i>m.</i></span>",
+    "annotationsPlain": "etc. m.",
     "redirectHtml": "→ voir <a href=\"?q=dibluchadur\" data-q=\"dibluchadur\">dibluchadur</a>"
   },
   {
@@ -29696,8 +29709,9 @@
   {
     "vedette": "diskumein",
     "variants": [],
-    "body": "etc., id.",
-    "headHtml": "<b>diskumein</b>",
+    "body": "id.",
+    "headHtml": "<b>diskumein</b><span class=\"sep\">, </span><span class=\"anno\">etc.</span>",
+    "annotationsPlain": "etc.",
     "redirectHtml": "→ voir <a href=\"?q=dichummenein\" data-q=\"dichummenein\">dichummenein</a>, <a href=\"?q=dichumer%C3%A9z\" data-q=\"dichumeréz\">dichumeréz</a>"
   },
   {
@@ -34142,8 +34156,9 @@
   {
     "vedette": "diolbradur",
     "variants": [],
-    "body": "etc., id.",
-    "headHtml": "<b>diolbradur</b>",
+    "body": "id.",
+    "headHtml": "<b>diolbradur</b><span class=\"sep\">, </span><span class=\"anno\">etc.</span>",
+    "annotationsPlain": "etc.",
     "redirectHtml": "→ voir <a href=\"?q=diorbladur\" data-q=\"diorbladur\">diorbladur</a>, <a href=\"?q=diorblein\" data-q=\"diorblein\">diorblein</a>, <a href=\"?q=diorblour\" data-q=\"diorblour\">diorblour</a>"
   },
   {
@@ -34833,8 +34848,9 @@
   {
     "vedette": "dianat",
     "variants": [],
-    "body": "etc., id.",
-    "headHtml": "<b>dianat</b>",
+    "body": "id.",
+    "headHtml": "<b>dianat</b><span class=\"sep\">, </span><span class=\"anno\">etc.</span>",
+    "annotationsPlain": "etc.",
     "redirectHtml": "→ voir <a href=\"?q=dishanat\" data-q=\"dishanat\">dishanat</a>, <a href=\"?q=dishana%C3%B9ein\" data-q=\"dishanaùein\">dishanaùein</a>, <a href=\"?q=dishana%C3%B9edigeh\" data-q=\"dishanaùedigeh\">dishanaùedigeh</a>"
   },
   {
