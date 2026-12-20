@@ -17463,7 +17463,8 @@
     "vedette": "bregasour",
     "variants": [],
     "body": "etc. <i>m.</i> roteur.",
-    "headHtml": "<b>bregasour</b>"
+    "headHtml": "<b>bregasour</b>",
+    "redirectHtml": "→ aussi avec -our : <a href=\"?q=bregas\" data-q=\"bregas\">bregas</a>, <a href=\"?q=bregasein\" data-q=\"bregasein\">bregasein</a>"
   },
   {
     "vedette": "bregen",
@@ -42038,7 +42039,8 @@
     "vedette": "elven",
     "variants": [],
     "body": "voir <i>alven</i>.",
-    "headHtml": "<b>elven</b>"
+    "headHtml": "<b>elven</b>",
+    "redirectHtml": "→ voir <a href=\"?q=alven\" data-q=\"alven\">alven</a>"
   },
   {
     "vedette": "Elven",
@@ -43998,7 +44000,8 @@
     "vedette": "èvr",
     "variants": [],
     "body": "voir <i>èbr</i>.",
-    "headHtml": "<b>èvr</b>"
+    "headHtml": "<b>èvr</b>",
+    "redirectHtml": "→ voir <a href=\"?q=%C3%A8br\" data-q=\"èbr\">èbr</a>"
   },
   {
     "vedette": "évradur",
@@ -45164,7 +45167,8 @@
     "vedette": "fechein",
     "variants": [],
     "body": "voir <i>fichein</i>.",
-    "headHtml": "<b>fechein</b>"
+    "headHtml": "<b>fechein</b>",
+    "redirectHtml": "→ voir <a href=\"?q=fichein\" data-q=\"fichein\">fichein</a>"
   },
   {
     "vedette": "fechen",
@@ -56092,7 +56096,8 @@
     "vedette": "gouri",
     "variants": [],
     "body": "Voir <i>groui</i>, etc.",
-    "headHtml": "<b>gouri</b>"
+    "headHtml": "<b>gouri</b>",
+    "redirectHtml": "→ voir <a href=\"?q=groui\" data-q=\"groui\">groui</a>"
   },
   {
     "vedette": "gouribl",
@@ -68059,7 +68064,8 @@
       }
     ],
     "body": "Voir <b>Iehann</b>.",
-    "headHtml": "<b>Jan</b><span class=\"sep\">, </span><b>Jehan</b><span class=\"sep\">, </span><b>Jahan</b><span class=\"sep\">, </span><b>Ehan</b>"
+    "headHtml": "<b>Jan</b><span class=\"sep\">, </span><b>Jehan</b><span class=\"sep\">, </span><b>Jahan</b><span class=\"sep\">, </span><b>Ehan</b>",
+    "redirectHtml": "→ voir <a href=\"?q=Iehann\" data-q=\"Iehann\">Iehann</a>"
   },
   {
     "vedette": "janbon",
@@ -71766,7 +71772,8 @@
     "body": "Voir <i>gatèuen</i>.",
     "headHtml": "<b>katèuen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl, <span class=\"form\"><b>-nneu</b></span>, <span class=\"form\"><b>katèu</b></span>.</span>",
     "annotationsHtml": "<i>f.</i> pl, <span class=\"form\"><b>-nneu</b></span>, <span class=\"form\"><b>katèu</b></span>.",
-    "annotationsPlain": "f. pl, -nneu, katèu."
+    "annotationsPlain": "f. pl, -nneu, katèu.",
+    "redirectHtml": "→ voir <a href=\"?q=gat%C3%A8uen\" data-q=\"gatèuen\">gatèuen</a>"
   },
   {
     "vedette": "katolik",
@@ -90096,7 +90103,8 @@
     "body": "voir <i>fal</i>.",
     "headHtml": "<b>march</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
+    "annotationsPlain": "m.",
+    "redirectHtml": "→ voir <a href=\"?q=fal\" data-q=\"fal\">fal</a>"
   },
   {
     "vedette": "marchal",
@@ -98663,7 +98671,8 @@
     "vedette": "neu",
     "variants": [],
     "body": "Voir <i>deu</i>.",
-    "headHtml": "<b>neu</b>"
+    "headHtml": "<b>neu</b>",
+    "redirectHtml": "→ voir <a href=\"?q=deu\" data-q=\"deu\">deu</a>"
   },
   {
     "vedette": "Neulieg",
@@ -118218,7 +118227,8 @@
     "vedette": "-sen",
     "variants": [],
     "body": "voir <i>-sé</i>.",
-    "headHtml": "<b>-sen</b>"
+    "headHtml": "<b>-sen</b>",
+    "redirectHtml": "→ voir <a href=\"?q=-s%C3%A9\" data-q=\"-sé\">-sé</a>"
   },
   {
     "vedette": "sénateur",
@@ -132624,10 +132634,10 @@
         ]
       }
     ],
-    "body": "etc. trépied.",
-    "headHtml": "<b>trepé</b><span class=\"sep\">, </span><b>trébé</b><span class=\"sep\">, </span><i>strebi</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>trepéieu</b></span></span>",
+    "body": "trépied.",
+    "headHtml": "<b>trepé</b><span class=\"sep\">, </span><b>trébé</b><span class=\"sep\">, </span><i>strebi</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>trepéieu</b></span></span><span class=\"sep\">, </span><span class=\"anno\">etc.</span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>trepéieu</b></span>",
-    "annotationsPlain": "m. pl. trepéieu"
+    "annotationsPlain": "m. pl. trepéieu etc."
   },
   {
     "vedette": "trepikal",

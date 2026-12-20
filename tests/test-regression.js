@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11458 articles', run.entries.length === 11458, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '85a95d96a0965232ece43278b69da46462781cbef1fe56da3cad555ea2f4ef57',
+  === '544d0737219daf84ca95a9b26d432a012e3e202ac87e4cef9d68c769cde902bb',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -507,6 +507,35 @@ check('apostrophe dactylographe : mêmes résultats qu’apostrophe typographiqu
   rApoDactylo.n === rApoTypo.n && rApoDactylo.results[0].e.vedette === rApoTypo.results[0].e.vedette,
   rApoDactylo.results.slice(0, 2).map(s => s.e.vedette).join(',') + ' vs '
   + rApoTypo.results.slice(0, 2).map(s => s.e.vedette).join(','));
+
+// 37. cas particuliers traités avec discernement : le « etc. » des pluriels
+// rejoint la ligne de vedette (trepé), le « etc. » des autres radicaux en
+// -our est explicitée (bregasour), et les entrées de renvoi du type
+// « X. Voir Y. » deviennent des redirections cliquables (gouri → groui…)
+check('trepé : « etc. » des pluriels en tête, glose au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'trepé');
+  return a && /<span class="anno">etc\.<\/span>/.test(a.headHtml || '')
+    && /^trépied\.$/.test(a.body.replace(/<[^>]+>/g, '').trim())
+    && !a.redirectHtml;
+})(), 'trepé mal traité');
+check('bregasour : « etc. » explicitée par les radicaux en -our', (() => {
+  const a = run.entries.find(e => e.vedette === 'bregasour');
+  return a && /etc\.\s*m\.\s*roteur/.test(a.body.replace(/<[^>]+>/g, ''))
+    && /data-q="bregas"/.test(a.redirectHtml || '') && /data-q="bregasein"/.test(a.redirectHtml || '')
+    && /-our/.test(a.redirectHtml || '');
+})(), 'bregasour mal traité');
+check('gouri : redirection vers groui (article principal)', (() => {
+  const a = run.entries.find(e => e.vedette === 'gouri');
+  return a && /href="\?q=groui"/.test(a.redirectHtml || '');
+})(), 'redirection absente');
+check('entrées « Voir X » : redirections cliquables', (() => {
+  const pairs = { elven: 'alven', èvr: 'èbr', fechein: 'fichein', Jan: 'Iehann',
+    katèuen: 'gatèuen', march: 'fal', neu: 'deu', '-sen': '-sé' };
+  // certaines vedettes sont dupliquées dans la source (« èvr » : « œuvre » et
+  // « voir èbr ») : on vérifie qu’une entrée porte la redirection
+  return Object.entries(pairs).every(([v, t]) => run.entries.some(e =>
+    e.vedette === v && (e.redirectHtml || '').includes('data-q="' + t + '"')));
+})(), 'redirection absente');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

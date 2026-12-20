@@ -832,9 +832,47 @@ function extract(content) {
     }
     extract.nbSplit = nbSplit;
     extract.nbKeptWhole = nbKeptWhole;
-    // articles dont la définition se réduit à « id. » et/ou « etc. » : le
-    // renvoi devient une redirection cliquable
-    return annotateIdRefs(final);
+    // corrections de cas particuliers (discernement cas par cas), puis
+    // redirections des renvois « id. »/« etc. » et « Voir X »
+    return annotateIdRefs(applyManualFixes(final));
+}
+
+// ------------------------------------------------------- helpers de liens
+function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function linkTo(v) {
+    return '<a href="?q=' + encodeURIComponent(v) + '" data-q="' + escHtml(v) + '">' + escHtml(v) + '</a>';
+}
+
+// ------------------------------------------------------- cas particuliers
+// Corrections manuelles, vedette par vedette, là où une règle générale ne
+// suffit pas (le texte d'origine est toujours conservé).
+function applyManualFixes(articles) {
+    for (const a of articles) {
+        // trepé : « … m. pl. trepéieu, etc. trépied. » — le « etc. » énumère
+        // les pluriels ; il appartient à la ligne de vedette (après la forme
+        // fléchie), le corps se réduit à la glose « trépied. »
+        if (a.vedette === 'trepé' && /^etc\.\s*/.test(a.body)) {
+            a.body = a.body.replace(/^etc\.\s*/, '');
+            a.headHtml += '<span class="sep">, </span><span class="anno">etc.</span>';
+            a.annotationsPlain = ((a.annotationsPlain ? a.annotationsPlain + ' ' : '') + 'etc.').trim();
+        }
+        // bregasour : « bregasour, etc. m. roteur. » — le « etc. » signifie que
+        // les autres radicaux du paragraphe existent aussi avec le suffixe
+        // -our ; on le rend explicite par une redirection vers ces radicaux
+        // (le texte d'origine « etc. » reste en place)
+        if (a.vedette === 'bregasour' && !a.redirectHtml) {
+            const roots = ['bregas', 'bregasein']
+                .map(v => articles.find(x => x.vedette === v))
+                .filter(Boolean);
+            if (roots.length) {
+                a.redirectHtml = '→ aussi avec -our : ' + roots.map(x => linkTo(x.vedette)).join(', ');
+            }
+        }
+    }
+    return articles;
 }
 
 // ------------------------------------------------------- renvois « id. » et séries « etc. »
@@ -851,9 +889,7 @@ function extract(content) {
 //   famille sans alourdir l'affichage des autres articles.
 function annotateIdRefs(articles) {
     let nbRefs = 0;
-    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const link = v => '<a href="?q=' + encodeURIComponent(v) + '" data-q="' + esc(v) + '">' + esc(v) + '</a>';
+    const link = linkTo;
     // articles par paragraphe, dans l'ordre du document
     const paras = new Map();
     for (const a of articles) {
@@ -865,6 +901,21 @@ function annotateIdRefs(articles) {
         for (let i = 0; i < list.length; i++) {
             const a = list[i];
             const plain = a.body.replace(/<[^>]+>/g, '').trim();
+            // entrée de renvoi du type « gouri. Voir groui, etc. » : la cible
+            // est le mot nommé après « Voir » — c'est là qu'il est réellement
+            // mentionné (article principal), pas l'article précédent
+            const voir = plain.match(/^voir\s+([a-zà-ÿ’'\- ]+?)[,.]?\s*(?:etc\.?)?$/i);
+            if (voir) {
+                const name = voir[1].trim().toLowerCase();
+                const target = articles.find(x => x.vedette.toLowerCase() === name);
+                if (target && target !== a && !a.redirectHtml) {
+                    a.redirectHtml = '→ voir ' + link(target.vedette);
+                    annotateIdRefs.log = annotateIdRefs.log || [];
+                    annotateIdRefs.log.push(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
+                    nbRefs++;
+                }
+                continue;
+            }
             const idOnly = /(etc|id|de même)/i.test(plain)
                 && /^(?:(?:etc|id|de même)\.?,?\s*)*$/i.test(plain);
             if (!idOnly) continue;
@@ -1820,6 +1871,6 @@ function main() {
     console.log(`Écrit : ${OUT_HTML}`);
 }
 
-module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateIdRefs };
+module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateIdRefs, applyManualFixes };
 
 if (require.main === module) main();
