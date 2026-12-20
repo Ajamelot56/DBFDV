@@ -744,7 +744,9 @@ function extract(content) {
     for (const a of final) {
         const split = splitAnnotations(a.body);
         let annotationsHtml = '';
-        if (split && split.rest) {
+        if (split && (split.rest || split.hasCite)) {
+            // une citation seule (« (Ch. ms.) ») peut laisser un corps vide :
+            // elle appartient à la ligne de vedette, pas à la définition
             annotationsHtml = split.annotationsHtml;
             a.body = split.rest;
             nbSplit++;
@@ -755,10 +757,10 @@ function extract(content) {
         // annotations ; les séparateurs sont ceux du rendu actuel
         let head = renderVedette(a);
         if (a.preVariantAnno) {
-            head += ', <span class="anno">' + a.preVariantAnno.replace(/[\s,;:]+$/, '') + '</span>';
+            head += '<span class="sep">, </span><span class="anno">' + a.preVariantAnno.replace(/[\s,;:]+$/, '') + '</span>';
         }
         if (a.variants && a.variants.length) head += renderVariants(a.variants);
-        if (annotationsHtml) head += ', <span class="anno">' + annotationsHtml + '</span>';
+        if (annotationsHtml) head += '<span class="sep">, </span><span class="anno">' + annotationsHtml + '</span>';
         a.headHtml = head;
         a.annotationsHtml = annotationsHtml || undefined;
         const annoPlain = ((a.preVariantAnno ? a.preVariantAnno.replace(/<[^>]+>/g, ' ') + ' ' : '')
@@ -816,23 +818,37 @@ function mergeBareAdjectiveEntries(articles) {
 // ------------------------------------------------------- annotations de la ligne de vedette
 // Sépare le corps d'un article en annotations (notice grammaticale, formes
 // fléchies qui accompagnent directement la vedette) et définition. Seules les
-// séquences nettes sont déplacées ; citations « (Ch. ms.) » et glosses
-// (« (tonneau) aviné ») restent dans le corps. Renvoie null si le corps ne
-// commence pas par des annotations.
+// séquences nettes sont déplacées ; les citations entre parenthèses avec
+// point (« (Ch. ms.) », « (Gr.) ») rejoignent les annotations — elles se
+// rattachent au champ qui les précède —, les glosses sans point (« (tonneau)
+// aviné ») restent dans le corps. Renvoie null si le corps ne commence pas
+// par des annotations.
 const ANNO_MARKER = /^(pl|sg|f|m|fém|p|part)\.?$/i;
 const FORM_NOTICE = /^(pl|sg|f|m|fém|p|part)\.?$/i;
 
 function splitAnnotations(html) {
     const tokens = [];
+    // un texte est découpé aux groupes de parenthèses pour permettre de
+    // consommer une citation (« (Ch. ms.) ») sans avaler la glose qui suit
+    const pushText = (text, start) => {
+        const pr = /(\([^()]*\))/g;
+        let p = 0, pm;
+        while ((pm = pr.exec(text)) !== null) {
+            if (pm.index > p) tokens.push({ type: 'text', text: text.slice(p, pm.index), start: start + p, end: start + pm.index });
+            tokens.push({ type: 'paren', text: pm[1], start: start + pm.index, end: start + pr.lastIndex });
+            p = pr.lastIndex;
+        }
+        if (p < text.length) tokens.push({ type: 'text', text: text.slice(p), start: start + p, end: start + text.length });
+    };
     const re = /<b>([^<]*)<\/b>|<i>([^<]*)<\/i>/g;
     let last = 0, m;
     while ((m = re.exec(html)) !== null) {
-        if (m.index > last) tokens.push({ type: 'text', text: html.slice(last, m.index), start: last, end: m.index });
+        if (m.index > last) pushText(html.slice(last, m.index), last);
         if (m[1] !== undefined) tokens.push({ type: 'b', text: m[1], start: m.index, end: re.lastIndex });
         else tokens.push({ type: 'i', text: m[2], start: m.index, end: re.lastIndex });
         last = re.lastIndex;
     }
-    if (last < html.length) tokens.push({ type: 'text', text: html.slice(last), start: last, end: html.length });
+    if (last < html.length) pushText(html.slice(last), last);
     const n = tokens.length;
     if (!n) return null;
 
@@ -840,6 +856,8 @@ function splitAnnotations(html) {
     let inForms = false;      // dans une série de formes fléchies
     let lastNotice = '';      // dernière notice grammaticale consumée
     let consumedEnd = -1;     // fin du dernier élément d'annotation consommé
+    let hasCite = false;      // une citation entre parenthèses a été consumée
+    const formRanges = [];    // formes fléchies (à colorer en brun dans le titre)
     const isWhitespace = t => t.type === 'text' && /^\s*$/.test(t.text);
     const nextSignificant = from => {
         let j = from;
@@ -854,13 +872,22 @@ function splitAnnotations(html) {
 
     while (i < n) {
         const t = tokens[i];
+        // citation entre parenthèses (« (Ch. ms.) », « (Gr.) », « (l'A.) ») :
+        // elle se rattache au champ qui la précède et rejoint la ligne de
+        // vedette ; une glose sans point (« (tonneau) ») reste au corps
+        if (t.type === 'paren') {
+            if (t.text.includes('.')) { consumedEnd = t.end; hasCite = true; i++; continue; }
+            break;
+        }
         if (t.type === 'i' && isAnnoLabel(t.text)) {
             consumedEnd = t.end; i++; inForms = false; lastNotice = t.text.trim();
             continue;
         }
         if (t.type === 'text') {
             const core = sepCore(t);
-            if (ANNO_MARKER.test(core)) {
+            // le tiret solidaire d'une forme (« p. -<b>seit</b> ») suit le marqueur
+            const markerCore = core.replace(/\s*[-–—]\s*$/, '');
+            if (ANNO_MARKER.test(markerCore)) {
                 // marqueur de forme fléchie : consommé seulement si une forme
                 // stylée le suit (« pl. <b>eu</b> »)
                 const j = nextSignificant(i + 1);
@@ -876,7 +903,8 @@ function splitAnnotations(html) {
                 const nt = tokens[j];
                 let ok = false;
                 if (nt.type === 'i' && isAnnoLabel(nt.text)) ok = true;
-                else if (nt.type === 'text' && ANNO_MARKER.test(sepCore(nt))) ok = true;
+                else if (nt.type === 'paren' && nt.text.includes('.')) ok = true;
+                else if (nt.type === 'text' && ANNO_MARKER.test(sepCore(nt).replace(/\s*[-–—]\s*$/, ''))) ok = true;
                 else if ((nt.type === 'b' || nt.type === 'i') && (inForms || isFormNotice(lastNotice))) ok = true;
                 if (ok) { i++; continue; }
                 break;
@@ -894,16 +922,26 @@ function splitAnnotations(html) {
         // token stylé : forme fléchie si on est dans une série de formes ou
         // après une notice de genre/nombre (« f. -éz », « part. dalhet »)
         if ((t.type === 'b' || t.type === 'i') && (inForms || isFormNotice(lastNotice))) {
-            consumedEnd = t.end; i++; inForms = true; continue;
+            consumedEnd = t.end; formRanges.push({ start: t.start, end: t.end }); i++; inForms = true; continue;
         }
         break;
     }
     if (consumedEnd <= 0) return null;
-    let annotationsHtml = html.slice(0, consumedEnd).trim();
+    // les formes fléchies sont enveloppées d'un span.form pour pouvoir être
+    // colorées en brun dans la ligne de vedette (elles sont bretonnes)
+    let annotationsHtml = '';
+    let pos = 0;
+    for (const r of formRanges) {
+        if (r.start >= consumedEnd) break;
+        annotationsHtml += html.slice(pos, r.start)
+            + '<span class="form">' + html.slice(r.start, r.end) + '</span>';
+        pos = r.end;
+    }
+    annotationsHtml = (annotationsHtml + html.slice(pos, consumedEnd)).trim();
     let restHtml = html.slice(consumedEnd);
     // point résiduel d'une étiquette coupée (« <i>int</i>. qui… ») : il
     // appartient à l'annotation
-    if (restHtml.startsWith('.') && /<\/i>$/.test(annotationsHtml)) {
+    if (restHtml.startsWith('.') && /(<\/i>|<\/span>)$/.test(annotationsHtml)) {
         annotationsHtml += '.';
         restHtml = restHtml.slice(1);
     }
@@ -912,7 +950,7 @@ function splitAnnotations(html) {
     // a. p. gañnet, naître »), on ne scinde pas : un « et » orphelin en tête
     // de corps serait trompeur
     if (/^(et|ou)\b/i.test(restHtml)) return null;
-    return { annotationsHtml, rest: restHtml };
+    return { annotationsHtml, rest: restHtml, hasCite };
 }
 
 // Rendu de la vedette et des variantes, à l'identique de l'affichage
@@ -925,7 +963,7 @@ function renderVedette(a) {
 function renderVariants(variants) {
     let out = '';
     variants.forEach(function (v, idx) {
-        out += (idx > 0 && v.sep ? ' ' + v.sep + ' ' : ', ');
+        out += (idx > 0 && v.sep ? ' <span class="sep">' + v.sep + '</span> ' : '<span class="sep">, </span>');
         const st = v.parts
             ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
             : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
@@ -1282,15 +1320,20 @@ function generateHTML(articles, notes) {
        conjonctions restent en maigre, comme dans la source */
     .vedette { font-weight: normal; font-size: 1.1em; color: #8B4513; margin-bottom: 5px; }
     .vedette b { font-weight: bold; }
-    .vedette .mention { font-weight: normal; }
     .vedette i { color: #8B4513; }
-    /* annotations de la ligne de vedette (notice grammaticale, formes
-       fléchies) : plus discrètes que les mots bretons, ordre conservé */
-    .vedette .anno { font-size: .82em; color: #7a6a58; }
-    .vedette .anno i, .vedette .anno b { color: inherit; }
+    /* la ligne de vedette distingue le breton (brun) de ce qui ne l'est pas
+       (gris) : virgules et conjonctions, notices grammaticales, mentions */
+    .vedette .sep, .vedette .mention { color: #8a8a8a; }
+    .vedette .mention { font-weight: normal; }
+    /* annotations de la ligne de vedette : notices en gris, formes fléchies
+       bretonnes en brun, le tout plus petit que les mots de la vedette */
+    .vedette .anno { font-size: .82em; color: #8a8a8a; }
+    .vedette .anno i { color: inherit; }
+    .vedette .anno b, .vedette .anno .form, .vedette .anno .form i { color: #8B4513; }
     .body { margin-left: 10px; line-height: 1.5; }
     .body b, .body strong { color: #8B4513; }
     mark { background-color: #ffe28a; padding: 0 1px; }
+    a:hover { text-decoration: none; }
     .no-results { text-align: center; color: #666; font-style: italic; margin-top: 20px; }
     .stats { text-align: center; color: #666; font-size: 0.9em; margin-top: 20px; }
     /* couleur de la bordure = zone de l'article où se trouve le résultat ;

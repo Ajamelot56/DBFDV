@@ -72,7 +72,8 @@ check('« a » : paginé (bouton plus)', r8.html.includes('moreBtn'), 'pas de bo
 check('« a » : 50 affichés', (r8.html.match(/class="entry/g) || []).length === 50, String((r8.html.match(/class="entry/g) || []).length));
 
 // 5. intégrité du corpus
-check('0 article sans corps', run.entries.every(e => e.body && e.body.length > 0), run.entries.filter(e => !e.body).length + ' vides');
+check('0 article sans corps ni annotation', run.entries.every(e => (e.body && e.body.length > 0) || e.annotationsPlain),
+  run.entries.filter(e => !e.body && !e.annotationsPlain).length + ' vides');
 check('pas de sentinelle \\u0001', run.entries.every(e => !/\u0001/.test(e.body + e.vedette)), '');
 check('toutes vedettes non vides', run.entries.every(e => e.vedette && e.vedette.trim()), '');
 
@@ -161,7 +162,7 @@ check('hum hoal-gonduiein : rendu sans virgule parasite', (() => {
 // et son corps complet
 const rLau = q('lauskein');
 check('lauskein : 1er article, annotations en tête et corps complet', rLau.n >= 1 && rLau.results[0].e.vedette === 'lauskein'
-  && /lausket<\/b>, <i>lesket<\/i>/.test(rLau.results[0].e.headHtml)
+  && /lausket<\/b><\/span>, <span class="form"><i>lesket<\/i><\/span>/.test(rLau.results[0].e.headHtml)
   && /^lâcher, relâcher/.test(rLau.results[0].e.body.replace(/<[^>]+>/g, '')),
   rLau.results.map(s => s.e.vedette).join(','));
 check('lausket : jamais vedette', !run.entries.some(e => e.vedette === 'lausket'), 'vedette parasite');
@@ -174,7 +175,7 @@ check('diloj : rendu « … ou … » sans virgule', (() => {
   el('inputTextArea').value = 'diloj';
   run.search();
   const out = el('results').innerHTML;
-  return /groeit en des Jak <mark>diloj<\/mark><\/i> ou <i>Jil <mark>diloj<\/mark>/.test(out)
+  return /groeit en des Jak <mark>diloj<\/mark><\/i> <span class="sep">ou<\/span> <i>Jil <mark>diloj<\/mark>/.test(out)
     && out.indexOf('diloj</i>, Jil') === -1;
 })(), 'rendu inattendu');
 // recherche exacte sur une variante coordonnée
@@ -195,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11523 articles', run.entries.length === 11523, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '3a3fc072d03647ea7739b2fde2ba5fd034c088291c6b48674ffeab47974c7c20',
+  === 'c783bcef01b75a8dc9f61d9603322b471a83531663589bd56b3691a52aa99532',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -204,7 +205,7 @@ check('CSS : .vedette en graisse normale + .vedette b en gras',
   /\.vedette \{ font-weight: normal;/.test(html) && /\.vedette b \{ font-weight: bold; \}/.test(html), 'règles absentes');
 const rLau2 = q('lauskein');
 check('lauskein : variante italique non enveloppée en gras',
-  /<b><mark>lauskein<\/mark><\/b>, <i>laukein<\/i>, <b>leskel<\/b>/.test(rLau2.html), rLau2.html.slice(0, 250));
+  /<b><mark>lauskein<\/mark><\/b><span class="sep">, <\/span><i>laukein<\/i><span class="sep">, <\/span><b>leskel<\/b>/.test(rLau2.html), rLau2.html.slice(0, 250));
 const rIno = q('inojen');
 check('inojen : mention dialectale en span.mention (maigre)',
   /<span class="mention">\(Lorient, Hennebont\)<\/span>/.test(rIno.html), rIno.html.slice(0, 300));
@@ -237,11 +238,12 @@ const ieuek = run.entries.find(e => e.vedette === 'ieùek');
 check('ieùek : corps épuré', !!ieuek && /casanier\.$/.test(ieuek.body.replace(/<[^>]+>/g, '')), ieuek ? ieuek.body : 'absent');
 const rIg = q('-ig');
 check('-ig : retrouvé par la recherche', rIg.results.some(s => s.e.vedette === '-ig'), rIg.results.slice(0, 3).map(s => s.e.vedette).join(','));
-// 19. participe après abréviation avec ponctuation (« , p. -seit ») : pas de
-// article de suffixe parasite, kasat inchangé
-check('kasat : participe -seit dans le corps', (() => {
+// 19. participe après abréviation avec ponctuation et tiret (« , p. -seit ») :
+// harmonisé avec les autres formes fléchies, déplacé en annotation de tête
+check('kasat : participe -seit harmonisé en annotation', (() => {
   const k = run.entries.find(e => e.vedette === 'kasat');
-  return k && /p\. -<b>seit<\/b>, haïr\./.test(k.body) && !k.aliases;
+  return k && /p\. -<span class="form"><b>seit<\/b><\/span>/.test(k.headHtml)
+    && /haïr\./.test(k.body.replace(/<[^>]+>/g, '')) && !k.aliases;
 })(), 'kasat modifié');
 
 // 20. vedette en début de paragraphe sans notice et article long : « un »
@@ -320,8 +322,31 @@ check('« dalhet » : retrouvé dans les annotations de derhel (zone anno)', (()
 })(), rDal.results.slice(0, 3).map(s => s.e.vedette + ':' + s.zone).join(','));
 const rAnno = q('dalhet');
 check('annotations : liseré zone-anno dans le rendu', /entry zone-anno/.test(rAnno.html), rAnno.html.slice(0, 200));
-check('aucun corps vide après scission', run.entries.every(e => e.body && e.body.trim()), 'corps vide');
+check('aucun article vide (corps ou annotations)', run.entries.every(e =>
+  (e.body && e.body.trim()) || e.annotationsPlain), 'article vide');
 check('chaque article a une ligne de vedette', run.entries.every(e => !!e.headHtml), 'headHtml absent');
+
+// 26. citations entre parenthèses avec point (« (Ch. ms.) ») : elles rejoignent
+// la ligne de vedette (elles s'attachent au champ qui les précède), même si
+// l'article se retrouve sans corps ; les glosses sans point restent au corps
+check('groeh : citation « (Ch. ms.) » en tête, corps vide admis', (() => {
+  const a = run.entries.find(e => e.vedette === 'groeh');
+  return a && /<span class="anno">[^]*\(Ch\. ms\.\)[^]*<\/span>/.test(a.headHtml)
+    && (!a.body || !a.body.trim());
+})(), 'groeh mal traité');
+check('abiet : glose « (tonneau) » conservée au corps', (() => {
+  const a = run.entries.find(e => e.vedette.startsWith('abiet'));
+  return a && /\(tonneau\) aviné\./.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'abiet modifié');
+// 27. la ligne de vedette distingue le breton (brun) du reste (gris) :
+// virgules et conjonctions en gris, formes fléchies en brun
+check('CSS : séparateurs gris, formes d’annotation en brun',
+  /\.vedette \.sep, \.vedette \.mention \{ color: #8a8a8a; \}/.test(html)
+  && /\.vedette \.anno b, \.vedette \.anno \.form, \.vedette \.anno \.form i \{ color: #8B4513; \}/.test(html),
+  'règles absentes');
+check('rendu : virgules de la vedette en span.sep', /<span class="sep">, <\/span>/.test(rLau2.html), 'absent');
+// 28. les liens ne sont plus soulignés au survol
+check('CSS : pas de soulignement des liens au survol', /a:hover \{ text-decoration: none; \}/.test(html), 'règle absente');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
