@@ -268,10 +268,45 @@ document.getElementById('searchForm').addEventListener('submit', function(e) {
     // masquer le clavier tactile pour voir les résultats directement
     var inp = document.getElementById('inputTextArea');
     if (inp && inp.blur) inp.blur();
+    // la recherche est dans l'URL (?q=…) : lien partageable
+    var term = inp ? inp.value.trim() : '';
+    if (term) syncUrl(term);
 });
 document.addEventListener('click', function() {
     document.querySelectorAll('.so.open').forEach(function(o) { o.classList.remove('open'); });
 });
+
+// Synchronisation de la recherche avec l'URL : le terme est dans ?q=…,
+// la recherche est rejouée au chargement et la navigation arrière/avant
+// (popstate) met les résultats à jour. Tout est protégé pour le fonctionnement
+// hors navigateur (tests) et en file:// (pushState peut être refusé).
+function termFromUrl() {
+    if (typeof location === 'undefined' || !location.search) return '';
+    try {
+        var m = location.search.match(/[?&]q=([^&]*)/);
+        return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    } catch (e) { return ''; }
+}
+function syncUrl(term) {
+    if (typeof history === 'undefined' || !history.pushState) return;
+    try {
+        history.pushState({ q: term }, '', location.pathname + '?q=' + encodeURIComponent(term));
+    } catch (e) { /* file:// : pas de synchronisation */ }
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('popstate', function() {
+        var t = termFromUrl();
+        document.getElementById('inputTextArea').value = t;
+        if (t) { search(); return; }
+        lastResults = []; shown = 0;
+        document.getElementById('results').innerHTML = '';
+    });
+    var initialTerm = termFromUrl();
+    if (initialTerm) {
+        document.getElementById('inputTextArea').value = initialTerm;
+        search();
+    }
+}
 </script>
 <footer style="margin-top:40px;padding-top:10px;border-top:1px solid #b98a5d;text-align:center;font-size:.9em;color:#666"><a href="a-propos.html" style="color:#8B4513">À propos</a> · <a href="aide.html" style="color:#8B4513">Aide</a> · <a href="https://github.com/Ajamelot56/DBFDV" style="color:#8B4513">Github</a></footer>
 </body>

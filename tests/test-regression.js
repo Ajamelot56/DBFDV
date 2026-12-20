@@ -18,7 +18,10 @@ function el(id) {
 }
 const document = { getElementById: el, addEventListener() {}, querySelectorAll() { return []; } };
 
-const run = new Function('document', js + '\n;return { search, entries, getResults: () => lastResults, PAGE };')(document);
+const location = { search: '', pathname: '/DBFDV/' };
+const history = { pushes: [], pushState(state, title, url) { this.pushes.push(url); } };
+const window = { addEventListener(ev, fn) { (this.listeners = this.listeners || {})[ev] = fn; } };
+const run = new Function('document', 'window', 'location', 'history', js + '\n;return { search, entries, getResults: () => lastResults, PAGE };')(document, window, location, history);
 
 function q(term) {
   el('inputTextArea').value = term;
@@ -279,6 +282,21 @@ for (const [adj, nom] of [['bronnek', 'bronneg'], ['jalous', 'jalouz'], ['mañno
   check(nom + ' : retrouvé via ' + adj, rNom.results[0] && rNom.results[0].e.vedette === adj,
     rNom.results.slice(0, 2).map(s => s.e.vedette).join(','));
 }
+
+// 24. recherche dans l'URL : soumission → ?q=…, chargement avec ?q=… →
+// recherche rejouée
+const rUrl = q('cheleu');
+el('inputTextArea').value = 'cheleu';
+el('searchForm').listeners.submit({ preventDefault() {} });
+check('soumission : URL ?q=cheleu', history.pushes.some(u => u.includes('?q=cheleu')),
+  JSON.stringify(history.pushes));
+const location2 = { search: '?q=cheleu', pathname: '/DBFDV/' };
+const history2 = { pushState() {} };
+const window2 = { addEventListener() {} };
+new Function('document', 'window', 'location', 'history', js)(document, window2, location2, history2);
+check('chargement ?q=cheleu : champ prérempli et résultats affichés',
+  el('inputTextArea').value === 'cheleu' && /cheleueréz/.test(el('results').innerHTML.replace(/<[^>]+>/g, '')),
+  el('results').innerHTML.slice(0, 120));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
