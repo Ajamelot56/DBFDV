@@ -14565,16 +14565,16 @@
     "body": "<i>v. a.</i> part. <b>eit</b>, allaiter ;"
   },
   {
-    "vedette": "bronneg",
+    "vedette": "bronnek",
     "variants": [
       {
-        "text": "bronnek",
+        "text": "bronneg",
         "italic": false
       }
     ],
     "body": "<i>adj.</i>, <i>m.</i> pl. <b>ed</b>, <i>f.</i> <b>-éz</b>, pl. <b>ed</b>, mamelu ; <i>podig bronnek</i>, petit vase à bec, biberon.",
     "aliases": [
-      "bronnek"
+      "bronneg"
     ]
   },
   {
@@ -51473,16 +51473,16 @@
     ]
   },
   {
-    "vedette": "jalouz",
+    "vedette": "jalous",
     "variants": [
       {
-        "text": "jalous",
+        "text": "jalouz",
         "italic": false
       }
     ],
     "body": "<i>adj.</i>, <i>m.</i> pl. <b>-ouzed</b>, jaloux,",
     "aliases": [
-      "jalous"
+      "jalouz"
     ]
   },
   {
@@ -67930,17 +67930,17 @@
     "body": "<i>m.</i> pl.<b> eu</b>, petit mont, monticule."
   },
   {
-    "vedette": "mañnouz",
+    "vedette": "mañnous",
     "variants": [
       {
-        "text": "mañnous",
+        "text": "mañnouz",
         "italic": false
       }
     ],
     "body": "<i>adj.</i>, <i>m.</i> pl.<b> ed</b>, nasillard, <i>f.</i> <b>-ez</b>, pl.<b> ed</b> ; <b>-ein</b>, <i>v. n.</i> nasiller ;",
     "aliases": [
-      "mañnouzein",
-      "mañnous"
+      "mañnouz",
+      "mañnouzein"
     ]
   },
   {

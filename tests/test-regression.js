@@ -188,7 +188,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11523 articles', run.entries.length === 11523, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '3b6c33a082772b07ed6b8740433f53b56ff534570a8bed0357a1059c97ced288',
+  === 'ec21dc0ac746952fc93d272b56a5f64b88fcf9d8ddad2613d639de3504a11bab',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -266,17 +266,18 @@ check('disturel : définition complète (part. distaulet, v. a. rejeter)', (() =
 check('aucun corps réduit à « part. »', !run.entries.some(e =>
   e.body.replace(/<[^>]+>/g, '').trim() === 'part.'), 'article résiduel');
 
-// 23. adjectifs nus fusionnés dans leur nom (même lexème, consonne sourde /
-// voisée) : la forme adjectivale devient une variante cherrable
+// 23. adjectifs nus fusionnés avec leur nom, SANS hiérarchie : l'ordre de la
+// source est conservé (adjectif en vedette, nom en variante), les deux
+// cherchables
 for (const [adj, nom] of [['bronnek', 'bronneg'], ['jalous', 'jalouz'], ['mañnous', 'mañnouz']]) {
-  check(nom + ' : variante « ' + adj + ' »', (() => {
-    const a = run.entries.find(e => e.vedette === nom);
-    return a && a.variants.some(v => v.text === adj);
-  })(), nom + ' absent ou sans variante');
-  check(adj + ' : pas de vedette propre', !run.entries.some(e => e.vedette === adj), 'vedette résiduelle');
-  const rAdj = q(adj);
-  check(adj + ' : retrouvé via ' + nom, rAdj.results[0] && rAdj.results[0].e.vedette === nom,
-    rAdj.results.slice(0, 2).map(s => s.e.vedette).join(','));
+  check(adj + ' : vedette avec variante « ' + nom + ' »', (() => {
+    const a = run.entries.find(e => e.vedette === adj);
+    return a && a.variants.some(v => v.text === nom);
+  })(), adj + ' absent ou sans variante');
+  check(nom + ' : pas de vedette propre', !run.entries.some(e => e.vedette === nom), 'vedette résiduelle');
+  const rNom = q(nom);
+  check(nom + ' : retrouvé via ' + adj, rNom.results[0] && rNom.results[0].e.vedette === adj,
+    rNom.results.slice(0, 2).map(s => s.e.vedette).join(','));
 }
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');

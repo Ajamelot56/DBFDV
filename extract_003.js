@@ -745,9 +745,10 @@ function extract(content) {
 // ------------------------------------------------------- adjectifs nus accolés à leur nom
 // « bronnek, adj., bronneg, m. pl. ed, … mamelu » : l'adjectif et le nom sont
 // deux catégories du même lexème (consonne sourde pour l'adjectif, voisée pour
-// le nom). L'article adjectif, réduit à la notice « adj., » sans gloss, est
-// fondu dans l'article du nom qui suit : la forme adjectivale devient une
-// variante (cherchable) et sa notice précède le corps du nom.
+// le nom), sans hiérarchie : on garde l'ordre de la source. L'article adjectif,
+// réduit à la notice « adj., » sans gloss, est fusionné avec l'article du nom
+// qui suit : l'adjectif reste la vedette, le nom devient sa variante (les deux
+// sont cherchables), et la notice de l'adjectif précède le corps du nom.
 function mergeBareAdjectiveEntries(articles) {
     const out = [];
     let nbMerged = 0;
@@ -757,14 +758,18 @@ function mergeBareAdjectiveEntries(articles) {
         const next = articles[i + 1];
         if (next && /^adj\.,?$/i.test(plain) && !a.vedetteItalic
             && (!a.variants || !a.variants.length) && !a.aliases) {
-            next.variants = next.variants || [];
-            next.variants.unshift({ text: a.vedette, italic: false });
-            next.body = a.body.replace(/\s+$/, '') + ' ' + next.body;
-            if (!next.aliases) next.aliases = [];
-            if (!next.aliases.includes(a.vedette)) next.aliases.push(a.vedette);
+            a.variants = [{ text: next.vedette, italic: !!next.vedetteItalic }]
+                .concat(next.variants || []);
+            a.body = a.body.replace(/\s+$/, '') + ' ' + next.body;
+            if (!a.aliases) a.aliases = [];
+            for (const al of [next.vedette].concat(next.aliases || [])) {
+                if (!a.aliases.includes(al)) a.aliases.push(al);
+            }
             mergeBareAdjectiveEntries.log = mergeBareAdjectiveEntries.log || [];
-            mergeBareAdjectiveEntries.log.push(a.vedette + ' -> ' + next.vedette);
+            mergeBareAdjectiveEntries.log.push(a.vedette + ' + ' + next.vedette);
             nbMerged++;
+            out.push(a);
+            i++;   // l'article du nom est absorbé
             continue;
         }
         out.push(a);
