@@ -639,7 +639,15 @@ function extract(content) {
             const meaningful = words.filter(w => /[^\s(),;:«»…'’–—.*!?0-9-]/.test(w) && !/^(et|ou|et\/ou)$/i.test(w));
             if (meaningful.length) { midNotice = true; break; }
         }
-        if (skipPartRef || midNotice) {
+        // une forme en gras suivie d'une mention entre parenthèses refermée
+        // par un point (« <b>ed</b> (Gr.). ciron », « <b>fortifier</b> (une
+        // ville). ») appartient à l'entrée en cours : elle ne peut pas ouvrir
+        // d'article. Une vedette suivie d'une citation est elle suivie d'une
+        // virgule ou d'une notice (« <b>buoh</b> (1 syll.), <b>buh</b> »).
+        const nextTok = tokens[bi + 1];
+        const followedByCite = nextTok && nextTok.type === 'text'
+            && /^\s*\([^()]*\)\s*\./.test(nextTok.text);
+        if (skipPartRef || midNotice || followedByCite) {
             extract.midNoticeSkips = extract.midNoticeSkips || [];
             extract.midNoticeSkips.push(tok.text.trim() + '  «…' + beforeRaw.replace(/<[^>]+>/g, '').slice(-40) + '»');
             continue;
@@ -979,9 +987,9 @@ function splitAnnotations(html) {
     }
     annotationsHtml = (annotationsHtml + html.slice(pos, consumedEnd)).trim();
     let restHtml = html.slice(consumedEnd);
-    // point résiduel d'une étiquette coupée (« <i>int</i>. qui… ») : il
-    // appartient à l'annotation
-    if (restHtml.startsWith('.') && /(<\/i>|<\/span>)$/.test(annotationsHtml)) {
+    // point résiduel d'une étiquette ou d'une citation coupée (« <i>int</i>. qui… »,
+    // « (Gr.). ciron ») : il appartient à l'annotation
+    if (restHtml.startsWith('.') && /(<\/i>|<\/span>|\))$/.test(annotationsHtml)) {
         annotationsHtml += '.';
         restHtml = restHtml.slice(1);
     }

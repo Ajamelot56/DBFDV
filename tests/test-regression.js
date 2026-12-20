@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11477 articles', run.entries.length === 11477, String(run.entries.length));
+check('corpus : 11475 articles', run.entries.length === 11475, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '23af7da7c4aeb6b508df1c094e5481a1d3a5bd5d83cae770c4376e398baea257',
+  === '1b91fb8daafd8b91846482a2cd92403289e95dfeac55948e97ec4688b54cedf5',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -326,14 +326,24 @@ check('aucun article vide (corps ou annotations)', run.entries.every(e =>
   (e.body && e.body.trim()) || e.annotationsPlain), 'article vide');
 check('chaque article a une ligne de vedette', run.entries.every(e => !!e.headHtml), 'headHtml absent');
 
-// 26. citations entre parenthèses avec point (« (Ch. ms.) ») : elles rejoignent
-// la ligne de vedette (elles s'attachent au champ qui les précède), même si
-// l'article se retrouve sans corps ; les glosses sans point restent au corps
-check('groeh : citation « (Ch. ms.) » en tête, corps vide admis', (() => {
+// 26. citations entre parenthèses : elles rejoignent la ligne de vedette
+// (elles s'attachent au champ qui les précède). Une forme en gras suivie d'
+// une citation refermée par un point (« <b>ed</b> (Gr.). ciron ») appartient
+// à l'entrée en cours ; les glosses sans point restent au corps
+check('groeh : formes « ant » et « ed (Gr.) » en tête, « ciron » au corps', (() => {
   const a = run.entries.find(e => e.vedette === 'groeh');
-  return a && /<span class="anno">[^]*\(Ch\. ms\.\)[^]*<\/span>/.test(a.headHtml)
-    && (!a.body || !a.body.trim());
+  return a && /\(Ch\. ms\.\)/.test(a.headHtml) && /\(Gr\.\)/.test(a.headHtml)
+    && /ciron/.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'groeh mal traité');
+check('ed : un seul article, le vrai « ed, m. pl. eu, blé »', (() => {
+  const eds = run.entries.filter(e => e.vedette === 'ed');
+  return eds.length === 1 && /blé\.$/.test(eds[0].body.replace(/<[^>]+>/g, '').trim());
+})(), 'articles ed incorrects');
+check('fortifier : pas de vedette parasite, absorbé par goarantein', (() => {
+  if (run.entries.some(e => e.vedette === 'fortifier')) return false;
+  const a = run.entries.find(e => e.vedette === 'goarantein');
+  return a && /fortifier \(une ville\)\./.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'fortifier mal traité');
 check('abiet : glose « (tonneau) » conservée au corps', (() => {
   const a = run.entries.find(e => e.vedette.startsWith('abiet'));
   return a && /\(tonneau\) aviné\./.test(a.body.replace(/<[^>]+>/g, ''));

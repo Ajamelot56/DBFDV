@@ -5782,10 +5782,10 @@
   {
     "vedette": "artichauden",
     "variants": [],
-    "body": ".",
-    "headHtml": "<b>artichauden</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> (Gr.)</span>",
-    "annotationsHtml": "<i>f.</i> (Gr.)",
-    "annotationsPlain": "f. (gr.)"
+    "body": "",
+    "headHtml": "<b>artichauden</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> (Gr.).</span>",
+    "annotationsHtml": "<i>f.</i> (Gr.).",
+    "annotationsPlain": "f. (gr.)."
   },
   {
     "vedette": "artikl",
@@ -53492,16 +53492,10 @@
   {
     "vedette": "goarantein",
     "variants": [],
-    "body": "garantir, défendre (<i>doh</i>, de, contre) ;",
+    "body": "garantir, défendre (<i>doh</i>, de, contre) ; <b>fortifier</b> (une ville).",
     "headHtml": "<b>goarantein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
     "annotationsHtml": "<i>v. a.</i>",
     "annotationsPlain": "v. a."
-  },
-  {
-    "vedette": "fortifier",
-    "variants": [],
-    "body": "(une ville).",
-    "headHtml": "<b>fortifier</b>"
   },
   {
     "vedette": "goaraten",
@@ -57820,18 +57814,10 @@
         ]
       }
     ],
-    "body": "",
-    "headHtml": "<b>groeh</b><span class=\"sep\">, </span><b>greh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>ant</b></span> (Ch. ms.)</span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>ant</b></span> (Ch. ms.)",
-    "annotationsPlain": "m. pl. ant (ch. ms.)"
-  },
-  {
-    "vedette": "ed",
-    "variants": [],
-    "body": ". ciron\u0002282\u0002.",
-    "headHtml": "<b>ed</b><span class=\"sep\">, </span><span class=\"anno\">(Gr.)</span>",
-    "annotationsHtml": "(Gr.)",
-    "annotationsPlain": "(gr.)"
+    "body": "ciron\u0002282\u0002.",
+    "headHtml": "<b>groeh</b><span class=\"sep\">, </span><b>greh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>ant</b></span> (Ch. ms.), <span class=\"form\"><b>ed</b></span> (Gr.).</span>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>ant</b></span> (Ch. ms.), <span class=\"form\"><b>ed</b></span> (Gr.).",
+    "annotationsPlain": "m. pl. ant (ch. ms.), ed (gr.)."
   },
   {
     "vedette": "groeit",
