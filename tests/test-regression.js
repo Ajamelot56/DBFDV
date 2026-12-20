@@ -186,9 +186,9 @@ let corpus = '';
 for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',') + '|' + e.body + '\n';
 }
-check('corpus : 11526 articles', run.entries.length === 11526, String(run.entries.length));
+check('corpus : 11523 articles', run.entries.length === 11523, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '1545e6df62490b2d62b8872b3a7b3d196e4bc35e7801f0ec27bd3293f39751f2',
+  === '3b6c33a082772b07ed6b8740433f53b56ff534570a8bed0357a1059c97ced288',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -265,6 +265,19 @@ check('disturel : définition complète (part. distaulet, v. a. rejeter)', (() =
 // aucun article réduit à la seule notice « part. »
 check('aucun corps réduit à « part. »', !run.entries.some(e =>
   e.body.replace(/<[^>]+>/g, '').trim() === 'part.'), 'article résiduel');
+
+// 23. adjectifs nus fusionnés dans leur nom (même lexème, consonne sourde /
+// voisée) : la forme adjectivale devient une variante cherrable
+for (const [adj, nom] of [['bronnek', 'bronneg'], ['jalous', 'jalouz'], ['mañnous', 'mañnouz']]) {
+  check(nom + ' : variante « ' + adj + ' »', (() => {
+    const a = run.entries.find(e => e.vedette === nom);
+    return a && a.variants.some(v => v.text === adj);
+  })(), nom + ' absent ou sans variante');
+  check(adj + ' : pas de vedette propre', !run.entries.some(e => e.vedette === adj), 'vedette résiduelle');
+  const rAdj = q(adj);
+  check(adj + ' : retrouvé via ' + nom, rAdj.results[0] && rAdj.results[0].e.vedette === nom,
+    rAdj.results.slice(0, 2).map(s => s.e.vedette).join(','));
+}
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

@@ -14565,14 +14565,17 @@
     "body": "<i>v. a.</i> part. <b>eit</b>, allaiter ;"
   },
   {
-    "vedette": "bronnek",
-    "variants": [],
-    "body": "<i>adj.</i>,"
-  },
-  {
     "vedette": "bronneg",
-    "variants": [],
-    "body": "<i>m.</i> pl. <b>ed</b>, <i>f.</i> <b>-éz</b>, pl. <b>ed</b>, mamelu ; <i>podig bronnek</i>, petit vase à bec, biberon."
+    "variants": [
+      {
+        "text": "bronnek",
+        "italic": false
+      }
+    ],
+    "body": "<i>adj.</i>, <i>m.</i> pl. <b>ed</b>, <i>f.</i> <b>-éz</b>, pl. <b>ed</b>, mamelu ; <i>podig bronnek</i>, petit vase à bec, biberon.",
+    "aliases": [
+      "bronnek"
+    ]
   },
   {
     "vedette": "brons",
@@ -51470,14 +51473,17 @@
     ]
   },
   {
-    "vedette": "jalous",
-    "variants": [],
-    "body": "<i>adj.</i>,"
-  },
-  {
     "vedette": "jalouz",
-    "variants": [],
-    "body": "<i>m.</i> pl. <b>-ouzed</b>, jaloux,"
+    "variants": [
+      {
+        "text": "jalous",
+        "italic": false
+      }
+    ],
+    "body": "<i>adj.</i>, <i>m.</i> pl. <b>-ouzed</b>, jaloux,",
+    "aliases": [
+      "jalous"
+    ]
   },
   {
     "vedette": "jalouzi",
@@ -67924,16 +67930,17 @@
     "body": "<i>m.</i> pl.<b> eu</b>, petit mont, monticule."
   },
   {
-    "vedette": "mañnous",
-    "variants": [],
-    "body": "<i>adj.</i>,"
-  },
-  {
     "vedette": "mañnouz",
-    "variants": [],
-    "body": "<i>m.</i> pl.<b> ed</b>, nasillard, <i>f.</i> <b>-ez</b>, pl.<b> ed</b> ; <b>-ein</b>, <i>v. n.</i> nasiller ;",
+    "variants": [
+      {
+        "text": "mañnous",
+        "italic": false
+      }
+    ],
+    "body": "<i>adj.</i>, <i>m.</i> pl.<b> ed</b>, nasillard, <i>f.</i> <b>-ez</b>, pl.<b> ed</b> ; <b>-ein</b>, <i>v. n.</i> nasiller ;",
     "aliases": [
-      "mañnouzein"
+      "mañnouzein",
+      "mañnous"
     ]
   },
   {

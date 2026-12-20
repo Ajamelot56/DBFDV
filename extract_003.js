@@ -736,9 +736,41 @@ function extract(content) {
     }
     const merged = mergeSuffixEntries(articles, content);
     const fragMerged = mergePageBreakFragments(merged);
-    const final = mergeIdEntries(fragMerged);
+    const idMerged = mergeIdEntries(fragMerged);
+    const final = mergeBareAdjectiveEntries(idMerged);
     for (const a of final) delete a.startPos;
     return final;
+}
+
+// ------------------------------------------------------- adjectifs nus accolés à leur nom
+// « bronnek, adj., bronneg, m. pl. ed, … mamelu » : l'adjectif et le nom sont
+// deux catégories du même lexème (consonne sourde pour l'adjectif, voisée pour
+// le nom). L'article adjectif, réduit à la notice « adj., » sans gloss, est
+// fondu dans l'article du nom qui suit : la forme adjectivale devient une
+// variante (cherchable) et sa notice précède le corps du nom.
+function mergeBareAdjectiveEntries(articles) {
+    const out = [];
+    let nbMerged = 0;
+    for (let i = 0; i < articles.length; i++) {
+        const a = articles[i];
+        const plain = a.body.replace(/<[^>]+>/g, '').trim();
+        const next = articles[i + 1];
+        if (next && /^adj\.,?$/i.test(plain) && !a.vedetteItalic
+            && (!a.variants || !a.variants.length) && !a.aliases) {
+            next.variants = next.variants || [];
+            next.variants.unshift({ text: a.vedette, italic: false });
+            next.body = a.body.replace(/\s+$/, '') + ' ' + next.body;
+            if (!next.aliases) next.aliases = [];
+            if (!next.aliases.includes(a.vedette)) next.aliases.push(a.vedette);
+            mergeBareAdjectiveEntries.log = mergeBareAdjectiveEntries.log || [];
+            mergeBareAdjectiveEntries.log.push(a.vedette + ' -> ' + next.vedette);
+            nbMerged++;
+            continue;
+        }
+        out.push(a);
+    }
+    mergeBareAdjectiveEntries.nbMerged = nbMerged;
+    return out;
 }
 
 // ------------------------------------------------------- fragments de saut de page
