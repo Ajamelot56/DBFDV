@@ -407,5 +407,17 @@ check('notes : ponctuation fermante hors du lien', (() => {
 })(), 'ponctuation capturée par le lien');
 check('CSS : liens des notes en brun', /\.notes a \{ color: #8B4513; \}/.test(html), 'règle absente');
 
+// 32. surlignage : les balises HTML ne doivent jamais être coupées en deux.
+// La regex historique pouvait démarrer à l'intérieur d'une balise et la
+// corrompre (« <<mark>b</mark>> »), affichant les balises en clair quand on
+// cherchait une lettre seule (« b », « i »)
+const rB = q('b');
+check('recherche « b » : aucune balise corrompue', rB.html.indexOf('<<') === -1, 'balise corrompue');
+check('recherche « b » : balises grasses intactes et surlignées', /<b><mark>/.test(rB.html)
+  && /<\/b>/.test(rB.html), 'rendu inattendu');
+const rI = q('i');
+check('recherche « i » : aucune balise corrompue', rI.html.indexOf('<<') === -1, 'balise corrompue');
+check('recherche « i » : balises intactes', /<i><mark>|<b><mark>/.test(rI.html), 'rendu inattendu');
+
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

@@ -117,20 +117,24 @@ function findWord(low, term) {
 // occurrences, même à l'intérieur d'un mot.
 function highlight(html, term, wholeOnly) {
     if (!term) return html;
-    return html.replace(/([^<]+)(<[^>]*>|$)/g, function(m, text, tag) {
-        const low = text.toLowerCase();
+    // découper en balises et segments de texte : une balise ne doit jamais
+    // être coupée en deux (la regex précédente pouvait démarrer à l'intérieur
+    // d'une balise et la corrompre, affichant « <b> » en clair)
+    return html.split(/(<[^>]*>)/g).map(function(part) {
+        if (part.charAt(0) === '<') return part;   // balise : inchangée
+        const low = part.toLowerCase();
         let out = '', i = 0, idx = low.indexOf(term);
         while (idx !== -1) {
             const before = idx > 0 ? low[idx - 1] : ' ';
             const after = idx + term.length < low.length ? low[idx + term.length] : ' ';
             if (!wholeOnly || (!isWordChar(before) && !isWordChar(after))) {
-                out += text.slice(i, idx) + '<mark>' + text.slice(idx, idx + term.length) + '</mark>';
+                out += part.slice(i, idx) + '<mark>' + part.slice(idx, idx + term.length) + '</mark>';
                 i = idx + term.length;
             }
             idx = low.indexOf(term, idx + 1);
         }
-        return out + text.slice(i) + tag;
-    });
+        return out + part.slice(i);
+    }).join('');
 }
 
 // Classement : 1° vedette/variante/alias égale au terme (100) ; 1° bis mot complet
