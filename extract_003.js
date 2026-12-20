@@ -202,6 +202,28 @@ function suffixHyphenPos(tokens, bi) {
     return t.start + hm.index;
 }
 
+// position du tiret si le jeton texte qui précède le gras se TERMINE par un
+// tiret dans une énumération de dérivés élidés (« ; -<b>en</b> », « , -<b>ig</b> ») :
+// la vedette doit reprendre le tiret (« -en »), comme si le tiret était dans
+// le gras, pour être fusionnée avec son article de base par mergeSuffixEntries.
+// Le corps de l'article précédent s'arrête au tiret.
+function elidedDerivedHyphenPos(tokens, bi) {
+    const t = tokens[bi - 1];
+    if (!t || t.type !== 'text') return -1;
+    const hm = /([-–—])\s*$/.exec(t.text);
+    if (!hm) return -1;
+    const clean = s => s.replace(/\u0002[^\u0002]*\u0002/g, '').replace(/\u0006[^\u0006]*\u0006/g, '');
+    let before = clean(t.text.slice(0, hm.index));
+    if (!before.trim()) {   // jeton réduit au tiret : regarder le jeton précédent
+        const p = tokens[bi - 2];
+        if (!p || p.type !== 'text') return -1;
+        before = clean(p.text);
+    }
+    // énumération inachevée : « ; » ou « , » avant le tiret
+    if (!/[;,]\s*$/.test(before)) return -1;
+    return t.start + hm.index;
+}
+
 function groupTest(content, tokens, bi) {
     const variants = [];
     // article de suffixe à tiret hors du gras (« -<b>ig</b> ») : la vedette est
@@ -640,9 +662,13 @@ function extract(content) {
             }
         }
         const shPos = suffixHyphenPos(tokens, bi);
+        // dérivé élidé à tiret hors du gras dans une énumération (« ; -<b>en</b> ») :
+        // le tiret appartient à la vedette (« -en »), le corps précédent s'arrête avant
+        const elPos = shPos >= 0 ? -1 : elidedDerivedHyphenPos(tokens, bi);
         starts.push({
-            pos: shPos >= 0 ? shPos : (preHead >= 0 ? tokens[preHead].start : tok.start),
-            suffixHyphen: shPos >= 0 ? tokens[bi - 1].text.match(/[-–—]/)[0] : '',
+            pos: shPos >= 0 ? shPos : (elPos >= 0 ? elPos : (preHead >= 0 ? tokens[preHead].start : tok.start)),
+            suffixHyphen: shPos >= 0 ? tokens[bi - 1].text.match(/[-–—]/)[0]
+                : (elPos >= 0 ? tokens[bi - 1].text.match(/[-–—]/)[0] : ''),
             boldTok: bi,
             preHead,
             headEnd: g.headEnd,
@@ -1094,6 +1120,8 @@ function mergeSuffixEntries(articles, content) {
                         if (!prev.aliases.includes(full)) prev.aliases.push(full);
                     }
                 }
+                mergeSuffixEntries.allMerges = mergeSuffixEntries.allMerges || [];
+                mergeSuffixEntries.allMerges.push(prev.vedette + ' + ' + a.vedette + '  ::  ' + a.body.replace(/<[^>]+>/g, '').slice(0, 70));
                 nbMerged++;
                 continue;
             }

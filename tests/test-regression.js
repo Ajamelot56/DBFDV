@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11523 articles', run.entries.length === 11523, String(run.entries.length));
+check('corpus : 11482 articles', run.entries.length === 11482, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'c783bcef01b75a8dc9f61d9603322b471a83531663589bd56b3691a52aa99532',
+  === 'e3a5444c18006125a7c68b4582b898027a9ab874f9a3937f24850710b64917b4',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -347,6 +347,18 @@ check('CSS : séparateurs gris, formes d’annotation en brun',
 check('rendu : virgules de la vedette en span.sep', /<span class="sep">, <\/span>/.test(rLau2.html), 'absent');
 // 28. les liens ne sont plus soulignés au survol
 check('CSS : pas de soulignement des liens au survol', /a:hover \{ text-decoration: none; \}/.test(html), 'règle absente');
+
+// 29. dérivés élidés à tiret hors du gras dans une énumération (« ; -<b>en</b> ») :
+// la terminaison rejoint l'article de base au lieu de former une vedette parasite
+check('hili : « -en, f. pl. -nneu, sauce » fusionné dans hili', (() => {
+  const a = run.entries.find(e => e.vedette === 'hili');
+  return a && /-en, f\. pl\. -nneu, sauce/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'hili incomplet');
+check('hili : pas de vedette parasite « en » pour « sauce »', !run.entries.some(e =>
+  e.vedette === 'en' && e.body.includes('sauce')), 'vedette parasite');
+const rHilen = q('hilien');
+check('« hilien » : retrouvé via hili (alias du dérivé)', rHilen.results[0] && rHilen.results[0].e.vedette === 'hili',
+  rHilen.results.slice(0, 2).map(s => s.e.vedette).join(','));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

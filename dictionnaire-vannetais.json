@@ -49528,18 +49528,13 @@
   {
     "vedette": "frontal",
     "variants": [],
-    "body": "libéral, généreux ; (source) abondante ; <i>adv.</i> libéralement, avec largesse ; -",
+    "body": "libéral, généreux ; (source) abondante ; <i>adv.</i> libéralement, avec largesse ; <b>-ité</b>, <i>m.</i> munificence (l’A.).",
+    "aliases": [
+      "frontalité"
+    ],
     "headHtml": "<b>frontal</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
     "annotationsPlain": "adj."
-  },
-  {
-    "vedette": "ité",
-    "variants": [],
-    "body": "munificence (l’A.).",
-    "headHtml": "<b>ité</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
   },
   {
     "vedette": "frost",
@@ -58057,16 +58052,11 @@
   {
     "vedette": "groñnad",
     "variants": [],
-    "body": "paquet, liasse, flocon, houppe\u0002283\u0002 ; -",
+    "body": "paquet, liasse, flocon, houppe\u0002283\u0002 ; <b>-ur</b>, <i>m.</i> pl. <b>eu</b>, investissement ; étreinte ; enveloppe, lien, ligament ;",
+    "aliases": [
+      "groñnadur"
+    ],
     "headHtml": "<b>groñnad</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "ur",
-    "variants": [],
-    "body": "investissement ; étreinte ; enveloppe, lien, ligament ;",
-    "headHtml": "<b>ur</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
   },
@@ -62523,18 +62513,13 @@
   {
     "vedette": "hili",
     "variants": [],
-    "body": "saumure ; <i>piren hili</i>, corme, sorbe (l’A.) ; -",
+    "body": "saumure ; <i>piren hili</i>, corme, sorbe (l’A.) ; <b>-en</b>, <i>f.</i> pl. -<b>nneu</b>, sauce ;",
+    "aliases": [
+      "hilien"
+    ],
     "headHtml": "<b>hili</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "en",
-    "variants": [],
-    "body": "sauce ;",
-    "headHtml": "<b>en</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. -<span class=\"form\"><b>nneu</b></span></span>",
-    "annotationsHtml": "<i>f.</i> pl. -<span class=\"form\"><b>nneu</b></span>",
-    "annotationsPlain": "f. pl. - nneu"
   },
   {
     "vedette": "hiliennein",
@@ -62735,18 +62720,15 @@
         ]
       }
     ],
-    "body": "frisson, frayeur ; aversion, répugnance, horreur ; -",
+    "body": "frisson, frayeur ; aversion, répugnance, horreur ; <b>-ein</b>, <i>v. n.</i> se hérisser ; frissonner, pâlir de peur, se détourner avec horreur (<i>doh</i>, de) ;",
+    "aliases": [
+      "hirisein",
+      "hirrisein",
+      "hérisein"
+    ],
     "headHtml": "<b>hiris</b><span class=\"sep\">, </span><b>hirris</b><span class=\"sep\">, </span><b>héris</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "se hérisser ; frissonner, pâlir de peur, se détourner avec horreur (<i>doh</i>, de) ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
-    "annotationsHtml": "<i>v. n.</i>",
-    "annotationsPlain": "v. n."
   },
   {
     "vedette": "hirison",
@@ -65199,18 +65181,13 @@
   {
     "vedette": "iein",
     "variants": [],
-    "body": "froid, <i>iein sklas</i>, très froid, glacé ; sans ardeur, sans amour (<i>doh Doué</i>, envers Dieu) ; -",
+    "body": "froid, <i>iein sklas</i>, très froid, glacé ; sans ardeur, sans amour (<i>doh Doué</i>, envers Dieu) ; <b>-adur</b>, <i>m.</i> pl. <b>eu</b>, froidure, refroidissement ; sentiment d’aversion ;",
+    "aliases": [
+      "ieinadur"
+    ],
     "headHtml": "<b>iein</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
     "annotationsPlain": "adj."
-  },
-  {
-    "vedette": "adur",
-    "variants": [],
-    "body": "froidure, refroidissement ; sentiment d’aversion ;",
-    "headHtml": "<b>adur</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "ieinat",
@@ -65619,30 +65596,14 @@
         ]
       }
     ],
-    "body": "plaisir, ébat, divertissement ; -",
+    "body": "plaisir, ébat, divertissement ; <b>-al</b>, <b>ein</b>, <i>v. n.</i> s’ébattre, s’amuser.",
+    "aliases": [
+      "imbadal",
+      "embadal"
+    ],
     "headHtml": "<b>imbad</b><span class=\"sep\">, </span><b>embad</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "al",
-    "variants": [
-      {
-        "text": "ein",
-        "italic": false,
-        "tokIdx": 39076,
-        "parts": [
-          {
-            "text": "ein",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "s’ébattre, s’amuser.",
-    "headHtml": "<b>al</b><span class=\"sep\">, </span><b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
-    "annotationsHtml": "<i>v. n.</i>",
-    "annotationsPlain": "v. n."
   },
   {
     "vedette": "imber",
@@ -66039,18 +66000,13 @@
   {
     "vedette": "imur",
     "variants": [],
-    "body": "humeur, liqueur du corps ; disposition d’esprit, naturel, caractère ; mauvaise humeur ; -",
+    "body": "humeur, liqueur du corps ; disposition d’esprit, naturel, caractère ; mauvaise humeur ; <b>-ein</b>, <i>v. n.</i> se fâcher.",
+    "aliases": [
+      "imurein"
+    ],
     "headHtml": "<b>imur</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> et <i>m.</i> pl. <span class=\"form\"><b>ieu</b></span></span>",
     "annotationsHtml": "<i>f.</i> et <i>m.</i> pl. <span class=\"form\"><b>ieu</b></span>",
     "annotationsPlain": "f. et m. pl. ieu"
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "se fâcher.",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
-    "annotationsHtml": "<i>v. n.</i>",
-    "annotationsPlain": "v. n."
   },
   {
     "vedette": "in",
@@ -66286,30 +66242,13 @@
   {
     "vedette": "ingailh",
     "variants": [],
-    "body": "répartition ; égalité ; -",
+    "body": "répartition ; égalité ; <b>-ein</b>, <b>ingalein</b>, <i>v. a.</i> égaliser, répartir, distribuer ;",
+    "aliases": [
+      "ingailhein"
+    ],
     "headHtml": "<b>ingailh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "ein",
-    "variants": [
-      {
-        "text": "ingalein",
-        "italic": false,
-        "tokIdx": 39410,
-        "parts": [
-          {
-            "text": "ingalein",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "égaliser, répartir, distribuer ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><b>ingalein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "ingailhour",
@@ -66370,18 +66309,14 @@
         ]
       }
     ],
-    "body": "tracasserie, noise, mauvaise humeur, malice ; -",
+    "body": "tracasserie, noise, mauvaise humeur, malice ; <b>-nnein</b>, <i>v. n.</i> ergoter, disputer ;",
+    "aliases": [
+      "ingennnein",
+      "ingiennnein"
+    ],
     "headHtml": "<b>ingen</b><span class=\"sep\">, </span><b>ingien</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. -<span class=\"form\"><b>nneu</b></span></span>",
     "annotationsHtml": "<i>f.</i> pl. -<span class=\"form\"><b>nneu</b></span>",
     "annotationsPlain": "f. pl. - nneu"
-  },
-  {
-    "vedette": "nnein",
-    "variants": [],
-    "body": "ergoter, disputer ;",
-    "headHtml": "<b>nnein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
-    "annotationsHtml": "<i>v. n.</i>",
-    "annotationsPlain": "v. n."
   },
   {
     "vedette": "ingennour",
@@ -66402,18 +66337,13 @@
   {
     "vedette": "ingoch",
     "variants": [],
-    "body": "mortaise ; -",
+    "body": "mortaise ; <b>-ein</b>, <i>v. a.</i> emmortaiser (l’A.).",
+    "aliases": [
+      "ingochein"
+    ],
     "headHtml": "<b>ingoch</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "emmortaiser (l’A.).",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "ingorto",
@@ -66434,18 +66364,13 @@
   {
     "vedette": "ingrat",
     "variants": [],
-    "body": "ingrat ; dur, impitoyable ; -",
+    "body": "ingrat ; dur, impitoyable ; <b>-eri</b>, <i>f.</i> pl. <b>eu</b>, ingratitude.",
+    "aliases": [
+      "ingrateri"
+    ],
     "headHtml": "<b>ingrat</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> et <i>s.</i> <i>m.</i></span>",
     "annotationsHtml": "<i>adj.</i> et <i>s.</i> <i>m.</i>",
     "annotationsPlain": "adj. et s. m."
-  },
-  {
-    "vedette": "eri",
-    "variants": [],
-    "body": "ingratitude.",
-    "headHtml": "<b>eri</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "f. pl. eu"
   },
   {
     "vedette": "inhodein",
@@ -66756,18 +66681,13 @@
   {
     "vedette": "inour",
     "variants": [],
-    "body": "honneur ; -",
+    "body": "honneur ; <b>-abl</b>, <i>adj.</i> honorable, distingué ;",
+    "aliases": [
+      "inourabl"
+    ],
     "headHtml": "<b>inour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>ieu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>ieu</b></span>",
     "annotationsPlain": "m. pl. ieu"
-  },
-  {
-    "vedette": "abl",
-    "variants": [],
-    "body": "honorable, distingué ;",
-    "headHtml": "<b>abl</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
-    "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
   },
   {
     "vedette": "inourein",
@@ -67049,18 +66969,15 @@
         ]
       }
     ],
-    "body": "envie, jalousie ; -",
+    "body": "envie, jalousie ; <b>-us</b>, <i>adj.</i> envieux.",
+    "aliases": [
+      "invius",
+      "ivius",
+      "évius"
+    ],
     "headHtml": "<b>invi</b><span class=\"sep\">, </span><b>ivi</b><span class=\"sep\">, </span><b>évi</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
-  },
-  {
-    "vedette": "us",
-    "variants": [],
-    "body": "envieux.",
-    "headHtml": "<b>us</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
-    "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
   },
   {
     "vedette": "ioh",
@@ -67332,18 +67249,13 @@
   {
     "vedette": "istim",
     "variants": [],
-    "body": "estime ; <i>kemér istim bras</i>, concevoir beaucoup d’estime (<i>aveit</i>, pour) ; -",
+    "body": "estime ; <i>kemér istim bras</i>, concevoir beaucoup d’estime (<i>aveit</i>, pour) ; <b>-ein</b>, <i>v. a.</i> estimer ; <i>istimet bras</i>, très estimé.",
+    "aliases": [
+      "istimein"
+    ],
     "headHtml": "<b>istim</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "estimer ; <i>istimet bras</i>, très estimé.",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "istod",
@@ -68040,18 +67952,13 @@
   {
     "vedette": "jahin",
     "variants": [],
-    "body": "gêne, torture, question ; agacement, irritation ; <i>a jahin</i>, en traînant ; -",
+    "body": "gêne, torture, question ; agacement, irritation ; <i>a jahin</i>, en traînant ; <b>-ein</b>, <i>v. a.</i> gêner, torturer ; agacer, chercher noise à ;",
+    "aliases": [
+      "jahinein"
+    ],
     "headHtml": "<b>jahin</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "gêner, torturer ; agacer, chercher noise à ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "jahinour",
@@ -69067,18 +68974,13 @@
   {
     "vedette": "joent",
     "variants": [],
-    "body": "annexe (Ch.), -",
+    "body": "annexe (Ch.), <b>-adur</b>, <i>m.</i> pl.<b> eu</b>, jonction ; suture (des os) ;",
+    "aliases": [
+      "joentadur"
+    ],
     "headHtml": "<b>joent</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span>",
     "annotationsHtml": "<i>s.</i>",
     "annotationsPlain": "s."
-  },
-  {
-    "vedette": "adur",
-    "variants": [],
-    "body": "jonction ; suture (des os) ;",
-    "headHtml": "<b>adur</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "joentein",
@@ -69972,54 +69874,25 @@
   {
     "vedette": "kamarad",
     "variants": [],
-    "body": "camarade, <i>f.</i> -<b>éz</b> pl. <b>ed</b> ; -",
+    "body": "camarade, <i>f.</i> -<b>éz</b> pl. <b>ed</b> ; <b>-aj</b>, <i>m.</i> pl. <b>eu</b>, camaraderie, familiarité ;",
+    "aliases": [
+      "kamaradaj"
+    ],
     "headHtml": "<b>kamarad</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> ed</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> ed</b></span>",
     "annotationsPlain": "m. pl. ed"
   },
   {
-    "vedette": "aj",
-    "variants": [],
-    "body": "camaraderie, familiarité ;",
-    "headHtml": "<b>aj</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
-  },
-  {
     "vedette": "kamaradein",
     "variants": [],
-    "body": "se familiariser ; -",
+    "body": "se familiariser ; <b>-diah</b>, <i>m.</i> camaraderie, <b>-digeh</b>, <b>geah</b>, <i>m.</i> pl. <i>eu</i> familiarité.",
+    "aliases": [
+      "kamaradeindiah",
+      "kamaradeindigeh"
+    ],
     "headHtml": "<b>kamaradein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
     "annotationsHtml": "<i>v. n.</i>",
     "annotationsPlain": "v. n."
-  },
-  {
-    "vedette": "diah",
-    "variants": [],
-    "body": "camaraderie, -",
-    "headHtml": "<b>diah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
-  },
-  {
-    "vedette": "digeh",
-    "variants": [
-      {
-        "text": "geah",
-        "italic": false,
-        "tokIdx": 41825,
-        "parts": [
-          {
-            "text": "geah",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "familiarité.",
-    "headHtml": "<b>digeh</b><span class=\"sep\">, </span><b>geah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><i>eu</i></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><i>eu</i></span>",
-    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "kamdro",
@@ -77086,18 +76959,13 @@
   {
     "vedette": "kolér",
     "variants": [],
-    "body": "colère ; -",
+    "body": "colère ; <b>-ein</b>, <i>v. a.</i> et <i>n.</i> mettre en colère ; s’irriter ;",
+    "aliases": [
+      "kolérein"
+    ],
     "headHtml": "<b>kolér</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>ieu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>ieu</b></span>",
     "annotationsPlain": "m. pl. ieu"
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "mettre en colère ; s’irriter ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i></span>",
-    "annotationsHtml": "<i>v. a.</i> et <i>n.</i>",
-    "annotationsPlain": "v. a. et n."
   },
   {
     "vedette": "kolérus",
@@ -89649,18 +89517,13 @@
   {
     "vedette": "malis",
     "variants": [],
-    "body": "malice, haine (<i>doh</i>, contre) ; ardeur, fougue (d’un cheval) ; -",
+    "body": "malice, haine (<i>doh</i>, contre) ; ardeur, fougue (d’un cheval) ; <b>-ein</b>, <i>v. n.</i> être fâché, en vouloir (<i>doh</i>, à) ;",
+    "aliases": [
+      "malisein"
+    ],
     "headHtml": "<b>malis</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "être fâché, en vouloir (<i>doh</i>, à) ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
-    "annotationsHtml": "<i>v. n.</i>",
-    "annotationsPlain": "v. n."
   },
   {
     "vedette": "malisius",
@@ -91703,18 +91566,13 @@
   {
     "vedette": "méh",
     "variants": [],
-    "body": "honte, confusion ; modestie, timidité ; <i>méh deliet</i>, <i>méh jaujabl</i>, pudeur, modestie ; -",
+    "body": "honte, confusion ; modestie, timidité ; <i>méh deliet</i>, <i>méh jaujabl</i>, pudeur, modestie ; <b>-ek</b>, <i>adj.</i> honteux, couvert de honte ;",
+    "aliases": [
+      "méhek"
+    ],
     "headHtml": "<b>méh</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> et <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>f.</i> et <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "f. et m. pl. eu"
-  },
-  {
-    "vedette": "ek",
-    "variants": [],
-    "body": "honteux, couvert de honte ;",
-    "headHtml": "<b>ek</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
-    "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
   },
   {
     "vedette": "méhekat",
@@ -100489,18 +100347,15 @@
         ]
       }
     ],
-    "body": "orgueil ; -",
+    "body": "orgueil ; <b>-us</b>, <i>adj.</i> orgueilleux.",
+    "aliases": [
+      "orgeilhus",
+      "orgueilhus",
+      "orgoueilhus"
+    ],
     "headHtml": "<b>orgeilh</b><span class=\"sep\">, </span><b>orgueilh</b><span class=\"sep\">, </span><i>orgoueilh</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
-  },
-  {
-    "vedette": "us",
-    "variants": [],
-    "body": "orgueilleux.",
-    "headHtml": "<b>us</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
-    "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
   },
   {
     "vedette": "orgenel",
@@ -108002,18 +107857,14 @@
         ]
       }
     ],
-    "body": "suite d’idées, fil (<i>en devis</i>, du discours) ; arrêt de l’écheveau ; -",
+    "body": "suite d’idées, fil (<i>en devis</i>, du discours) ; arrêt de l’écheveau ; <b>-lad</b>, <i>m.</i> pl, <b>eu</b> : <i>poellad labour</i>, tâche ;",
+    "aliases": [
+      "poellad",
+      "pouillad"
+    ],
     "headHtml": "<b>poel</b><span class=\"sep\">, </span><i>pouil</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "lad",
-    "variants": [],
-    "body": "tâche ;",
-    "headHtml": "<b>lad</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl, <span class=\"form\"><b>eu</b></span> : <span class=\"form\"><i>poellad labour</i></span></span>",
-    "annotationsHtml": "<i>m.</i> pl, <span class=\"form\"><b>eu</b></span> : <span class=\"form\"><i>poellad labour</i></span>",
-    "annotationsPlain": "m. pl, eu : poellad labour"
   },
   {
     "vedette": "poelladein",
@@ -108038,30 +107889,13 @@
   {
     "vedette": "poelladen",
     "variants": [],
-    "body": "(labour), <i>f.</i> tâche ; -",
+    "body": "(labour), <i>f.</i> tâche ; <b>-poellat</b>, <b>llein</b>, <i>v. a.</i> arrêter (<i>er ban-ned</i>, l’écheveau) ; réfléchir.",
+    "aliases": [
+      "poelladenpoellat"
+    ],
     "headHtml": "<b>poelladen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> <span class=\"form\"><i>pouilladen</i></span></span>",
     "annotationsHtml": "<i>f.</i> <span class=\"form\"><i>pouilladen</i></span>",
     "annotationsPlain": "f. pouilladen"
-  },
-  {
-    "vedette": "poellat",
-    "variants": [
-      {
-        "text": "llein",
-        "italic": false,
-        "tokIdx": 66544,
-        "parts": [
-          {
-            "text": "llein",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "arrêter (<i>er ban-ned</i>, l’écheveau) ; réfléchir.",
-    "headHtml": "<b>poellat</b><span class=\"sep\">, </span><b>llein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "poén",
@@ -108114,18 +107948,13 @@
   {
     "vedette": "poent",
     "variants": [],
-    "body": "point ; moment ; pointe, clou ; <i>ar er poent a greis-noz</i>, sur le minuit ; <i>poent a verùel</i>, agonie ; -",
+    "body": "point ; moment ; pointe, clou ; <i>ar er poent a greis-noz</i>, sur le minuit ; <i>poent a verùel</i>, agonie ; <b>-adur</b>, <i>m.</i> pointage\u0002810\u0002, pointillage\u0002811\u0002 ;",
+    "aliases": [
+      "poentadur"
+    ],
     "headHtml": "<b>poent</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "adur",
-    "variants": [],
-    "body": "pointage\u0002810\u0002, pointillage\u0002811\u0002 ;",
-    "headHtml": "<b>adur</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
   },
   {
     "vedette": "poentein",
@@ -109059,18 +108888,14 @@
         ]
       }
     ],
-    "body": "pourpre (couleur, et maladie) ; -",
+    "body": "pourpre (couleur, et maladie) ; <b>-et</b>, <i>adj.</i> (fièvre) pourprée ; (visage) empourpré, rouge de colère.",
+    "aliases": [
+      "pourpret",
+      "poupret"
+    ],
     "headHtml": "<b>pourpr</b><span class=\"sep\">, </span><i>poupr</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
-  },
-  {
-    "vedette": "et",
-    "variants": [],
-    "body": "(fièvre) pourprée ; (visage) empourpré, rouge de colère.",
-    "headHtml": "<b>et</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
-    "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
   },
   {
     "vedette": "pourvé",
@@ -109752,18 +109577,13 @@
   {
     "vedette": "prest",
     "variants": [],
-    "body": "vite, tôt, à l’instant ; <i>adj.</i> prêt (<i>de</i>, à), <i>prest-kaer</i>, tout prêt, tout préparé ; <i>s.</i> <i>m.</i> pl. <b>eu</b>, prêt ; meuble, ameublement ; outil ; batterie (de cuisine) ; <i>presteu stén</i>, vaisselle d’étain ; <i>prest keméret</i>, emprunt ; -",
+    "body": "vite, tôt, à l’instant ; <i>adj.</i> prêt (<i>de</i>, à), <i>prest-kaer</i>, tout prêt, tout préparé ; <i>s.</i> <i>m.</i> pl. <b>eu</b>, prêt ; meuble, ameublement ; outil ; batterie (de cuisine) ; <i>presteu stén</i>, vaisselle d’étain ; <i>prest keméret</i>, emprunt ; <b>-ein</b>, <i>v. a.</i> prêter ; <i>tuem ér prestein, iein ér rantein</i>, ami au prêter, ennemi au rendre (l’A.) ;",
+    "aliases": [
+      "prestein"
+    ],
     "headHtml": "<b>prest</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
     "annotationsHtml": "<i>adv.</i>",
     "annotationsPlain": "adv."
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "prêter ; <i>tuem ér prestein, iein ér rantein</i>, ami au prêter, ennemi au rendre (l’A.) ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "prestereh",
@@ -112381,18 +112201,13 @@
   {
     "vedette": "rebours",
     "variants": [],
-    "body": "revêche, bizarre ; bizarrement, avec mauvaise humeur ; -",
+    "body": "revêche, bizarre ; bizarrement, avec mauvaise humeur ; <b>-ein</b>, <i>v. a.</i> vomir, rejeter ;",
+    "aliases": [
+      "reboursein"
+    ],
     "headHtml": "<b>rebours</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> et <i>adv.</i></span>",
     "annotationsHtml": "<i>adj.</i> et <i>adv.</i>",
     "annotationsPlain": "adj. et adv."
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "vomir, rejeter ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "reboursereh",
@@ -112417,18 +112232,13 @@
   {
     "vedette": "rebrech",
     "variants": [],
-    "body": "reproche ; remords ; -",
+    "body": "reproche ; remords ; <b>-ein</b>, <i>v. a.</i> reprocher ;",
+    "aliases": [
+      "rebrechein"
+    ],
     "headHtml": "<b>rebrech</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "reprocher ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "rebrechour",
@@ -113047,30 +112857,13 @@
   {
     "vedette": "rekin",
     "variants": [],
-    "body": "rebours, <i>gobér er rekin</i>, écorcher l’anguille par la queue (Ch. ms.) ; <i>adj.</i> d’humeur bizarre, revêche ; <i>a rekin</i>, à rebours, à reculons ; <i>é rekin</i>, avec humeur, de mauvaise grâce ; -",
+    "body": "rebours, <i>gobér er rekin</i>, écorcher l’anguille par la queue (Ch. ms.) ; <i>adj.</i> d’humeur bizarre, revêche ; <i>a rekin</i>, à rebours, à reculons ; <i>é rekin</i>, avec humeur, de mauvaise grâce ; <b>-erah</b>, <b>reah</b>, <i>m.</i> pl. <b>eu</b>, bizarrerie,",
+    "aliases": [
+      "rekinerah"
+    ],
     "headHtml": "<b>rekin</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span>",
     "annotationsHtml": "<i>s.</i>",
     "annotationsPlain": "s."
-  },
-  {
-    "vedette": "erah",
-    "variants": [
-      {
-        "text": "reah",
-        "italic": false,
-        "tokIdx": 69652,
-        "parts": [
-          {
-            "text": "reah",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "bizarrerie,",
-    "headHtml": "<b>erah</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "rekinus",
@@ -113641,18 +113434,13 @@
   {
     "vedette": "respet",
     "variants": [],
-    "body": "respect ; -",
+    "body": "respect ; <b>-ein</b>, <i>v. a.</i> respecter,",
+    "aliases": [
+      "respetein"
+    ],
     "headHtml": "<b>respet</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "respecter,",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "respetus",
@@ -115716,18 +115504,13 @@
   {
     "vedette": "roufl",
     "variants": [],
-    "body": "orgueil, faste, forfanterie ; -",
+    "body": "orgueil, faste, forfanterie ; <b>-ein</b>, <i>v. n.</i> ronfler, gronder, parl. du canon ;",
+    "aliases": [
+      "rouflein"
+    ],
     "headHtml": "<b>roufl</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "ronfler, gronder, parl. du canon ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
-    "annotationsHtml": "<i>v. n.</i>",
-    "annotationsPlain": "v. n."
   },
   {
     "vedette": "rouflet",
@@ -117507,18 +117290,14 @@
         ]
       }
     ],
-    "body": "Saint-Malo, -",
+    "body": "Saint-Malo, <b>-iz</b>, <i>n. géo.</i> Malouin (l’A.).",
+    "aliases": [
+      "Sant-Maleuiz",
+      "San-Maleuiz"
+    ],
     "headHtml": "<b>Sant-Maleu</b><span class=\"sep\">, </span><b>San-Maleu</b><span class=\"sep\">, </span><span class=\"anno\"><i>n. pr. géo.</i></span>",
     "annotationsHtml": "<i>n. pr. géo.</i>",
     "annotationsPlain": "n. pr. géo."
-  },
-  {
-    "vedette": "iz",
-    "variants": [],
-    "body": "Malouin (l’A.).",
-    "headHtml": "<b>iz</b><span class=\"sep\">, </span><span class=\"anno\"><i>n. géo.</i></span>",
-    "annotationsHtml": "<i>n. géo.</i>",
-    "annotationsPlain": "n. géo."
   },
   {
     "vedette": "santohad",
@@ -117573,18 +117352,14 @@
         ]
       }
     ],
-    "body": "saveur, goût ; -",
+    "body": "saveur, goût ; <b>-ein</b>, <i>v. a.</i> savourer,",
+    "aliases": [
+      "saourein",
+      "savourein"
+    ],
     "headHtml": "<b>saour</b><span class=\"sep\">, </span><b>savour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "savourer,",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "saourus",
@@ -120926,16 +120701,12 @@
         ]
       }
     ],
-    "body": "peur, épouvante ; -",
+    "body": "peur, épouvante ; <b>-ailh</b>, <i>m.</i> pl. <b>eu</b>, épouvantail, fantôme ;",
+    "aliases": [
+      "skontailh",
+      "spontailh"
+    ],
     "headHtml": "<b>skont</b><span class=\"sep\">, </span><b>spont</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "ailh",
-    "variants": [],
-    "body": "épouvantail, fantôme ;",
-    "headHtml": "<b>ailh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
   },
@@ -122240,18 +122011,13 @@
   {
     "vedette": "sorb",
     "variants": [],
-    "body": "peine, souci, embarras ; dissipation, distraction, inconstance ; -",
+    "body": "peine, souci, embarras ; dissipation, distraction, inconstance ; <b>-ein</b>, <i>v. a.</i> occuper, préoccuper, embarrasser (<i>é spered get</i>, son esprit de…) ;",
+    "aliases": [
+      "sorbein"
+    ],
     "headHtml": "<b>sorb</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span>",
     "annotationsHtml": "<i>s.</i>",
     "annotationsPlain": "s."
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "occuper, préoccuper, embarrasser (<i>é spered get</i>, son esprit de…) ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "sorbien",
@@ -122587,30 +122353,15 @@
         ]
       }
     ],
-    "body": "étonnement, sujet d’étonnement ; chose étonnante ; <i>souéh bras</i>, admiration, exclamation ; <i>adj.</i> étonnant, merveilleux ; -",
+    "body": "étonnement, sujet d’étonnement ; chose étonnante ; <i>souéh bras</i>, admiration, exclamation ; <i>adj.</i> étonnant, merveilleux ; <b>-ein</b>, <b>souhein</b>, <i>v. a.</i> et <i>n.</i> étonner, stupéfier, surprendre ; s’étonner ;",
+    "aliases": [
+      "souéhein",
+      "souhehein",
+      "suéhein"
+    ],
     "headHtml": "<b>souéh</b><span class=\"sep\">, </span><i>souheh</i><span class=\"sep\">, </span><i>suéh</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
-  },
-  {
-    "vedette": "ein",
-    "variants": [
-      {
-        "text": "souhein",
-        "italic": false,
-        "tokIdx": 75920,
-        "parts": [
-          {
-            "text": "souhein",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "étonner, stupéfier, surprendre ; s’étonner ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><b>souhein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i></span>",
-    "annotationsHtml": "<i>v. a.</i> et <i>n.</i>",
-    "annotationsPlain": "v. a. et n."
   },
   {
     "vedette": "souéhus",
@@ -127957,18 +127708,13 @@
   {
     "vedette": "taulen",
     "variants": [],
-    "body": "table (de la Loi) ; tableau ; <i>t. pentet</i>, id. ; <i>t. hoari</i>, tables, jeu de dames, d’échecs, etc. (l’A.) ; -",
+    "body": "table (de la Loi) ; tableau ; <i>t. pentet</i>, id. ; <i>t. hoari</i>, tables, jeu de dames, d’échecs, etc. (l’A.) ; <b>-nnig</b>, <i>f.</i> pl. <b>eu</b>, tablette ;",
+    "aliases": [
+      "taulennnig"
+    ],
     "headHtml": "<b>taulen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. -<span class=\"form\"><b>nneu</b></span></span>",
     "annotationsHtml": "<i>f.</i> pl. -<span class=\"form\"><b>nneu</b></span>",
     "annotationsPlain": "f. pl. - nneu"
-  },
-  {
-    "vedette": "nnig",
-    "variants": [],
-    "body": "tablette ;",
-    "headHtml": "<b>nnig</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "f. pl. eu"
   },
   {
     "vedette": "taulig",
@@ -127981,18 +127727,13 @@
   {
     "vedette": "taus",
     "variants": [],
-    "body": "taxe, impôt, contribution ; taux ; -",
+    "body": "taxe, impôt, contribution ; taux ; <b>-ein</b>, <i>v. a.</i> taxer, évaluer, fixer (<i>er briz</i>, le prix ; <i>er labour d’ur meùel</i>, le travail d’un domestique (Bul.).",
+    "aliases": [
+      "tausein"
+    ],
     "headHtml": "<b>taus</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "taxer, évaluer, fixer (<i>er briz</i>, le prix ; <i>er labour d’ur meùel</i>, le travail d’un domestique (Bul.).",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "taùein",
@@ -132195,18 +131936,13 @@
   {
     "vedette": "trebilh",
     "variants": [],
-    "body": "trouble, tribulation, peine, chagrin ; persécution ; -",
+    "body": "trouble, tribulation, peine, chagrin ; persécution ; <b>-ein</b>, <i>v. a.</i> troubler ; persécuter ;",
+    "aliases": [
+      "trebilhein"
+    ],
     "headHtml": "<b>trebilh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "ein",
-    "variants": [],
-    "body": "troubler ; persécuter ;",
-    "headHtml": "<b>ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "treboulans",
