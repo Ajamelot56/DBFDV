@@ -1179,11 +1179,17 @@ function splitAnnotations(html) {
         }
         if (p < text.length) tokens.push({ type: 'text', text: text.slice(p), start: start + p, end: start + text.length });
     };
-    const re = /<b>([^<]*)<\/b>|<i>([^<]*)<\/i>/g;
+    // les corrections « […] so » et les passages masqués (\u0006…\u0006)
+    // sont des jetons à part : ils peuvent contenir des balises et ne doivent
+    // pas interrompre la série d'annotations de la ligne de vedette
+    const re = /\u0006[\s\S]*?\u0006|\[[^\[\]]*?\s*so\s*\]|<b>([^<]*)<\/b>|<i>([^<]*)<\/i>/g;
     let last = 0, m;
     while ((m = re.exec(html)) !== null) {
         if (m.index > last) pushText(html.slice(last, m.index), last);
-        if (m[1] !== undefined) tokens.push({ type: 'b', text: m[1], start: m.index, end: re.lastIndex });
+        const first = m[0].charAt(0);
+        if (first === '\u0006') tokens.push({ type: 'masked', text: m[0], start: m.index, end: re.lastIndex });
+        else if (first === '[') tokens.push({ type: 'correction', text: m[0], start: m.index, end: re.lastIndex });
+        else if (m[1] !== undefined) tokens.push({ type: 'b', text: m[1], start: m.index, end: re.lastIndex });
         else tokens.push({ type: 'i', text: m[2], start: m.index, end: re.lastIndex });
         last = re.lastIndex;
     }
@@ -1208,9 +1214,31 @@ function splitAnnotations(html) {
     // étiquette grammaticale, y compris les labels coupés en plusieurs balises
     // (« <i>v.</i> <i>a.</i> ») : « a. » seul n'est pas une notice pour isNotice
     const isAnnoLabel = s => isNotice(s) || /^([a-z]|prép|prep|adj|adv|part|pron|conj|interj|int|suff|subst|fém|n)\.$/i.test(s.trim());
+    const isEditorMark = t => t.type === 'correction' || t.type === 'masked';
+    // une correction en tête de corps ne rejoint le titre que si une notice
+    // ou une forme fléchie la suit immédiatement
+    const startsAnnotation = from => {
+        const j = nextSignificant(from);
+        if (j >= n) return false;
+        const nt = tokens[j];
+        if (nt.type === 'i' && isAnnoLabel(nt.text)) return true;
+        if (nt.type === 'text' && ANNO_MARKER.test(sepCore(nt).replace(/\s*[-–—]\s*$/, ''))) return true;
+        return (nt.type === 'b' || nt.type === 'i') && (inForms || isFormNotice(lastNotice));
+    };
 
     while (i < n) {
         const t = tokens[i];
+        // correction « […] so » ou passage masqué : il reste dans la ligne de
+        // vedette s'il interrompt une série d'annotations déjà commencée, ou
+        // s'il précède une notice/forme ; sinon il appartient à la définition
+        if (isEditorMark(t)) {
+            if (consumedEnd > 0 || startsAnnotation(i + 1)) {
+                consumedEnd = t.end;
+                i++;
+                continue;
+            }
+            break;
+        }
         // citation entre parenthèses (« (Ch. ms.) », « (Gr.) », « (l'A.) ») :
         // elle se rattache au champ qui la précède et rejoint la ligne de
         // vedette ; une glose sans point (« (tonneau) ») reste au corps
@@ -1253,6 +1281,7 @@ function splitAnnotations(html) {
                 else if (nt.type === 'paren' && nt.text.includes('.')) ok = true;
                 else if (nt.type === 'text' && ANNO_MARKER.test(sepCore(nt).replace(/\s*[-–—]\s*$/, ''))) ok = true;
                 else if ((nt.type === 'b' || nt.type === 'i') && (inForms || isFormNotice(lastNotice))) ok = true;
+                else if (isEditorMark(nt) && (consumedEnd > 0 || startsAnnotation(j + 1))) ok = true;
                 if (ok) { i++; continue; }
                 break;
             }
@@ -1538,7 +1567,16 @@ function generateHTML(articles, notes) {
     const mskHtml = s => s.replace(/\u0006([^\u0006]*)\u0006/g, function(m, txt) {
         return '<span class="so msk" tabindex="0"><span class="so-m">*</span>'
              + '<span class="so-tip">' + txt.trim() + '</span></span>';
-    }).replace(/\u0006/g, '');
+    });
+    const soHtml = s => s.replace(SO_RE, function(m, inner) {
+        return '<span class="so" tabindex="0"><span class="so-m">*</span>'
+             + '<span class="so-tip"><i>skrid orin</i> : ' + inner.trim() + '</span></span>';
+    });
+    // un passage masqué est traité en entier : s'il contient lui-même une
+    // correction « […] so », il ne faut pas produire des bulles imbriquées
+    const editorHtml = s => s.split(/(\u0006[^\u0006]*\u0006)/)
+        .map(part => part.charAt(0) === '\u0006' ? mskHtml(part) : soHtml(part))
+        .join('').replace(/\u0006/g, '');
 
     // URL des notes rendues cliquables ; la ponctuation fermante (« ) », « ] »,
     // « . », « , »…) reste hors du lien
@@ -1596,7 +1634,7 @@ function generateHTML(articles, notes) {
             inner = inner.replace(/\u0005/g, '<br>');
             inner = inner.replace(/\u0002([^\u0002]+)\u0002/g, (mm, c2) =>
                 ' <sup>(' + c2 + ')</sup>');   // note imbriquée : renvoi simple
-            inner = mskHtml(inner);
+            inner = editorHtml(inner);
             inner = linkifyUrls(inner);
             noteItems.push({ n: n, html: inner });
         }
@@ -1609,11 +1647,7 @@ function generateHTML(articles, notes) {
         const notesPlain = noteItems.map(it => it.html.replace(/<[^>]+>/g, ' '))
             .join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
-        body = body.replace(SO_RE, function(m, inner) {
-            return '<span class="so" tabindex="0"><span class="so-m">*</span>'
-                 + '<span class="so-tip"><i>skrid orin</i> : ' + inner.trim() + '</span></span>';
-        });
-        body = mskHtml(body);
+        body = editorHtml(body);
         const heads = [a.vedette, ...(a.variants || []).map(v => v.text), ...(a.aliases || []).map(String)]
             .map(h => String(h).toLowerCase());
         const boldSegs = [];
@@ -1631,7 +1665,7 @@ function generateHTML(articles, notes) {
             variants: a.variants || [],
             // ligne de vedette complète (vedette, variantes, annotations) :
             // l'ordre et le style de la source sont conservés
-            headHtml: a.headHtml || '',
+            headHtml: editorHtml(a.headHtml || ''),
             annotationsPlain: a.annotationsPlain || '',
             body,
             notesHtml,

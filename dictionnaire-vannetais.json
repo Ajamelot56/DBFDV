@@ -3835,10 +3835,10 @@
   {
     "vedette": "anpézereh",
     "variants": [],
-    "body": "[<i>m., </i>so] pl.<b> eu</b>, empesage ;",
-    "headHtml": "<b>anpézereh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
+    "body": "empesage ;",
+    "headHtml": "<b>anpézereh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i>[<i>m., </i>so] pl.<span class=\"form\"><b> eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i>[<i>m., </i>so] pl.<span class=\"form\"><b> eu</b></span>",
+    "annotationsPlain": "m. [ m., so] pl. eu"
   },
   {
     "vedette": "anpézeréz",
@@ -13713,10 +13713,10 @@
   {
     "vedette": "bliù",
     "variants": [],
-    "body": "\u0006[bliù adj. : so]\u0006 <i>un dén bliù</i>, un bon réjoui (Ch. ms.).",
-    "headHtml": "<b>bliù</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
-    "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
+    "body": "<i>un dén bliù</i>, un bon réjoui (Ch. ms.).",
+    "headHtml": "<b>bliù</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> :\u0006[bliù adj. : so]\u0006</span>",
+    "annotationsHtml": "<i>adj.</i> :\u0006[bliù adj. : so]\u0006",
+    "annotationsPlain": "adj. :\u0006[bliù adj. : so]\u0006"
   },
   {
     "vedette": "blod",
@@ -22171,8 +22171,10 @@
   {
     "vedette": "chérus",
     "variants": [],
-    "body": "[<i>chérus</i> so] <i>adj.</i> caressant (Ch. ms.).",
-    "headHtml": "<b>chérus</b>"
+    "body": "caressant (Ch. ms.).",
+    "headHtml": "<b>chérus</b><span class=\"sep\">, </span><span class=\"anno\">[<i>chérus</i> so] <i>adj.</i></span>",
+    "annotationsHtml": "[<i>chérus</i> so] <i>adj.</i>",
+    "annotationsPlain": "[ chérus so] adj."
   },
   {
     "vedette": "chérvad",
@@ -22539,10 +22541,10 @@
         ]
       }
     ],
-    "body": "[<i>a </i>so] chicaner, quereller ; se disputer ;",
-    "headHtml": "<b>chikañnal</b><span class=\"sep\">, </span><b>-ñnein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> et <i>a.</i></span>",
-    "annotationsHtml": "<i>v. n.</i> et <i>a.</i>",
-    "annotationsPlain": "v. n. et a."
+    "body": "chicaner, quereller ; se disputer ;",
+    "headHtml": "<b>chikañnal</b><span class=\"sep\">, </span><b>-ñnein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> et <i>a.</i>[<i>a </i>so]</span>",
+    "annotationsHtml": "<i>v. n.</i> et <i>a.</i>[<i>a </i>so]",
+    "annotationsPlain": "v. n. et a. [ a so]"
   },
   {
     "vedette": "chikañnereh",
@@ -26251,10 +26253,10 @@
   {
     "vedette": "derderannein",
     "variants": [],
-    "body": "[<i>v</i>. so] tiercer\u0002178\u0002, prendre le tiers ;",
-    "headHtml": "<b>derderannein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
-    "annotationsHtml": "<i>v. n.</i>",
-    "annotationsPlain": "v. n."
+    "body": "tiercer\u0002178\u0002, prendre le tiers ;",
+    "headHtml": "<b>derderannein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i>[<i>v</i>. so]</span>",
+    "annotationsHtml": "<i>v. n.</i>[<i>v</i>. so]",
+    "annotationsPlain": "v. n. [ v. so]"
   },
   {
     "vedette": "derderannour",
@@ -31767,11 +31769,11 @@
   {
     "vedette": "digreùen er bara",
     "variants": [],
-    "body": "[<i>bara s.</i> so] chapelure.",
+    "body": "chapelure.",
     "vedetteHtml": "<b>digreùen</b> <i>er bara</i>",
-    "headHtml": "<b>digreùen</b> <i>er bara</i><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span>",
-    "annotationsHtml": "<i>s.</i>",
-    "annotationsPlain": "s."
+    "headHtml": "<b>digreùen</b> <i>er bara</i><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i>[<i>bara s.</i> so]</span>",
+    "annotationsHtml": "<i>s.</i>[<i>bara s.</i> so]",
+    "annotationsPlain": "s. [ bara s. so]"
   },
   {
     "vedette": "digriein",
@@ -35586,10 +35588,10 @@
         ]
       }
     ],
-    "body": "[<i>v. n. </i>et <i>n.</i> so] décrocher ; démordre.",
-    "headHtml": "<b>diskrog</b><span class=\"sep\">, </span><b>-ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i></span>",
-    "annotationsHtml": "<i>v. a.</i> et <i>n.</i>",
-    "annotationsPlain": "v. a. et n."
+    "body": "décrocher ; démordre.",
+    "headHtml": "<b>diskrog</b><span class=\"sep\">, </span><b>-ein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i>[<i>v. n. </i>et <i>n.</i> so]</span>",
+    "annotationsHtml": "<i>v. a.</i> et <i>n.</i>[<i>v. n. </i>et <i>n.</i> so]",
+    "annotationsPlain": "v. a. et n. [ v. n. et n. so]"
   },
   {
     "vedette": "diskrunein",
@@ -36862,10 +36864,10 @@
   {
     "vedette": "divag",
     "variants": [],
-    "body": "[<i>adv. </i>so] mal nourri, maigre.",
-    "headHtml": "<b>divag</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
-    "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
+    "body": "mal nourri, maigre.",
+    "headHtml": "<b>divag</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i>[<i>adv. </i>so]</span>",
+    "annotationsHtml": "<i>adj.</i>[<i>adv. </i>so]",
+    "annotationsPlain": "adj. [ adv. so]"
   },
   {
     "vedette": "divahign",
@@ -38861,13 +38863,13 @@
   {
     "vedette": "dizouj",
     "variants": [],
-    "body": "[<i>adv. </i>et <i>adv. </i>so] intrépide, hardi, déterminé ; sans crainte ; <b>-ans</b>, <i>f.</i> absence de crainte (<i>doh Doué</i>, de Dieu).",
+    "body": "intrépide, hardi, déterminé ; sans crainte ; <b>-ans</b>, <i>f.</i> absence de crainte (<i>doh Doué</i>, de Dieu).",
     "aliases": [
       "dizoujans"
     ],
-    "headHtml": "<b>dizouj</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> et <i>adv.</i></span>",
-    "annotationsHtml": "<i>adj.</i> et <i>adv.</i>",
-    "annotationsPlain": "adj. et adv."
+    "headHtml": "<b>dizouj</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> et <i>adv.</i>[<i>adv. </i>et <i>adv. </i>so]</span>",
+    "annotationsHtml": "<i>adj.</i> et <i>adv.</i>[<i>adv. </i>et <i>adv. </i>so]",
+    "annotationsPlain": "adj. et adv. [ adv. et adv. so]"
   },
   {
     "vedette": "dizrein",
@@ -41891,8 +41893,10 @@
   {
     "vedette": "él",
     "variants": [],
-    "body": "[<i>él </i>so] <i>m.</i> pl. <b>ed</b>, <i>é</i>, ange ; <i>en él mat</i>, l’ange gardien ; pl. <b>ed</b>, ange, poisson.",
-    "headHtml": "<b>él</b>"
+    "body": "ange ; <i>en él mat</i>, l’ange gardien ; pl. <b>ed</b>, ange, poisson.",
+    "headHtml": "<b>él</b><span class=\"sep\">, </span><span class=\"anno\">[<i>él </i>so] <i>m.</i> pl. <span class=\"form\"><b>ed</b></span>, <span class=\"form\"><i>é</i></span></span>",
+    "annotationsHtml": "[<i>él </i>so] <i>m.</i> pl. <span class=\"form\"><b>ed</b></span>, <span class=\"form\"><i>é</i></span>",
+    "annotationsPlain": "[ él so] m. pl. ed, é"
   },
   {
     "vedette": "èl",
@@ -51120,10 +51124,10 @@
         ]
       }
     ],
-    "body": "\u0006[p. so]\u0006 <b>galùet</b>, appeler.",
-    "headHtml": "<b>gerùel</b><span class=\"sep\">, </span><b>gervel</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> <i>p.</i></span>",
-    "annotationsHtml": "<i>v. a.</i> <i>p.</i>",
-    "annotationsPlain": "v. a. p."
+    "body": "appeler.",
+    "headHtml": "<b>gerùel</b><span class=\"sep\">, </span><b>gervel</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> <i>p.</i>\u0006[p. so]\u0006 <span class=\"form\"><b>galùet</b></span></span>",
+    "annotationsHtml": "<i>v. a.</i> <i>p.</i>\u0006[p. so]\u0006 <span class=\"form\"><b>galùet</b></span>",
+    "annotationsPlain": "v. a. p. \u0006[p. so]\u0006 galùet"
   },
   {
     "vedette": "Gervér",
@@ -55507,10 +55511,10 @@
         ]
       }
     ],
-    "body": "\u0006[p. so]\u0006 <i>gouniet</i>, <i>gounidet</i>, gagner, acquérir ; vaincre, conquérir ; convaincre, persuader ; séduire, suborner ; <i>gouni tré</i>, gagner entièrement, achever la victoire ; <i>men gouni d’er péhed</i>, me faire pécher ; <i>me hounias ar nehi d’em gortoz</i>, j’obtins d’elle qu’elle m’attendit ;",
-    "headHtml": "<b>gouni</b><span class=\"sep\">, </span><b>gounid</b><span class=\"sep\">, </span><b>gouniein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> <i>p.</i></span>",
-    "annotationsHtml": "<i>v. a.</i> <i>p.</i>",
-    "annotationsPlain": "v. a. p."
+    "body": "gagner, acquérir ; vaincre, conquérir ; convaincre, persuader ; séduire, suborner ; <i>gouni tré</i>, gagner entièrement, achever la victoire ; <i>men gouni d’er péhed</i>, me faire pécher ; <i>me hounias ar nehi d’em gortoz</i>, j’obtins d’elle qu’elle m’attendit ;",
+    "headHtml": "<b>gouni</b><span class=\"sep\">, </span><b>gounid</b><span class=\"sep\">, </span><b>gouniein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> <i>p.</i>\u0006[p. so]\u0006 <span class=\"form\"><i>gouniet</i></span>, <span class=\"form\"><i>gounidet</i></span></span>",
+    "annotationsHtml": "<i>v. a.</i> <i>p.</i>\u0006[p. so]\u0006 <span class=\"form\"><i>gouniet</i></span>, <span class=\"form\"><i>gounidet</i></span>",
+    "annotationsPlain": "v. a. p. \u0006[p. so]\u0006 gouniet, gounidet"
   },
   {
     "vedette": "gounideg",
@@ -56619,10 +56623,10 @@
   {
     "vedette": "gragellat",
     "variants": [],
-    "body": "\u0006[p. so]\u0006 <b>et</b>, caqueter comme les poules.",
-    "headHtml": "<b>gragellat</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> <i>p.</i></span>",
-    "annotationsHtml": "<i>v. n.</i> <i>p.</i>",
-    "annotationsPlain": "v. n. p."
+    "body": "caqueter comme les poules.",
+    "headHtml": "<b>gragellat</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> <i>p.</i>\u0006[p. so]\u0006 <span class=\"form\"><b>et</b></span></span>",
+    "annotationsHtml": "<i>v. n.</i> <i>p.</i>\u0006[p. so]\u0006 <span class=\"form\"><b>et</b></span>",
+    "annotationsPlain": "v. n. p. \u0006[p. so]\u0006 et"
   },
   {
     "vedette": "gram",
@@ -97703,10 +97707,10 @@
         ]
       }
     ],
-    "body": "[<i>neañùeiu</i> so], <i>einùeu</i>, ciel.",
-    "headHtml": "<b>nean</b><span class=\"sep\">, </span><i>einù</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>neañùieu</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>neañùieu</b></span>",
-    "annotationsPlain": "m. pl. neañùieu"
+    "body": "ciel.",
+    "headHtml": "<b>nean</b><span class=\"sep\">, </span><i>einù</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>neañùieu</b></span>[<i>neañùeiu</i> so], <span class=\"form\"><i>einùeu</i></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>neañùieu</b></span>[<i>neañùeiu</i> so], <span class=\"form\"><i>einùeu</i></span>",
+    "annotationsPlain": "m. pl. neañùieu [ neañùeiu so], einùeu"
   },
   {
     "vedette": "nean",
@@ -120213,10 +120217,10 @@
   {
     "vedette": "skoharn",
     "variants": [],
-    "body": "[<i>disokharn</i> so], oreille. Voir <i><a href=\"?q=skoarn\" data-q=\"skoarn\">skoarn</a></i>.",
-    "headHtml": "<b>skoharn</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl.<span class=\"form\"><b> eu</b></span>, <span class=\"form\"><b>diskoharn</b></span></span>",
-    "annotationsHtml": "<i>f.</i> pl.<span class=\"form\"><b> eu</b></span>, <span class=\"form\"><b>diskoharn</b></span>",
-    "annotationsPlain": "f. pl. eu, diskoharn"
+    "body": "oreille. Voir <i><a href=\"?q=skoarn\" data-q=\"skoarn\">skoarn</a></i>.",
+    "headHtml": "<b>skoharn</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl.<span class=\"form\"><b> eu</b></span>, <span class=\"form\"><b>diskoharn</b></span>[<i>disokharn</i> so]</span>",
+    "annotationsHtml": "<i>f.</i> pl.<span class=\"form\"><b> eu</b></span>, <span class=\"form\"><b>diskoharn</b></span>[<i>disokharn</i> so]",
+    "annotationsPlain": "f. pl. eu, diskoharn [ disokharn so]"
   },
   {
     "vedette": "skol",

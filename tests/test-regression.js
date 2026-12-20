@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11431 articles', run.entries.length === 11431, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '75a084cc105918416dc8c1f741cc418baa849cfa9ec76c658b065697cf8d191f',
+  === 'df1382b5c3c74b8300e1be7750d60be434ffb2ec91ecd4ee0cb6486311ae39b2',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -661,6 +661,66 @@ check('degemér et hoarhein : inchangés (pas de marque « p. » dans la source)
   return d && d.headHtml.replace(/<[^>]+>/g, '') === 'degemér, digemér, m.'
     && h && h.headHtml.replace(/<[^>]+>/g, '') === 'hoarhein, -het, v. n.';
 })(), 'articles sans marque modifiés');
+
+// 44. corrections « so » et passages masqués dans la ligne de vedette :
+// l'astérisque et sa bulle restent dans le titre, les notices et formes
+// fléchies qui suivent ne retombent pas dans le corps ; un passage masqué
+// qui contient lui-même une correction ne produit pas de bulles imbriquées
+const plainText = s => (s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+check('chérus : correction et notice « adj. » dans le titre', (() => {
+  const e = run.entries.find(x => x.vedette === 'chérus');
+  return e && /class="so"/.test(e.headHtml) && /<i>adj\.<\/i>/.test(e.headHtml)
+    && plainText(e.body) === 'caressant (Ch. ms.).' && !/so\]/.test(e.body);
+})(), 'correction déplacée ou perdue');
+check('anpézereh : correction conservée entre « m. » et « pl. eu »', (() => {
+  const e = run.entries.find(x => x.vedette === 'anpézereh');
+  return e && /class="so"/.test(e.headHtml)
+    && /pl\.<span class="form"><b> eu<\/b><\/span>/.test(e.headHtml)
+    && plainText(e.body) === 'empesage ;';
+})(), 'forme fléchie restée au corps');
+check('gerùel : passage masqué et forme « galùet » dans le titre', (() => {
+  const e = run.entries.find(x => x.vedette === 'gerùel');
+  return e && /class="so msk"/.test(e.headHtml)
+    && /<span class="form"><b>galùet<\/b><\/span>/.test(e.headHtml)
+    && (e.headHtml.match(/so-m/g) || []).length === 1
+    && plainText(e.body) === 'appeler.';
+})(), 'forme ou astérisque incorrect');
+check('gouni : formes « gouniet » et « gounidet » dans le titre', (() => {
+  const e = run.entries.find(x => x.vedette === 'gouni' && /gouniet/.test(x.headHtml || ''));
+  return e && /gounidet/.test(e.headHtml) && (e.headHtml.match(/so-m/g) || []).length === 1
+    && /^gagner, acquérir/.test(plainText(e.body));
+})(), 'formes restées au corps');
+check('gragellat : forme « et » et astérisque dans le titre', (() => {
+  const e = run.entries.find(x => x.vedette === 'gragellat');
+  return e && /<span class="form"><b>et<\/b><\/span>/.test(e.headHtml)
+    && plainText(e.body) === 'caqueter comme les poules.';
+})(), 'forme restée au corps');
+check('bliù : un seul astérisque, pas de bulle imbriquée', (() => {
+  const e = run.entries.find(x => x.vedette === 'bliù');
+  return e && /class="so msk"/.test(e.headHtml)
+    && (e.headHtml.match(/so-m/g) || []).length === 1
+    && !/skrid orin/.test(e.headHtml)
+    && /^un dén bliù/.test(plainText(e.body));
+})(), 'passage masqué transformé deux fois');
+check('aucun caractère de masquage résiduel dans le HTML rendu', run.entries.every(e =>
+  !/\u0006/.test((e.headHtml || '') + (e.body || '') + (e.notesHtml || ''))), 'caractère \u0006 résiduel');
+check('aucune bulle « skrid orin » imbriquée dans un passage masqué', (() => {
+  const fields = [];
+  for (const e of run.entries) {
+    for (const s of [e.headHtml, e.body, e.notesHtml]) if (s && s.includes('so msk')) fields.push(s);
+  }
+  return fields.every(s => {
+    const re = /<span class="so msk"[\s\S]*?<span class="so-tip">([\s\S]*?)<\/span><\/span>/g;
+    let m;
+    while ((m = re.exec(s)) !== null) {
+      if (/class="so"|so-m|skrid orin/.test(m[1])) return false;
+    }
+    return true;
+  });
+})(), 'imbrication détectée');
+const rGaluet = q('galùet');
+check('galùet : retrouvé dans les annotations de gerùel', rGaluet.results.some(s =>
+  s.e.vedette === 'gerùel' && s.zone === 'anno'), rGaluet.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
