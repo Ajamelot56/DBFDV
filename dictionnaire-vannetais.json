@@ -565,17 +565,34 @@
         ]
       }
     ],
-    "body": "de collectifs : <i>grouiad</i>, les racines d’un arbre, sing. <i>grouien</i>, une racine ; pl. <i>grouienneu</i>, plusieurs racines ; la distinction n’est pas toujours observée : <i>kerdad, </i>des cordes ; <i>ruskad</i> et <i>ruskenneu</i>, des ruches. Ce suffixe, avec plur.",
+    "body": "de collectifs : <i>grouiad</i>, les racines d’un arbre, sing. <i>grouien</i>, une racine ; pl. <i>grouienneu</i>, plusieurs racines ; la distinction n’est pas toujours observée : <i>kerdad, </i>des cordes ; <i>ruskad</i> et <i>ruskenneu</i>, des ruches. Ce suffixe, avec plur. <b>eu</b> et le genre du simple, indique la plénitude, la contenance : <i>rusken, f. </i>ruche<i>, ruskennad, </i>ruchée ; <i>ur blankad bara, </i>pour un sou de pain ; <i>tregondad, </i>trentaine ; ou un coup : <i>jotad</i>, coup sur la joue.",
     "headHtml": "<b>-ad</b><span class=\"sep\">, </span><i>suff</i>"
   },
   {
-    "vedette": "eu",
+    "vedette": "-ad",
     "variants": [],
-    "body": "et le genre du simple, indique la plénitude, la contenance : <i>rusken, f. </i>ruche<i>, ruskennad, </i>ruchée ; <i>ur blankad bara, </i>pour un sou de pain ; <i>tregondad, </i>trentaine ; ou un coup : <i>jotad</i>, coup sur la joue. <b>-ad</b>, <i>adj.</i> : <i>obérad</i>, (jour) ouvrable. <b>-ad</b>, <i>suff</i>, d’ethniques : <i>Guernad, </i>habitant de Guern ; <i>Klégerégad</i> habitant de Cléguérec (se dit quelquefois sur la limite du haut et du bas vannetais ; mériterait d’être généralisé).",
-    "aliases": [
-      "euad"
+    "body": "<i>obérad</i>, (jour) ouvrable.",
+    "headHtml": "<b>-ad</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
+    "annotationsHtml": "<i>adj.</i>",
+    "annotationsPlain": "adj."
+  },
+  {
+    "vedette": "-ad",
+    "variants": [
+      {
+        "text": "suff",
+        "italic": true,
+        "tokIdx": 489,
+        "parts": [
+          {
+            "text": "suff",
+            "italic": true
+          }
+        ]
+      }
     ],
-    "headHtml": "<b>eu</b>"
+    "body": "d’ethniques : <i>Guernad, </i>habitant de Guern ; <i>Klégerégad</i> habitant de Cléguérec (se dit quelquefois sur la limite du haut et du bas vannetais ; mériterait d’être généralisé).",
+    "headHtml": "<b>-ad</b><span class=\"sep\">, </span><i>suff</i>"
   },
   {
     "vedette": "adal",
@@ -24105,16 +24122,10 @@
   {
     "vedette": "daléereh",
     "variants": [],
-    "body": "pl .",
-    "headHtml": "<b>daléereh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
-  },
-  {
-    "vedette": "eu",
-    "variants": [],
     "body": "action de retarder ;",
-    "headHtml": "<b>eu</b>"
+    "headHtml": "<b>daléereh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl . <span class=\"form\"><b>eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl . <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "daléour",
@@ -55999,16 +56010,10 @@
   {
     "vedette": "gourgourdadieu",
     "variants": [],
-    "body": "pl .",
-    "headHtml": "<b>gourgourdadieu</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
-  },
-  {
-    "vedette": "iér",
-    "variants": [],
     "body": "trisaïeul (Ch.).",
-    "headHtml": "<b>iér</b>"
+    "headHtml": "<b>gourgourdadieu</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl . <span class=\"form\"><b>iér</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl . <span class=\"form\"><b>iér</b></span>",
+    "annotationsPlain": "m. pl. iér"
   },
   {
     "vedette": "gourgousein",
@@ -57230,16 +57235,10 @@
   {
     "vedette": "greilh",
     "variants": [],
-    "body": "pl .",
-    "headHtml": "<b>greilh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
-  },
-  {
-    "vedette": "eu",
-    "variants": [],
     "body": "grille.",
-    "headHtml": "<b>eu</b>"
+    "headHtml": "<b>greilh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl . <span class=\"form\"><b>eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl . <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "grek",
@@ -62988,19 +62987,13 @@
   {
     "vedette": "hoarh",
     "variants": [],
-    "body": "pl .",
-    "headHtml": "<b>hoarh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
-  },
-  {
-    "vedette": "eu",
-    "variants": [],
     "body": "rire, ris ; <b>-aden</b>, <i>f.</i> pl. <b>-nneu</b>, éclat de rire ;",
     "aliases": [
-      "euaden"
+      "hoarhaden"
     ],
-    "headHtml": "<b>eu</b>"
+    "headHtml": "<b>hoarh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl . <span class=\"form\"><b>eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl . <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "hoarhein",
@@ -97324,13 +97317,10 @@
   {
     "vedette": "musér",
     "variants": [],
-    "body": "pl . <b>-serion</b>, celui qui flaire, <i>f.</i> <b>-eréz</b>, pl.<b> ed</b> ;",
-    "aliases": [
-      "musérserion"
-    ],
-    "headHtml": "<b>musér</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
+    "body": "celui qui flaire, <i>f.</i> <b>-eréz</b>, pl.<b> ed</b> ;",
+    "headHtml": "<b>musér</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl . <span class=\"form\"><b>-serion</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl . <span class=\"form\"><b>-serion</b></span>",
+    "annotationsPlain": "m. pl. -serion"
   },
   {
     "vedette": "musereh",
@@ -100229,10 +100219,6 @@
       }
     ],
     "body": "plus souvent au plur. <b>-eu</b>, grimaces, feinte, cérémonie, façons, minauderie ;",
-    "aliases": [
-      "orbideu",
-      "ormideu"
-    ],
     "headHtml": "<b>orbid</b><span class=\"sep\">, </span><b>ormid</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
@@ -103979,16 +103965,10 @@
   {
     "vedette": "pennig",
     "variants": [],
-    "body": "pl .",
-    "headHtml": "<b>pennig</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
-  },
-  {
-    "vedette": "eu",
-    "variants": [],
     "body": "petit bout, petite tête.",
-    "headHtml": "<b>eu</b>"
+    "headHtml": "<b>pennig</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl . <span class=\"form\"><b>eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl . <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "peñparnel",
@@ -108246,16 +108226,10 @@
   {
     "vedette": "ponnérded",
     "variants": [],
-    "body": "pl. (peu usité)",
-    "headHtml": "<b>ponnérded</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
-  },
-  {
-    "vedette": "eu",
-    "variants": [],
     "body": "lourdeur, pesanteur\u0002824\u0002 ; gravité, grièveté ; sévérité, dureté de cœur, lourdeur d’esprit, aveuglement ;",
-    "headHtml": "<b>eu</b>"
+    "headHtml": "<b>ponnérded</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. (peu usité) <span class=\"form\"><b>eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. (peu usité) <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. pl. (peu usité) eu"
   },
   {
     "vedette": "ponnéreh",
@@ -126424,14 +126398,10 @@
         ]
       }
     ],
-    "body": "pl . <b>-eu</b>, action d’étrangler.",
-    "aliases": [
-      "tagereheu",
-      "-reaheu"
-    ],
-    "headHtml": "<b>tagereh</b><span class=\"sep\">, </span><b>-reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
+    "body": "action d’étrangler.",
+    "headHtml": "<b>tagereh</b><span class=\"sep\">, </span><b>-reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl . <span class=\"form\"><b>-eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl . <span class=\"form\"><b>-eu</b></span>",
+    "annotationsPlain": "m. pl. -eu"
   },
   {
     "vedette": "tagn",

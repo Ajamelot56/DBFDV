@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11482 articles', run.entries.length === 11482, String(run.entries.length));
+check('corpus : 11477 articles', run.entries.length === 11477, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'e3a5444c18006125a7c68b4582b898027a9ab874f9a3937f24850710b64917b4',
+  === '23af7da7c4aeb6b508df1c094e5481a1d3a5bd5d83cae770c4376e398baea257',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -359,6 +359,31 @@ check('hili : pas de vedette parasite « en » pour « sauce »', !run.entries.s
 const rHilen = q('hilien');
 check('« hilien » : retrouvé via hili (alias du dérivé)', rHilen.results[0] && rHilen.results[0].e.vedette === 'hili',
   rHilen.results.slice(0, 2).map(s => s.e.vedette).join(','));
+
+// 30. formes fléchies après des marqueurs à variante typographique (« pl . »,
+// « plur. », « pl. (peu usité) ») : reconnu comme fléchi par isInflected, elles
+// ne doivent pas ouvrir de vedette parasite (« eu », « iér »)
+check('aucune vedette parasite « eu »', !run.entries.some(e => e.vedette === 'eu'), 'vedette eu résiduelle');
+check('aucune vedette parasite « iér »', !run.entries.some(e => e.vedette === 'iér'), 'vedette iér résiduelle');
+check('greilh : « m. pl. eu » en annotation, « grille » au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'greilh');
+  return a && /pl\s*\.\s*<span class="form"><b>eu<\/b><\/span>/.test(a.headHtml)
+    && /^grille\.$/.test(a.body.replace(/<[^>]+>/g, '').trim());
+})(), 'greilh mal analysé');
+check('hoarh : dérivée « -aden » fusionnée, alias « hoarhaden »', (() => {
+  const a = run.entries.find(e => e.vedette === 'hoarh');
+  return a && (a.heads || []).includes('hoarhaden')
+    && /éclat de rire/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'hoarh mal analysé');
+const rHoaraden = q('hoarhaden');
+check('« hoarhaden » : retrouvé via hoarh', rHoaraden.results[0] && rHoaraden.results[0].e.vedette === 'hoarh',
+  rHoaraden.results.slice(0, 2).map(s => s.e.vedette).join(','));
+check('ponnérded : parenthèse « (peu usité) » dans les annotations', (() => {
+  const a = run.entries.find(e => e.vedette === 'ponnérded');
+  return a && /\(peu usité\)/.test(a.headHtml) && /lourdeur, pesanteur/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'ponnérded mal analysé');
+check('articles de suffixe « -ad » conservés', run.entries.filter(e => e.vedette === '-ad').length === 3,
+  String(run.entries.filter(e => e.vedette === '-ad').length));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

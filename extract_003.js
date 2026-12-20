@@ -111,8 +111,8 @@ function isNotice(text) {
 
 // « pl. <b>eu</b> » ou « pl. <b>ed</b>, <b>eu</b> » : forme fléchie, pas une vedette.
 // Le contexte fléchi se propage en chaîne à travers les formes séparées par des virgules.
-const MARKER_PL = /(^|[\s>])(pl|sg)\.?,?\s*$/;
-const MARKER_G = /(^|[\s>])(f|m|fém)\.\s*,?\s*$/;
+const MARKER_PL = /(^|[\s>])(pl|plur|sg)\s*\.?,?\s*$/;
+const MARKER_G = /(^|[\s>])(f|m|fém)\s*\.\s*,?\s*$/;
 
 function isInflected(tokens, idx, depth) {
     depth = depth || 0;
@@ -120,7 +120,13 @@ function isInflected(tokens, idx, depth) {
     let s = '';
     for (let i = idx - 1; i >= 0 && s.length < 25; i--) s = tokens[i].text + s;
     // la sentinelle de paragraphe est transparente pour le contexte fléchi
-    const tr = s.replace(/\u0001/g, ' ').replace(MARK_RE, '').replace(MSK_RE, '').trim();
+    let tr = s.replace(/\u0001/g, ' ').replace(MARK_RE, '').replace(MSK_RE, '').trim();
+    // une parenthèse en fin de contexte (« pl. (peu usité) <b>eu</b> ») est
+    // transparente pour la détection du marqueur fléchi ; les variantes
+    // typographiques du marqueur (« pl . », « plur. ») sont gérées par les
+    // expressions MARKER_PL / MARKER_G
+    let before;
+    do { before = tr; tr = tr.replace(/\([^()]*\)\s*$/, '').trim(); } while (tr !== before);
     if (MARKER_PL.test(tr) || MARKER_G.test(tr)) return true;
     const prevTok = tokens[idx - 1];
     if (prevTok && prevTok.type === 'text' && /^[\s(),;:\u0001]+$/.test(prevTok.text.trim()) && /,/.test(prevTok.text)) {
@@ -849,8 +855,8 @@ function mergeBareAdjectiveEntries(articles) {
 // rattachent au champ qui les précède —, les glosses sans point (« (tonneau)
 // aviné ») restent dans le corps. Renvoie null si le corps ne commence pas
 // par des annotations.
-const ANNO_MARKER = /^(pl|sg|f|m|fém|p|part)\.?$/i;
-const FORM_NOTICE = /^(pl|sg|f|m|fém|p|part)\.?$/i;
+const ANNO_MARKER = /^(pl|plur|sg|f|m|fém|p|part)\s*\.?$/i;
+const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part)\s*\.?$/i;
 
 function splitAnnotations(html) {
     const tokens = [];
@@ -903,6 +909,13 @@ function splitAnnotations(html) {
         // vedette ; une glose sans point (« (tonneau) ») reste au corps
         if (t.type === 'paren') {
             if (t.text.includes('.')) { consumedEnd = t.end; hasCite = true; i++; continue; }
+            // parenthèse entre un marqueur et sa forme (« pl. (peu usité)
+            // <b>eu</b> ») : elle appartient aux annotations si une forme
+            // stylée la suit ; une glose sans point reste au corps
+            const j = nextSignificant(i + 1);
+            if (inForms && j < n && (tokens[j].type === 'b' || tokens[j].type === 'i')) {
+                consumedEnd = t.end; i++; continue;
+            }
             break;
         }
         if (t.type === 'i' && isAnnoLabel(t.text)) {
@@ -915,8 +928,9 @@ function splitAnnotations(html) {
             const markerCore = core.replace(/\s*[-–—]\s*$/, '');
             if (ANNO_MARKER.test(markerCore)) {
                 // marqueur de forme fléchie : consommé seulement si une forme
-                // stylée le suit (« pl. <b>eu</b> »)
-                const j = nextSignificant(i + 1);
+                // stylée le suit (« pl. <b>eu</b> », « pl. (peu usité) <b>eu</b> »)
+                let j = nextSignificant(i + 1);
+                if (j < n && tokens[j].type === 'paren') j = nextSignificant(j + 1);
                 if (j < n && (tokens[j].type === 'b' || tokens[j].type === 'i')) {
                     i++; inForms = true; continue;
                 }
