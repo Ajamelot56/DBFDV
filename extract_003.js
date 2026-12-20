@@ -475,10 +475,14 @@ function extract(content) {
 
     const starts = [];
     const consumed = new Set();
+    let partChain = false;   // énumération de participes « part. X et Y »
+    let prevBoldEnd = 0;
 
     for (const bi of boldIdxs) {
         if (consumed.has(bi)) continue;
         const tok = tokens[bi];
+        const prevEnd = prevBoldEnd;
+        prevBoldEnd = tok.end;
 
         // article entièrement (ou partiellement) en italique : <i><b>abiet </b>ged er guin</i>, part. ...
         const prev = tokens[bi - 1];
@@ -503,12 +507,30 @@ function extract(content) {
         // revanche « … bâilleur ; et <b>bahailh</b> » ouvre bien un article : le
         // « ; » referme l'article précédent.
         const beforeRaw = (tokens[bi - 1] ? tokens[bi - 1].text : '').replace(/\u0001/g, ' ');
-        const trimmedBefore = beforeRaw.trimEnd();
-        // « part. » = marqueur de participe ; mais pas le « part. » français
-        // de « d'autre part. », « d'une part. », « de part en part. »
-        const skipPart = /(^|[\s>])part\.\s*$/i.test(trimmedBefore)
-            && !/d[’'](?:autre|une) part\.\s*$/i.test(trimmedBefore)
-            && !/de part en part\.\s*$/i.test(trimmedBefore);
+        // « part. » ou « p. » = marqueur de participe ; mais pas le « part. »
+        // français de « d'autre part. », « d'une part. », « de part en part. ».
+        // La marque peut être suivi de balises de style et d'une virgule avant
+        // la forme en gras (« part. </i><b>eit</b> », « part.</i>, <b>eit</b> »,
+        // « p. <b>eit</b> ») : le participe est une forme fléchie de l'entrée en
+        // cours, qui garde sa définition — il ne doit pas ouvrir d'article.
+        const beforePart = content.slice(Math.max(0, tok.start - 80), tok.start)
+            .replace(/<\/?i>/g, '')
+            .replace(/[\s,]+$/g, '');
+        const skipPart = /(^|[\s>])(?:part|p)\.$/i.test(beforePart)
+            && !/d[’'](?:autre|une) part\.$/i.test(beforePart)
+            && !/de part en part\.$/i.test(beforePart);
+        // énumération de participes coordonnés (« part. <b>eit</b> et
+        // <b>et</b> ») : les formes suivantes ne ouvrent pas d'article non
+        // plus ; la chaîne s'arrête à toute frontière de phrase ou de
+        // paragraphe
+        if (skipPart) {
+            partChain = true;
+        } else if (partChain) {
+            const between = content.slice(prevEnd, tok.start).replace(/<[^>]+>/g, '');
+            if (/[;.!?\u0001]/.test(between) || !/^[\s,]*(et|ou)?[\s,]*$/i.test(between)) {
+                partChain = false;
+            }
+        }
         // Notice italique « part. » seule avant le gras (« derhel, <i>part.</i>
         // <b>dalhet</b>, <i>v. a.</i> tenir… ») : le gras est le verbe de
         // référence du participe, sa notice et sa définition appartiennent à
@@ -658,7 +680,7 @@ function extract(content) {
         const idForm = !/^[-–—]/.test(tok.text.trim())
             && /id\.\s*et\s*(?:<[^>]+>|[^.;;:!?\u0001])*$/i.test(
                 content.slice(Math.max(0, tok.start - 300), tok.start));
-        if (skipPartRef || midNotice || followedByCite || idForm) {
+        if (skipPartRef || midNotice || followedByCite || idForm || partChain) {
             extract.midNoticeSkips = extract.midNoticeSkips || [];
             extract.midNoticeSkips.push(tok.text.trim() + '  «…' + beforeRaw.replace(/<[^>]+>/g, '').slice(-40) + '»');
             continue;
@@ -832,9 +854,8 @@ function extract(content) {
     }
     extract.nbSplit = nbSplit;
     extract.nbKeptWhole = nbKeptWhole;
-    // corrections de cas particuliers (discernement cas par cas), puis
-    // redirections des renvois « id. »/« etc. » et « Voir X »
-    return annotateIdRefs(applyManualFixes(final));
+    // corrections ciblées de segmentation, puis règles générales de renvois
+    return annotateRefs(applyManualFixes(final));
 }
 
 // ------------------------------------------------------- helpers de liens
@@ -847,49 +868,77 @@ function linkTo(v) {
 }
 
 // ------------------------------------------------------- cas particuliers
-// Corrections manuelles, vedette par vedette, là où une règle générale ne
-// suffit pas (le texte d'origine est toujours conservé).
+// Là où la segmentation a dispersé les formes d'une même entrée de la source
+// ou volé sa définition, on réunit les articles et on reconstruit la ligne de
+// vedette avec le style d'origine (gras/italique des formes et notices).
 function applyManualFixes(articles) {
-    for (const a of articles) {
-        // trepé : « … m. pl. trepéieu, etc. trépied. » — le « etc. » énumère
-        // les pluriels ; il appartient à la ligne de vedette (après la forme
-        // fléchie), le corps se réduit à la glose « trépied. »
-        if (a.vedette === 'trepé' && /^etc\.\s*/.test(a.body)) {
-            a.body = a.body.replace(/^etc\.\s*/, '');
-            a.headHtml += '<span class="sep">, </span><span class="anno">etc.</span>';
-            a.annotationsPlain = ((a.annotationsPlain ? a.annotationsPlain + ' ' : '') + 'etc.').trim();
+    // aheurtis : « aheurtans, f. pl. eu ; aheurtaj, aheurtemant, m., aheurtereh,
+    // m., pl. eu ; aheurtis, et ahurtans, etc., entêtement… » est UNE entrée :
+    // les fragments aheurtans/aheurtaj n'ont pas de définition propre
+    const iAheurtis = articles.findIndex(x => x.vedette === 'aheurtis');
+    if (iAheurtis >= 2) {
+        const a1 = articles[iAheurtis - 2], a2 = articles[iAheurtis - 1], a3 = articles[iAheurtis];
+        if (a1.vedette === 'aheurtans' && a2.vedette === 'aheurtaj') {
+            a3.headHtml = a1.headHtml + '<span class="sep">, </span>' + a1.body + ' '
+                + a2.headHtml + '<span class="sep">, </span>' + a2.body + ' '
+                + '<b>aheurtis</b><span class="sep">, </span><span class="sep">et</span> <i>ahurtans</i>'
+                + '<span class="sep">, </span><span class="anno">etc.</span>';
+            a3.body = a3.body.replace(/^etc.,\s*/, '');
+            a3.variants = [
+                { text: 'aheurtans', italic: false },
+                { text: 'aheurtaj', italic: false },
+                { text: 'aheurtemant', italic: false },
+                { text: 'aheurtereh', italic: false },
+                { text: 'ahurtans', italic: true, sep: 'et' }
+            ];
+            a3.annotationsPlain = 'f. pl. eu ; m. ; m. pl. eu ; etc.';
+            articles = articles.filter(x => x !== a1 && x !== a2);
         }
-        // bregasour : « bregasour, etc. m. roteur. » — le « etc. » signifie que
-        // les autres radicaux du paragraphe existent aussi avec le suffixe
-        // -our ; on le rend explicite par une redirection vers ces radicaux
-        // (le texte d'origine « etc. » reste en place)
-        if (a.vedette === 'bregasour' && !a.redirectHtml) {
-            const roots = ['bregas', 'bregasein']
-                .map(v => articles.find(x => x.vedette === v))
-                .filter(Boolean);
-            if (roots.length) {
-                a.redirectHtml = '→ aussi avec -our : ' + roots.map(x => linkTo(x.vedette)).join(', ');
-            }
-        }
+    }
+    // bouitat : les notices et le « etc. » rejoignent la ligne de vedette ;
+    // le corps garde la forme du participe et sa définition (le marqueur
+    // « part. » ne doit plus ouvrir d'article « eit », voir skipPart)
+    const b = articles.find(x => x.vedette === 'bouitat');
+    if (b && /^etc\., <i>v\. n\.<\/i> et <i>a\.<\/i>, <i>part\.<\/i>,/.test(b.body)) {
+        b.headHtml += '<span class="sep">, </span><span class="anno">etc.</span>'
+            + '<span class="sep">, </span><span class="anno"><i>v. n.</i> et <i>a.</i>, <i>part.</i></span>';
+        b.body = b.body.replace(/^etc\., <i>v\. n\.<\/i> et <i>a\.<\/i>, <i>part\.<\/i>,\s*/, '');
+        b.annotationsPlain = 'etc. v. n. et a. part.';
+    }
+    // brehonen : les formes « brehoneu, berhoneu » et les deux « etc. »
+    // rejoignent la vedette ; le corps ne garde que la définition
+    const h = articles.find(x => x.vedette === 'brehonen');
+    if (h && /^etc\.\s+et <i>brehoneu<\/i>/.test(h.body)) {
+        h.headHtml += '<span class="sep">, </span><span class="anno">etc.</span>'
+            + '<span class="sep"> et </span><i>brehoneu</i><span class="sep">, </span><i>berhoneu</i>'
+            + '<span class="sep">, </span><span class="anno">etc.</span>';
+        h.body = h.body.replace(/^etc\.\s+et <i>brehoneu<\/i>, <i>berhoneu<\/i>, etc\.\s*/, '');
+        h.variants.push({ text: 'brehoneu', italic: true }, { text: 'berhoneu', italic: true });
+        h.annotationsPlain = (h.annotationsPlain ? h.annotationsPlain + ' ' : '')
+            + 'et brehoneu, berhoneu etc.';
     }
     return articles;
 }
 
-// ------------------------------------------------------- renvois « id. » et séries « etc. »
-// Un article dont la définition se réduit à « id. » et/ou « etc. » perd son sens
-// isolément. On ne le fusionne pas dans un autre article (cela déplacerait des
-// fragments de texte hors de leur article et priverait la racine de ses
-// dérivés) : l'article et son texte d'origine sont conservés, et le renvoi
-// devient une redirection cliquable :
-// - « id. » seul → l'article qui précède dans le même paragraphe
-//   (« bastardiah, s. id. » → « bastardiaj » ; « breinanté, m. id. » → « breinadur ») ;
-// - « etc. » / « de même » → chacun des autres articles de la famille de
-//   dérivés du paragraphe est nommé (« bahailh, etc. » → « voir badailh,
-//   badailhal, badailhereh, badailhour »), pour garder le lien avec toute la
-//   famille sans alourdir l'affichage des autres articles.
-function annotateIdRefs(articles) {
-    let nbRefs = 0;
-    const link = linkTo;
+// ------------------------------------------------------- renvois, « etc. » et « Voir Y »
+// Règles générales, sans exception vedette par vedette. Le texte d'origine
+// est toujours conservé (un « etc. » déplacé en ligne de vedette y est
+// réinjecté ; un mot rendu cliquable garde son balisage d'origine) :
+// - « X. Voir Y. » : le mot Y est rendu cliquable dans le corps ; la mention
+//   « → voir Y » n'apparaît que si un « etc. » indique que toute la série est
+//   concernée (« gouri. Voir groui, etc. ») ;
+// - corps commençant par « etc. » : l'« etc. » énumère des formes ou des
+//   variantes. S'il suit des formes fléchies au pluriel dans la ligne de
+//   vedette, ou si l'article est la racine de son paragraphe, il rejoint cette
+//   ligne (« trepé », « chasplouzen », « boiaj ») ; sinon il renvoie au radical
+//   du paragraphe, qui mentionne les variantes (« anouidek » → « anouid »,
+//   « dibluchér » → « dibluchadur », « bregasour » → « bregas ») ;
+// - corps réduit à « id. »/« etc. » : « id. » seul → article précédent du
+//   paragraphe (« breinanté » → « breinadur ») ; « etc. » → chacun des dérivés
+//   de la famille est nommé (« bahailh » → « voir badailh, badailhal… »).
+function annotateRefs(articles) {
+    let nbRefs = 0, nbEtcHead = 0;
+    const log = s => { annotateRefs.log = annotateRefs.log || []; annotateRefs.log.push(s); };
     // articles par paragraphe, dans l'ordre du document
     const paras = new Map();
     for (const a of articles) {
@@ -901,46 +950,76 @@ function annotateIdRefs(articles) {
         for (let i = 0; i < list.length; i++) {
             const a = list[i];
             const plain = a.body.replace(/<[^>]+>/g, '').trim();
-            // entrée de renvoi du type « gouri. Voir groui, etc. » : la cible
-            // est le mot nommé après « Voir » — c'est là qu'il est réellement
-            // mentionné (article principal), pas l'article précédent
-            const voir = plain.match(/^voir\s+([a-zà-ÿ’'\- ]+?)[,.]?\s*(?:etc\.?)?$/i);
+            // 1. entrée de renvoi « Voir Y. » / « Voir Y, etc. »
+            const voir = plain.match(/^voir\s+([a-zà-ÿ’'\- ]+?)[,.]?\s*(etc\.?)?$/i);
             if (voir) {
                 const name = voir[1].trim().toLowerCase();
                 const target = articles.find(x => x.vedette.toLowerCase() === name);
-                if (target && target !== a && !a.redirectHtml) {
-                    a.redirectHtml = '→ voir ' + link(target.vedette);
-                    annotateIdRefs.log = annotateIdRefs.log || [];
-                    annotateIdRefs.log.push(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
-                    nbRefs++;
+                if (target && target !== a) {
+                    // le mot est rendu cliquable dans le corps, balises
+                    // d'origine conservées (« Voir <i>groui</i> » → lien dans
+                    // le <i>)
+                    const idx = a.body.indexOf(target.vedette);
+                    if (idx !== -1) {
+                        a.body = a.body.slice(0, idx) + linkTo(target.vedette)
+                            + a.body.slice(idx + target.vedette.length);
+                    }
+                    // la mention « → voir » n'apparaît que avec un « etc. »
+                    if (voir[2]) {
+                        a.redirectHtml = '→ voir ' + linkTo(target.vedette);
+                        nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
+                    }
                 }
                 continue;
             }
+            // 2. corps réduit à « id. » / « etc. » / « de même »
             const idOnly = /(etc|id|de même)/i.test(plain)
                 && /^(?:(?:etc|id|de même)\.?,?\s*)*$/i.test(plain);
-            if (!idOnly) continue;
-            if (/etc|de même/i.test(plain)) {
-                // série de dérivés : chacun des autres articles du paragraphe
-                // est nommé, pour garder le lien avec toute la famille
-                const others = list.filter(x => x !== a);
-                if (!others.length) continue;
-                a.redirectHtml = '→ voir ' + others.map(x => link(x.vedette)).join(', ');
-                annotateIdRefs.log = annotateIdRefs.log || [];
-                annotateIdRefs.log.push(a.vedette + ' → ' + others.map(x => x.vedette).join(', ')
-                    + '  ::  ' + plain);
-                nbRefs++;
-            } else if (i > 0) {
-                // « id. » seul : l'article qui précède dans le paragraphe
-                const target = list[i - 1];
-                a.redirectHtml = '→ voir ' + link(target.vedette);
-                annotateIdRefs.log = annotateIdRefs.log || [];
-                annotateIdRefs.log.push(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
-                nbRefs++;
+            if (idOnly) {
+                if (/etc|de même/i.test(plain)) {
+                    // série de dérivés : chacun des autres articles du
+                    // paragraphe est nommé, pour garder le lien avec la famille
+                    const others = list.filter(x => x !== a);
+                    if (others.length) {
+                        a.redirectHtml = '→ voir ' + others.map(x => linkTo(x.vedette)).join(', ');
+                        nbRefs++; log(a.vedette + ' → ' + others.map(x => x.vedette).join(', ')
+                            + '  ::  ' + plain);
+                    }
+                } else if (i > 0) {
+                    // « id. » seul : l'article qui précède dans le paragraphe
+                    const target = list[i - 1];
+                    a.redirectHtml = '→ voir ' + linkTo(target.vedette);
+                    nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
+                }
+                continue;
+            }
+            // 3. corps commençant par « etc. » : énumération de formes ou de
+            // variantes
+            if (/^etc\.,?\s+/i.test(plain)) {
+                const root = list[0];
+                const pluralForm = /class="form"/.test(a.headHtml || '') && /pl\./.test(a.headHtml || '');
+                if (pluralForm || a === root) {
+                    // l'« etc. » énumère les formes : il rejoint la ligne de
+                    // vedette, à la place qu'il occupe dans la source
+                    const trimmed = a.body.replace(/^etc\.,?\s+/i, '');
+                    if (trimmed !== a.body) {
+                        a.body = trimmed;
+                        a.headHtml += '<span class="sep">, </span><span class="anno">etc.</span>';
+                        a.annotationsPlain = ((a.annotationsPlain ? a.annotationsPlain + ' ' : '') + 'etc.').trim();
+                        nbEtcHead++; log(a.vedette + ' :: etc. → ligne de vedette');
+                    }
+                } else if (root && root !== a) {
+                    // l'« etc. » renvoie aux variantes mentionnées dans le
+                    // radical du paragraphe
+                    a.redirectHtml = '→ voir ' + linkTo(root.vedette);
+                    nbRefs++; log(a.vedette + ' → ' + root.vedette + '  ::  ' + plain);
+                }
             }
         }
     }
     for (const a of articles) delete a.para;
-    annotateIdRefs.nbRefs = nbRefs;
+    annotateRefs.nbRefs = nbRefs;
+    annotateRefs.nbEtcHead = nbEtcHead;
     return articles;
 }
 
@@ -1846,7 +1925,8 @@ function main() {
     console.log(`   fusions par énumération/id. : ${(mergeSuffixEntries.continuationMerges || []).length}`);
     console.log(`   fragments de saut de page fondus : ${(mergePageBreakFragments.log || []).length}`);
     console.log(`   articles « id. » fondus dans le précédent : ${mergeIdEntries.nbMerged || 0}`);
-    console.log(`   renvois « id. »/« etc. » transformés en redirections : ${annotateIdRefs.nbRefs || 0}`);
+    console.log(`   renvois transformés en redirections : ${annotateRefs.nbRefs || 0}`);
+    console.log(`   « etc. » d’énumération déplacés en ligne de vedette : ${annotateRefs.nbEtcHead || 0}`);
     console.log(`   segments de variante recollés (même forme, espace seule) : ${groupTest.mergedParts || 0}`);
     const withVariants = articles.filter(a => a.variants && a.variants.length > 0);
     console.log(`Avec variantes : ${withVariants.length}`);
@@ -1871,6 +1951,6 @@ function main() {
     console.log(`Écrit : ${OUT_HTML}`);
 }
 
-module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateIdRefs, applyManualFixes };
+module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateRefs, applyManualFixes };
 
 if (require.main === module) main();

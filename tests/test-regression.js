@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11458 articles', run.entries.length === 11458, String(run.entries.length));
+check('corpus : 11431 articles', run.entries.length === 11431, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '544d0737219daf84ca95a9b26d432a012e3e202ac87e4cef9d68c769cde902bb',
+  === 'f0923f8e38430c7b5586e66b47663890eba7b9d00da5ba87ddfec01c38415c89',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -518,24 +518,74 @@ check('trepé : « etc. » des pluriels en tête, glose au corps', (() => {
     && /^trépied\.$/.test(a.body.replace(/<[^>]+>/g, '').trim())
     && !a.redirectHtml;
 })(), 'trepé mal traité');
-check('bregasour : « etc. » explicitée par les radicaux en -our', (() => {
+check('bregasour : redirection vers bregas (radical du paragraphe)', (() => {
   const a = run.entries.find(e => e.vedette === 'bregasour');
-  return a && /etc\.\s*m\.\s*roteur/.test(a.body.replace(/<[^>]+>/g, ''))
-    && /data-q="bregas"/.test(a.redirectHtml || '') && /data-q="bregasein"/.test(a.redirectHtml || '')
-    && /-our/.test(a.redirectHtml || '');
-})(), 'bregasour mal traité');
+  return a && /href="\?q=bregas"/.test(a.redirectHtml || '')
+    && !/bregasein/.test(a.redirectHtml || '')
+    && /etc\.\s*m\.\s*roteur/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'redirection incorrecte');
 check('gouri : redirection vers groui (article principal)', (() => {
   const a = run.entries.find(e => e.vedette === 'gouri');
   return a && /href="\?q=groui"/.test(a.redirectHtml || '');
 })(), 'redirection absente');
-check('entrées « Voir X » : redirections cliquables', (() => {
+check('entrées « Voir X » sans « etc. » : mot cliquable dans le corps, pas de mention', (() => {
   const pairs = { elven: 'alven', èvr: 'èbr', fechein: 'fichein', Jan: 'Iehann',
     katèuen: 'gatèuen', march: 'fal', neu: 'deu', '-sen': '-sé' };
   // certaines vedettes sont dupliquées dans la source (« èvr » : « œuvre » et
-  // « voir èbr ») : on vérifie qu’une entrée porte la redirection
+  // « voir èbr ») : on vérifie qu’une entrée porte le lien
   return Object.entries(pairs).every(([v, t]) => run.entries.some(e =>
-    e.vedette === v && (e.redirectHtml || '').includes('data-q="' + t + '"')));
+    e.vedette === v && (e.body || '').includes('data-q="' + t + '"') && !e.redirectHtml));
+})(), 'lien ou mention incorrect');
+
+// 38. participes « p. X » / « part. X » : la forme fléchie ne ouvre pas
+// d'article — l'entrée du verbe garde sa définition (cas « eit » et autres)
+check('pas d’articles parasites de participes', (() => {
+  const parasites = ['gorteit', 'kizet', 'drujet', 'goleit', 'kendalhet', 'klaùet', 'koachet', 'skautet'];
+  return !parasites.some(v => run.entries.some(e => e.vedette === v))
+    // seul l’article réel « eit, aveit, prép. » subsiste
+    && run.entries.filter(e => e.vedette === 'eit').length === 1
+    && run.entries.some(e => e.vedette === 'eit' && /prép\./.test(e.headHtml || ''));
+})(), 'article parasite résiduel');
+check('bouitat : vedette complète (formes, etc., notices), définition au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'bouitat');
+  const head = (a && a.headHtml || '').replace(/<[^>]+>/g, '');
+  return a && /bouitein, etc\., v\. n\. et a\., part\./.test(head)
+    && /^eit, paître/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'bouitat mal traité');
+check('ankoéhat : glose « oublier » rendue à l’article du verbe', (() => {
+  const a = run.entries.find(e => e.vedette === 'ankoéhat');
+  return a && /oublier/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'glose perdue');
+// 39. énumérations « etc. » et entrées groupées : règles générales étendues
+check('chasplouzen : « etc. » des pluriels en tête, glose au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'chasplouzen');
+  return a && /<span class="anno">etc\.<\/span>/.test(a.headHtml || '')
+    && /^chenille\.$/.test(a.body.replace(/<[^>]+>/g, '').trim());
+})(), 'chasplouzen mal traité');
+check('anouidek : redirection vers anouid (variantes du radical)', (() => {
+  const a = run.entries.find(e => e.vedette === 'anouidek');
+  return a && /href="\?q=anouid"/.test(a.redirectHtml || '');
 })(), 'redirection absente');
+check('dibluchér : redirection vers dibluchadur', (() => {
+  const a = run.entries.find(e => e.vedette === 'dibluchér');
+  return a && /href="\?q=dibluchadur"/.test(a.redirectHtml || '');
+})(), 'redirection absente');
+check('aheurtis : entrée unique avec vedette complète de la famille', (() => {
+  const list = run.entries.filter(e => e.vedette === 'aheurtis');
+  const a = list[0];
+  const head = (a && a.headHtml || '').replace(/<[^>]+>/g, '');
+  return list.length === 1 && a
+    && /aheurtans, f\. pl\. eu ; aheurtaj, aheurtemant/.test(head)
+    && /aheurtis, et ahurtans, etc\./.test(head)
+    && /^entêtement/.test(a.body.replace(/<[^>]+>/g, ''))
+    && !run.entries.some(e => e.vedette === 'aheurtans' || e.vedette === 'aheurtaj');
+})(), 'aheurtis mal réuni');
+check('brehonen : formes en vedette, définition au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'brehonen');
+  const head = (a && a.headHtml || '').replace(/<[^>]+>/g, '');
+  return a && /etc\. et brehoneu, berhoneu, etc\./.test(head)
+    && /^miette, morceau/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'brehonen mal traité');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
