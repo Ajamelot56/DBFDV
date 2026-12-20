@@ -459,9 +459,9 @@ check('dariù : dérivé à tiret « -ein » fusionné avec alias', (() => {
 
 // 35. renvois « id. » et séries « etc. » : l'article réduit à un renvoi garde
 // son article et son texte d'origine ; le renvoi devient une redirection
-// cliquable (« id. » seul → article précédent du paragraphe, « etc. » → « voir
-// … et ses dérivés » vers la racine), et chaque article relie les autres
-// articles de son paragraphe via une ligne « Voir aussi »
+// cliquable (« id. » seul → article précédent du paragraphe ; « etc. » → chacun
+// des dérivés de la famille est nommé). Pas de ligne « Voir aussi » en fin
+// d'article : les dérivés sont listés uniquement dans la redirection
 check('bastardiah : article conservé, redirection vers bastardiaj', (() => {
   const a = run.entries.find(e => e.vedette === 'bastardiah');
   return a && /id\./.test(a.body.replace(/<[^>]+>/g, ''))
@@ -472,32 +472,27 @@ check('breinanté : redirection vers breinadur', (() => {
   const a = run.entries.find(e => e.vedette === 'breinanté');
   return a && /href="\?q=breinadur"/.test(a.redirectHtml || '');
 })(), 'redirection absente');
-check('bahailh : redirection vers badailh et ses dérivés', (() => {
+check('bahailh : redirection listant chacun des dérivés de badailh', (() => {
   const a = run.entries.find(e => e.vedette === 'bahailh');
-  return a && /href="\?q=badailh"/.test(a.redirectHtml || '') && /et ses dérivés/.test(a.redirectHtml || '');
-})(), 'redirection absente');
-check('displantadur : redirection vers diblantadur et ses dérivés', (() => {
+  const h = a ? a.redirectHtml || '' : '';
+  return a && /data-q="badailh"/.test(h) && /data-q="badailhal"/.test(h)
+    && /data-q="badailhereh"/.test(h) && /data-q="badailhour"/.test(h)
+    && !/et ses dérivés/.test(h);
+})(), 'redirection absente ou incomplète');
+check('displantadur : redirection listant les dérivés de diblantadur', (() => {
   const a = run.entries.find(e => e.vedette === 'displantadur');
-  return a && /href="\?q=diblantadur"/.test(a.redirectHtml || '') && /et ses dérivés/.test(a.redirectHtml || '');
+  const h = a ? a.redirectHtml || '' : '';
+  return a && /data-q="diblantadur"/.test(h) && !/et ses dérivés/.test(h);
 })(), 'redirection absente');
-check('ligne « Voir aussi » : breinadur relie les articles de son paragraphe', (() => {
-  const a = run.entries.find(e => e.vedette === 'breinadur');
-  return a && /data-q="brein"/.test(a.serieHtml || '') && /data-q="breinanté"/.test(a.serieHtml || '')
-    && /data-q="breinein"/.test(a.serieHtml || '');
-})(), 'ligne Série absente');
-check('ligne « Voir aussi » : libellé', (() => {
-  const a = run.entries.find(e => e.vedette === 'breinadur');
-  return a && /^Voir aussi : /.test(a.serieHtml || '');
-})(), 'libellé absent');
-check('ligne « Voir aussi » : badailh relie bahailh et ses dérivés', (() => {
-  const a = run.entries.find(e => e.vedette === 'badailh');
-  return a && /data-q="bahailh"/.test(a.serieHtml || '');
-})(), 'ligne Série absente');
+check('pas de ligne « Voir aussi » dans le rendu', (() => {
+  const r = q('breinadur');
+  return !/class="serie"/.test(r.html) && run.entries.every(e => !e.serieHtml);
+})(), 'ligne résiduelle');
 const rBastardiah2 = q('bastardiah');
 check('« bastardiah » : article propre en tête de recherche', rBastardiah2.results[0] && rBastardiah2.results[0].e.vedette === 'bastardiah',
   rBastardiah2.results.slice(0, 2).map(s => s.e.vedette).join(','));
-check('redirections et séries : CSS présent',
-  /\.redirect \{/.test(html) && /\.serie \{/.test(html), 'règles absentes');
+check('CSS : redirection présente, ligne « Voir aussi » supprimée',
+  /\.redirect \{/.test(html) && !/\.serie \{/.test(html), 'règles');
 
 // 36. apostrophes : dactylographes (') normalisées en typographiques (’),
 // dans le corpus (vedettes, corps, notes) comme dans le terme de recherche —

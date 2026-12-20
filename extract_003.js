@@ -833,8 +833,7 @@ function extract(content) {
     extract.nbSplit = nbSplit;
     extract.nbKeptWhole = nbKeptWhole;
     // articles dont la définition se réduit à « id. » et/ou « etc. » : le
-    // renvoi devient une redirection cliquable, et chaque article reçoit une
-    // ligne « Voir aussi » vers les autres articles de son paragraphe
+    // renvoi devient une redirection cliquable
     return annotateIdRefs(final);
 }
 
@@ -843,14 +842,13 @@ function extract(content) {
 // isolément. On ne le fusionne pas dans un autre article (cela déplacerait des
 // fragments de texte hors de leur article et priverait la racine de ses
 // dérivés) : l'article et son texte d'origine sont conservés, et le renvoi
-// devient une redirection cliquable vers l'article de référence :
+// devient une redirection cliquable :
 // - « id. » seul → l'article qui précède dans le même paragraphe
 //   (« bastardiah, s. id. » → « bastardiaj » ; « breinanté, m. id. » → « breinadur ») ;
-// - « etc. » / « de même » → la racine du paragraphe, c'est-à-dire la série de
-//   dérivés (« bahailh, etc. » → « voir badailh et ses dérivés »).
-// En outre, chaque article reçoit une ligne « Voir aussi » reliant les autres
-// articles de son paragraphe : on garde le lien avec toute la famille de
-// dérivés sans tout fusionner.
+// - « etc. » / « de même » → chacun des autres articles de la famille de
+//   dérivés du paragraphe est nommé (« bahailh, etc. » → « voir badailh,
+//   badailhal, badailhereh, badailhour »), pour garder le lien avec toute la
+//   famille sans alourdir l'affichage des autres articles.
 function annotateIdRefs(articles) {
     let nbRefs = 0;
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -864,31 +862,30 @@ function annotateIdRefs(articles) {
         paras.get(a.para).push(a);
     }
     for (const list of paras.values()) {
-        // ligne « Voir aussi » : les autres articles du même paragraphe
-        if (list.length > 1) {
-            for (const a of list) {
-                a.serieHtml = 'Voir aussi : ' + list.filter(x => x !== a).map(x => link(x.vedette)).join(' · ');
-            }
-        }
         for (let i = 0; i < list.length; i++) {
             const a = list[i];
             const plain = a.body.replace(/<[^>]+>/g, '').trim();
             const idOnly = /(etc|id|de même)/i.test(plain)
                 && /^(?:(?:etc|id|de même)\.?,?\s*)*$/i.test(plain);
             if (!idOnly) continue;
-            let target = null, prefix = '', suffix = '';
             if (/etc|de même/i.test(plain)) {
-                // série de dérivés : la racine du paragraphe (premier article)
-                if (i > 0) { target = list[0]; prefix = 'voir '; suffix = ' et ses dérivés'; }
+                // série de dérivés : chacun des autres articles du paragraphe
+                // est nommé, pour garder le lien avec toute la famille
+                const others = list.filter(x => x !== a);
+                if (!others.length) continue;
+                a.redirectHtml = '→ voir ' + others.map(x => link(x.vedette)).join(', ');
+                annotateIdRefs.log = annotateIdRefs.log || [];
+                annotateIdRefs.log.push(a.vedette + ' → ' + others.map(x => x.vedette).join(', ')
+                    + '  ::  ' + plain);
+                nbRefs++;
             } else if (i > 0) {
                 // « id. » seul : l'article qui précède dans le paragraphe
-                target = list[i - 1]; prefix = 'voir ';
+                const target = list[i - 1];
+                a.redirectHtml = '→ voir ' + link(target.vedette);
+                annotateIdRefs.log = annotateIdRefs.log || [];
+                annotateIdRefs.log.push(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
+                nbRefs++;
             }
-            if (!target || target === a) continue;
-            a.redirectHtml = '→ ' + prefix + link(target.vedette) + suffix;
-            annotateIdRefs.log = annotateIdRefs.log || [];
-            annotateIdRefs.log.push(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
-            nbRefs++;
         }
     }
     for (const a of articles) delete a.para;
@@ -1420,8 +1417,6 @@ function generateHTML(articles, notes) {
             notesPlain,
             // redirection cliquable pour les articles réduits à « id. »/« etc. »
             redirectHtml: a.redirectHtml || '',
-            // ligne « Voir aussi » vers les autres articles du même paragraphe
-            serieHtml: a.serieHtml || '',
             heads: heads,
             boldSegs: boldSegs,
             // l'index de recherche est calculé sur le corps original, ancres de
@@ -1520,10 +1515,6 @@ function generateHTML(articles, notes) {
     /* redirection d'un article réduit à « id. »/« etc. » : discret, sous le corps */
     .redirect { margin: 4px 0 0 10px; font-size: .85em; color: #666; }
     .redirect a { color: #8B4513; }
-    /* ligne « Voir aussi » : les autres articles du même paragraphe, en fin d'article */
-    .serie { margin: 6px 0 0 10px; padding-top: 4px; border-top: 1px dotted #c9b8a0;
-        font-size: .82em; color: #888; line-height: 1.5; }
-    .serie a { color: #8B4513; }
 </style>
 </head>
 <body>
@@ -1670,7 +1661,6 @@ function renderResults() {
              + (s.e.notesHtml
                  ? '<div class="notes">' + highlight(s.e.notesHtml, currentTerm, s.whole) + '</div>'
                  : '')
-             + (s.e.serieHtml ? '<div class="serie">' + s.e.serieHtml + '</div>' : '')
              + '</div>';
     }
     if (shown < lastResults.length) {
@@ -1711,10 +1701,10 @@ function renderResults() {
             if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); }
         });
     });
-    // redirections (« id. », « etc. ») et ligne « Voir aussi » : le clic lance la
-    // recherche de l'article cible sans recharger la page (le href « ?q=… »
-    // assure le repli avec rechargement)
-    out.querySelectorAll('.redirect a, .serie a').forEach(function(l) {
+    // redirections (« id. », « etc. ») : le clic lance la recherche de
+    // l'article cible sans recharger la page (le href « ?q=… » assure le repli
+    // avec rechargement)
+    out.querySelectorAll('.redirect a').forEach(function(l) {
         l.addEventListener('click', function(ev) {
             ev.preventDefault();
             var inp = document.getElementById('inputTextArea');
