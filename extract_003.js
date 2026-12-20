@@ -649,7 +649,16 @@ function extract(content) {
         const nextTok = tokens[bi + 1];
         const followedByCite = nextTok && nextTok.type === 'text'
             && /^\s*\([^()]*\)\s*\./.test(nextTok.text);
-        if (skipPartRef || midNotice || followedByCite) {
+        // « id. et X, Y, … » (« … uni ; id. et kanpennein, v. a. … ») : les
+        // formes en toutes lettres qui suivent un renvoi « id. et » appartiennent
+        // à l'entrée en cours et n'ouvrent pas d'article. La chaîne s'arrête à
+        // toute frontière de phrase ou de paragraphe. Les dérivés à tiret
+        // (« id. et -ein ») sont exclus : mergeSuffixEntries les fusionne en
+        // leur donnant leur alias.
+        const idEtForm = !/^[-–—]/.test(tok.text.trim())
+            && /id\.\s*et\s*(?:<[^>]+>|[^.;;:!?\u0001])*$/i.test(
+                content.slice(Math.max(0, tok.start - 300), tok.start));
+        if (skipPartRef || midNotice || followedByCite || idEtForm) {
             extract.midNoticeSkips = extract.midNoticeSkips || [];
             extract.midNoticeSkips.push(tok.text.trim() + '  «…' + beforeRaw.replace(/<[^>]+>/g, '').slice(-40) + '»');
             continue;

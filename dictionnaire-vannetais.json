@@ -5131,28 +5131,8 @@
         "italic": false
       }
     ],
-    "body": "var. de <b>arriù</b> <i>adj.</i> arrivé ; id. et",
+    "body": "var. de <b>arriù</b> <i>adj.</i> arrivé ; id. et <b>ariùein</b>, <b>arriùein</b>, <i>v. n.</i> arriver ;",
     "headHtml": "<b>arriù</b><span class=\"sep\">, </span><b>ariù</b>"
-  },
-  {
-    "vedette": "ariùein",
-    "variants": [
-      {
-        "text": "arriùein",
-        "italic": false,
-        "tokIdx": 3320,
-        "parts": [
-          {
-            "text": "arriùein",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "arriver ;",
-    "headHtml": "<b>ariùein</b><span class=\"sep\">, </span><b>arriùein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
-    "annotationsHtml": "<i>v. n.</i>",
-    "annotationsPlain": "v. n."
   },
   {
     "vedette": "arivé",
@@ -5610,18 +5590,10 @@
   {
     "vedette": "arrest",
     "variants": [],
-    "body": "arrêt, ce qui sert à arrêter, frein ; interruption ; jugement ; id. et",
+    "body": "arrêt, ce qui sert à arrêter, frein ; interruption ; jugement ; id. et <b>arrestein</b>, <i>v. n.</i> et <i>a.</i> s’arrêter ; arrêter, retenir ; louer (des journaliers) ; fixer par arrêté, décider, juger ;",
     "headHtml": "<b>arrest</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "arrestein",
-    "variants": [],
-    "body": "s’arrêter ; arrêter, retenir ; louer (des journaliers) ; fixer par arrêté, décider, juger ;",
-    "headHtml": "<b>arrestein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> et <i>a.</i></span>",
-    "annotationsHtml": "<i>v. n.</i> et <i>a.</i>",
-    "annotationsPlain": "v. n. et a."
   },
   {
     "vedette": "arrestemant",
@@ -10272,18 +10244,10 @@
   {
     "vedette": "bégad",
     "variants": [],
-    "body": "coup de langue\u0002127\u0002 ; id. et",
+    "body": "coup de langue\u0002127\u0002 ; id. et <b>bégaden</b>, <i>f.</i> pl. <b>-nneu</b>, bouchée ;",
     "headHtml": "<b>bégad</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span>.</span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>.",
     "annotationsPlain": "m. pl. eu."
-  },
-  {
-    "vedette": "bégaden",
-    "variants": [],
-    "body": "bouchée ;",
-    "headHtml": "<b>bégaden</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>-nneu</b></span></span>",
-    "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>-nneu</b></span>",
-    "annotationsPlain": "f. pl. -nneu"
   },
   {
     "vedette": "bégailh",
@@ -19836,18 +19800,10 @@
   {
     "vedette": "brundellat",
     "variants": [],
-    "body": "faire un bruit sourd, ronfler, comme les machines à battre ; id. et",
+    "body": "faire un bruit sourd, ronfler, comme les machines à battre ; id. et <b>brunellat</b>, <i>v. n.</i> mugir de fureur, se dit des taureaux.",
     "headHtml": "<b>brundellat</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
     "annotationsHtml": "<i>v. a.</i>",
     "annotationsPlain": "v. a."
-  },
-  {
-    "vedette": "brunellat",
-    "variants": [],
-    "body": "mugir de fureur, se dit des taureaux.",
-    "headHtml": "<b>brunellat</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
-    "annotationsHtml": "<i>v. n.</i>",
-    "annotationsPlain": "v. n."
   },
   {
     "vedette": "brusk",
@@ -70434,18 +70390,10 @@
   {
     "vedette": "kanpen",
     "variants": [],
-    "body": "uni ; id. et",
+    "body": "uni ; id. et <b>kanpennein</b>, <i>v. a.</i> unir, rendre uni, assortir, ranger, arranger, disposer, mettre en ordre ; façonner, soigner ; ramasser (son blé) ;",
     "headHtml": "<b>kanpen</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
     "annotationsPlain": "adj."
-  },
-  {
-    "vedette": "kanpennein",
-    "variants": [],
-    "body": "unir, rendre uni, assortir, ranger, arranger, disposer, mettre en ordre ; façonner, soigner ; ramasser (son blé) ;",
-    "headHtml": "<b>kanpennein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "kanpennereh",
@@ -74603,28 +74551,10 @@
         ]
       }
     ],
-    "body": "châtaigne ; pl. id. et <b>kisténenneu</b>,",
+    "body": "châtaigne ; pl. id. et <b>kisténenneu</b>, <b>kesténenneu</b>, <b>gué kistén</b>, châtaignier ; <i>kisténen doar</i>, terre-noix\u0002415\u0002, jarnotte\u0002416\u0002 ; <i>kisténen Bourdel</i>, marron ; <i>kisténen Indes</i>, marron d’Inde.",
     "headHtml": "<b>kisténen</b><span class=\"sep\">, </span><b>kesténen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>kistén</b></span>, <span class=\"form\"><b>kestén</b></span></span>",
     "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>kistén</b></span>, <span class=\"form\"><b>kestén</b></span>",
     "annotationsPlain": "f. pl. kistén, kestén"
-  },
-  {
-    "vedette": "kesténenneu",
-    "variants": [
-      {
-        "text": "gué kistén",
-        "italic": false,
-        "tokIdx": 45012,
-        "parts": [
-          {
-            "text": "gué kistén",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "châtaignier ; <i>kisténen doar</i>, terre-noix\u0002415\u0002, jarnotte\u0002416\u0002 ; <i>kisténen Bourdel</i>, marron ; <i>kisténen Indes</i>, marron d’Inde.",
-    "headHtml": "<b>kesténenneu</b><span class=\"sep\">, </span><b>gué kistén</b>"
   },
   {
     "vedette": "Kistreberh",

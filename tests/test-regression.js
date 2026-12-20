@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11464 articles', run.entries.length === 11464, String(run.entries.length));
+check('corpus : 11458 articles', run.entries.length === 11458, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'c72a390683b1ee0dd90a447548ef0500154a7699bfbd6071f73f1f6b567d19ea',
+  === '28aeca70bbbb160cb37798d920c0e8412a6f6274884fd3d99d70cd2131640144',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -438,6 +438,24 @@ check('dizobér : « disroeit, prés. » conservés dans le corps', (() => {
   const a = run.entries.find(e => e.vedette === 'dizobér');
   return a && /disroeit, prés\./.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'dizobér incomplet');
+
+// 34. renvois « id. et X » : les formes en toutes lettres qui suivent « id. et »
+// appartiennent à l'entrée en cours et n'ouvrent pas d'article parasite
+check('kanpen : entrée complète avec « id. et kanpennein »', (() => {
+  const a = run.entries.find(e => e.vedette === 'kanpen');
+  return a && /id\. et kanpennein, v\. a\. unir/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'kanpen tronqué');
+check('kanpennein : pas de vedette parasite', !run.entries.some(e => e.vedette === 'kanpennein'), 'vedette résiduelle');
+const rKanpennein = q('kanpennein');
+check('« kanpennein » : retrouvé via kanpen', rKanpennein.results.some(s => s.e.vedette === 'kanpen'),
+  rKanpennein.results.slice(0, 2).map(s => s.e.vedette).join(','));
+check('formes « id. et » absorbées (ariùein, arrestein, bégaden, brunellat, kesténenneu)',
+  !['ariùein', 'arrestein', 'bégaden', 'brunellat', 'kesténenneu'].some(v =>
+    run.entries.some(e => e.vedette === v)), 'vedette résiduelle');
+check('dariù : dérivé à tiret « -ein » fusionné avec alias', (() => {
+  const a = run.entries.find(e => e.vedette === 'dariù');
+  return a && (a.heads || []).includes('dariùein') && /id\. et -ein/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'dariù modifié');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
