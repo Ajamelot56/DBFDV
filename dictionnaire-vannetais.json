@@ -8101,10 +8101,13 @@
   {
     "vedette": "badailh",
     "variants": [],
-    "body": "bâillement ;",
+    "body": "bâillement ; <b>bahailh</b>, <i>m.</i> <b>bahailhal</b> <i>v. n.</i> etc.",
     "headHtml": "<b>badailh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
+    "annotationsPlain": "m.",
+    "aliases": [
+      "bahailh"
+    ]
   },
   {
     "vedette": "badailhal",
@@ -8152,14 +8155,6 @@
     "headHtml": "<b>badailhour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-lherion</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>-lherion</b></span>",
     "annotationsPlain": "m. pl. -lherion"
-  },
-  {
-    "vedette": "bahailh",
-    "variants": [],
-    "body": "etc.",
-    "headHtml": "<b>bahailh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> <span class=\"form\"><b>bahailhal</b></span> <i>v. n.</i></span>",
-    "annotationsHtml": "<i>m.</i> <span class=\"form\"><b>bahailhal</b></span> <i>v. n.</i>",
-    "annotationsPlain": "m. bahailhal v. n."
   },
   {
     "vedette": "badéein",
@@ -9692,18 +9687,13 @@
   {
     "vedette": "bastardiaj",
     "variants": [],
-    "body": "bâtardise ;",
+    "body": "bâtardise ; <b>bastardiah</b>, <i>f.</i> pl. <b>eu</b>, <b>bastardigeh</b>, <i>s.</i> id.",
     "headHtml": "<b>bastardiaj</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span>",
     "annotationsHtml": "<i>s.</i>",
-    "annotationsPlain": "s."
-  },
-  {
-    "vedette": "bastardiah",
-    "variants": [],
-    "body": "id.",
-    "headHtml": "<b>bastardiah</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span>, <span class=\"form\"><b>bastardigeh</b></span>, <i>s.</i></span>",
-    "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>eu</b></span>, <span class=\"form\"><b>bastardigeh</b></span>, <i>s.</i>",
-    "annotationsPlain": "f. pl. eu, bastardigeh, s."
+    "annotationsPlain": "s.",
+    "aliases": [
+      "bastardiah"
+    ]
   },
   {
     "vedette": "Bastau",
@@ -18154,10 +18144,13 @@
   {
     "vedette": "brein",
     "variants": [],
-    "body": "pourri, décomposé, infect ; <i>pen-vrein</i> (cheval) morveux (<i>Foér</i> 28), <i>brein teil</i>, tout à fait pourri, tout mouillé ;",
+    "body": "pourri, décomposé, infect ; <i>pen-vrein</i> (cheval) morveux (<i>Foér</i> 28), <i>brein teil</i>, tout à fait pourri, tout mouillé ; <b>breinanté</b>, <i>f.</i> <b>breinaté</b>, <i>m.</i> id.,",
     "headHtml": "<b>brein</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
+    "annotationsPlain": "adj.",
+    "aliases": [
+      "breinanté"
+    ]
   },
   {
     "vedette": "breinadur",
@@ -18166,14 +18159,6 @@
     "headHtml": "<b>breinadur</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "breinanté",
-    "variants": [],
-    "body": "id.,",
-    "headHtml": "<b>breinanté</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> <span class=\"form\"><b>breinaté</b></span>, <i>m.</i></span>",
-    "annotationsHtml": "<i>f.</i> <span class=\"form\"><b>breinaté</b></span>, <i>m.</i>",
-    "annotationsPlain": "f. breinaté, m."
   },
   {
     "vedette": "breinein",
@@ -28744,10 +28729,14 @@
   {
     "vedette": "diblantadur",
     "variants": [],
-    "body": "déplantement,",
+    "body": "déplantement, <b>displantadur</b>, <b>-tein</b> etc., id.",
     "headHtml": "<b>diblantadur</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
+    "annotationsPlain": "m. pl. eu",
+    "aliases": [
+      "displantadur",
+      "-tein"
+    ]
   },
   {
     "vedette": "diblantein",
@@ -28772,24 +28761,6 @@
     "headHtml": "<b>diblantour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-terion</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>-terion</b></span>",
     "annotationsPlain": "m. pl. -terion"
-  },
-  {
-    "vedette": "displantadur",
-    "variants": [
-      {
-        "text": "-tein",
-        "italic": false,
-        "tokIdx": 16573,
-        "parts": [
-          {
-            "text": "-tein",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "etc., id.",
-    "headHtml": "<b>displantadur</b><span class=\"sep\">, </span><b>-tein</b>"
   },
   {
     "vedette": "diblas",
@@ -29664,10 +29635,13 @@
         ]
       }
     ],
-    "body": "écumer, ôter de l’écume :",
+    "body": "écumer, ôter de l’écume :; <b>diskumein</b>, etc., id.",
     "headHtml": "<b>dichummenein</b><span class=\"sep\">, </span><b>dichumein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
     "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
+    "annotationsPlain": "v. a.",
+    "aliases": [
+      "diskumein"
+    ]
   },
   {
     "vedette": "dichumeréz",
@@ -29676,12 +29650,6 @@
     "headHtml": "<b>dichumeréz</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>-ézed</b></span></span>",
     "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>-ézed</b></span>",
     "annotationsPlain": "f. pl. -ézed"
-  },
-  {
-    "vedette": "diskumein",
-    "variants": [],
-    "body": "etc., id.",
-    "headHtml": "<b>diskumein</b>"
   },
   {
     "vedette": "didach",
@@ -34101,10 +34069,13 @@
         ]
       }
     ],
-    "body": "émonde ;",
+    "body": "émonde ; <b>diolbradur</b>, etc., id.",
     "headHtml": "<b>diorbladur</b><span class=\"sep\">, </span><b>diorblaj</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
+    "annotationsPlain": "m. pl. eu",
+    "aliases": [
+      "diolbradur"
+    ]
   },
   {
     "vedette": "diorblein",
@@ -34121,12 +34092,6 @@
     "headHtml": "<b>diorblour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i>pl. <span class=\"form\"><b>-lerion</b></span></span>",
     "annotationsHtml": "<i>m.</i>pl. <span class=\"form\"><b>-lerion</b></span>",
     "annotationsPlain": "m. pl. -lerion"
-  },
-  {
-    "vedette": "diolbradur",
-    "variants": [],
-    "body": "etc., id.",
-    "headHtml": "<b>diolbradur</b>"
   },
   {
     "vedette": "dioskalein",
@@ -34764,9 +34729,10 @@
   {
     "vedette": "dishanat",
     "variants": [],
-    "body": "inconnu, qu’on ne connaît pas; <b>dishanaù</b>, <i>adj.</i> id. ;",
+    "body": "inconnu, qu’on ne connaît pas; <b>dishanaù</b>, <i>adj.</i> id. ; <b>dianat</b>, etc., id.",
     "aliases": [
-      "dishanaù"
+      "dishanaù",
+      "dianat"
     ],
     "headHtml": "<b>dishanat</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
@@ -34811,12 +34777,6 @@
     "headHtml": "<b>dishanaùedigeh</b><span class=\"sep\">, </span><b>dishanaùdigeh</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i></span>",
     "annotationsHtml": "<i>f.</i>",
     "annotationsPlain": "f."
-  },
-  {
-    "vedette": "dianat",
-    "variants": [],
-    "body": "etc., id.",
-    "headHtml": "<b>dianat</b>"
   },
   {
     "vedette": "dishaval",
@@ -39561,8 +39521,12 @@
         ]
       }
     ],
-    "body": "<i>m.</i> pl. <b>eu</b> et <b>deu</b> <b>zorn</b>,",
-    "headHtml": "<b>dorn</b><span class=\"sep\">, </span><b>dourn</b>"
+    "body": "<i>m.</i> pl. <b>eu</b> et <b>deu</b> <b>zorn</b>, <b>dournad</b>, <b>ig</b>, etc.",
+    "headHtml": "<b>dorn</b><span class=\"sep\">, </span><b>dourn</b>",
+    "aliases": [
+      "dournad",
+      "ig"
+    ]
   },
   {
     "vedette": "dehorn",
@@ -39674,24 +39638,6 @@
     "headHtml": "<b>dornig</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>dehornigeu</b></span>, <span class=\"form\"><b>deournigeu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>dehornigeu</b></span>, <span class=\"form\"><b>deournigeu</b></span>",
     "annotationsPlain": "m. pl. dehornigeu, deournigeu"
-  },
-  {
-    "vedette": "dournad",
-    "variants": [
-      {
-        "text": "ig",
-        "italic": false,
-        "tokIdx": 22625,
-        "parts": [
-          {
-            "text": "ig",
-            "italic": false
-          }
-        ]
-      }
-    ],
-    "body": "etc.",
-    "headHtml": "<b>dournad</b><span class=\"sep\">, </span><b>ig</b>"
   },
   {
     "vedette": "dosein",

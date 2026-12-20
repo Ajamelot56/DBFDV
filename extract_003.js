@@ -655,10 +655,10 @@ function extract(content) {
         // toute frontière de phrase ou de paragraphe. Les dérivés à tiret
         // (« id. et -ein ») sont exclus : mergeSuffixEntries les fusionne en
         // leur donnant leur alias.
-        const idEtForm = !/^[-–—]/.test(tok.text.trim())
+        const idForm = !/^[-–—]/.test(tok.text.trim())
             && /id\.\s*et\s*(?:<[^>]+>|[^.;;:!?\u0001])*$/i.test(
                 content.slice(Math.max(0, tok.start - 300), tok.start));
-        if (skipPartRef || midNotice || followedByCite || idEtForm) {
+        if (skipPartRef || midNotice || followedByCite || idForm) {
             extract.midNoticeSkips = extract.midNoticeSkips || [];
             extract.midNoticeSkips.push(tok.text.trim() + '  «…' + beforeRaw.replace(/<[^>]+>/g, '').slice(-40) + '»');
             continue;
@@ -718,9 +718,17 @@ function extract(content) {
 
     starts.sort((a, b) => a.pos - b.pos);
 
+    // positions des frontières de paragraphe (sentinelles \u0001 posées par
+    // clean_002) : chaque article est rattaché au numéro de son paragraphe,
+    // pour fondre les renvois « id. »/« etc. » dans la racine de la série
+    const paraBreaks = [];
+    for (let k = 0; k < content.length; k++) if (content[k] === '\u0001') paraBreaks.push(k);
+
     const articles = [];
+    let paraIdx = 0;
     for (let i = 0; i < starts.length; i++) {
         const s = starts[i];
+        while (paraIdx < paraBreaks.length && paraBreaks[paraIdx] < s.pos) paraIdx++;
         const end = i + 1 < starts.length ? starts[i + 1].pos : content.length;
         if (s.special) {
             let body = content.slice(s.italicEnd, end).replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
@@ -730,7 +738,8 @@ function extract(content) {
                 vedette: s.vedette,
                 vedetteItalic: true,
                 variants: [],
-                body
+                body,
+                para: paraIdx
             });
             continue;
         }
@@ -777,7 +786,12 @@ function extract(content) {
             if (rx2.test(body)) body = body.replace(rx2, '');
         }
         if (!vedette || !body) continue;
-        const rec = { vedette, variants: s.variants, body, startPos: s.pos };
+        const rec = { vedette, variants: s.variants, body, startPos: s.pos, para: paraIdx };
+        // corps complet d'origine après la vedette (variantes, notices et
+        // définition dans l'ordre et le style de la source) : nécessaire pour
+        // réinjecter l'article entier lors d'une fusion ultérieure
+        rec.fullBody = content.slice(tokens[s.headEnd || s.boldTok].end, end)
+            .replace(/\u0001/g, ' ').replace(/\s+$/, '');
         // conserver le style d'origine de la vedette : segments multiples
         // (gras+italique) ou premier mot italique absorbé (« ki Spagnolig ») —
         // l'italique distingue les formes bas-vannetaises
@@ -823,7 +837,72 @@ function extract(content) {
     }
     extract.nbSplit = nbSplit;
     extract.nbKeptWhole = nbKeptWhole;
-    return final;
+    // articles dont la définition se réduit à « id. » et/ou « etc. » : renvoi
+    // à l'article précédent (radical ou série de dérivés déjà décrite) — on les
+    // fond dans celui-ci en conservant le texte et l'ordre de la source
+    return mergeIdRefEntries(final);
+}
+
+// ------------------------------------------------------- renvois « id. » et séries « etc. »
+// Un article dont la définition se réduit à « id. » et/ou « etc. » renvoie au
+// radical ou à la série de dérivés déjà décrite : isolé, il perd son sens.
+// Cible du rattachement :
+// - « etc. » (série de dérivés) → la racine du paragraphe (premier article de
+//   la série) : « displantadur, etc., id. » → « diblantadur » ;
+// - « id. » seul, précédé d'une notice de genre/nombre (« m. id. », « f. id. ») :
+//   le masculin/féminin du radical → racine du paragraphe : « breinanté, m. id. »
+//   → « brein » (et non « breinadur » qui le précède) ;
+// - « id. » seul, précédé d'une notice de catégorie (« s. id. », « adj. id. ») :
+//   l'entrée de cette catégorie qui précède dans le paragraphe :
+//   « bastardiah, s. id. » → « bastardiaj » (bâtardise, et non « bastard »).
+// On fond l'article dans sa cible en réinjectant le corps d'origine (ordre et
+// style de la source conservés), et on garde sa vedette et ses variantes
+// comme alias pour la recherche.
+function mergeIdRefEntries(articles) {
+    const out = [];
+    let nbMerged = 0;
+    const GENDER_NUM = /^(?:m|f|pl|sg)\.?$/i;
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const a of articles) {
+        const plain = a.body.replace(/<[^>]+>/g, '').trim();
+        const idOnly = /(etc|id|de même)/i.test(plain)
+            && /^(?:(?:etc|id|de même)\.?,?\s*)*$/i.test(plain);
+        // racine du paragraphe : premier article survivant de la même série
+        const root = typeof a.para === 'number' ? out.find(x => x.para === a.para) : null;
+        let target = root && root !== a ? root : null;
+        if (target && idOnly && a.fullBody) {
+            // notice qui précède « id. » dans le corps d'origine
+            const fbPlain = a.fullBody.replace(/<[^>]+>/g, ' ');
+            const m = fbPlain.match(/([a-zà-ÿ.]+(?:\s+[a-zà-ÿ.]+)?)\s*,?\s+id\./i);
+            const notice = m ? m[1].replace(/\s+/g, ' ').trim().toLowerCase() : '';
+            if (notice && !GENDER_NUM.test(notice) && !/^(etc|de même)\.?$/.test(notice)) {
+                // notice de catégorie (« s. », « adj. », « v. a. »…) : l'entrée de
+                // cette catégorie la plus proche dans le paragraphe
+                const catRx = new RegExp('(^|\\s)' + esc(notice) + '(\\s|$)');
+                const cand = out.findLast(x => x.para === a.para && x !== a
+                    && x.annotationsPlain && catRx.test(x.annotationsPlain));
+                if (cand) target = cand;
+            }
+        }
+        if (target && idOnly && a.fullBody) {
+            const tail = target.body.replace(/\s+$/, '');
+            const sep = !tail ? '' : (/[,;]\s*$/.test(tail) || /\b(et|ou)\s*$/i.test(tail) ? ' ' : '; ');
+            target.body = tail + sep + (a.vedetteHtml || '<b>' + a.vedette + '</b>') + a.fullBody;
+            if (!target.aliases) target.aliases = [];
+            for (const f of [a.vedette, ...(a.variants || []).map(v => v.text)]) {
+                if (!target.aliases.includes(f)) target.aliases.push(f);
+            }
+            mergeIdRefEntries.log = mergeIdRefEntries.log || [];
+            mergeIdRefEntries.log.push(target.vedette + ' + ' + a.vedette + '  ::  ' + plain);
+            nbMerged++;
+            continue;
+        }
+        delete a.fullBody;
+        out.push(a);
+    }
+    for (const a of out) delete a.para;
+    mergeIdRefEntries.nbMerged = nbMerged;
+    return out;
 }
 
 // ------------------------------------------------------- adjectifs nus accolés à leur nom
@@ -1701,6 +1780,7 @@ function main() {
     console.log(`   fusions par énumération/id. : ${(mergeSuffixEntries.continuationMerges || []).length}`);
     console.log(`   fragments de saut de page fondus : ${(mergePageBreakFragments.log || []).length}`);
     console.log(`   articles « id. » fondus dans le précédent : ${mergeIdEntries.nbMerged || 0}`);
+    console.log(`   renvois « id. »/« etc. » fondus dans l’article de référence : ${mergeIdRefEntries.nbMerged || 0}`);
     console.log(`   segments de variante recollés (même forme, espace seule) : ${groupTest.mergedParts || 0}`);
     const withVariants = articles.filter(a => a.variants && a.variants.length > 0);
     console.log(`Avec variantes : ${withVariants.length}`);
@@ -1725,6 +1805,6 @@ function main() {
     console.log(`Écrit : ${OUT_HTML}`);
 }
 
-module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries };
+module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, mergeIdRefEntries };
 
 if (require.main === module) main();
