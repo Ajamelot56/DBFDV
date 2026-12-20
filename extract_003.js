@@ -479,6 +479,32 @@ function extract(content) {
         const skipPart = /(^|[\s>])part\.\s*$/i.test(trimmedBefore)
             && !/d[’'](?:autre|une) part\.\s*$/i.test(trimmedBefore)
             && !/de part en part\.\s*$/i.test(trimmedBefore);
+        // Notice italique « part. » seule avant le gras (« derhel, <i>part.</i>
+        // <b>dalhet</b>, <i>v. a.</i> tenir… ») : le gras est le verbe de
+        // référence du participe, sa notice et sa définition appartiennent à
+        // l'article du participe — il ne doit pas ouvrir d'article. On ne le
+        // retire que si une notice verbale le suit (« v. a. », « v. n. »…) ;
+        // les formes à gloss propre (« part. <b>alianset</b>, allié… ») gardent
+        // leur article.
+        let prevIdx = bi - 1;
+        while (prevIdx >= 0 && tokens[prevIdx].type === 'text' && /^\s+$/.test(tokens[prevIdx].text)) prevIdx--;
+        const prevTok = prevIdx >= 0 ? tokens[prevIdx] : null;
+        const italicPart = prevTok && prevTok.type === 'i' && prevTok.text.trim() === 'part.';
+        let followsVerbalNotice = false;
+        if (italicPart) {
+            for (let k = bi + 1; k <= bi + 4 && k < tokens.length; k++) {
+                const nt = tokens[k];
+                if (nt.type === 'text') {
+                    if (/^[\s,;:.]+$/.test(nt.text)) continue;   // espaces, virgule de liste
+                    break;                                       // vrai texte : pas de notice juste après
+                }
+                if (nt.type === 'i' && isNotice(nt.text)) {
+                    followsVerbalNotice = /^v\./i.test(nt.text.trim());
+                }
+                break;
+            }
+        }
+        const skipPartRef = skipPart || (italicPart && followsVerbalNotice);
         // parcours arrière : on saute la vedette si on est encore dans la notice du
         // groupe courant (notice stylée, ou « (et jibé) » entre parenthèses). Sont
         // transparents : les têtes et formes fléchies, les coordinations « et/ou »,
@@ -585,7 +611,7 @@ function extract(content) {
             const meaningful = words.filter(w => /[^\s(),;:«»…'’–—.*!?0-9-]/.test(w) && !/^(et|ou|et\/ou)$/i.test(w));
             if (meaningful.length) { midNotice = true; break; }
         }
-        if (skipPart || midNotice) {
+        if (skipPartRef || midNotice) {
             extract.midNoticeSkips = extract.midNoticeSkips || [];
             extract.midNoticeSkips.push(tok.text.trim() + '  «…' + beforeRaw.replace(/<[^>]+>/g, '').slice(-40) + '»');
             continue;

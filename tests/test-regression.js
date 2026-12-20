@@ -186,9 +186,9 @@ let corpus = '';
 for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',') + '|' + e.body + '\n';
 }
-check('corpus : 11528 articles', run.entries.length === 11528, String(run.entries.length));
+check('corpus : 11526 articles', run.entries.length === 11526, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'e0d0b2cce2be8379f4abd1471607abce78f22f970eddfa02e95a933a9e568368',
+  === '1545e6df62490b2d62b8872b3a7b3d196e4bc35e7801f0ec27bd3293f39751f2',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -251,6 +251,20 @@ check('groeit : article alphabétique restauré', (() => {
   return a && /accoutumé/.test(a.body);
 })(), 'groeit absent');
 check('ken : article restauré', run.entries.some(e => e.vedette === 'ken'), 'ken absent');
+
+// 22. participe suivi de son verbe de référence : la notice « part. » seule
+// ne doit pas laisser l'article sans définition (« derhel, part. dalhet, v. a. … »)
+check('derhel : définition complète (part. dalhet, v. a. tenir)', (() => {
+  const a = run.entries.find(e => e.vedette === 'derhel');
+  return a && /part\. dalhet, v\. a\. tenir, retenir/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'derhel incomplet');
+check('disturel : définition complète (part. distaulet, v. a. rejeter)', (() => {
+  const a = run.entries.find(e => e.vedette === 'disturel');
+  return a && /part\. distaulet, v\. a\. rejeter\./.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'disturel incomplet');
+// aucun article réduit à la seule notice « part. »
+check('aucun corps réduit à « part. »', !run.entries.some(e =>
+  e.body.replace(/<[^>]+>/g, '').trim() === 'part.'), 'article résiduel');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
