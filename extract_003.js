@@ -834,7 +834,7 @@ function extract(content) {
     extract.nbKeptWhole = nbKeptWhole;
     // articles dont la définition se réduit à « id. » et/ou « etc. » : le
     // renvoi devient une redirection cliquable, et chaque article reçoit une
-    // ligne « Série » vers les autres articles de son paragraphe
+    // ligne « Voir aussi » vers les autres articles de son paragraphe
     return annotateIdRefs(final);
 }
 
@@ -847,8 +847,8 @@ function extract(content) {
 // - « id. » seul → l'article qui précède dans le même paragraphe
 //   (« bastardiah, s. id. » → « bastardiaj » ; « breinanté, m. id. » → « breinadur ») ;
 // - « etc. » / « de même » → la racine du paragraphe, c'est-à-dire la série de
-//   dérivés (« bahailh, etc. » → « voir la série de badailh »).
-// En outre, chaque article reçoit une ligne « Série » reliant les autres
+//   dérivés (« bahailh, etc. » → « voir badailh et ses dérivés »).
+// En outre, chaque article reçoit une ligne « Voir aussi » reliant les autres
 // articles de son paragraphe : on garde le lien avec toute la famille de
 // dérivés sans tout fusionner.
 function annotateIdRefs(articles) {
@@ -864,10 +864,10 @@ function annotateIdRefs(articles) {
         paras.get(a.para).push(a);
     }
     for (const list of paras.values()) {
-        // ligne « Série » : les autres articles du même paragraphe
+        // ligne « Voir aussi » : les autres articles du même paragraphe
         if (list.length > 1) {
             for (const a of list) {
-                a.serieHtml = 'Série : ' + list.filter(x => x !== a).map(x => link(x.vedette)).join(' · ');
+                a.serieHtml = 'Voir aussi : ' + list.filter(x => x !== a).map(x => link(x.vedette)).join(' · ');
             }
         }
         for (let i = 0; i < list.length; i++) {
@@ -876,16 +876,16 @@ function annotateIdRefs(articles) {
             const idOnly = /(etc|id|de même)/i.test(plain)
                 && /^(?:(?:etc|id|de même)\.?,?\s*)*$/i.test(plain);
             if (!idOnly) continue;
-            let target = null, label = '';
+            let target = null, prefix = '', suffix = '';
             if (/etc|de même/i.test(plain)) {
                 // série de dérivés : la racine du paragraphe (premier article)
-                if (i > 0) { target = list[0]; label = 'la série de '; }
+                if (i > 0) { target = list[0]; prefix = 'voir '; suffix = ' et ses dérivés'; }
             } else if (i > 0) {
                 // « id. » seul : l'article qui précède dans le paragraphe
-                target = list[i - 1]; label = 'voir ';
+                target = list[i - 1]; prefix = 'voir ';
             }
             if (!target || target === a) continue;
-            a.redirectHtml = '→ ' + label + link(target.vedette);
+            a.redirectHtml = '→ ' + prefix + link(target.vedette) + suffix;
             annotateIdRefs.log = annotateIdRefs.log || [];
             annotateIdRefs.log.push(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
             nbRefs++;
@@ -1420,7 +1420,7 @@ function generateHTML(articles, notes) {
             notesPlain,
             // redirection cliquable pour les articles réduits à « id. »/« etc. »
             redirectHtml: a.redirectHtml || '',
-            // ligne « Série » vers les autres articles du même paragraphe
+            // ligne « Voir aussi » vers les autres articles du même paragraphe
             serieHtml: a.serieHtml || '',
             heads: heads,
             boldSegs: boldSegs,
@@ -1520,7 +1520,7 @@ function generateHTML(articles, notes) {
     /* redirection d'un article réduit à « id. »/« etc. » : discret, sous le corps */
     .redirect { margin: 4px 0 0 10px; font-size: .85em; color: #666; }
     .redirect a { color: #8B4513; }
-    /* ligne « Série » : les autres articles du même paragraphe, en fin d'article */
+    /* ligne « Voir aussi » : les autres articles du même paragraphe, en fin d'article */
     .serie { margin: 6px 0 0 10px; padding-top: 4px; border-top: 1px dotted #c9b8a0;
         font-size: .82em; color: #888; line-height: 1.5; }
     .serie a { color: #8B4513; }
@@ -1709,7 +1709,7 @@ function renderResults() {
             if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); }
         });
     });
-    // redirections (« id. », « etc. ») et ligne « Série » : le clic lance la
+    // redirections (« id. », « etc. ») et ligne « Voir aussi » : le clic lance la
     // recherche de l'article cible sans recharger la page (le href « ?q=… »
     // assure le repli avec rechargement)
     out.querySelectorAll('.redirect a, .serie a').forEach(function(l) {

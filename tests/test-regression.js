@@ -459,9 +459,9 @@ check('dariù : dérivé à tiret « -ein » fusionné avec alias', (() => {
 
 // 35. renvois « id. » et séries « etc. » : l'article réduit à un renvoi garde
 // son article et son texte d'origine ; le renvoi devient une redirection
-// cliquable (« id. » seul → article précédent du paragraphe, « etc. » → série
-// de la racine), et chaque article relie les autres articles de son
-// paragraphe via une ligne « Série »
+// cliquable (« id. » seul → article précédent du paragraphe, « etc. » → « voir
+// … et ses dérivés » vers la racine), et chaque article relie les autres
+// articles de son paragraphe via une ligne « Voir aussi »
 check('bastardiah : article conservé, redirection vers bastardiaj', (() => {
   const a = run.entries.find(e => e.vedette === 'bastardiah');
   return a && /id\./.test(a.body.replace(/<[^>]+>/g, ''))
@@ -472,20 +472,24 @@ check('breinanté : redirection vers breinadur', (() => {
   const a = run.entries.find(e => e.vedette === 'breinanté');
   return a && /href="\?q=breinadur"/.test(a.redirectHtml || '');
 })(), 'redirection absente');
-check('bahailh : redirection vers la série de badailh', (() => {
+check('bahailh : redirection vers badailh et ses dérivés', (() => {
   const a = run.entries.find(e => e.vedette === 'bahailh');
-  return a && /href="\?q=badailh"/.test(a.redirectHtml || '') && /série de/.test(a.redirectHtml || '');
+  return a && /href="\?q=badailh"/.test(a.redirectHtml || '') && /et ses dérivés/.test(a.redirectHtml || '');
 })(), 'redirection absente');
-check('displantadur : redirection vers la série de diblantadur', (() => {
+check('displantadur : redirection vers diblantadur et ses dérivés', (() => {
   const a = run.entries.find(e => e.vedette === 'displantadur');
-  return a && /href="\?q=diblantadur"/.test(a.redirectHtml || '') && /série de/.test(a.redirectHtml || '');
+  return a && /href="\?q=diblantadur"/.test(a.redirectHtml || '') && /et ses dérivés/.test(a.redirectHtml || '');
 })(), 'redirection absente');
-check('ligne Série : breinadur relie les articles de son paragraphe', (() => {
+check('ligne « Voir aussi » : breinadur relie les articles de son paragraphe', (() => {
   const a = run.entries.find(e => e.vedette === 'breinadur');
   return a && /data-q="brein"/.test(a.serieHtml || '') && /data-q="breinanté"/.test(a.serieHtml || '')
     && /data-q="breinein"/.test(a.serieHtml || '');
 })(), 'ligne Série absente');
-check('ligne Série : badailh relie bahailh et ses dérivés', (() => {
+check('ligne « Voir aussi » : libellé', (() => {
+  const a = run.entries.find(e => e.vedette === 'breinadur');
+  return a && /^Voir aussi : /.test(a.serieHtml || '');
+})(), 'libellé absent');
+check('ligne « Voir aussi » : badailh relie bahailh et ses dérivés', (() => {
   const a = run.entries.find(e => e.vedette === 'badailh');
   return a && /data-q="bahailh"/.test(a.serieHtml || '');
 })(), 'ligne Série absente');
