@@ -1241,6 +1241,17 @@ function generateHTML(articles, notes) {
              + '<span class="so-tip">' + txt.trim() + '</span></span>';
     }).replace(/\u0006/g, '');
 
+    // URL des notes rendues cliquables ; la ponctuation fermante (« ) », « ] »,
+    // « . », « , »…) reste hors du lien
+    const linkifyUrls = s => s.replace(/(https?:\/\/|www\.)[^\s<>"']+/g, function(m) {
+        let url = m, trail = '';
+        const tm = m.match(/[)\].,;:!?»…]+$/);
+        if (tm) { trail = tm[0]; url = m.slice(0, m.length - trail.length); }
+        if (!url) return m;
+        const href = url.startsWith('www.') ? 'http://' + url : url;
+        return '<a href="' + href + '" target="_blank" rel="noopener">' + url + '</a>' + trail;
+    });
+
     // notes de bas de page : l'ancre \u0002N\u0002 (posée par clean-odt-001 à la
     // position exacte) devient un appel de note en bulle ; les notes sans ancre
     // (paragraphe non émis) sont rattachées par leur contexte de vedette
@@ -1287,6 +1298,7 @@ function generateHTML(articles, notes) {
             inner = inner.replace(/\u0002([^\u0002]+)\u0002/g, (mm, c2) =>
                 ' <sup>(' + c2 + ')</sup>');   // note imbriquée : renvoi simple
             inner = mskHtml(inner);
+            inner = linkifyUrls(inner);
             noteItems.push({ n: n, html: inner });
         }
         body = body.replace(/\u0003(\d+)\u0003/g,
@@ -1415,6 +1427,7 @@ function generateHTML(articles, notes) {
     /* bloc de notes, visible d'office en fin d'article, police réduite */
     .notes { margin-top: 6px; padding-top: 4px; border-top: 1px dotted #c9b8a0;
         font-size: .85em; color: #555; line-height: 1.4; }
+    .notes a { color: #8B4513; }
     .note { margin: 2px 0; transition: background .4s; }
     .note.hl { background: #ffe9b3; transition: none; }
     .n-n { color: #8B4513; font-weight: bold; margin-right: 4px; }

@@ -395,5 +395,17 @@ check('ponnérded : parenthèse « (peu usité) » dans les annotations', (() =>
 check('articles de suffixe « -ad » conservés', run.entries.filter(e => e.vedette === '-ad').length === 3,
   String(run.entries.filter(e => e.vedette === '-ad').length));
 
+// 31. URL des notes de bas de page rendues cliquables, la ponctuation
+// fermante restant hors du lien
+check('notes : URL cliquables (target _blank, rel noopener)', (() => {
+  const e = run.entries.find(x => x.notesHtml && x.notesHtml.includes('cnrtl.fr'));
+  return !!e && /<a href="https:\/\/www\.cnrtl\.fr\/definition\/academie8\/pic\/\/2" target="_blank" rel="noopener">/.test(e.notesHtml);
+})(), 'lien absent');
+check('notes : ponctuation fermante hors du lien', (() => {
+  const e = run.entries.find(x => x.notesHtml && x.notesHtml.includes('cnrtl.fr'));
+  return !!e && /<\/a>\)<\/div>/.test(e.notesHtml);
+})(), 'ponctuation capturée par le lien');
+check('CSS : liens des notes en brun', /\.notes a \{ color: #8B4513; \}/.test(html), 'règle absente');
+
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
