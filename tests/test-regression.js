@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11431 articles', run.entries.length === 11431, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'f0923f8e38430c7b5586e66b47663890eba7b9d00da5ba87ddfec01c38415c89',
+  === '4dacecadcc0b3e36ab99985832b5ce746bcf0e4f71bb84e9f36d84ca6e0986e4',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -586,6 +586,25 @@ check('brehonen : formes en vedette, définition au corps', (() => {
   return a && /etc\. et brehoneu, berhoneu, etc\./.test(head)
     && /^miette, morceau/.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'brehonen mal traité');
+
+// 40. harmonisation des participes : la mention et sa forme sont ensemble
+// dans la ligne de vedette (« part. eit », « part. et ») ; les cas à
+// spécification particulière sont respectés (bouitat : forme au corps ;
+// kir : dérivé mentionné dans le corps, normal)
+check('ankoéhat : « part. eit » complet en tête, glose au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'ankoéhat');
+  return a && /part\.\s*(?:<\/i>)?<span class="form"><b>eit<\/b><\/span>/.test(a.headHtml || '')
+    && /^oublier/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'harmonisation absente');
+check('arat : « part. et » complet en tête, glose au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'arat');
+  return a && /part\.\s*(?:<\/i>)?<span class="form"><b>et<\/b><\/span>/.test(a.headHtml || '')
+    && /^charruer/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'harmonisation absente');
+check('kir : « p. eit » reste au corps (verbe dérivé mentionné)', (() => {
+  const a = run.entries.find(e => e.vedette === 'kir');
+  return a && /p\. <b>eit<\/b>/.test(a.body) && !/p\. <span class="form">/.test(a.headHtml || '');
+})(), 'kir modifié');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

@@ -854,8 +854,38 @@ function extract(content) {
     }
     extract.nbSplit = nbSplit;
     extract.nbKeptWhole = nbKeptWhole;
-    // corrections ciblées de segmentation, puis règles générales de renvois
-    return annotateRefs(applyManualFixes(final));
+    // corrections ciblées de segmentation, harmonisation des participes, puis
+    // règles générales de renvois
+    return annotateRefs(harmonizeParticiples(applyManualFixes(final)));
+}
+
+// ------------------------------------------------------- harmonisation des participes
+// La mention du participe et sa forme doivent figurer ensemble dans la ligne
+// de vedette (comme « p. gorteit » de gortoz) : quand la marque « part. »/« p. »
+// est en tête mais que la forme est restée au corps, on la replace dans la
+// vedette, dans le span d'annotation, et on la garde cherchable (variantes).
+// « bouitat » fait exception : sa spécification place la forme au corps,
+// avec la définition. ("kir" n'est pas concerné : son « p. eit » appartient
+// à des entrées dérivées (-at, -ein), pas à l'article kir lui-même.)
+function harmonizeParticiples(articles) {
+    for (const a of articles) {
+        if (a.vedette === 'bouitat') continue;
+        const plainHead = a.headHtml.replace(/<[^>]+>/g, '');
+        if (!/(?:part|p)\.\s*$/.test(plainHead)) continue;
+        const m = a.body.match(/^(<b>[^<]+<\/b>)(?:<span class="sep">, <\/span>)?,?\s*/);
+        if (!m) continue;
+        const formText = m[1].replace(/<[^>]+>/g, '');
+        const formHtml = '<span class="form">' + m[1] + '</span>';
+        a.headHtml = a.headHtml.replace(/<\/span>$/, formHtml + '</span>');
+        a.body = a.body.slice(m[0].length);
+        a.variants = a.variants || [];
+        if (!a.variants.some(v => v.text === formText)) {
+            a.variants.push({ text: formText, italic: false });
+        }
+        a.annotationsPlain = ((a.annotationsPlain ? a.annotationsPlain + ' ' : '')
+            + formText).trim();
+    }
+    return articles;
 }
 
 // ------------------------------------------------------- helpers de liens
@@ -1951,6 +1981,6 @@ function main() {
     console.log(`Écrit : ${OUT_HTML}`);
 }
 
-module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateRefs, applyManualFixes };
+module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateRefs, applyManualFixes, harmonizeParticiples };
 
 if (require.main === module) main();
