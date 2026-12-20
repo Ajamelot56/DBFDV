@@ -1594,7 +1594,9 @@ function highlight(html, term, wholeOnly) {
 // de la zone où le mot est trouvé : vedette pour une correspondance de tête,
 // notes pour une correspondance de note, corps sinon), puis ordre alphabétique.
 function search() {
-    currentTerm = document.getElementById('inputTextArea').value.trim().toLowerCase();
+    // les apostrophes dactylographes tapées sont normalisées en apostrophes
+    // typographiques pour retrouver les mêmes résultats
+    currentTerm = document.getElementById('inputTextArea').value.trim().toLowerCase().replace(/'/g, '’');
     termShown = currentTerm;
     if (!currentTerm) { lastResults = []; shown = 0; document.getElementById('results').innerHTML = ''; return; }
     const scored = [];
@@ -1780,7 +1782,10 @@ if (typeof window !== 'undefined' && window.addEventListener) {
 function main() {
     console.log('=== Extraction 003 ===\n');
     const html = fs.readFileSync(SOURCE, 'utf8');
-    const content = extractBody(html);
+    // apostrophes dactylographes (') → typographiques (’) dans le texte du
+    // dictionnaire : affichage et index de recherche ; une recherche tapée avec
+    // « ' » doit retrouver les mêmes résultats qu’avec « ’ »
+    const content = extractBody(html).replace(/'/g, '’');
 
     const articles = extract(content);
 
@@ -1790,7 +1795,9 @@ function main() {
     const notesPath = path.join(__dirname, path.basename(SOURCE)
         .replace(/^DBFV-cleaned-/, 'notes-').replace(/\.html$/, '.json'));
     if (fs.existsSync(notesPath)) {
-        notes = JSON.parse(fs.readFileSync(notesPath, 'utf8'));
+        // idem pour les notes : le JSON n’employant que des guillemets
+        // doubles, le remplacement ne touche que le contenu des chaînes
+        notes = JSON.parse(fs.readFileSync(notesPath, 'utf8').replace(/'/g, '’'));
         console.log(`Notes de bas de page : ${notes.length}`);
     }
 

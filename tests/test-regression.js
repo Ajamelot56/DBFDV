@@ -195,8 +195,8 @@ for (const e of run.entries) {
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
 check('corpus : 11458 articles', run.entries.length === 11458, String(run.entries.length));
-check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '28aeca70bbbb160cb37798d920c0e8412a6f6274884fd3d99d70cd2131640144',
+check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
+  === '85a95d96a0965232ece43278b69da46462781cbef1fe56da3cad555ea2f4ef57',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -498,6 +498,20 @@ check('« bastardiah » : article propre en tête de recherche', rBastardiah2.re
   rBastardiah2.results.slice(0, 2).map(s => s.e.vedette).join(','));
 check('redirections et séries : CSS présent',
   /\.redirect \{/.test(html) && /\.serie \{/.test(html), 'règles absentes');
+
+// 36. apostrophes : dactylographes (') normalisées en typographiques (’),
+// dans le corpus (vedettes, corps, notes) comme dans le terme de recherche —
+// une recherche tapée avec « ' » doit retrouver les mêmes résultats
+check('corpus : aucune apostrophe dactylographe résiduelle', run.entries.every(e =>
+  !/'/.test(e.vedette + e.body + (e.headHtml || '') + (e.notesHtml || '')
+    + JSON.stringify(e.variants || []))), 'apostrophe résiduelle');
+const rApoTypo = q('d’ordinairement');   // présent dans le corps de l’article « a »
+const rApoDactylo = q("d'ordinairement");
+check('recherche « d’ordinairement » : résultats', rApoTypo.n > 0, '0');
+check('apostrophe dactylographe : mêmes résultats qu’apostrophe typographique',
+  rApoDactylo.n === rApoTypo.n && rApoDactylo.results[0].e.vedette === rApoTypo.results[0].e.vedette,
+  rApoDactylo.results.slice(0, 2).map(s => s.e.vedette).join(',') + ' vs '
+  + rApoTypo.results.slice(0, 2).map(s => s.e.vedette).join(','));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
