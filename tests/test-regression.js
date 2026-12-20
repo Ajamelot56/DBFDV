@@ -82,7 +82,8 @@ check('roan : zones head+head+body', JSON.stringify(z1.results.slice(0, 3).map(s
 const z2 = q('amoèdel');
 check('amoèdel : zone bold', z2.results[0] && z2.results[0].zone === 'bold', z2.results.slice(0, 2).map(s => s.zone + ':' + s.e.vedette).join(', '));
 const z3 = q('behiér');
-check('behiér : zone bold', z3.results[0] && z3.results[0].zone === 'bold', z3.results.slice(0, 2).map(s => s.zone + ':' + s.e.vedette).join(', '));
+check('behiér : forme fléchie de bah déplacée en annotation (zone anno)', z3.results[0] && z3.results[0].zone === 'anno'
+  && z3.results[0].e.vedette === 'bah', z3.results.slice(0, 2).map(s => s.zone + ':' + s.e.vedette).join(', '));
 
 // 7. articles du chantier d'extraction
 for (const w of ['-a', 'greilh', 'meurbet', 'rehadein', 'askornet', 'ankoéhenek', 'diskourrein', 'unañnik']) {
@@ -156,10 +157,12 @@ check('hum hoal-gonduiein : rendu sans virgule parasite', (() => {
 })(), 'rendu inattendu');
 
 // 11. participe en gras après abréviation (« v. a. p. lausket ») : pas d'article
-// parasite ; lauskein garde ses variantes et son corps complet
+// parasite ; lauskein garde ses variantes, les annotations en tête de vedette
+// et son corps complet
 const rLau = q('lauskein');
-check('lauskein : 1er article, corps complet', rLau.n >= 1 && rLau.results[0].e.vedette === 'lauskein'
-  && /lausket<\/b>, <i>lesket<\/i>, lâcher, relâcher/.test(rLau.results[0].e.body),
+check('lauskein : 1er article, annotations en tête et corps complet', rLau.n >= 1 && rLau.results[0].e.vedette === 'lauskein'
+  && /lausket<\/b>, <i>lesket<\/i>/.test(rLau.results[0].e.headHtml)
+  && /^lâcher, relâcher/.test(rLau.results[0].e.body.replace(/<[^>]+>/g, '')),
   rLau.results.map(s => s.e.vedette).join(','));
 check('lausket : jamais vedette', !run.entries.some(e => e.vedette === 'lausket'), 'vedette parasite');
 // 12. conjonction entre variantes conservée (champ sep), rendue à la place de la virgule
@@ -187,11 +190,12 @@ check('botellen : retrouvé via botel', rBot.results.length > 0 && rBot.results[
 const crypto = require('crypto');
 let corpus = '';
 for (const e of run.entries) {
-  corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',') + '|' + e.body + '\n';
+  corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
+    + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
 check('corpus : 11523 articles', run.entries.length === 11523, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'ec21dc0ac746952fc93d272b56a5f64b88fcf9d8ddad2613d639de3504a11bab',
+  === '3a3fc072d03647ea7739b2fde2ba5fd034c088291c6b48674ffeab47974c7c20',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -212,9 +216,10 @@ check('participes/formes coordonnées : pas de vedette parasite',
   parasites.every(p => !run.entries.some(e => e.vedette === p)),
   parasites.filter(p => run.entries.some(e => e.vedette === p)).join(','));
 const parents = { gañnet: 'genel', tosta: 'tostat', botellen: 'botel', grateit: 'gratat' };
-check('contenu retrouvé dans le corps de l\'article de base', Object.entries(parents).every(([p, b]) => {
+check('contenu retrouvé dans la ligne de vedette ou le corps de l\'article de base', Object.entries(parents).every(([p, b]) => {
   const a = run.entries.find(e => e.vedette === b);
-  return a && a.body.includes(p);
+  const txt = ((a.annotationsPlain || '') + ' ' + a.body.replace(/<[^>]+>/g, ' ')).toLowerCase();
+  return a && txt.includes(p);
 }), JSON.stringify(parents));
 
 // 17. coordination dans une définition : « humbl mat, et humblemant » reste
@@ -255,15 +260,19 @@ check('groeit : article alphabétique restauré', (() => {
 })(), 'groeit absent');
 check('ken : article restauré', run.entries.some(e => e.vedette === 'ken'), 'ken absent');
 
-// 22. participe suivi de son verbe de référence : la notice « part. » seule
-// ne doit pas laisser l'article sans définition (« derhel, part. dalhet, v. a. … »)
-check('derhel : définition complète (part. dalhet, v. a. tenir)', (() => {
+// 22. participe suivi de son verbe de référence : la notice « part. » et la
+// forme accompagnent la vedette (ligne de vedette), le verbe de référence et
+// la définition restent dans le corps (« derhel, part. dalhet, v. a. … »)
+check('derhel : annotations en tête, définition complète', (() => {
   const a = run.entries.find(e => e.vedette === 'derhel');
-  return a && /part\. dalhet, v\. a\. tenir, retenir/.test(a.body.replace(/<[^>]+>/g, ''));
+  const txt = a ? ((a.annotationsPlain || '') + ' ' + a.body.replace(/<[^>]+>/g, '')) : '';
+  return a && /part\. dalhet, v\. a\./.test(a.annotationsPlain || '')
+    && /tenir, retenir/.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'derhel incomplet');
-check('disturel : définition complète (part. distaulet, v. a. rejeter)', (() => {
+check('disturel : annotations en tête, définition complète', (() => {
   const a = run.entries.find(e => e.vedette === 'disturel');
-  return a && /part\. distaulet, v\. a\. rejeter\./.test(a.body.replace(/<[^>]+>/g, ''));
+  return a && /part\. distaulet, v\. a\./.test(a.annotationsPlain || '')
+    && /rejeter\./.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'disturel incomplet');
 // aucun article réduit à la seule notice « part. »
 check('aucun corps réduit à « part. »', !run.entries.some(e =>
@@ -297,6 +306,22 @@ new Function('document', 'window', 'location', 'history', js)(document, window2,
 check('chargement ?q=cheleu : champ prérempli et résultats affichés',
   el('inputTextArea').value === 'cheleu' && /cheleueréz/.test(el('results').innerHTML.replace(/<[^>]+>/g, '')),
   el('results').innerHTML.slice(0, 120));
+
+// 25. annotations de la ligne de vedette : cherchables (score 25, zone
+// « anno »), au-dessus des notes (20) et sous le corps (30) ; presentation
+// plus discrète (CSS)
+check('CSS : annotations plus petites et liseré zone-anno',
+  /\.vedette \.anno \{ font-size: \.82em;/.test(html) && /\.zone-anno \{ border-left-color:/.test(html),
+  'règles absentes');
+const rDal = q('dalhet');
+check('« dalhet » : retrouvé dans les annotations de derhel (zone anno)', (() => {
+  const s = rDal.results.find(x => x.e.vedette === 'derhel');
+  return !!s && s.zone === 'anno' && s.e.annotationsPlain.includes('dalhet');
+})(), rDal.results.slice(0, 3).map(s => s.e.vedette + ':' + s.zone).join(','));
+const rAnno = q('dalhet');
+check('annotations : liseré zone-anno dans le rendu', /entry zone-anno/.test(rAnno.html), rAnno.html.slice(0, 200));
+check('aucun corps vide après scission', run.entries.every(e => e.body && e.body.trim()), 'corps vide');
+check('chaque article a une ligne de vedette', run.entries.every(e => !!e.headHtml), 'headHtml absent');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

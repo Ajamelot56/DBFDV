@@ -738,7 +738,38 @@ function extract(content) {
     const fragMerged = mergePageBreakFragments(merged);
     const idMerged = mergeIdEntries(fragMerged);
     const final = mergeBareAdjectiveEntries(idMerged);
-    for (const a of final) delete a.startPos;
+    // Scission annotations / définition, puis construction de la ligne de
+    // vedette (ordre du texte original conservé)
+    let nbSplit = 0, nbKeptWhole = 0;
+    for (const a of final) {
+        const split = splitAnnotations(a.body);
+        let annotationsHtml = '';
+        if (split && split.rest) {
+            annotationsHtml = split.annotationsHtml;
+            a.body = split.rest;
+            nbSplit++;
+        } else if (split) {
+            nbKeptWhole++;   // pas de définition restante : on ne scinde pas
+        }
+        // ligne de vedette : vedette, [notice de l'adjectif fusionné], variantes,
+        // annotations ; les séparateurs sont ceux du rendu actuel
+        let head = renderVedette(a);
+        if (a.preVariantAnno) {
+            head += ', <span class="anno">' + a.preVariantAnno.replace(/[\s,;:]+$/, '') + '</span>';
+        }
+        if (a.variants && a.variants.length) head += renderVariants(a.variants);
+        if (annotationsHtml) head += ', <span class="anno">' + annotationsHtml + '</span>';
+        a.headHtml = head;
+        a.annotationsHtml = annotationsHtml || undefined;
+        const annoPlain = ((a.preVariantAnno ? a.preVariantAnno.replace(/<[^>]+>/g, ' ') + ' ' : '')
+            + (annotationsHtml ? annotationsHtml.replace(/<[^>]+>/g, ' ') : ''))
+            .replace(/\s+/g, ' ').replace(/\s+([,;.])/g, '$1').trim().toLowerCase() || undefined;
+        a.annotationsPlain = annoPlain;
+        delete a.preVariantAnno;
+        delete a.startPos;
+    }
+    extract.nbSplit = nbSplit;
+    extract.nbKeptWhole = nbKeptWhole;
     return final;
 }
 
@@ -758,9 +789,13 @@ function mergeBareAdjectiveEntries(articles) {
         const next = articles[i + 1];
         if (next && /^adj\.,?$/i.test(plain) && !a.vedetteItalic
             && (!a.variants || !a.variants.length) && !a.aliases) {
+            // la notice de l'adjectif (« adj., ») précède le nom dans la
+            // source : elle est mémorisée pour être rendue ENTRE la vedette
+            // et la variante, afin de conserver l'ordre original
+            a.preVariantAnno = a.body;
             a.variants = [{ text: next.vedette, italic: !!next.vedetteItalic }]
                 .concat(next.variants || []);
-            a.body = a.body.replace(/\s+$/, '') + ' ' + next.body;
+            a.body = next.body;
             if (!a.aliases) a.aliases = [];
             for (const al of [next.vedette].concat(next.aliases || [])) {
                 if (!a.aliases.includes(al)) a.aliases.push(al);
@@ -775,6 +810,129 @@ function mergeBareAdjectiveEntries(articles) {
         out.push(a);
     }
     mergeBareAdjectiveEntries.nbMerged = nbMerged;
+    return out;
+}
+
+// ------------------------------------------------------- annotations de la ligne de vedette
+// Sépare le corps d'un article en annotations (notice grammaticale, formes
+// fléchies qui accompagnent directement la vedette) et définition. Seules les
+// séquences nettes sont déplacées ; citations « (Ch. ms.) » et glosses
+// (« (tonneau) aviné ») restent dans le corps. Renvoie null si le corps ne
+// commence pas par des annotations.
+const ANNO_MARKER = /^(pl|sg|f|m|fém|p|part)\.?$/i;
+const FORM_NOTICE = /^(pl|sg|f|m|fém|p|part)\.?$/i;
+
+function splitAnnotations(html) {
+    const tokens = [];
+    const re = /<b>([^<]*)<\/b>|<i>([^<]*)<\/i>/g;
+    let last = 0, m;
+    while ((m = re.exec(html)) !== null) {
+        if (m.index > last) tokens.push({ type: 'text', text: html.slice(last, m.index), start: last, end: m.index });
+        if (m[1] !== undefined) tokens.push({ type: 'b', text: m[1], start: m.index, end: re.lastIndex });
+        else tokens.push({ type: 'i', text: m[2], start: m.index, end: re.lastIndex });
+        last = re.lastIndex;
+    }
+    if (last < html.length) tokens.push({ type: 'text', text: html.slice(last), start: last, end: html.length });
+    const n = tokens.length;
+    if (!n) return null;
+
+    let i = 0;
+    let inForms = false;      // dans une série de formes fléchies
+    let lastNotice = '';      // dernière notice grammaticale consumée
+    let consumedEnd = -1;     // fin du dernier élément d'annotation consommé
+    const isWhitespace = t => t.type === 'text' && /^\s*$/.test(t.text);
+    const nextSignificant = from => {
+        let j = from;
+        while (j < n && isWhitespace(tokens[j])) j++;
+        return j;
+    };
+    const sepCore = t => t.text.replace(/^[(),;:\s]+/, '').replace(/[(),;:\s]+$/, '');
+    const isFormNotice = s => FORM_NOTICE.test(s);
+    // étiquette grammaticale, y compris les labels coupés en plusieurs balises
+    // (« <i>v.</i> <i>a.</i> ») : « a. » seul n'est pas une notice pour isNotice
+    const isAnnoLabel = s => isNotice(s) || /^([a-z]|prép|prep|adj|adv|part|pron|conj|interj|int|suff|subst|fém|n)\.$/i.test(s.trim());
+
+    while (i < n) {
+        const t = tokens[i];
+        if (t.type === 'i' && isAnnoLabel(t.text)) {
+            consumedEnd = t.end; i++; inForms = false; lastNotice = t.text.trim();
+            continue;
+        }
+        if (t.type === 'text') {
+            const core = sepCore(t);
+            if (ANNO_MARKER.test(core)) {
+                // marqueur de forme fléchie : consommé seulement si une forme
+                // stylée le suit (« pl. <b>eu</b> »)
+                const j = nextSignificant(i + 1);
+                if (j < n && (tokens[j].type === 'b' || tokens[j].type === 'i')) {
+                    i++; inForms = true; continue;
+                }
+                break;
+            }
+            if (core === '' || /^(et|ou|et\/ou)$/i.test(core)) {
+                // séparateur : consommé seulement si un élément d'annotation suit
+                const j = nextSignificant(i + 1);
+                if (j >= n) break;
+                const nt = tokens[j];
+                let ok = false;
+                if (nt.type === 'i' && isAnnoLabel(nt.text)) ok = true;
+                else if (nt.type === 'text' && ANNO_MARKER.test(sepCore(nt))) ok = true;
+                else if ((nt.type === 'b' || nt.type === 'i') && (inForms || isFormNotice(lastNotice))) ok = true;
+                if (ok) { i++; continue; }
+                break;
+            }
+            // étiquette coupée par le style (« <i>v.</i> a. et <i>n.</i> ») :
+            // un texte réduit à des abréviations grammaticales et des
+            // conjonctions, suivi d'une notice, appartient aux annotations
+            if (consumedEnd > 0
+                && /^(?:(?:(?:a|v|n|m|f|adj|adv|prép|prep|part|pron|conj|interj|int|suff|subst|pl|sg|p|fém)\.|et|ou|et\/ou)[\s.,]*)+$/i.test(core)) {
+                const j = nextSignificant(i + 1);
+                if (j < n && tokens[j].type === 'i' && isAnnoLabel(tokens[j].text)) { i++; continue; }
+            }
+            break;   // texte de définition
+        }
+        // token stylé : forme fléchie si on est dans une série de formes ou
+        // après une notice de genre/nombre (« f. -éz », « part. dalhet »)
+        if ((t.type === 'b' || t.type === 'i') && (inForms || isFormNotice(lastNotice))) {
+            consumedEnd = t.end; i++; inForms = true; continue;
+        }
+        break;
+    }
+    if (consumedEnd <= 0) return null;
+    let annotationsHtml = html.slice(0, consumedEnd).trim();
+    let restHtml = html.slice(consumedEnd);
+    // point résiduel d'une étiquette coupée (« <i>int</i>. qui… ») : il
+    // appartient à l'annotation
+    if (restHtml.startsWith('.') && /<\/i>$/.test(annotationsHtml)) {
+        annotationsHtml += '.';
+        restHtml = restHtml.slice(1);
+    }
+    restHtml = restHtml.replace(/^[\s,;:]+/, '');
+    // si la définition restante commence par une coordination (« … v. n. et
+    // a. p. gañnet, naître »), on ne scinde pas : un « et » orphelin en tête
+    // de corps serait trompeur
+    if (/^(et|ou)\b/i.test(restHtml)) return null;
+    return { annotationsHtml, rest: restHtml };
+}
+
+// Rendu de la vedette et des variantes, à l'identique de l'affichage
+function renderVedette(a) {
+    let out = a.vedetteHtml ? a.vedetteHtml : '<b>' + a.vedette + '</b>';
+    if (a.vedetteItalic) out = '<i>' + out + '</i>';
+    if (a.vedetteMention) out += ' <span class="mention">' + a.vedetteMention + '</span>';
+    return out;
+}
+function renderVariants(variants) {
+    let out = '';
+    variants.forEach(function (v, idx) {
+        out += (idx > 0 && v.sep ? ' ' + v.sep + ' ' : ', ');
+        const st = v.parts
+            ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
+            : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
+        if (!v.mention) { out += st; return; }
+        const men = '<span class="mention">' + v.mention + '</span>';
+        out += /^[(]/.test(v.mention) ? st + ' ' + men : men + ' ' + st;
+    });
     return out;
 }
 
@@ -1072,6 +1230,10 @@ function generateHTML(articles, notes) {
             vedetteHtml: a.vedetteHtml || '',
             vedetteMention: a.vedetteMention || '',
             variants: a.variants || [],
+            // ligne de vedette complète (vedette, variantes, annotations) :
+            // l'ordre et le style de la source sont conservés
+            headHtml: a.headHtml || '',
+            annotationsPlain: a.annotationsPlain || '',
             body,
             notesHtml,
             notesPlain,
@@ -1122,6 +1284,10 @@ function generateHTML(articles, notes) {
     .vedette b { font-weight: bold; }
     .vedette .mention { font-weight: normal; }
     .vedette i { color: #8B4513; }
+    /* annotations de la ligne de vedette (notice grammaticale, formes
+       fléchies) : plus discrètes que les mots bretons, ordre conservé */
+    .vedette .anno { font-size: .82em; color: #7a6a58; }
+    .vedette .anno i, .vedette .anno b { color: inherit; }
     .body { margin-left: 10px; line-height: 1.5; }
     .body b, .body strong { color: #8B4513; }
     mark { background-color: #ffe28a; padding: 0 1px; }
@@ -1133,6 +1299,7 @@ function generateHTML(articles, notes) {
     .zone-head { border-left-color: #4e2a0e; }
     .zone-bold { border-left-color: #b98a5d; }
     .zone-body { border-left-color: #a8a8a8; }
+    .zone-anno { border-left-color: #c9b8a3; }
     /* notes : priorité de recherche la plus basse, liseré plus pâle encore */
     .zone-notes { border-left-color: #d6d6d6; }
     /* annotations « skrid orin » : astérisque discret, bulle au survol/focus/toucher */
@@ -1215,32 +1382,12 @@ function highlight(html, term, wholeOnly) {
     });
 }
 
-function displayVedette(e) {
-    let out = e.vedetteHtml ? e.vedetteHtml : '<b>' + e.vedette + '</b>';
-    if (e.vedetteItalic) out = '<i>' + out + '</i>';
-    if (e.vedetteMention) out += ' <span class="mention">' + e.vedetteMention + '</span>';
-    if (e.variants.length) {
-        e.variants.forEach(function(v, idx) {
-            // une conjonction d'origine (« ou », « et ») remplace la virgule
-            out += (idx > 0 && v.sep ? ' ' + v.sep + ' ' : ', ');
-            const st = v.parts
-                ? v.parts.map(function(p) { return p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>'; }).join(' ')
-                : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
-            if (!v.mention) { out += st; return; }
-            // la mention garde sa place d'origine : avant (« à Sarzeau ») ou
-            // après (« (Baud) ») ; en maigre, comme dans le texte original
-            const men = '<span class="mention">' + v.mention + '</span>';
-            out += /^[(]/.test(v.mention) ? st + ' ' + men : men + ' ' + st;
-        });
-    }
-    return out;
-}
-
 // Classement : 1° vedette/variante/alias égale au terme (100) ; 1° bis mot complet
 // dans une vedette composée (95) ; mot complet en gras dans le corps, hors
 // terminaisons (90) ; préfixe de vedette (85) ; mot complet dans le corps, bonifié
 // s'il est proche du début (75/70) ; correspondance interne vedette (60) ;
-// correspondance interne corps (30) ; correspondance dans les notes (20).
+// correspondance interne corps (30) ; annotation de la ligne de vedette (25) ;
+// correspondance dans les notes (20).
 // Critère secondaire : densité du terme (occurrences rapportées à la longueur
 // de la zone où le mot est trouvé : vedette pour une correspondance de tête,
 // notes pour une correspondance de note, corps sinon), puis ordre alphabétique.
@@ -1263,13 +1410,16 @@ function search() {
         if (!sc) { const pos = findWord(e.plain, currentTerm); if (pos !== -1) sc = pos < 100 ? 75 : 70; }
         if (!sc) for (const h of e.heads) { if (h.indexOf(currentTerm) !== -1) { sc = 60; break; } }
         if (!sc && e.plain.indexOf(currentTerm) !== -1) sc = 30;
+        if (!sc && e.annotationsPlain && e.annotationsPlain.indexOf(currentTerm) !== -1) sc = 25;
         if (!sc && e.notesPlain && e.notesPlain.indexOf(currentTerm) !== -1) sc = 20;
         if (sc) {
             const zone = (sc === 100 || sc === 95 || sc === 85) ? 'head'
-                : (sc === 90 ? 'bold' : (sc === 20 ? 'notes' : 'body'));
-            // mot complet (vedette, gras, corps) ou partie de mot (préfixe de
-            // vedette, correspondance interne) : détermine le mode de surlignage
-            const whole = (sc === 100 || sc === 95 || sc === 90 || sc === 75 || sc === 70);
+                : (sc === 90 ? 'bold' : (sc === 25 ? 'anno' : (sc === 20 ? 'notes' : 'body')));
+            // mot complet (vedette, gras, corps, annotation) ou partie de mot
+            // (préfixe de vedette, correspondance interne) : détermine le mode
+            // de surlignage
+            const whole = (sc === 100 || sc === 95 || sc === 90 || sc === 75 || sc === 70)
+                || (sc === 25 && findWord(e.annotationsPlain || '', currentTerm) !== -1);
             // critère secondaire de tri : densité du terme (occurrences rapportées
             // à la longueur de la zone où le mot est trouvé) — vedette et variantes
             // pour une correspondance de tête, corps de l'article pour les autres
@@ -1281,6 +1431,8 @@ function search() {
                 densSrc = e._headText;
             } else if (zone === 'notes') {
                 densSrc = e.notesPlain || '';
+            } else if (zone === 'anno') {
+                densSrc = e.annotationsPlain || '';
             } else {
                 densSrc = e.plain;
             }
@@ -1308,7 +1460,7 @@ function renderResults() {
     }
     for (const s of lastResults.slice(0, shown)) {
         html += '<div class="entry zone-' + s.zone + '"><div class="vedette">'
-             + highlight(displayVedette(s.e), currentTerm, s.whole) + '</div>'
+             + highlight(s.e.headHtml, currentTerm, s.whole) + '</div>'
              + '<div class="body">' + highlight(s.e.body, currentTerm, s.whole) + '</div>'
              + (s.e.notesHtml
                  ? '<div class="notes">' + highlight(s.e.notesHtml, currentTerm, s.whole) + '</div>'
@@ -1452,6 +1604,6 @@ function main() {
     console.log(`Écrit : ${OUT_HTML}`);
 }
 
-module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody };
+module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries };
 
 if (require.main === module) main();
