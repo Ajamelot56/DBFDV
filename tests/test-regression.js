@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11475 articles', run.entries.length === 11475, String(run.entries.length));
+check('corpus : 11464 articles', run.entries.length === 11464, String(run.entries.length));
 check('corpus : empreinte sha256 inchangée', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '1b91fb8daafd8b91846482a2cd92403289e95dfeac55948e97ec4688b54cedf5',
+  === 'c72a390683b1ee0dd90a447548ef0500154a7699bfbd6071f73f1f6b567d19ea',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -418,6 +418,26 @@ check('recherche « b » : balises grasses intactes et surlignées', /<b><mark>/
 const rI = q('i');
 check('recherche « i » : aucune balise corrompue', rI.html.indexOf('<<') === -1, 'balise corrompue');
 check('recherche « i » : balises intactes', /<i><mark>|<b><mark>/.test(rI.html), 'rendu inattendu');
+
+// 33. formes au présent (« prés. <b>a</b> ») : le marqueur «prés.» est reconnu
+// comme fléchi ; pas de vedette parasite, les formes rejoignent les annotations
+check('« a » : seuls les deux articles de la préposition subsistent', (() => {
+  const aas = run.entries.filter(e => e.vedette === 'a');
+  return aas.length === 2
+    && aas.some(e => /adoucit/.test(e.body))
+    && aas.some(e => /sans mutation/.test(e.body));
+})(), 'articles « a » incorrects');
+check('meisklat : « prés. a » en annotation, définition au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'meisklat');
+  return a && /prés\./.test(a.headHtml) && /^pêcher des moules/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'meisklat mal analysé');
+check('pas de vedette parasite « ra » issue de «prés. ra»', !run.entries.some(e =>
+  e.vedette === 'ra' && /donner/.test(e.body)), 'parasite résiduel');
+check('pas de vedette parasite « disroeit »', !run.entries.some(e => e.vedette === 'disroeit'), 'parasite résiduel');
+check('dizobér : « disroeit, prés. » conservés dans le corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'dizobér');
+  return a && /disroeit, prés\./.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'dizobér incomplet');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

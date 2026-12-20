@@ -113,6 +113,8 @@ function isNotice(text) {
 // Le contexte fléchi se propage en chaîne à travers les formes séparées par des virgules.
 const MARKER_PL = /(^|[\s>])(pl|plur|sg)\s*\.?,?\s*$/;
 const MARKER_G = /(^|[\s>])(f|m|fém)\s*\.\s*,?\s*$/;
+// temps du présent (« prés. <b>a</b> ») : forme fléchie, pas une vedette
+const MARKER_PRES = /(^|[\s>])prés\s*\.?,?\s*$/i;
 
 function isInflected(tokens, idx, depth) {
     depth = depth || 0;
@@ -127,7 +129,7 @@ function isInflected(tokens, idx, depth) {
     // expressions MARKER_PL / MARKER_G
     let before;
     do { before = tr; tr = tr.replace(/\([^()]*\)\s*$/, '').trim(); } while (tr !== before);
-    if (MARKER_PL.test(tr) || MARKER_G.test(tr)) return true;
+    if (MARKER_PL.test(tr) || MARKER_G.test(tr) || MARKER_PRES.test(tr)) return true;
     const prevTok = tokens[idx - 1];
     if (prevTok && prevTok.type === 'text' && /^[\s(),;:\u0001]+$/.test(prevTok.text.trim()) && /,/.test(prevTok.text)) {
         for (let i = idx - 2; i >= 0; i--) {
@@ -863,8 +865,8 @@ function mergeBareAdjectiveEntries(articles) {
 // rattachent au champ qui les précède —, les glosses sans point (« (tonneau)
 // aviné ») restent dans le corps. Renvoie null si le corps ne commence pas
 // par des annotations.
-const ANNO_MARKER = /^(pl|plur|sg|f|m|fém|p|part)\s*\.?$/i;
-const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part)\s*\.?$/i;
+const ANNO_MARKER = /^(pl|plur|sg|f|m|fém|p|part|prés)\s*\.?$/i;
+const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part|prés)\s*\.?$/i;
 
 function splitAnnotations(html) {
     const tokens = [];
