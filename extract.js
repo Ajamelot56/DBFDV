@@ -1055,7 +1055,10 @@ function annotateRefs(articles) {
             if (voir) {
                 const name = voir[1].trim().toLowerCase();
                 const target = articles.find(x => x.vedette.toLowerCase() === name);
-                if (target && target !== a && voir[2]) {
+                const alreadyLinked = target && a.body.includes('data-q="' + target.vedette + '"');
+                // si le même renvoi est déjà cliquable dans le corps, ne pas
+                // ajouter une seconde mention « → voir » redondante
+                if (target && target !== a && voir[2] && !alreadyLinked) {
                     a.redirectHtml = '→ voir ' + linkTo(target.vedette);
                     nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
                 }

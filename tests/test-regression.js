@@ -510,8 +510,8 @@ check('apostrophe dactylographe : mêmes résultats qu’apostrophe typographiqu
 
 // 37. cas particuliers traités avec discernement : le « etc. » des pluriels
 // rejoint la ligne de vedette (trepé), le « etc. » des autres radicaux en
-// -our est explicitée (bregasour), et les entrées de renvoi du type
-// « X. Voir Y. » deviennent des redirections cliquables (gouri → groui…)
+// -our est explicitée (bregasour), et les entrées « X. Voir Y. » gardent leur
+// lien dans le corps sans redirection dupliquée (gouri → groui…)
 check('trepé : « etc. » des pluriels en tête, glose au corps', (() => {
   const a = run.entries.find(e => e.vedette === 'trepé');
   return a && /<span class="anno">etc\.<\/span>/.test(a.headHtml || '')
@@ -525,10 +525,10 @@ check('bregasour : redirection vers bregas (radical du paragraphe)', (() => {
     && /^roteur\.$/.test(a.body.replace(/<[^>]+>/g, '').trim())
     && /etc\., <i>m\.<\/i>/.test(a.headHtml || '');
 })(), 'redirection incorrecte');
-check('gouri : redirection vers groui (article principal)', (() => {
+check('gouri : pas de renvoi dupliqué, lien groui dans le corps', (() => {
   const a = run.entries.find(e => e.vedette === 'gouri');
-  return a && /href="\?q=groui"/.test(a.redirectHtml || '');
-})(), 'redirection absente');
+  return a && !a.redirectHtml && /data-q="groui"/.test(a.body);
+})(), 'redirection dupliquée ou lien absent');
 check('entrées « Voir X » sans « etc. » : mot cliquable dans le corps, pas de mention', (() => {
   const pairs = { elven: 'alven', èvr: 'èbr', fechein: 'fichein', Jan: 'Iehann',
     katèuen: 'gatèuen', march: 'fal', neu: 'deu', '-sen': '-sé' };
