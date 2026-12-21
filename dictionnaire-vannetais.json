@@ -790,11 +790,23 @@
   },
   {
     "vedette": "aer",
-    "variants": [],
+    "variants": [
+      {
+        "text": "èr",
+        "italic": true,
+        "tokIdx": 705,
+        "parts": [
+          {
+            "text": "èr",
+            "italic": true
+          }
+        ]
+      }
+    ],
     "body": "couleuvre, serpent ; <i>aer-deur, </i>couleuvre d’eau.",
-    "headHtml": "<b>aer</b><span class=\"sep\">, </span><span class=\"anno\"><i>èr, f.</i> pl. <span class=\"form\"><b>on</b></span>, <span class=\"form\"><i>ed, </i></span></span>",
-    "annotationsHtml": "<i>èr, f.</i> pl. <span class=\"form\"><b>on</b></span>, <span class=\"form\"><i>ed, </i></span>",
-    "annotationsPlain": "èr, f. pl. on, ed,"
+    "headHtml": "<b>aer</b><span class=\"sep\">, </span><i>èr</i><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>on</b></span>, <span class=\"form\"><i>ed, </i></span></span>",
+    "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>on</b></span>, <span class=\"form\"><i>ed, </i></span>",
+    "annotationsPlain": "f. pl. on, ed,"
   },
   {
     "vedette": "-aér",
@@ -1896,12 +1908,23 @@
             "italic": false
           }
         ]
+      },
+      {
+        "text": "alij",
+        "italic": true,
+        "tokIdx": 1380,
+        "parts": [
+          {
+            "text": "alij",
+            "italic": true
+          }
+        ]
       }
     ],
     "body": "arranger, disposer, orner ; préparer (un repas) ; accommoder\u000231\u0002, attifer\u000232\u0002 ; radouber (un vaisseau) ; pousser (quelqu’un, <i>d’hobér, </i>à faire) ;",
-    "headHtml": "<b>aléj</b><span class=\"sep\">, </span><b>aléjein</b><span class=\"sep\">, </span><span class=\"anno\"><i>alij, v. a.</i></span>",
-    "annotationsHtml": "<i>alij, v. a.</i>",
-    "annotationsPlain": "alij, v. a."
+    "headHtml": "<b>aléj</b><span class=\"sep\">, </span><b>aléjein</b><span class=\"sep\">, </span><i>alij</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
+    "annotationsHtml": "<i>v. a.</i>",
+    "annotationsPlain": "v. a."
   },
   {
     "vedette": "aléjemant",
@@ -2630,11 +2653,23 @@
   },
   {
     "vedette": "amonennaour",
-    "variants": [],
+    "variants": [
+      {
+        "text": "amonaour",
+        "italic": true,
+        "tokIdx": 1793,
+        "parts": [
+          {
+            "text": "amonaour",
+            "italic": true
+          }
+        ]
+      }
+    ],
     "body": "beurrier, marchand de beurre ;",
-    "headHtml": "<b>amonennaour</b><span class=\"sep\">, </span><span class=\"anno\"><i> amonaour, m.</i> pl. <span class=\"form\"><b>-arion</b></span><span class=\"form\"><i>, </i></span></span>",
-    "annotationsHtml": "<i> amonaour, m.</i> pl. <span class=\"form\"><b>-arion</b></span><span class=\"form\"><i>, </i></span>",
-    "annotationsPlain": "amonaour, m. pl. -arion,"
+    "headHtml": "<b>amonennaour</b><span class=\"sep\">, </span><i>amonaour</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-arion</b></span><span class=\"form\"><i>, </i></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>-arion</b></span><span class=\"form\"><i>, </i></span>",
+    "annotationsPlain": "m. pl. -arion,"
   },
   {
     "vedette": "amonennat",
@@ -2862,9 +2897,23 @@
   },
   {
     "vedette": "Anbroéz",
-    "variants": [],
-    "body": "<i></i> <i>Angroéz, n. pr. m. </i>Ambroise.",
-    "headHtml": "<b>Anbroéz</b>"
+    "variants": [
+      {
+        "text": "Angroéz",
+        "italic": true,
+        "tokIdx": 1936,
+        "parts": [
+          {
+            "text": "Angroéz",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "body": "Ambroise.",
+    "headHtml": "<b>Anbroéz</b><span class=\"sep\">, </span><i>Angroéz</i><span class=\"sep\">, </span><span class=\"anno\"><i>n. pr. m.</i></span>",
+    "annotationsHtml": "<i>n. pr. m.</i>",
+    "annotationsPlain": "n. pr. m."
   },
   {
     "vedette": "anbrug",
@@ -2899,11 +2948,24 @@
     "annotationsPlain": "f. pl. -nneu, andeu"
   },
   {
-    "vedette": "andennadur a sklerdér, m.",
-    "variants": [],
+    "vedette": "andennadur",
+    "variants": [
+      {
+        "text": "a sklerdér",
+        "italic": true,
+        "tokIdx": 1960,
+        "parts": [
+          {
+            "text": "a sklerdér",
+            "italic": true
+          }
+        ]
+      }
+    ],
     "body": "rayonnement ;<i> </i>",
-    "vedetteHtml": "<b>andennadur</b><i> a sklerdér, m.</i>",
-    "headHtml": "<b>andennadur</b><i> a sklerdér, m.</i>"
+    "headHtml": "<b>andennadur</b><span class=\"sep\">, </span><i>a sklerdér</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
+    "annotationsHtml": "<i>m.</i>",
+    "annotationsPlain": "m."
   },
   {
     "vedette": "andennein",
@@ -3481,22 +3543,67 @@
         ]
       },
       {
+        "text": "ankouat",
+        "italic": true,
+        "tokIdx": 2270,
+        "parts": [
+          {
+            "text": "ankouat",
+            "italic": true
+          }
+        ]
+      },
+      {
         "text": "eit",
         "italic": false
       }
     ],
     "body": "oublier ;",
-    "headHtml": "<b>ankoéhat</b><span class=\"sep\">, </span><b>ankoéhein</b><span class=\"sep\">, </span><span class=\"anno\"><i>ankouat, v. a. ; part. </i><span class=\"form\"><b>eit</b></span></span>",
-    "annotationsHtml": "<i>ankouat, v. a. ; part. </i>",
-    "annotationsPlain": "ankouat, v. a.; part. eit"
+    "headHtml": "<b>ankoéhat</b><span class=\"sep\">, </span><b>ankoéhein</b><span class=\"sep\">, </span><i>ankouat</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a. ; part.</i><span class=\"form\"><b>eit</b></span></span>",
+    "annotationsHtml": "<i>v. a. ; part.</i>",
+    "annotationsPlain": "v. a.; part. eit"
   },
   {
     "vedette": "ankoéheh",
-    "variants": [],
+    "variants": [
+      {
+        "text": "ankoéheneh",
+        "italic": true,
+        "tokIdx": 2275,
+        "parts": [
+          {
+            "text": "ankoéheneh",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "text": "ankoéhoni",
+        "italic": true,
+        "tokIdx": 2275,
+        "parts": [
+          {
+            "text": "ankoéhoni",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "text": "ankoumant",
+        "italic": true,
+        "tokIdx": 2275,
+        "parts": [
+          {
+            "text": "ankoumant",
+            "italic": true
+          }
+        ]
+      }
+    ],
     "body": "oubli<i> ; en </i>",
-    "headHtml": "<b>ankoéheh</b><span class=\"sep\">, </span><span class=\"anno\"><i>ankoéheneh, ankoéhoni, ankoumant, s. </i></span>",
-    "annotationsHtml": "<i>ankoéheneh, ankoéhoni, ankoumant, s. </i>",
-    "annotationsPlain": "ankoéheneh, ankoéhoni, ankoumant, s."
+    "headHtml": "<b>ankoéheh</b><span class=\"sep\">, </span><i>ankoéheneh</i><span class=\"sep\">, </span><i>ankoéhoni</i><span class=\"sep\">, </span><i>ankoumant</i><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span>",
+    "annotationsHtml": "<i>s.</i>",
+    "annotationsPlain": "s."
   },
   {
     "vedette": "ankoéhenek",
@@ -3661,19 +3768,21 @@
     "vedette": "anontik",
     "variants": [
       {
-        "text": "ahontik, adv",
+        "text": "ahontik",
         "italic": true,
         "tokIdx": 2352,
         "parts": [
           {
-            "text": "ahontik, adv",
+            "text": "ahontik",
             "italic": true
           }
         ]
       }
     ],
     "body": "là-bas, pas très loin.",
-    "headHtml": "<b>anontik</b><span class=\"sep\">, </span><i>ahontik, adv</i>"
+    "headHtml": "<b>anontik</b><span class=\"sep\">, </span><i>ahontik</i><span class=\"sep\">, </span><span class=\"anno\"><i>adv</i>.</span>",
+    "annotationsHtml": "<i>adv</i>.",
+    "annotationsPlain": "adv."
   },
   {
     "vedette": "anouid",
@@ -3982,11 +4091,23 @@
   },
   {
     "vedette": "ansoéh",
-    "variants": [],
+    "variants": [
+      {
+        "text": "ansouéh",
+        "italic": true,
+        "tokIdx": 2500,
+        "parts": [
+          {
+            "text": "ansouéh",
+            "italic": true
+          }
+        ]
+      }
+    ],
     "body": "chose étonnante ;",
-    "headHtml": "<b>ansoéh</b><span class=\"sep\">, </span><span class=\"anno\"><i>ansouéh, m. </i></span>",
-    "annotationsHtml": "<i>ansouéh, m. </i>",
-    "annotationsPlain": "ansouéh, m."
+    "headHtml": "<b>ansoéh</b><span class=\"sep\">, </span><i>ansouéh</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
+    "annotationsHtml": "<i>m.</i>",
+    "annotationsPlain": "m."
   },
   {
     "vedette": "hum ansoéhein",
@@ -5579,11 +5700,23 @@
   },
   {
     "vedette": "arreihein",
-    "variants": [],
+    "variants": [
+      {
+        "text": "areihein",
+        "italic": true,
+        "tokIdx": 3536,
+        "parts": [
+          {
+            "text": "areihein",
+            "italic": true
+          }
+        ]
+      }
+    ],
     "body": "se mettre en fureur (bas van.).",
-    "headHtml": "<b>arreihein</b><span class=\"sep\">, </span><span class=\"anno\"><i>areihein, v. n.</i></span>",
-    "annotationsHtml": "<i>areihein, v. n.</i>",
-    "annotationsPlain": "areihein, v. n."
+    "headHtml": "<b>arreihein</b><span class=\"sep\">, </span><i>areihein</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
+    "annotationsHtml": "<i>v. n.</i>",
+    "annotationsPlain": "v. n."
   },
   {
     "vedette": "arrest",
@@ -6281,11 +6414,23 @@
   },
   {
     "vedette": "astizein",
-    "variants": [],
+    "variants": [
+      {
+        "text": "astisein",
+        "italic": true,
+        "tokIdx": 3982,
+        "parts": [
+          {
+            "text": "astisein",
+            "italic": true
+          }
+        ]
+      }
+    ],
     "body": "attiser, exciter, exhorter ;",
-    "headHtml": "<b>astizein</b><span class=\"sep\">, </span><span class=\"anno\"><i>astisein, v. a.</i></span>",
-    "annotationsHtml": "<i>astisein, v. a.</i>",
-    "annotationsPlain": "astisein, v. a."
+    "headHtml": "<b>astizein</b><span class=\"sep\">, </span><i>astisein</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
+    "annotationsHtml": "<i>v. a.</i>",
+    "annotationsPlain": "v. a."
   },
   {
     "vedette": "astizereh",
@@ -7461,11 +7606,23 @@
   },
   {
     "vedette": "avoéein",
-    "variants": [],
+    "variants": [
+      {
+        "text": "aouéein",
+        "italic": true,
+        "tokIdx": 4710,
+        "parts": [
+          {
+            "text": "aouéein",
+            "italic": true
+          }
+        ]
+      }
+    ],
     "body": "avouer, voir <i><a href=\"?q=avou%C3%A9ein\" data-q=\"avouéein\">avouéein</a></i>.",
-    "headHtml": "<b>avoéein</b><span class=\"sep\">, </span><span class=\"anno\"><i>aouéein, v. a.</i></span>",
-    "annotationsHtml": "<i>aouéein, v. a.</i>",
-    "annotationsPlain": "aouéein, v. a."
+    "headHtml": "<b>avoéein</b><span class=\"sep\">, </span><i>aouéein</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
+    "annotationsHtml": "<i>v. a.</i>",
+    "annotationsPlain": "v. a."
   },
   {
     "vedette": "avokad",
@@ -126828,12 +126985,24 @@
     "annotationsPlain": "adv."
   },
   {
-    "vedette": "m.",
-    "variants": [],
+    "vedette": "tanpl",
+    "variants": [
+      {
+        "text": "templ",
+        "italic": true,
+        "tokIdx": 78674,
+        "parts": [
+          {
+            "text": "templ",
+            "italic": true
+          }
+        ]
+      }
+    ],
     "body": "temple.",
-    "headHtml": "<b>m.</b><span class=\"sep\">, </span><span class=\"anno\">pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "pl. eu"
+    "headHtml": "<b>tanpl</b><span class=\"sep\">, </span><i>templ</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "tanporel",

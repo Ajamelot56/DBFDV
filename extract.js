@@ -232,6 +232,22 @@ function elidedDerivedHyphenPos(tokens, bi) {
     return t.start + hm.index;
 }
 
+// Une balise stylée peut contenir à la fois une ou plusieurs variantes et
+// leur notice (« Angroéz, n. pr. m. »). Renvoie les formes et le suffixe
+// grammatical sans modifier le flux ni les indices des jetons.
+function compoundHeadToken(text) {
+    if (!text.includes(',') || /^\s*\(/.test(text)) return null;
+    const parts = text.split(',');
+    for (let k = parts.length - 1; k >= 1; k--) {
+        const notice = parts.slice(k).join(',').trim();
+        const forms = parts.slice(0, k).map(x => x.trim());
+        if (!isNotice(notice)
+            || forms.some(x => !x || isNotice(x) || /[.;:!?()]/.test(x))) continue;
+        return { forms, notice };
+    }
+    return null;
+}
+
 function groupTest(content, tokens, bi) {
     const variants = [];
     // article de suffixe à tiret hors du gras (« -<b>ig</b> ») : la vedette est
@@ -274,6 +290,7 @@ function groupTest(content, tokens, bi) {
             if (t.type === 'i' && headEnd >= bi
                 && (glued || (tokens[k + 1] && tokens[k + 1].type === 'text' && /^\s*,/.test(tokens[k + 1].text)))
                 && !/^[,;:.!?()[\]»]/.test(t.text)
+                && !compoundHeadToken(t.text)
                 && !isNotice(t.text)
                 && !/\b(?:adv|adj|v|n|a|m|f|s|pl|prép|part|pron|conj|interj|int|cf|id|fig|suff|subst)\.\s/i.test(t.text)) {
                 headEnd = k; glued = true; k++; continue;
@@ -343,6 +360,22 @@ function groupTest(content, tokens, bi) {
         // balise — le séparateur est le token texte précédent du flux
         const prevTok = tokens[i - 1];
         const before = prevTok && prevTok.type === 'text' ? prevTok.text : '';
+        const compound = t.type === 'i' ? compoundHeadToken(t.text) : null;
+        if (compound && (coordSep || chunkOk(before))) {
+            for (const form of compound.forms) {
+                variants.push({ text: form, italic: true, tokIdx: i,
+                    parts: [{ text: form, italic: true, tokIdx: i }] });
+            }
+            // La notice fait partie du même jeton que les variantes : elle sera
+            // réinjectée dans le corps avant splitAnnotations, sans déplacer
+            // les indices de jetons du reste du document.
+            const nextText = tokens[i + 1] && tokens[i + 1].type === 'text' ? tokens[i + 1].text : '';
+            return { variants, noticeIdx: i, headEnd, headMention: headTrail,
+                leadLost: pendingLead, compoundNotice: {
+                    text: compound.notice,
+                    dot: !/\.$/.test(compound.notice) && /^\s*\.\s/.test(nextText)
+                } };
+        }
         if (isNotice(t.text)) {
             if (parenDepth > 0) { scan += t.text.length; i++; continue; }
             if (coordSep || chunkOk(before)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
@@ -717,6 +750,7 @@ function extract(content) {
         // dérivé élidé à tiret hors du gras dans une énumération (« ; -<b>en</b> ») :
         // le tiret appartient à la vedette (« -en »), le corps précédent s'arrête avant
         const elPos = shPos >= 0 ? -1 : elidedDerivedHyphenPos(tokens, bi);
+        const noticeIdx = extendNotice(tokens, g.noticeIdx);
         starts.push({
             pos: shPos >= 0 ? shPos : (elPos >= 0 ? elPos : (preHead >= 0 ? tokens[preHead].start : tok.start)),
             suffixHyphen: shPos >= 0 ? tokens[bi - 1].text.match(/[-–—]/)[0]
@@ -724,9 +758,10 @@ function extract(content) {
             boldTok: bi,
             preHead,
             headEnd: g.headEnd,
-            noticeIdx: extendNotice(tokens, g.noticeIdx),
+            noticeIdx,
             headMention: g.headMention,
             leadLost: g.leadLost,
+            compoundNotice: g.compoundNotice,
             variants: g.variants.map(function (v) {
                 const o = { text: v.text, italic: v.italic, tokIdx: v.tokIdx };
                 if (v.lastTokIdx) o.lastTokIdx = v.lastTokIdx;
@@ -736,6 +771,11 @@ function extract(content) {
                 return o;
             })
         });
+        // une notice en gras (« <b>m.</b> ») appartient au groupe qui vient
+        // d’être ouvert ; elle ne doit pas rouvrir un article parasite
+        for (let k = g.noticeIdx; k <= noticeIdx; k++) {
+            if (tokens[k].type === 'b' && isNotice(tokens[k].text)) consumed.add(k);
+        }
         for (const v of g.variants) for (const p of v.parts) if (!p.italic) consumed.add(p.tokIdx);
         // les segments de la vedette étendue ne peuvent pas rouvrir un article
         for (let k = bi; k <= (g.headEnd || bi); k++) {
@@ -813,7 +853,8 @@ function extract(content) {
             if (rx2.test(body)) body = body.replace(rx2, '');
         }
         if (!vedette || !body) continue;
-        const rec = { vedette, variants: s.variants, body, startPos: s.pos, para: paraIdx };
+        const rec = { vedette, variants: s.variants, body, startPos: s.pos, para: paraIdx,
+            compoundNotice: s.compoundNotice };
         // conserver le style d'origine de la vedette : segments multiples
         // (gras+italique) ou premier mot italique absorbé (« ki Spagnolig ») —
         // l'italique distingue les formes bas-vannetaises
@@ -829,6 +870,15 @@ function extract(content) {
     // vedette (ordre du texte original conservé)
     let nbSplit = 0, nbKeptWhole = 0;
     for (const a of final) {
+        // une notice isolée en gras en tête de corps (« <b>m.</b> pl. … »)
+        // suit la même règle que les notices italiques
+        a.body = a.body.replace(/^<b>([^<]+)<\/b>/, (whole, label) =>
+            isNotice(label.trim()) && !label.includes(',') ? '<i>' + label + '</i>' : whole);
+        if (a.compoundNotice) {
+            const notice = a.compoundNotice;
+            a.body = '<i>' + notice.text + '</i>' + (notice.dot ? '.' : '') + ' ' + a.body;
+            delete a.compoundNotice;
+        }
         const split = splitAnnotations(a.body);
         let annotationsHtml = '';
         if (split && (split.rest || split.hasCite)) {

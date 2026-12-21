@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11430 articles', run.entries.length === 11430, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '80832de59fd1d03510dc979aa4191d24b391b337c1eca0bd4632db10102e5bf2',
+  === 'a84beef7dd93e88c0159e99ecf8b529063191a23d9c2b2babdffc752866a2b46',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -416,6 +416,48 @@ check('artizand : pl. -ed ne laisse pas de tiret isolé', (() => {
   const a = run.entries.find(e => e.vedette === 'artizand');
   return a && a.body.includes('<b>-ed</b>') && !a.body.includes('<b>-</b>ed');
 })(), 'artizand mal analysé');
+
+// 29 ter. Variantes et notices regroupées dans une même balise italique :
+// elles doivent former respectivement des variantes et une annotation de titre.
+const variantCases = {
+  aer: ['èr'],
+  aléj: ['aléjein', 'alij'],
+  amonennaour: ['amonaour'],
+  Anbroéz: ['Angroéz'],
+  ankoéhat: ['ankoéhein', 'ankouat', 'eit'],
+  ankoéheh: ['ankoéheneh', 'ankoéhoni', 'ankoumant'],
+  anontik: ['ahontik'],
+  ansoéh: ['ansouéh'],
+  arreihein: ['areihein'],
+  astizein: ['astisein'],
+  avoéein: ['aouéein']
+};
+for (const [vedette, expected] of Object.entries(variantCases)) {
+  check(vedette + ' : variantes et notice de titre', (() => {
+    const a = run.entries.find(e => e.vedette === vedette);
+    return a && JSON.stringify(a.variants.map(v => v.text)) === JSON.stringify(expected)
+      && !!a.annotationsPlain;
+  })(), 'variantes ou notice incorrectes');
+}
+check('Anbroéz : Angroéz en variante, n. pr. m. en annotation, Ambroise au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'Anbroéz');
+  return a && /<i>Angroéz<\/i>/.test(a.headHtml)
+    && /<span class="anno"><i>n\. pr\. m\.<\/i><\/span>/.test(a.headHtml)
+    && a.body === 'Ambroise.';
+})(), 'Anbroéz mal analysé');
+const rAngroez = q('Angroéz');
+check('Angroéz : retrouvé via Anbroéz', rAngroez.results.some(s => s.e.vedette === 'Anbroéz'),
+  rAngroez.results.slice(0, 3).map(s => s.e.vedette).join(','));
+check('andennadur : la notice m. ne reste pas dans la vedette', (() => {
+  const a = run.entries.find(e => e.vedette.startsWith('andennadur'));
+  return a && !/,?\s*m\.$/.test(a.vedette) && a.annotationsPlain === 'm.'
+    && /rayonnement/.test(a.body);
+})(), 'andennadur mal analysé');
+check('tanpl : article restauré, sans vedette parasite « m. »', (() => {
+  const a = run.entries.find(e => e.vedette === 'tanpl');
+  return a && a.variants.some(v => v.text === 'templ') && a.annotationsPlain === 'm. pl. eu'
+    && !run.entries.some(e => e.vedette === 'm.');
+})(), 'tanpl mal analysé');
 
 // 31. URL des notes de bas de page rendues cliquables, la ponctuation
 // fermante restant hors du lien
