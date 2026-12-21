@@ -716,7 +716,7 @@ check('galùet : retrouvé dans les annotations de gerùel', rGaluet.results.som
 
 // 45. rendu synthétique des annotations : la correction du titre et le
 // passage masqué du corps conservent chacun un seul astérisque, sans imbrication
-const { generateHTML } = require('../extract_003.js');
+const { generateHTML } = require('../extract.js');
 const syntheticHtml = generateHTML([{
   vedette: 'test', variants: [], aliases: [],
   headHtml: '<b>test</b><span class="anno">[<i>ancien</i> so]</span>',
@@ -781,6 +781,17 @@ check('abuzasion et strimpeu : parenthèses et marqueurs dans le titre', (() => 
     && /^\(par /.test(plainText(a.body))
     && s && /<i>pl\.<\/i>/.test(s.headHtml) && plainText(s.body) === 'des tripes.';
 })(), 'cas similaires non traités');
+
+// 47. les liens internes ramènent le premier résultat dans le champ visuel
+const scrollHelper = js.match(/function scrollToTop\(\) \{[\s\S]*?\n\}/);
+check('liens internes : retour en haut après la recherche', (() => {
+  if (!scrollHelper || !/\.entry a\[href\^="\?q="\]/.test(js)
+      || !/syncUrl\(q\);\s*scrollToTop\(\);/.test(js)) return false;
+  const calls = [];
+  const fakeWindow = { scrollTo: (x, y) => calls.push([x, y]) };
+  new Function('window', 'document', scrollHelper[0] + '\nscrollToTop();')(fakeWindow, {});
+  return calls.length === 1 && calls[0][0] === 0 && calls[0][1] === 0;
+})(), 'retour en haut absent ou non appelé par les liens');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

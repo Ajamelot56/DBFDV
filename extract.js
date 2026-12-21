@@ -24,16 +24,16 @@
 const fs = require('fs');
 const path = require('path');
 
-// Usage : node extract_003.js [fichier-source-nettoyé] [numéro-de-génération]
+// Usage : node extract.js [fichier-source-nettoyé]
 const SOURCE = process.argv[2]
     ? path.resolve(process.argv[2])
-    : path.join(__dirname, 'DBFV-cleaned-003.html');
+    : path.join(__dirname, 'DBFV-cleaned.html');
 const OUT_JSON = path.join(__dirname, 'dictionnaire-vannetais.json');
 const OUT_HTML = path.join(__dirname, 'dictionnaire-vannetais.html');
 
 // ---------------------------------------------------------------- utilities
 
-// ancre de note de bas de page, posée par clean-odt-001 à la position exacte :
+// ancre de note de bas de page, posée par clean_odt.py à la position exacte :
 // « s’abattre\u00021\u0002, diminuer… » — transparente pour le parsing, convertie
 // en appel de note dans l'application
 const MARK_RE = /\u0002[^\u0002]*\u0002/g;
@@ -1645,7 +1645,7 @@ function generateHTML(articles, notes) {
         return '<a href="' + href + '" target="_blank" rel="noopener">' + url + '</a>' + trail;
     });
 
-    // notes de bas de page : l'ancre \u0002N\u0002 (posée par clean-odt-001 à la
+    // notes de bas de page : l'ancre \u0002N\u0002 (posée par clean_odt.py à la
     // position exacte) devient un appel de note en bulle ; les notes sans ancre
     // (paragraphe non émis) sont rattachées par leur contexte de vedette
     const byCit = new Map((notes || []).map(n => [String(n.cit), n.html]));
@@ -1956,6 +1956,15 @@ function search() {
     renderResults();
 }
 
+function scrollToTop() {
+    if (typeof window !== 'undefined' && window.scrollTo) {
+        window.scrollTo(0, 0);
+    } else if (typeof document !== 'undefined' && document.documentElement) {
+        document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+    }
+}
+
 function renderResults() {
     const out = document.getElementById('results');
     if (!lastResults.length) { out.innerHTML = '<div class="no-results">Aucun résultat trouvé</div>'; return; }
@@ -2011,10 +2020,10 @@ function renderResults() {
             if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); }
         });
     });
-    // redirections et liens « Voir X » du corps : le clic lance la recherche
-    // de l'article cible sans recharger la page (le href « ?q=… » assure le
-    // repli avec rechargement)
-    out.querySelectorAll('.redirect a, .body a[href^="?q="]').forEach(function(l) {
+    // redirections et liens « Voir X » : le clic lance la recherche de
+    // l'article cible sans recharger la page, puis ramène le premier résultat
+    // dans le champ visuel (le href « ?q=… » assure le repli avec rechargement)
+    out.querySelectorAll('.entry a[href^="?q="]').forEach(function(l) {
         l.addEventListener('click', function(ev) {
             ev.preventDefault();
             var inp = document.getElementById('inputTextArea');
@@ -2023,6 +2032,7 @@ function renderResults() {
             search();
             if (inp && inp.blur) inp.blur();
             syncUrl(q);
+            scrollToTop();
         });
     });
 }
@@ -2080,7 +2090,7 @@ if (typeof window !== 'undefined' && window.addEventListener) {
 // ------------------------------------------------------------------ main
 
 function main() {
-    console.log('=== Extraction 003 ===\n');
+    console.log('=== Extraction ===\n');
     const html = fs.readFileSync(SOURCE, 'utf8');
     // apostrophes dactylographes (') → typographiques (’) dans le texte du
     // dictionnaire : affichage et index de recherche ; une recherche tapée avec
@@ -2090,10 +2100,10 @@ function main() {
     const articles = extract(content);
 
     // notes de bas de page : fichier dérivé du nom de la source
-    // (« DBFV-cleaned-odt-001.html » → « notes-odt-001.json »)
+    // (« DBFV-cleaned.html » → « notes.json »)
     let notes = [];
     const notesPath = path.join(__dirname, path.basename(SOURCE)
-        .replace(/^DBFV-cleaned-/, 'notes-').replace(/\.html$/, '.json'));
+        .replace(/^DBFV-cleaned/, 'notes').replace(/\.html$/, '.json'));
     if (fs.existsSync(notesPath)) {
         // idem pour les notes : le JSON n’employant que des guillemets
         // doubles, le remplacement ne touche que le contenu des chaînes

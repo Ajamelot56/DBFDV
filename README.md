@@ -30,9 +30,9 @@ master /docs*).
 Pipeline en deux étapes :
 
 ```bash
-python3 clean-odt-001.py DBFV_2026_12_21.odt \
-  DBFV-cleaned-odt-002.html notes-odt-002.json             # ODT → HTML nettoyé + notes
-~/.nvm/versions/node/v22.19.0/bin/node extract_003.js DBFV-cleaned-odt-002.html
+python3 clean_odt.py DBFV.odt \
+  DBFV-cleaned.html notes.json                             # ODT → HTML nettoyé + notes
+~/.nvm/versions/node/v22.19.0/bin/node extract.js DBFV-cleaned.html
 node tests/test-regression.js                             # suite de régression
 ```
 
@@ -45,11 +45,11 @@ dans `tests/test-regression.js`.
 
 | Fichier | Rôle |
 |---|---|
-| `DBFV_2026_08_12.odt`, `DBFV_2026_12_21.odt`, `DBFV.pdf` | sources (numérisation F. Louis ; la version du 21 décembre 2026 est la source courante) |
+| `DBFV.odt`, `DBFV.pdf` | source courante et fac-similé original (numérisation F. Louis) |
 | `GOV_P_DBFVSup.odt` | supplément, pas encore traité |
-| `clean-odt-001.py` | nettoyage ODT → HTML + extraction des notes (profils de styles anciens et nouveaux) |
-| `DBFV-cleaned-odt-002.html`, `notes-odt-002.json` | source nettoyée et notes de la génération courante |
-| `extract_003.js` | extraction des articles + génération de l'application |
+| `clean_odt.py` | nettoyage ODT → HTML + extraction des notes (profils de styles anciens et nouveaux) |
+| `DBFV-cleaned.html`, `notes.json` | source nettoyée et notes de la génération courante |
+| `extract.js` | extraction des articles + génération de l'application |
 | `dictionnaire-vannetais.{html,json}` | application et données générées |
 | `build-site.py` | construction de `docs/index.html` |
 | `tests/test-regression.js` | suite de régression |

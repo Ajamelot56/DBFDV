@@ -210,6 +210,15 @@ function search() {
     renderResults();
 }
 
+function scrollToTop() {
+    if (typeof window !== 'undefined' && window.scrollTo) {
+        window.scrollTo(0, 0);
+    } else if (typeof document !== 'undefined' && document.documentElement) {
+        document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+    }
+}
+
 function renderResults() {
     const out = document.getElementById('results');
     if (!lastResults.length) { out.innerHTML = '<div class="no-results">Aucun résultat trouvé</div>'; return; }
@@ -265,10 +274,10 @@ function renderResults() {
             if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); }
         });
     });
-    // redirections et liens « Voir X » du corps : le clic lance la recherche
-    // de l'article cible sans recharger la page (le href « ?q=… » assure le
-    // repli avec rechargement)
-    out.querySelectorAll('.redirect a, .body a[href^="?q="]').forEach(function(l) {
+    // redirections et liens « Voir X » : le clic lance la recherche de
+    // l'article cible sans recharger la page, puis ramène le premier résultat
+    // dans le champ visuel (le href « ?q=… » assure le repli avec rechargement)
+    out.querySelectorAll('.entry a[href^="?q="]').forEach(function(l) {
         l.addEventListener('click', function(ev) {
             ev.preventDefault();
             var inp = document.getElementById('inputTextArea');
@@ -277,6 +286,7 @@ function renderResults() {
             search();
             if (inp && inp.blur) inp.blur();
             syncUrl(q);
+            scrollToTop();
         });
     });
 }

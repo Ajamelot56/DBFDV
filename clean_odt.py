@@ -3,19 +3,18 @@
 """
 Nettoyage ODT — source ODT → flux à sentinelles.
 
-Usage : python3 clean-odt-001.py [source.odt [sortie.html [notes.json]]]
-Sans argument, la source et les sorties historiques 001 sont conservées.
-Le profil de styles de paragraphes est choisi d'après leur signature.
+Usage : python3 clean_odt.py [source.odt [sortie.html [notes.json]]]
+Sans argument, la source courante DBFV.odt et les sorties DBFV-cleaned.html
+et notes.json sont utilisées. Le profil de styles est choisi d'après leur signature.
 
 Remplace (pour cette source) le nettoyage du HTML converti (clean_002.js) :
 l'ODT est la source mère annotée, sans les défauts de la chaîne ODT→PDF→HTML
 (pas de <h1> anormaux, pas de fragments de saut de page, pas d'OCR parasite).
 
 Produit :
-  - DBFV-cleaned-odt-001.html : flux continu de texte avec <b>/<i>, frontières
-    de paragraphe matérialisées par la sentinelle \u0001 — même format que
-    DBFV-cleaned-003.html, consommé tel quel par extract_003.js.
-  - notes-odt-001.json : notes de bas de page (text:note) et paragraphes de
+  - DBFV-cleaned.html : flux continu de texte avec <b>/<i>, frontières
+    de paragraphe matérialisées par la sentinelle \u0001 — consommé tel quel par extract.js.
+  - notes.json : notes de bas de page (text:note) et paragraphes de
     notes de l'annotateur (styles P5, P6, P7, P8, P19–P22), avec contexte.
 
 Classification des styles de paragraphe (inventaire du 2026-11-28) :
@@ -40,7 +39,7 @@ import sys
 import zipfile
 import xml.etree.ElementTree as ET
 
-DEFAULT_SRC = 'DBFV_2026_08_12.odt'
+DEFAULT_SRC = 'DBFV.odt'
 
 # Les styles de paragraphes ont été renommés lors de la conversion du fichier
 # de décembre 2026. Le profil est choisi d'après leur signature, pas d'après le
@@ -271,9 +270,9 @@ def main():
     skip_styles = profile['skip']
     note_styles = profile['notes']
     list_style = profile['list']
-    default_out = 'DBFV-cleaned-odt-001.html' if profile is OLD_PROFILE else 'DBFV-cleaned-odt-002.html'
+    default_out = 'DBFV-cleaned.html'
     out = sys.argv[2] if len(sys.argv) > 2 else default_out
-    out_notes = sys.argv[3] if len(sys.argv) > 3 else out.replace('DBFV-cleaned-', 'notes-').replace('.html', '.json')
+    out_notes = sys.argv[3] if len(sys.argv) > 3 else out.replace('DBFV-cleaned', 'notes').replace('.html', '.json')
 
     notes = []
     parts = []
@@ -325,7 +324,7 @@ def main():
         parts.append(html)
 
     flow = ' \u0001 '.join(parts)
-    title = 'DBFV nettoyé ODT (001)' if profile is OLD_PROFILE else 'DBFV nettoyé ODT — ' + os.path.basename(src)
+    title = 'DBFV nettoyé ODT — ' + os.path.basename(src)
     with open(out, 'w', encoding='utf-8') as f:
         f.write('<!DOCTYPE html>\n<html lang="fr">\n<head><meta charset="UTF-8">'
                 '<title>' + title + '</title></head>\n<body>\n<p>'
