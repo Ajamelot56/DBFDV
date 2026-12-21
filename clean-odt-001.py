@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Nettoyage ODT 001 — DBFV_2026_08_12.odt → flux à sentinelles.
+Nettoyage ODT — source ODT → flux à sentinelles.
+
+Usage : python3 clean-odt-001.py [source.odt [sortie.html [notes.json]]]
+Sans argument, la source et les sorties historiques 001 sont conservées.
+Le profil de styles de paragraphes est choisi d'après leur signature.
 
 Remplace (pour cette source) le nettoyage du HTML converti (clean_002.js) :
 l'ODT est la source mère annotée, sans les défauts de la chaîne ODT→PDF→HTML
@@ -30,14 +34,27 @@ sont pas des annotations et restent du texte ordinaire.
 """
 
 import json
+import os
 import re
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
 
-SRC = 'DBFV_2026_08_12.odt'
-OUT = 'DBFV-cleaned-odt-001.html'
-OUT_NOTES = 'notes-odt-001.json'
+DEFAULT_SRC = 'DBFV_2026_08_12.odt'
+
+# Les styles de paragraphes ont été renommés lors de la conversion du fichier
+# de décembre 2026. Le profil est choisi d'après leur signature, pas d'après le
+# nom du fichier, pour permettre de réutiliser le script sur une copie renommée.
+OLD_PROFILE = {
+    'skip': {'P1', 'P2', 'P3', 'P16', 'P17', 'P26', 'P27'},
+    'notes': {'P5', 'P6', 'P7', 'P8', 'P19', 'P20', 'P21', 'P22'},
+    'list': 'P4',
+}
+NEW_PROFILE = {
+    'skip': {'P4', 'P5', 'P6', 'P7', 'P14', 'P15', 'P16', 'P17', 'P18', 'P19'},
+    'notes': set(),
+    'list': 'P8',
+}
 
 NS = {
     'office': 'urn:oasis:names:tc:opendocument:xmlns:office:1.0',
@@ -170,11 +187,13 @@ def render_inline(el, smap, notes, note_ctx):
     return ''.join(out)
 
 # --------------------------------------------------------------- classification
-SKIP_STYLES = {'P1', 'P2', 'P3', 'P16', 'P17', 'P26', 'P27'}   # couverture, titres, marques de pages
-# P23 exclu : un seul paragraphe ce style dans la source, et c'est l'entrée pratel
-NOTE_STYLES = {'P5', 'P6', 'P7', 'P8', 'P19', 'P20', 'P21', 'P22'}  # notes de l'annotateur
-LIST_STYLE = 'P4'   # entrées en liste numérotée : retirer le numéro littéral
+# P23 de l'ancienne source est une entrée (pratel), pas une note.
 MARKER_RE = r'^\s*\[DBFV[^\]]*\]\s*'
+
+
+def profile_for(style_names):
+    """Choisit la classification des styles de paragraphes de la source."""
+    return NEW_PROFILE if {'P8', 'P9', 'P10'}.issubset(style_names) else OLD_PROFILE
 
 def _pre_char(s, i):
     """Caractère significatif avant la position i (sentinelles \\u0006 et
@@ -238,13 +257,23 @@ def fix_skrid_orin(html, stats):
     return out
 
 def main():
-    z = zipfile.ZipFile(SRC)
+    src = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SRC
+    z = zipfile.ZipFile(src)
     styles_root = ET.fromstring(z.read('styles.xml'))
     content_root = ET.fromstring(z.read('content.xml'))
     smap = char_style_map(styles_root, content_root)
 
     body = content_root.find(q('office', 'body'))
     text = body.find(q('office', 'text'))
+    style_names = {el.get(q('text', 'style-name')) for el in text
+                   if el.tag in (q('text', 'p'), q('text', 'h'))}
+    profile = profile_for(style_names)
+    skip_styles = profile['skip']
+    note_styles = profile['notes']
+    list_style = profile['list']
+    default_out = 'DBFV-cleaned-odt-001.html' if profile is OLD_PROFILE else 'DBFV-cleaned-odt-002.html'
+    out = sys.argv[2] if len(sys.argv) > 2 else default_out
+    out_notes = sys.argv[3] if len(sys.argv) > 3 else out.replace('DBFV-cleaned-', 'notes-').replace('.html', '.json')
 
     notes = []
     parts = []
@@ -257,7 +286,7 @@ def main():
             continue
         style = el.get(q('text', 'style-name')) or '?'
         counts[style] = counts.get(style, 0) + 1
-        if style in SKIP_STYLES:
+        if style in skip_styles:
             continue
         note_ctx['fresh'] = True
         html = render_inline(el, smap, notes, note_ctx)
@@ -265,9 +294,9 @@ def main():
         if not html:
             continue
         html = fix_skrid_orin(html, stats)
-        if style == LIST_STYLE:
+        if style == list_style:
             html = re.sub(r'^\d+[.]?\s*', '', html)
-        if style in NOTE_STYLES:
+        if style in note_styles:
             notes.append({
                 'type': 'paragraphe-note-' + style,
                 'no': len(notes) + 1,
@@ -286,18 +315,22 @@ def main():
         html = re.sub(r'\u0006?\[\u0006?DBFV[^\]]*\]\u0006?', strip_page_marker, html)
         html = re.sub(MARKER_RE, '', html)
         html = re.sub(r'\s*\[DBFV[^\]]*\]\s*', strip_page_marker, html)   # marques de pages en milieu de texte
+        # la conversion DOC→ODT produit des marqueurs « [p. N] » (parfois avec
+        # « (pajenn …) ») au lieu de « [DBFV, p. N] » ; même traitement
+        html = re.sub(r'\[p\.\s*\d+(?:\s+\([^\]]*\))?\]', strip_page_marker, html)
         # numéros d'homonymes en tête d'entrée (« 2. <b>bah</b>… ») : la lignée
         # HTML les retirait avec les <li data-list-text> ; même traitement ici
         html = re.sub(r'^\d+[.]?\s+(?=<b>)', '', html)
-        html = html.replace('\u0005', ' ')   # par sécurité : pas de \u0005 dans le flux
+        html = re.sub(r'\s+', ' ', html.replace('\u0005', ' ')).strip()   # par sécurité : pas de \u0005 dans le flux
         parts.append(html)
 
     flow = ' \u0001 '.join(parts)
-    with open(OUT, 'w', encoding='utf-8') as f:
+    title = 'DBFV nettoyé ODT (001)' if profile is OLD_PROFILE else 'DBFV nettoyé ODT — ' + os.path.basename(src)
+    with open(out, 'w', encoding='utf-8') as f:
         f.write('<!DOCTYPE html>\n<html lang="fr">\n<head><meta charset="UTF-8">'
-                '<title>DBFV nettoyé ODT (001)</title></head>\n<body>\n<p>'
+                '<title>' + title + '</title></head>\n<body>\n<p>'
                 + flow + '</p>\n</body>\n</html>')
-    with open(OUT_NOTES, 'w', encoding='utf-8') as f:
+    with open(out_notes, 'w', encoding='utf-8') as f:
         json.dump(notes, f, ensure_ascii=False, indent=1)
 
     print('Styles de paragraphes vus :', dict(sorted(counts.items())))
@@ -308,8 +341,8 @@ def main():
     print('Notes mises de côté :', len(notes),
           '(text:note :', sum(1 for n in notes if n['type'] == 'text:note'), ')')
     print('Flux :', len(flow) // 1024, 'Ko')
-    print('Écrit :', OUT)
-    print('Écrit :', OUT_NOTES)
+    print('Écrit :', out)
+    print('Écrit :', out_notes)
 
 if __name__ == '__main__':
     sys.exit(main())

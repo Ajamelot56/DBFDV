@@ -868,18 +868,28 @@ function extract(content) {
 function cleanupEtcBodies(articles) {
     let nb = 0;
     for (const a of articles) {
-        if (!/^etc\.,?\s/i.test(a.body)) continue;
-        const m = a.body.match(/^etc\.,?\s*((?:<i>[^<]*<\/i>|<b>[^<]*<\/b>|pl\.|et\b|,|\s)*)/);
+        const m = a.body.match(/^etc\.,?(?:\s+|$)/i);
         if (!m) continue;
-        const notice = m[1].trim().replace(/,\s*$/, '');
         const rest = a.body.slice(m[0].length);
-        if (!rest) continue;   // ne pas vider le corps
-        a.headHtml += '<span class="sep">, </span><span class="anno">etc.'
-            + (notice ? ', ' + notice : '') + '</span>';
-        const noticePlain = notice.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        let annotationsHtml = 'etc.';
+        let restHtml = rest;
+        let extraPlain = '';
+        if (rest) {
+            // l'« etc. » peut être suivi de notices et de formes fléchies ;
+            // on réutilise l'analyse normale pour conserver leur ordre et le
+            // balisage des formes, y compris le participe de bouitat
+            const split = splitAnnotations(rest);
+            if (split && (split.rest || split.hasCite || split.annotationsHtml)) {
+                annotationsHtml += ', ' + split.annotationsHtml;
+                restHtml = split.rest;
+                extraPlain = split.annotationsHtml.replace(/<[^>]+>/g, ' ')
+                    .replace(/\s+/g, ' ').trim();
+            }
+        }
+        a.headHtml += '<span class="sep">, </span><span class="anno">' + annotationsHtml + '</span>';
         a.annotationsPlain = ((a.annotationsPlain ? a.annotationsPlain + ' ' : '')
-            + 'etc.' + (noticePlain ? ' ' + noticePlain : '')).trim();
-        a.body = rest;
+            + 'etc.' + (extraPlain ? ' ' + extraPlain : '')).trim();
+        a.body = restHtml;
         nb++;
     }
     cleanupEtcBodies.nb = nb;
@@ -891,12 +901,10 @@ function cleanupEtcBodies(articles) {
 // de vedette (comme « p. gorteit » de gortoz) : quand la marque « part. »/« p. »
 // est en tête mais que la forme est restée au corps, on la replace dans la
 // vedette, dans le span d'annotation, et on la garde cherchable (variantes).
-// « bouitat » fait exception : sa spécification place la forme au corps,
-// avec la définition. ("kir" n'est pas concerné : son « p. eit » appartient
-// à des entrées dérivées (-at, -ein), pas à l'article kir lui-même.)
+// ("kir" n'est pas concerné : son « p. eit » appartient à des entrées
+// dérivées (-at, -ein), pas à l'article kir lui-même.)
 function harmonizeParticiples(articles) {
     for (const a of articles) {
-        if (a.vedette === 'bouitat') continue;
         const plainHead = a.headHtml.replace(/<[^>]+>/g, '');
         if (!/(?:part|p)\.\s*$/.test(plainHead)) continue;
         const m = a.body.match(/^(<b>[^<]+<\/b>)(?:<span class="sep">, <\/span>)?,?\s*/);
@@ -951,16 +959,6 @@ function applyManualFixes(articles) {
             a3.annotationsPlain = 'f. pl. eu ; m. ; m. pl. eu ; etc.';
             articles = articles.filter(x => x !== a1 && x !== a2);
         }
-    }
-    // bouitat : les notices et le « etc. » rejoignent la ligne de vedette ;
-    // le corps garde la forme du participe et sa définition (le marqueur
-    // « part. » ne doit plus ouvrir d'article « eit », voir skipPart)
-    const b = articles.find(x => x.vedette === 'bouitat');
-    if (b && /^etc\., <i>v\. n\.<\/i> et <i>a\.<\/i>, <i>part\.<\/i>,/.test(b.body)) {
-        b.headHtml += '<span class="sep">, </span><span class="anno">etc.</span>'
-            + '<span class="sep">, </span><span class="anno"><i>v. n.</i> et <i>a.</i>, <i>part.</i></span>';
-        b.body = b.body.replace(/^etc\., <i>v\. n\.<\/i> et <i>a\.<\/i>, <i>part\.<\/i>,\s*/, '');
-        b.annotationsPlain = 'etc. v. n. et a. part.';
     }
     // brehonen : les formes « brehoneu, berhoneu » et les deux « etc. »
     // rejoignent la vedette ; le corps ne garde que la définition
@@ -1087,6 +1085,15 @@ function annotateRefs(articles) {
             // 3. corps commençant par « etc. » : énumération de formes ou de
             // variantes
             if (/^etc\.,?\s+/i.test(plain)) {
+                // une série qui contient un participe et sa forme sera déplacée
+                // en ligne de vedette par cleanupEtcBodies ; elle ne doit pas
+                // être transformée en renvoi vers le radical du paragraphe
+                const etcRest = a.body.replace(/^etc\.,?\s+/i, '');
+                const etcSplit = etcRest !== a.body ? splitAnnotations(etcRest) : null;
+                if (etcSplit && /class="form"/.test(etcSplit.annotationsHtml)
+                    && /(?:^|\s)part\./.test(etcSplit.annotationsHtml.replace(/<[^>]+>/g, ' '))) {
+                    continue;
+                }
                 const root = list[0];
                 const pluralForm = /class="form"/.test(a.headHtml || '') && /pl\./.test(a.headHtml || '');
                 if (pluralForm || a === root) {
@@ -1165,6 +1172,39 @@ function mergeBareAdjectiveEntries(articles) {
 const ANNO_MARKER = /^(pl|plur|sg|f|m|fém|p|part|prés)\s*\.?$/i;
 const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part|prés)\s*\.?$/i;
 
+// Dans les noms propres et les noms de nombre, la notice peut se poursuivre
+// en texte simple après le segment italique : « n. pr. de lieu », « n. f. de
+// ville », « n. de n. ». La virgule ou les deux-points qui suit marque la
+// fin de l'étiquette ; on déplace cette continuation sans avaler la définition.
+function extendNounNotice(annotationsHtml, restHtml) {
+    const plain = annotationsHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const nounNotice = /(?:^|\s)(?:[mf]\.\s+)?n\.\s*(?:[\p{L}]+\.\s*)*$/u.test(plain)
+        && !/\b(?:v|adj|adv)\.\s+n\.$/i.test(plain);
+    if (!nounNotice || !/^de\s+/i.test(restHtml)) return null;
+    // « n. de n. » est une étiquette complète : dans « n. de n. neuf »,
+    // « neuf » est la définition, pas une continuation de la notice
+    const numberLabel = restHtml.match(/^de\s+(?:<i>)?n\.\s*(?:<\/i>)?/i);
+    if (numberLabel) {
+        const after = restHtml.slice(numberLabel[0].length);
+        if (!/^\s*(?:et|ou)\b/i.test(after)) {
+            return {
+                annotationsHtml: annotationsHtml + ' ' + numberLabel[0].trim(),
+                restHtml: after
+            };
+        }
+    }
+    // les deux-points terminent explicitement l'étiquette (« de lieu : ») ;
+    // sinon on s'arrête avant la virgule ou le point-virgule de séparateur
+    const m = restHtml.match(/^de\s+[^:]*?:/i)
+        || restHtml.match(/^(de\s+[^,;]+?)(?=[,;])/i);
+    if (!m) return null;
+    const prefix = m[0].trim();
+    return {
+        annotationsHtml: annotationsHtml + ' ' + prefix,
+        restHtml: restHtml.slice(m[0].length)
+    };
+}
+
 function splitAnnotations(html) {
     const tokens = [];
     // un texte est découpé aux groupes de parenthèses pour permettre de
@@ -1182,13 +1222,14 @@ function splitAnnotations(html) {
     // les corrections « […] so » et les passages masqués (\u0006…\u0006)
     // sont des jetons à part : ils peuvent contenir des balises et ne doivent
     // pas interrompre la série d'annotations de la ligne de vedette
-    const re = /\u0006[\s\S]*?\u0006|\[[^\[\]]*?\s*so\s*\]|<b>([^<]*)<\/b>|<i>([^<]*)<\/i>/g;
+    const re = /\u0006[\s\S]*?\u0006|\[[^\[\]]*?\s*so\s*\]|\([^()]*\)|<b>([^<]*)<\/b>|<i>([^<]*)<\/i>/g;
     let last = 0, m;
     while ((m = re.exec(html)) !== null) {
         if (m.index > last) pushText(html.slice(last, m.index), last);
         const first = m[0].charAt(0);
         if (first === '\u0006') tokens.push({ type: 'masked', text: m[0], start: m.index, end: re.lastIndex });
         else if (first === '[') tokens.push({ type: 'correction', text: m[0], start: m.index, end: re.lastIndex });
+        else if (first === '(') tokens.push({ type: 'paren', text: m[0], start: m.index, end: re.lastIndex });
         else if (m[1] !== undefined) tokens.push({ type: 'b', text: m[1], start: m.index, end: re.lastIndex });
         else tokens.push({ type: 'i', text: m[2], start: m.index, end: re.lastIndex });
         last = re.lastIndex;
@@ -1209,22 +1250,31 @@ function splitAnnotations(html) {
         while (j < n && isWhitespace(tokens[j])) j++;
         return j;
     };
+    // après une parenthèse, une virgule ou un point-virgule peut précéder la
+    // notice ; ils sont transparents pour cette recherche
+    const nextAnnoCandidate = from => {
+        let j = from;
+        while (j < n && (isWhitespace(tokens[j])
+            || (tokens[j].type === 'text' && /^[\s,;]+$/.test(tokens[j].text)))) j++;
+        return j;
+    };
     const sepCore = t => t.text.replace(/^[(),;:\s]+/, '').replace(/[(),;:\s]+$/, '');
     const isFormNotice = s => FORM_NOTICE.test(s);
     // étiquette grammaticale, y compris les labels coupés en plusieurs balises
     // (« <i>v.</i> <i>a.</i> ») : « a. » seul n'est pas une notice pour isNotice
-    const isAnnoLabel = s => isNotice(s) || /^([a-z]|prép|prep|adj|adv|part|pron|conj|interj|int|suff|subst|fém|n)\.$/i.test(s.trim());
+    const isAnnoLabel = s => isNotice(s) || FORM_NOTICE.test(s.trim())
+        || /^([a-z]|prép|prep|adj|adv|part|pron|conj|interj|int|suff|subst|fém|n)\.$/i.test(s.trim());
     const isEditorMark = t => t.type === 'correction' || t.type === 'masked';
-    // une correction en tête de corps ne rejoint le titre que si une notice
-    // ou une forme fléchie la suit immédiatement
-    const startsAnnotation = from => {
-        const j = nextSignificant(from);
+    const isAnnotationStart = j => {
         if (j >= n) return false;
         const nt = tokens[j];
         if (nt.type === 'i' && isAnnoLabel(nt.text)) return true;
         if (nt.type === 'text' && ANNO_MARKER.test(sepCore(nt).replace(/\s*[-–—]\s*$/, ''))) return true;
         return (nt.type === 'b' || nt.type === 'i') && (inForms || isFormNotice(lastNotice));
     };
+    // une correction en tête de corps ne rejoint le titre que si une notice
+    // ou une forme fléchie la suit immédiatement
+    const startsAnnotation = from => isAnnotationStart(nextSignificant(from));
 
     while (i < n) {
         const t = tokens[i];
@@ -1244,11 +1294,12 @@ function splitAnnotations(html) {
         // vedette ; une glose sans point (« (tonneau) ») reste au corps
         if (t.type === 'paren') {
             if (t.text.includes('.')) { consumedEnd = t.end; hasCite = true; i++; continue; }
-            // parenthèse entre un marqueur et sa forme (« pl. (peu usité)
-            // <b>eu</b> ») : elle appartient aux annotations si une forme
-            // stylée la suit ; une glose sans point reste au corps
-            const j = nextSignificant(i + 1);
-            if (inForms && j < n && (tokens[j].type === 'b' || tokens[j].type === 'i')) {
+            // parenthèse entre une notice et sa forme (« pl. (peu usité)
+            // <b>eu</b> »), ou mention qui précède une notice (« (par a long),
+            // adj. ») : elle rejoint les annotations si une annotation suit ;
+            // une glose sans point reste au corps
+            const j = nextAnnoCandidate(i + 1);
+            if (isAnnotationStart(j)) {
                 consumedEnd = t.end; i++; continue;
             }
             break;
@@ -1322,6 +1373,11 @@ function splitAnnotations(html) {
         restHtml = restHtml.slice(1);
     }
     restHtml = restHtml.replace(/^[\s,;:]+/, '');
+    const nounContinuation = extendNounNotice(annotationsHtml, restHtml);
+    if (nounContinuation) {
+        annotationsHtml = nounContinuation.annotationsHtml;
+        restHtml = nounContinuation.restHtml.replace(/^[\s,;:]+/, '');
+    }
     // si la définition restante commence par une coordination (« … v. n. et
     // a. p. gañnet, naître »), on ne scinde pas : un « et » orphelin en tête
     // de corps serait trompeur

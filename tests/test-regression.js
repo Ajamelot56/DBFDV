@@ -99,7 +99,7 @@ check('sans : au moins 1 résultat', rSans.n > 0, '0');
 // 9. notes de bas de page : appel ancré + bloc de notes visible en fin d'article
 const rfn = q('abafein');
 check('abafein : appel de note 1 ancré après « s’abattre »', /s’abattre<sup class="fn"[^>]* data-n="1">1<\/sup>/.test(rfn.html), 'pas d\'appel');
-check('abafein : bloc de notes visible avec le contenu (Littré)', /class="notes"><div class="note" data-n="1"><span class="n-n">1<\/span><b>abattre<\/b>[^]*Littré/.test(rfn.html), 'bloc absent');
+check('abafein : bloc de notes visible avec le contenu', /class="notes"><div class="note" data-n="1"><span class="n-n">1<\/span><b>abattre<\/b>[^]*S’apaiser/.test(rfn.html), 'bloc absent');
 check('abafein : la note est cherchable (zone notes)', rfn.results.some(s => s.zone === 'notes') || /class="notes"/.test(rfn.html), 'zone notes absente');
 // recherche dans les notes : un mot présent seulement dans une note doit renvoyer
 // l'article, en zone « notes » (20), sous tout résultat du corps
@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11431 articles', run.entries.length === 11431, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'df1382b5c3c74b8300e1be7750d60be434ffb2ec91ecd4ee0cb6486311ae39b2',
+  === '4d96eb77620c650a631b582a287372dcbe26138b68118e0b5882444a5ae6b05d',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -402,7 +402,7 @@ check('notes : URL cliquables (target _blank, rel noopener)', (() => {
   return !!e && /<a href="https:\/\/www\.cnrtl\.fr\/definition\/academie8\/pic\/\/2" target="_blank" rel="noopener">/.test(e.notesHtml);
 })(), 'lien absent');
 check('notes : ponctuation fermante hors du lien', (() => {
-  const e = run.entries.find(x => x.notesHtml && x.notesHtml.includes('cnrtl.fr'));
+  const e = run.entries.find(x => x.notesHtml && x.notesHtml.includes('cnrtl.fr') && x.notesHtml.includes(')</div>'));
   return !!e && /<\/a>\)<\/div>/.test(e.notesHtml);
 })(), 'ponctuation capturée par le lien');
 check('CSS : liens des notes en brun', /\.notes a \{ color: #8B4513; \}/.test(html), 'règle absente');
@@ -547,11 +547,11 @@ check('pas d’articles parasites de participes', (() => {
     && run.entries.filter(e => e.vedette === 'eit').length === 1
     && run.entries.some(e => e.vedette === 'eit' && /prép\./.test(e.headHtml || ''));
 })(), 'article parasite résiduel');
-check('bouitat : vedette complète (formes, etc., notices), définition au corps', (() => {
+check('bouitat : participe et définition correctement séparés', (() => {
   const a = run.entries.find(e => e.vedette === 'bouitat');
   const head = (a && a.headHtml || '').replace(/<[^>]+>/g, '');
-  return a && /bouitein, etc\., v\. n\. et a\., part\./.test(head)
-    && /^eit, paître/.test(a.body.replace(/<[^>]+>/g, ''));
+  return a && /bouitein, etc\., v\. n\. et a\., part\., eit/.test(head)
+    && /^paître, faire paître/.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'bouitat mal traité');
 check('ankoéhat : glose « oublier » rendue à l’article du verbe', (() => {
   const a = run.entries.find(e => e.vedette === 'ankoéhat');
@@ -589,9 +589,8 @@ check('brehonen : formes en vedette, définition au corps', (() => {
 })(), 'brehonen mal traité');
 
 // 40. harmonisation des participes : la mention et sa forme sont ensemble
-// dans la ligne de vedette (« part. eit », « part. et ») ; les cas à
-// spécification particulière sont respectés (bouitat : forme au corps ;
-// kir : dérivé mentionné dans le corps, normal)
+// dans la ligne de vedette (« part. eit », « part. et ») ; kir reste un cas
+// particulier : son « p. eit » appartient à un dérivé mentionné dans le corps
 check('ankoéhat : « part. eit » complet en tête, glose au corps', (() => {
   const a = run.entries.find(e => e.vedette === 'ankoéhat');
   return a && /part\.\s*(?:<\/i>)?<span class="form"><b>eit<\/b><\/span>/.test(a.headHtml || '')
@@ -662,46 +661,39 @@ check('degemér et hoarhein : inchangés (pas de marque « p. » dans la source)
     && h && h.headHtml.replace(/<[^>]+>/g, '') === 'hoarhein, -het, v. n.';
 })(), 'articles sans marque modifiés');
 
-// 44. corrections « so » et passages masqués dans la ligne de vedette :
-// l'astérisque et sa bulle restent dans le titre, les notices et formes
-// fléchies qui suivent ne retombent pas dans le corps ; un passage masqué
-// qui contient lui-même une correction ne produit pas de bulles imbriquées
+// 44. nouvelle source : les corrections acceptées par F. Louis ne produisent
+// plus d'astérisques, mais les notices et formes restent dans le titre
 const plainText = s => (s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-check('chérus : correction et notice « adj. » dans le titre', (() => {
+check('chérus : notice en tête, correction acceptée absente', (() => {
   const e = run.entries.find(x => x.vedette === 'chérus');
-  return e && /class="so"/.test(e.headHtml) && /<i>adj\.<\/i>/.test(e.headHtml)
-    && plainText(e.body) === 'caressant (Ch. ms.).' && !/so\]/.test(e.body);
-})(), 'correction déplacée ou perdue');
-check('anpézereh : correction conservée entre « m. » et « pl. eu »', (() => {
+  return e && /<i>adj\.<\/i>/.test(e.headHtml) && !/class="so"/.test(e.headHtml)
+    && plainText(e.body) === 'caressant (Ch. ms.).';
+})(), 'structure incorrecte');
+check('anpézereh : « m. pl. eu » complet en tête', (() => {
   const e = run.entries.find(x => x.vedette === 'anpézereh');
-  return e && /class="so"/.test(e.headHtml)
-    && /pl\.<span class="form"><b> eu<\/b><\/span>/.test(e.headHtml)
-    && plainText(e.body) === 'empesage ;';
+  return e && /pl\.<span class="form"><b> eu<\/b><\/span>/.test(e.headHtml)
+    && !/class="so"/.test(e.headHtml) && plainText(e.body) === 'empesage ;';
 })(), 'forme fléchie restée au corps');
-check('gerùel : passage masqué et forme « galùet » dans le titre', (() => {
+check('gerùel : forme « galùet » dans le titre', (() => {
   const e = run.entries.find(x => x.vedette === 'gerùel');
-  return e && /class="so msk"/.test(e.headHtml)
-    && /<span class="form"><b>galùet<\/b><\/span>/.test(e.headHtml)
-    && (e.headHtml.match(/so-m/g) || []).length === 1
-    && plainText(e.body) === 'appeler.';
-})(), 'forme ou astérisque incorrect');
+  return e && /<span class="form"><b>galùet<\/b><\/span>/.test(e.headHtml)
+    && !/class="so msk"/.test(e.headHtml) && plainText(e.body) === 'appeler.';
+})(), 'forme ou annotation incorrecte');
 check('gouni : formes « gouniet » et « gounidet » dans le titre', (() => {
   const e = run.entries.find(x => x.vedette === 'gouni' && /gouniet/.test(x.headHtml || ''));
-  return e && /gounidet/.test(e.headHtml) && (e.headHtml.match(/so-m/g) || []).length === 1
+  return e && /gounidet/.test(e.headHtml) && !/so-m/.test(e.headHtml)
     && /^gagner, acquérir/.test(plainText(e.body));
 })(), 'formes restées au corps');
-check('gragellat : forme « et » et astérisque dans le titre', (() => {
+check('gragellat : forme « et » dans le titre', (() => {
   const e = run.entries.find(x => x.vedette === 'gragellat');
   return e && /<span class="form"><b>et<\/b><\/span>/.test(e.headHtml)
     && plainText(e.body) === 'caqueter comme les poules.';
 })(), 'forme restée au corps');
-check('bliù : un seul astérisque, pas de bulle imbriquée', (() => {
+check('bliù : correction acceptée, définition complète', (() => {
   const e = run.entries.find(x => x.vedette === 'bliù');
-  return e && /class="so msk"/.test(e.headHtml)
-    && (e.headHtml.match(/so-m/g) || []).length === 1
-    && !/skrid orin/.test(e.headHtml)
+  return e && /<i>adj\.<\/i>/.test(e.headHtml) && !/so-m/.test(e.headHtml)
     && /^un dén bliù/.test(plainText(e.body));
-})(), 'passage masqué transformé deux fois');
+})(), 'définition incomplète');
 check('aucun caractère de masquage résiduel dans le HTML rendu', run.entries.every(e =>
   !/\u0006/.test((e.headHtml || '') + (e.body || '') + (e.notesHtml || ''))), 'caractère \u0006 résiduel');
 check('aucune bulle « skrid orin » imbriquée dans un passage masqué', (() => {
@@ -721,6 +713,74 @@ check('aucune bulle « skrid orin » imbriquée dans un passage masqué', (() =>
 const rGaluet = q('galùet');
 check('galùet : retrouvé dans les annotations de gerùel', rGaluet.results.some(s =>
   s.e.vedette === 'gerùel' && s.zone === 'anno'), rGaluet.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
+
+// 45. rendu synthétique des annotations : la correction du titre et le
+// passage masqué du corps conservent chacun un seul astérisque, sans imbrication
+const { generateHTML } = require('../extract_003.js');
+const syntheticHtml = generateHTML([{
+  vedette: 'test', variants: [], aliases: [],
+  headHtml: '<b>test</b><span class="anno">[<i>ancien</i> so]</span>',
+  body: '\u0006[ancien so]\u0006 définition.'
+}], []);
+const syntheticEntry = JSON.parse(syntheticHtml.match(/const entries = (\[[\s\S]*?\]);/)[1]
+  .replace(/<\\\//g, '</'))[0];
+check('rendu synthétique : une bulle par annotation, sans imbrication',
+  /class="so"/.test(syntheticEntry.headHtml)
+  && (syntheticEntry.headHtml.match(/so-m/g) || []).length === 1
+  && /class="so msk"/.test(syntheticEntry.body)
+  && (syntheticEntry.body.match(/so-m/g) || []).length === 1
+  && !/skrid orin/.test(syntheticEntry.body),
+  syntheticEntry.headHtml + ' | ' + syntheticEntry.body);
+
+// 46. notices et séparations demandées avec la source de décembre 2026
+check('mat : parenthèses et notices dans les deux lignes de titre', (() => {
+  const entries = run.entries.filter(e => e.vedette === 'mat');
+  return entries.length === 2
+    && entries.some(e => /\(par <i>a<\/i> long\), <i>adj\.<\/i>/.test(e.headHtml)
+      && /^bon/.test(plainText(e.body)))
+    && entries.some(e => /\(par <i>a<\/i> bref\), <i>adv\.<\/i>/.test(e.headHtml)
+      && /^bien/.test(plainText(e.body)));
+})(), 'parenthèse ou notice restée au corps');
+check('Jeruzalem : comme Dol, « de ville » appartient à l’étiquette', (() => {
+  const e = run.entries.find(x => x.vedette === 'Jeruzalem');
+  return e && plainText(e.headHtml) === 'Jeruzalem, n. f. de ville'
+    && plainText(e.body) === 'Jérusalem.';
+})(), 'continuation de notice incorrecte');
+check('naù : « n. de n. » en tête, « neuf » dans la définition', (() => {
+  const e = run.entries.find(x => x.vedette === 'naù');
+  return e && plainText(e.headHtml) === 'naù, n. de n.'
+    && /^neuf,/.test(plainText(e.body));
+})(), '« neuf » absorbé dans l’étiquette');
+check('-adur : la parenthèse d’exception reste dans l’en-tête', (() => {
+  const e = run.entries.find(x => x.vedette === '-adur');
+  return e && /\(sauf dans <i>plijadur<\/i>, <i>f\.<\/i> pl\. <b>ieu<\/b>, plaisir\)/.test(e.headHtml)
+    && /^noms marquant/.test(plainText(e.body));
+})(), 'parenthèse déplacée ou perdue');
+check('aucun corps ne se limite à « etc. » ; redirections conservées', (() => {
+  const etcOnly = run.entries.filter(e => plainText(e.body) === 'etc.');
+  const bahailh = run.entries.find(e => e.vedette === 'bahailh');
+  const dournad = run.entries.find(e => e.vedette === 'dournad');
+  return etcOnly.length === 0 && bahailh && dournad
+    && plainText(bahailh.body) === '' && plainText(dournad.body) === ''
+    && /etc\./.test(bahailh.headHtml) && /etc\./.test(dournad.headHtml)
+    && !!bahailh.redirectHtml && !!dournad.redirectHtml;
+})(), 'corps « etc. » résiduel ou redirection absente');
+check('notices de lieux : continuations « de lieu », « de pays », « de ville »', (() => {
+  const names = ['Ardeùen', 'Arh', 'Arhon', 'Azi', 'Begnén', 'Betléem', 'Gémené',
+    'Gervér', 'Guiskri', 'Karvéz', 'Kastellin', 'Kastennek', 'Kiberén', 'Losteng', 'Jeruzalem'];
+  return names.every(name => {
+    const e = run.entries.find(x => x.vedette === name);
+    return e && /\bde (lieu|pays|ville)\b/.test(plainText(e.headHtml))
+      && !/^de (lieu|pays|ville)\b/.test(plainText(e.body));
+  });
+})(), 'continuation de notice restée au corps');
+check('abuzasion et strimpeu : parenthèses et marqueurs dans le titre', (() => {
+  const a = run.entries.find(e => e.vedette === 'abuzasion');
+  const s = run.entries.find(e => e.vedette === 'strimpeu');
+  return a && /prononcez/.test(a.headHtml) && /<i>f\.<\/i> pl\./.test(a.headHtml)
+    && /^\(par /.test(plainText(a.body))
+    && s && /<i>pl\.<\/i>/.test(s.headHtml) && plainText(s.body) === 'des tripes.';
+})(), 'cas similaires non traités');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
