@@ -362,16 +362,30 @@ function groupTest(content, tokens, bi) {
         const before = prevTok && prevTok.type === 'text' ? prevTok.text : '';
         const compound = t.type === 'i' ? compoundHeadToken(t.text) : null;
         if (compound && (coordSep || chunkOk(before))) {
-            for (const form of compound.forms) {
-                variants.push({ text: form, italic: true, tokIdx: i,
-                    parts: [{ text: form, italic: true, tokIdx: i }] });
+            let commaBefore = /[,;]\s*$/.test(before);
+            if (!commaBefore) {
+                let j = i - 1;
+                while (j >= 0 && tokens[j].type === 'text' && /^\s*$/.test(tokens[j].text)) j--;
+                const separatorTok = tokens[j];
+                commaBefore = !!separatorTok && ((separatorTok.type === 'text' && /[,;]\s*$/.test(separatorTok.text))
+                    || (separatorTok.type === 'i' && /^[,;]$/.test(separatorTok.text.trim())));
             }
-            // La notice fait partie du même jeton que les variantes : elle sera
+            // Sans virgule après la vedette, la forme fait partie de celle-ci
+            // (« andennadur » + « a sklerdér »), pas d’une variante séparée.
+            const headGlue = !commaBefore && variants.length === 0 && compound.forms.length === 1;
+            if (!headGlue) {
+                for (const form of compound.forms) {
+                    variants.push({ text: form, italic: true, tokIdx: i,
+                        parts: [{ text: form, italic: true, tokIdx: i }] });
+                }
+            }
+            // La notice fait partie du même jeton que les formes : elle sera
             // réinjectée dans le corps avant splitAnnotations, sans déplacer
             // les indices de jetons du reste du document.
             const nextText = tokens[i + 1] && tokens[i + 1].type === 'text' ? tokens[i + 1].text : '';
             return { variants, noticeIdx: i, headEnd, headMention: headTrail,
-                leadLost: pendingLead, compoundNotice: {
+                leadLost: pendingLead, headGlueForms: headGlue ? compound.forms : undefined,
+                compoundNotice: {
                     text: compound.notice,
                     dot: !/\.$/.test(compound.notice) && /^\s*\.\s/.test(nextText)
                 } };
@@ -761,6 +775,7 @@ function extract(content) {
             noticeIdx,
             headMention: g.headMention,
             leadLost: g.leadLost,
+            headGlueForms: g.headGlueForms,
             compoundNotice: g.compoundNotice,
             variants: g.variants.map(function (v) {
                 const o = { text: v.text, italic: v.italic, tokIdx: v.tokIdx };
@@ -821,13 +836,22 @@ function extract(content) {
         }
         vedette = vedette.replace(/\s+/g, ' ').trim();
         vedetteHtml = vedetteHtml.replace(/\s+/g, ' ').trim();
+        if (s.headGlueForms) {
+            if (!vedetteHtml) vedetteHtml = '<b>' + vedette + '</b>';
+            for (const form of s.headGlueForms) {
+                vedette += ' ' + form;
+                vedetteHtml += ' <i>' + form + '</i>';
+            }
+        }
         // article de suffixe à tiret hors du gras (« -<b>ig</b> ») : le tiret,
         // en texte simple dans la source, précède la vedette (en maigre)
         if (s.suffixHyphen) { vedette = s.suffixHyphen + vedette; vedetteHtml = s.suffixHyphen + vedetteHtml; }
         // le corps commence après la dernière variante (ou la vedette) : la notice grammaticale reste dans le corps
-        const groupEnd = s.variants.length
-            ? tokens[s.variants[s.variants.length - 1].lastTokIdx || s.variants[s.variants.length - 1].tokIdx].end
-            : tokens[s.headEnd || s.boldTok].end;
+        const groupEnd = s.headGlueForms
+            ? tokens[s.noticeIdx].end
+            : (s.variants.length
+                ? tokens[s.variants[s.variants.length - 1].lastTokIdx || s.variants[s.variants.length - 1].tokIdx].end
+                : tokens[s.headEnd || s.boldTok].end);
         let body = content.slice(groupEnd, end).replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
         body = body.replace(/^[\s,;:]+/, '');
         body = body.replace(/^\.\s+/, '');   // point résiduel d'une étiquette coupée (« <i>int</i>. qui… »)
@@ -858,7 +882,7 @@ function extract(content) {
         // conserver le style d'origine de la vedette : segments multiples
         // (gras+italique) ou premier mot italique absorbé (« ki Spagnolig ») —
         // l'italique distingue les formes bas-vannetaises
-        if (s.headEnd > s.boldTok || s.preHead >= 0 || s.suffixHyphen) rec.vedetteHtml = vedetteHtml;
+        if (s.headEnd > s.boldTok || s.preHead >= 0 || s.suffixHyphen || s.headGlueForms) rec.vedetteHtml = vedetteHtml;
         if (s.headMention) rec.vedetteMention = s.headMention;
         articles.push(rec);
     }

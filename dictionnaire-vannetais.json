@@ -2948,22 +2948,11 @@
     "annotationsPlain": "f. pl. -nneu, andeu"
   },
   {
-    "vedette": "andennadur",
-    "variants": [
-      {
-        "text": "a sklerdér",
-        "italic": true,
-        "tokIdx": 1960,
-        "parts": [
-          {
-            "text": "a sklerdér",
-            "italic": true
-          }
-        ]
-      }
-    ],
+    "vedette": "andennadur a sklerdér",
+    "variants": [],
     "body": "rayonnement ;<i> </i>",
-    "headHtml": "<b>andennadur</b><span class=\"sep\">, </span><i>a sklerdér</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
+    "vedetteHtml": "<b>andennadur</b> <i>a sklerdér</i>",
+    "headHtml": "<b>andennadur</b> <i>a sklerdér</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
     "annotationsPlain": "m."
   },

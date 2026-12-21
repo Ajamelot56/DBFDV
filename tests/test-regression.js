@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11430 articles', run.entries.length === 11430, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'a84beef7dd93e88c0159e99ecf8b529063191a23d9c2b2babdffc752866a2b46',
+  === 'f558af6da8c2e791938cf4a735e5a2810792e9dd0546dc1bbcdf2f557e62cf4a',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -448,11 +448,16 @@ check('Anbroéz : Angroéz en variante, n. pr. m. en annotation, Ambroise au cor
 const rAngroez = q('Angroéz');
 check('Angroéz : retrouvé via Anbroéz', rAngroez.results.some(s => s.e.vedette === 'Anbroéz'),
   rAngroez.results.slice(0, 3).map(s => s.e.vedette).join(','));
-check('andennadur : la notice m. ne reste pas dans la vedette', (() => {
-  const a = run.entries.find(e => e.vedette.startsWith('andennadur'));
-  return a && !/,?\s*m\.$/.test(a.vedette) && a.annotationsPlain === 'm.'
+check('andennadur a sklerdér : pas de virgule fantôme, notice m. en annotation', (() => {
+  const a = run.entries.find(e => e.vedette === 'andennadur a sklerdér');
+  return a && a.variants.length === 0 && a.annotationsPlain === 'm.'
+    && a.headHtml === '<b>andennadur</b> <i>a sklerdér</i><span class="sep">, </span><span class="anno"><i>m.</i></span>'
     && /rayonnement/.test(a.body);
 })(), 'andennadur mal analysé');
+const rAndennadur = q('andennadur a sklerdér');
+check('andennadur a sklerdér : entrée complète cherchable', rAndennadur.results[0]
+  && rAndennadur.results[0].e.vedette === 'andennadur a sklerdér',
+  rAndennadur.results.slice(0, 2).map(s => s.e.vedette).join(','));
 check('tanpl : article restauré, sans vedette parasite « m. »', (() => {
   const a = run.entries.find(e => e.vedette === 'tanpl');
   return a && a.variants.some(v => v.text === 'templ') && a.annotationsPlain === 'm. pl. eu'
