@@ -442,6 +442,11 @@ function extendNotice(tokens, noticeIdx) {
 // ------------------------------------------------------------------ pipeline
 
 function extract(content) {
+    // Défaut de graisse de la source : le tiret est en gras, mais sa
+    // terminaison reste en texte simple (« ;<b> -</b>ein »). On rejoue la
+    // terminaison dans le gras pour former le dérivé élidé (« ;<b>-ein</b> »),
+    // au lieu de créer un article parasite dont la vedette est « - ».
+    content = content.replace(/<b>\s*([-–—])\s*<\/b>([\p{L}’']+)/gu, '<b>$1$2</b>');
     const tokens = tokenize(content);
     const boldIdxs = [];
     tokens.forEach((t, i) => { if (t.type === 'b') boldIdxs.push(i); });

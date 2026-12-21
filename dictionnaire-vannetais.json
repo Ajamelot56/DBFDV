@@ -5768,7 +5768,7 @@
   {
     "vedette": "artizand",
     "variants": [],
-    "body": "artisan, <b>-ndéz</b>, pl. <b>-</b>ed.",
+    "body": "artisan, <b>-ndéz</b>, pl. <b>-ed</b>.",
     "aliases": [
       "artizandndéz"
     ],
@@ -8256,10 +8256,10 @@
   {
     "vedette": "bagajour",
     "variants": [],
-    "body": "éz, pl.<b> ed</b>, personne qui s’amuse à des bagatelles.",
-    "headHtml": "<b>bagajour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-jerion</b></span>, <i>f.</i> <span class=\"form\"><b>-</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>-jerion</b></span>, <i>f.</i> <span class=\"form\"><b>-</b></span>",
-    "annotationsPlain": "m. pl. -jerion, f. -"
+    "body": "personne qui s’amuse à des bagatelles.",
+    "headHtml": "<b>bagajour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-jerion</b></span>, <i>f.</i> <span class=\"form\"><b>-éz</b></span>, pl.<span class=\"form\"><b> ed</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>-jerion</b></span>, <i>f.</i> <span class=\"form\"><b>-éz</b></span>, pl.<span class=\"form\"><b> ed</b></span>",
+    "annotationsPlain": "m. pl. -jerion, f. -éz, pl. ed"
   },
   {
     "vedette": "bagig",
@@ -40404,14 +40404,11 @@
   {
     "vedette": "dreskiz",
     "variants": [],
-    "body": "f. pl.<b> eu</b>, passage pour l’eau à travers une terre ensemencée ;",
+    "body": "f. pl.<b> eu</b>, passage pour l’eau à travers une terre ensemencée ; <b>-ein</b>, v. n. ouvrir une rigole, une tranchée. Voir <i><a href=\"?q=treskiz\" data-q=\"treskiz\">treskiz</a></i>.",
+    "aliases": [
+      "dreskizein"
+    ],
     "headHtml": "<b>dreskiz</b>"
-  },
-  {
-    "vedette": "-",
-    "variants": [],
-    "body": "ein v. n. ouvrir une rigole, une tranchée. Voir <i><a href=\"?q=treskiz\" data-q=\"treskiz\">treskiz</a></i>.",
-    "headHtml": "<b>-</b>"
   },
   {
     "vedette": "dresoér",

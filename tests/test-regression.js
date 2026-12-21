@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11431 articles', run.entries.length === 11431, String(run.entries.length));
+check('corpus : 11430 articles', run.entries.length === 11430, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '4d96eb77620c650a631b582a287372dcbe26138b68118e0b5882444a5ae6b05d',
+  === '80832de59fd1d03510dc979aa4191d24b391b337c1eca0bd4632db10102e5bf2',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -394,6 +394,28 @@ check('ponnérded : parenthèse « (peu usité) » dans les annotations', (() =>
 })(), 'ponnérded mal analysé');
 check('articles de suffixe « -ad » conservés', run.entries.filter(e => e.vedette === '-ad').length === 3,
   String(run.entries.filter(e => e.vedette === '-ad').length));
+
+// 29 bis. Défaut de graisse du tiret et de sa terminaison (« <b> -</b>ein ») :
+// le dérivé élidé reste rattaché à son article de base, sans vedette « - ».
+check('dreskiz : -ein fusionné et dreskizein cherchable', (() => {
+  const a = run.entries.find(e => e.vedette === 'dreskiz');
+  return a && /<b>-ein<\/b>, v\. n\. ouvrir une rigole/.test(a.body)
+    && (a.heads || []).includes('dreskizein')
+    && !run.entries.some(e => e.vedette === '-');
+})(), 'dérivé élidé mal rattaché');
+const rDreskizein = q('dreskizein');
+check('dreskizein : retrouvé via dreskiz', rDreskizein.results[0]
+  && rDreskizein.results[0].e.vedette === 'dreskiz',
+  rDreskizein.results.slice(0, 2).map(s => s.e.vedette).join(','));
+check('bagajour : -éz et pl. ed conservés dans la ligne de vedette', (() => {
+  const a = run.entries.find(e => e.vedette === 'bagajour');
+  return a && /<b>-éz<\/b>/.test(a.headHtml) && /pl\.<span class="form"><b> ed<\/b><\/span>/.test(a.headHtml)
+    && /^personne qui s’amuse/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'bagajour mal analysé');
+check('artizand : pl. -ed ne laisse pas de tiret isolé', (() => {
+  const a = run.entries.find(e => e.vedette === 'artizand');
+  return a && a.body.includes('<b>-ed</b>') && !a.body.includes('<b>-</b>ed');
+})(), 'artizand mal analysé');
 
 // 31. URL des notes de bas de page rendues cliquables, la ponctuation
 // fermante restant hors du lien
