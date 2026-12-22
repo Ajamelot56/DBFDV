@@ -1028,8 +1028,9 @@ function escHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
-function linkTo(v) {
-    return '<a href="?q=' + encodeURIComponent(v) + '" data-q="' + escHtml(v) + '">' + escHtml(v) + '</a>';
+function linkTo(v, label) {
+    return '<a href="?q=' + encodeURIComponent(v) + '" data-q="' + escHtml(v) + '">'
+        + escHtml(label === undefined ? v : label) + '</a>';
 }
 
 // ------------------------------------------------------- cas particuliers
@@ -1205,15 +1206,39 @@ function annotateRefs(articles) {
     // « Voir X » où X est une vedette du dictionnaire : le mot breton est
     // rendu cliquable, où que se trouve la mention dans le corps (pas seulement
     // quand elle en est la totalité). Le balisage d'origine est conservé
-    // (« Voir <i>groui</i> » → lien à l'intérieur du <i>).
+    // (« Voir <i>groui</i> » → lien à l'intérieur du <i>). Une expression
+    // balisée de plusieurs mots est liée en entier si son premier mot est une
+    // vedette connue ; le libellé d'origine est conservé (« Bro Sauz »), tandis
+    // que la requête utilise la vedette canonique (« bro Sauz »).
     const vedetteMap = new Map();
     for (const a of articles) {
         const key = a.vedette.toLowerCase();
         if (!vedetteMap.has(key)) vedetteMap.set(key, a.vedette);
     }
+    const expressionTarget = phrase => {
+        const normalized = phrase.replace(/\s+/g, ' ').trim();
+        const exact = vedetteMap.get(normalized.toLowerCase());
+        if (exact) return exact;
+        const first = normalized.match(/^-?\p{L}[\p{L}'’\-]*/u);
+        if (!first) return null;
+        const target = vedetteMap.get(first[0].toLowerCase());
+        return target ? target + normalized.slice(first[0].length) : null;
+    };
+    const wordPattern = String.raw`-?\p{L}[\p{L}'’\-]*`;
+    const multiWordPattern = new RegExp(
+        '(\\b[Vv]oir\\s+)(<i>|<b>)(' + wordPattern + '(?:\\s+' + wordPattern + ')+)', 'gu');
     for (const a of articles) {
+        a.body = a.body.replace(multiWordPattern, (m, voir, openTag, phrase) => {
+            // « Voir X et Y » : ne pas absorber la coordination dans un lien.
+            if (/\s+(?:et|ou)\s+/i.test(phrase)) return m;
+            const target = expressionTarget(phrase);
+            if (!target) return m;
+            return voir + openTag + linkTo(target, phrase);
+        });
         a.body = a.body.replace(/(\b[Vv]oir\s+)((?:<[^>]+>)*)(-?\p{L}[\p{L}'’\-]*)((?:<\/[^>]+>)*)/gu,
             (m, voir, openTags, word, closeTags) => {
+                // La passe multi-mots a éventuellement déjà créé ce lien.
+                if (/<a\b/.test(openTags)) return m;
                 const target = vedetteMap.get(word.toLowerCase());
                 if (!target) return m;
                 return voir + openTags + linkTo(target) + closeTags;

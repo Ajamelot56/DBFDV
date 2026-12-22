@@ -18593,7 +18593,7 @@
         ]
       }
     ],
-    "body": "Angleterre (Voir <i><a href=\"?q=bro\" data-q=\"bro\">bro</a> Sauz</i>).",
+    "body": "Angleterre (Voir <i><a href=\"?q=bro%20Sauz\" data-q=\"bro Sauz\">Bro Sauz</a></i>).",
     "headHtml": "<b>Bresauz</b><span class=\"sep\">, </span><b>Berzauz</b><span class=\"sep\">, </span><span class=\"anno\"><i>n. pr.</i></span>",
     "annotationsHtml": "<i>n. pr.</i>",
     "annotationsPlain": "n. pr."
@@ -42174,7 +42174,7 @@
   {
     "vedette": "élinatein",
     "variants": [],
-    "body": "coudoyer (Ch. ms.). Voir <i><a href=\"?q=glin\" data-q=\"glin\">glin</a> bréh</i>.",
+    "body": "coudoyer (Ch. ms.). Voir <i><a href=\"?q=glin%20br%C3%A9h\" data-q=\"glin bréh\">glin bréh</a></i>.",
     "headHtml": "<b>élinatein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
     "annotationsHtml": "<i>v. a.</i>",
     "annotationsPlain": "v. a."

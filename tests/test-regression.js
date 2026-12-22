@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11427 articles', run.entries.length === 11427, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '3aeaf0de08d9db346c4cb7fdf88c34d8f434cfdd143748e47930e1aa73b7ae1a',
+  === '0df78deae02cbdd3d2a657ce0115e226ee4af68188b4dfad489697aa93728c01',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1132,6 +1132,32 @@ check('Sauz : pas de redirection homonyme ambiguë', (() => {
   const entries = run.entries.filter(e => e.vedette === 'Sauz');
   return entries.length === 2 && entries.every(e => !e.redirectHtml);
 })(), 'redirection vers la même recherche');
+
+// 51. renvois vers des expressions de plusieurs mots : le lien porte sur
+// l'expression entière, conserve son libellé d'origine et ne coupe pas les
+// liens simples déjà en place.
+const bresauz = entryByName('Bresauz');
+check('Bresauz : renvoi vers l’expression complète « bro Sauz »', (() => {
+  return bresauz && bresauz.body.includes(
+    'href="?q=bro%20Sauz" data-q="bro Sauz">Bro Sauz</a>')
+    && !bresauz.body.includes('data-q="bro"');
+})(), bresauz ? bresauz.body : 'article absent');
+const rBroSauz = q('bro Sauz');
+check('« bro Sauz » : recherche aboutissant à l’article bro', rBroSauz.results.some(s => s.e.vedette === 'bro'),
+  rBroSauz.results.slice(0, 3).map(s => s.e.vedette).join(','));
+const elinatein = entryByName('élinatein');
+check('élinatein : renvoi vers l’expression complète « glin bréh »', (() => {
+  return elinatein && elinatein.body.includes(
+    'href="?q=glin%20br%C3%A9h" data-q="glin bréh">glin bréh</a>');
+})(), elinatein ? elinatein.body : 'article absent');
+check('renvois simples : pas de lien imbriqué ni de cible tronquée', (() => {
+  const gouri = entryByName('gouri');
+  const bailhog = entryByName('bailhog');
+  return gouri && gouri.body.includes('data-q="groui"')
+    && !gouri.body.includes('<a href="?q=groui" data-q="groui"><a')
+    && bailhog && bailhog.body.includes('data-q="mailhog"')
+    && !bailhog.body.includes('data-q="mailhog et"');
+})(), 'lien simple modifié');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
