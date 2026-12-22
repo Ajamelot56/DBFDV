@@ -276,6 +276,8 @@ def fix_source_formatting(html, stats):
         ('v.<i>a.</i>', 'v. <i>a.</i>'),
         # reval : point double après l'étiquette grammaticale « m. »
         ('<i>m.</i>. pl.', '<i>m.</i> pl.'),
+        # hual : point isolé après la virgule, avant la notice « v. n. »
+        ('<b>hual</b>, .<i>v. n.</i> huer.', '<b>hual</b>, <i>v. n.</i> huer.'),
         # libr : graphies du comparatif et du superlatif signalées par A. Jamelot
         ('comp. <b>liproh</b>, sup. <b>lipran</b>',
          'comp. <b>libroh</b>, sup. <b>libran</b>'),

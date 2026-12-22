@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11428 articles', run.entries.length === 11428, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'a1206ae16da0f2c4e879efbc8dabd49aef7a8cbf621a96b7aa2684d56cb7693f',
+  === '92edb52d1f30a085c608e095ea3e621f58d1dddc22745f8df49b4298e04594a1',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1050,6 +1050,60 @@ check('rebond : nt. est conservé pour vérification, sans invention', (() => {
   const e = entryByName('rebond');
   return e && /^nt\. pl\.\s*eu/.test(plainText(e.body));
 })(), 'mention nt. perdue ou modifiée');
+
+// 50. formes après « dim. », ponctuation de source et redirections « id. » :
+// la forme pleine ne doit pas devenir une vedette, tandis qu'un article qui
+// commence par « id. » renvoie dans le bon sens, sans effacer une glose.
+const dimTokens = tokenize('dim. <b>kamuzellig</b>');
+const dimSuffixTokens = tokenize('dim. <b>-ig</b>');
+check('dim. : forme pleine fléchie, suffixe à tiret inchangé',
+  isInflected(dimTokens, 1) && !isInflected(dimSuffixTokens, 1), 'marqueur dim. incorrect');
+check('kamuzellig : absorbé dans kamuz, pas de fausse vedette', (() => {
+  const kamuz = entryByName('kamuz');
+  return kamuz && kamuz.body.includes('dim. <b>kamuzellig</b>')
+    && !run.entries.some(e => e.vedette === 'kamuzellig');
+})(), 'kamuz ou kamuzellig incorrect');
+const rKamuzellig = q('kamuzellig');
+check('kamuzellig : retrouvé dans l’article kamuz', rKamuzellig.results.some(s => s.e.vedette === 'kamuz'),
+  rKamuzellig.results.slice(0, 3).map(s => s.e.vedette).join(','));
+check('hual : point isolé supprimé et notice v. n. en tête', (() => {
+  const e = entryByName('hual');
+  return e && e.annotationsPlain === 'v. n.' && plainText(e.body) === 'huer.'
+    && !plainText(e.body).startsWith('.');
+})(), 'article hual incorrect');
+
+const idRedirects = {
+  loérek: 'loéraour', gourdakoh: 'gourdadieu', poulennein: 'poulein', tronpilh: 'tronpet',
+  divegluemmein: 'diveg', guendér: 'guended', sklaseréz: 'sklasereh', tiekat: 'tiegein',
+  balbeseh: 'balbereh', bandennad: 'banden', krabotek: 'krabosek', kreskein: 'kreskat',
+  memes: 'memb', poderi: 'podereh', tresplu: 'trespleg', tuforek: 'tufek',
+  téoualijen: 'téoualigeh'
+};
+for (const [name, target] of Object.entries(idRedirects)) {
+  check(name + ' : redirection vers ' + target, (() => {
+    const e = entryByName(name);
+    return e && (e.redirectHtml || '').includes('data-q="' + target + '"');
+  })(), entryByName(name) ? entryByName(name).redirectHtml || 'redirection absente' : 'article absent');
+}
+check('tronpilh : la glose « guimbarde » est conservée avec la redirection', (() => {
+  const e = entryByName('tronpilh');
+  return e && /guimbarde/.test(plainText(e.body)) && /data-q="tronpet"/.test(e.redirectHtml || '');
+})(), 'glose perdue');
+check('jotek/jotus : le renvoi va de jotus vers jotek, jamais l’inverse', (() => {
+  const jotek = entryByName('jotek'), jotus = entryByName('jotus');
+  return jotek && jotus && !jotek.redirectHtml && /data-q="jotek"/.test(jotus.redirectHtml || '')
+    && !(jotek.aliases || []).includes('jotus');
+})(), 'direction ou article jotus incorrect');
+for (const name of ['artichaud', 'galéeu', 'grenozel', 'limiradur']) {
+  check(name + ' : pas de redirection inventée sans cible fiable', (() => {
+    const e = entryByName(name);
+    return e && !e.redirectHtml;
+  })(), 'redirection ambiguë');
+}
+check('Sauz : pas de redirection homonyme ambiguë', (() => {
+  const entries = run.entries.filter(e => e.vedette === 'Sauz');
+  return entries.length === 2 && entries.every(e => !e.redirectHtml);
+})(), 'redirection vers la même recherche');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

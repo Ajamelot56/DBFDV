@@ -119,6 +119,10 @@ const MARKER_PRES = /(^|[\s>])prés\s*\.?,?\s*$/i;
 // comparatif et superlatif (« comp. <b>liproh</b> », « sup. <b>lipran</b> ») :
 // formes fléchies de l'article en cours, jamais de nouvelles vedettes
 const MARKER_COMP = /(^|[\s>])(comp|sup)\s*\.?,?\s*$/i;
+// Diminutif d'une forme pleine (« dim. <b>kamuzellig</b> ») : le mot ne
+// doit pas ouvrir un article. Les suffixes à tiret (« dim. -ig ») suivent
+// leur propre règle de fusion et ne sont pas concernés par ce marqueur.
+const MARKER_DIM = /(^|[\s>])dim\s*\.?,?\s*$/i;
 
 function isInflected(tokens, idx, depth) {
     depth = depth || 0;
@@ -133,7 +137,8 @@ function isInflected(tokens, idx, depth) {
     // expressions MARKER_PL / MARKER_G
     let before;
     do { before = tr; tr = tr.replace(/\([^()]*\)\s*$/, '').trim(); } while (tr !== before);
-    if (MARKER_PL.test(tr) || MARKER_G.test(tr) || MARKER_PRES.test(tr) || MARKER_COMP.test(tr)) return true;
+    const dimForm = MARKER_DIM.test(tr) && !/^[-–—]/.test(tokens[idx].text);
+    if (MARKER_PL.test(tr) || MARKER_G.test(tr) || MARKER_PRES.test(tr) || MARKER_COMP.test(tr) || dimForm) return true;
     const prevTok = tokens[idx - 1];
     if (prevTok && prevTok.type === 'text' && /^[\s(),;:\u0001]+$/.test(prevTok.text.trim()) && /,/.test(prevTok.text)) {
         for (let i = idx - 2; i >= 0; i--) {
@@ -857,6 +862,9 @@ function extract(content) {
                 ? tokens[s.variants[s.variants.length - 1].lastTokIdx || s.variants[s.variants.length - 1].tokIdx].end
                 : tokens[s.headEnd || s.boldTok].end);
         let body = content.slice(groupEnd, end).replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
+        // « X. id. » est un renvoi d'un article autonome, alors que « X, id. »
+        // peut absorber une forme dans l'entrée précédente.
+        const headPeriod = /^\s*\./.test(body);
         body = body.replace(/^[\s,;:]+/, '');
         body = body.replace(/^\.\s+/, '');   // point résiduel d'une étiquette coupée (« <i>int</i>. qui… »)
         body = body.replace(/^(<i>)\s*[,;:]\s*/, '$1');   // « <i>, interj. </i> » : virgule avalée par l'étiquette
@@ -882,7 +890,7 @@ function extract(content) {
         }
         if (!vedette || !body) continue;
         const rec = { vedette, variants: s.variants, body, startPos: s.pos, para: paraIdx,
-            compoundNotice: s.compoundNotice };
+            headPeriod, compoundNotice: s.compoundNotice };
         // conserver le style d'origine de la vedette : segments multiples
         // (gras+italique) ou premier mot italique absorbé (« ki Spagnolig ») —
         // l'italique distingue les formes bas-vannetaises
@@ -940,6 +948,7 @@ function extract(content) {
         a.annotationsPlain = annoPlain;
         delete a.preVariantAnno;
         delete a.startPos;
+        delete a.headPeriod;
     }
     extract.nbSplit = nbSplit;
     extract.nbKeptWhole = nbKeptWhole;
@@ -1090,6 +1099,86 @@ function applyManualFixes(articles) {
     }
     return articles;
 }
+// Utilitaires de résolution des renvois « id. » : normalisation du texte,
+// validation lexicale de la cible et recherche dans le même paragraphe.
+function referencePlain(value) {
+    return String(value || '').replace(/<[^>]+>/g, ' ')
+        .replace(MARK_RE, ' ').replace(MSK_RE, ' ')
+        .replace(/\s+/g, ' ').trim();
+}
+
+function referenceKey(value) {
+    return referencePlain(value).normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+}
+
+function referenceCategory(entry) {
+    const text = referencePlain((entry.annotationsPlain || '') + ' ' + (entry.headHtml || '')).toLowerCase();
+    if (/(?:^|\s)v\./.test(text)) return 'v';
+    if (/(?:^|\s)adj\./.test(text)) return 'adj';
+    if (/(?:^|\s)(?:m|f|n|s)\./.test(text)) return 'n';
+    return '';
+}
+
+// Une cible de « id. » doit être plausible dans le paragraphe : mention
+// explicite de la forme, racine commune suffisamment longue, ou racine courte
+// avec la même catégorie grammaticale. Cela évite les renvois absurdes vers un
+// voisin sans rapport (par exemple « artichaud » après « arsenis »).
+function referenceRelation(entry, target) {
+    const currentKey = referenceKey(entry.vedette);
+    const targetKey = referenceKey(target.vedette);
+    if (!currentKey || !targetKey) return false;
+    const targetText = referencePlain([
+        target.vedette, target.headHtml, target.body,
+        ...(target.variants || []).map(v => v.text), ...(target.aliases || [])
+    ].join(' '));
+    const escaped = entry.vedette.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (new RegExp('(^|[^\\p{L}])' + escaped + '([^\\p{L}]|$)', 'iu').test(targetText)) return true;
+    let prefix = 0;
+    while (prefix < currentKey.length && prefix < targetKey.length
+        && currentKey[prefix] === targetKey[prefix]) prefix++;
+    if (prefix >= 4) return true;
+    const category = referenceCategory(entry);
+    return prefix >= 3 && !!category && category === referenceCategory(target);
+}
+
+function findIdReferenceTarget(list, index) {
+    const currentKey = referenceKey(list[index].vedette);
+    for (let j = index - 1; j >= 0; j--) {
+        const target = list[j];
+        // Deux homonymes ne sont pas distinguables par la seule requête ?q=… :
+        // ne pas produire une redirection vers la même recherche.
+        if (currentKey === referenceKey(target.vedette)) return null;
+        const body = referencePlain(target.body);
+        const withoutCites = body.replace(/\([^)]*\)/g, ' ');
+        if (!withoutCites || /^(?:id|etc)\.?[.,\s]*$/i.test(withoutCites)) continue;
+        // Ne pas sauter un voisin réel sans rapport pour aller chercher une
+        // cible plus lointaine : seul un article vide ou un renvoi est transparent.
+        return referenceRelation(list[index], target) ? target : null;
+    }
+    return null;
+}
+
+function startsWithIdReference(text) {
+    if (/^etc\.?/i.test(text)) return false;
+    let rest = String(text || '');
+    // Parcours borné plutôt qu'une expression imbriquée : les longs corps
+    // d'articles ne doivent pas provoquer de backtracking exponentiel.
+    for (let guard = 0; guard < 20; guard++) {
+        rest = rest.replace(/^\s+/, '');
+        if (/^id\.?(?=\s|[,;.()]|$)/i.test(rest)) return true;
+        const paren = rest.match(/^\([^)]*\)\s*/);
+        if (paren) { rest = rest.slice(paren[0].length); continue; }
+        const label = rest.match(/^[a-zà-ÿ]+\.\s*/i);
+        if (label) { rest = rest.slice(label[0].length); continue; }
+        const punctuation = rest.match(/^[,;:.]+\s*/);
+        if (punctuation) { rest = rest.slice(punctuation[0].length); continue; }
+        return false;
+    }
+    return false;
+}
+
 // Règles générales, sans exception vedette par vedette. Le texte d'origine
 // est toujours conservé (un « etc. » déplacé en ligne de vedette y est
 // réinjecté ; un mot rendu cliquable garde son balisage d'origine) :
@@ -1105,6 +1194,8 @@ function applyManualFixes(articles) {
 // - corps réduit à « id. »/« etc. » : « id. » seul → article précédent du
 //   paragraphe (« breinanté » → « breinadur ») ; « etc. » → chacun des dérivés
 //   de la famille est nommé (« bahailh » → « voir badailh, badailhal… »).
+// Un article qui commence par « id. » suit la même règle, citations et glose
+// comprises, mais seulement si la cible du paragraphe est lexicalement sûre.
 function annotateRefs(articles) {
     let nbRefs = 0, nbEtcHead = 0;
     const log = s => { annotateRefs.log = annotateRefs.log || []; annotateRefs.log.push(s); };
@@ -1135,7 +1226,7 @@ function annotateRefs(articles) {
     for (const list of paras.values()) {
         for (let i = 0; i < list.length; i++) {
             const a = list[i];
-            const plain = a.body.replace(/<[^>]+>/g, '').trim();
+            const plain = referencePlain(a.body);
             // 1. entrée de renvoi « Voir Y. » / « Voir Y, etc. » : le mot est
             // déjà cliquable (passage général ci-dessus) ; la mention
             // « → voir Y » n'apparaît que si un « etc. » indique que toute la
@@ -1156,6 +1247,18 @@ function annotateRefs(articles) {
             // 2. corps réduit à « id. » / « etc. » / « de même »
             const idOnly = /(etc|id|de même)/i.test(plain)
                 && /^(?:(?:etc|id|de même)\.?,?\s*)*$/i.test(plain);
+            // Un article qui commence par « id. » renvoie à un article réel du
+            // même paragraphe, même si une citation ou une glose suit. Les
+            // articles qui ont une définition avant « id. » ne sont pas concernés.
+            const leadingId = startsWithIdReference(plain);
+            if (!idOnly && leadingId) {
+                const target = findIdReferenceTarget(list, i);
+                if (target) {
+                    a.redirectHtml = '→ voir ' + linkTo(target.vedette);
+                    nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
+                }
+                continue;
+            }
             if (idOnly) {
                 if (/etc|de même/i.test(plain)) {
                     // série de dérivés : chacun des autres articles du
@@ -1687,7 +1790,8 @@ function mergeSuffixEntries(articles, content) {
 // « Sauz …, l’Angleterre ; ¶ Sauz, id., m. (l’A.) » ou « kahadel… ; kahaden, f. pl. -nneu,
 // id. ; » : un article dont la définition se réduit à « id. » (la notice grammaticale et
 // d’éventuelles formes fléchies peuvent précéder) est incompréhensible seul : il est
-// fondu dans l’article précédent.
+// fondu dans l’article précédent, sauf si le point suit directement la vedette
+// (« X. id. ») : cet article autonome est conservé pour une redirection.
 
 // Formes fléchies très courtes admises hors contexte (« pl. eu, id. »)
 const FLEXED_SHORT = new Set(['eu', 'ed', 'ieu', 'on', 'ion', 'iou', 'i', 'en', 'et', 'ou']);
@@ -1716,7 +1820,7 @@ function mergeIdEntries(articles) {
     for (const a of articles) {
         const prev = out[out.length - 1];
         const plain = a.body.replace(/<[^>]+>/g, '').replace(MARK_RE, '').trim();
-        if (prev && isIdOnlyBody(plain)) {
+        if (prev && !a.headPeriod && isIdOnlyBody(plain)) {
             mergeIdEntries.log = mergeIdEntries.log || [];
             mergeIdEntries.log.push(prev.vedette + ' + ' + a.vedette + ' :: ' + plain.slice(0, 60));
             const vhtml = (a.variants || []).map(v => {

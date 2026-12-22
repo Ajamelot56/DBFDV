@@ -8665,7 +8665,8 @@
     "body": "id., et <i>adj.</i> altéré (habituellement).",
     "headHtml": "<b>balbeseh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
+    "annotationsPlain": "m.",
+    "redirectHtml": "→ voir <a href=\"?q=balbereh\" data-q=\"balbereh\">balbereh</a>"
   },
   {
     "vedette": "balboh",
@@ -8975,7 +8976,8 @@
     "body": "id. (avec un complément : <i>loñned</i>, <i>tud</i>, etc.) ;",
     "headHtml": "<b>bandennad</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i></span>",
     "annotationsHtml": "<i>f.</i>",
-    "annotationsPlain": "f."
+    "annotationsPlain": "f.",
+    "redirectHtml": "→ voir <a href=\"?q=banden\" data-q=\"banden\">banden</a>"
   },
   {
     "vedette": "bandennadig",
@@ -37477,7 +37479,8 @@
     "body": "id. (Ch. ms.).",
     "headHtml": "<b>divegluemmein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
     "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
+    "annotationsPlain": "v. a.",
+    "redirectHtml": "→ voir <a href=\"?q=diveg\" data-q=\"diveg\">diveg</a>"
   },
   {
     "vedette": "divéh",
@@ -55779,7 +55782,8 @@
     "body": "id. (Bul.).",
     "headHtml": "<b>gourdakoh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
+    "annotationsPlain": "m.",
+    "redirectHtml": "→ voir <a href=\"?q=gourdadieu\" data-q=\"gourdadieu\">gourdadieu</a>"
   },
   {
     "vedette": "gourden",
@@ -58741,7 +58745,8 @@
     "body": "id. (peu usités), (l’A).",
     "headHtml": "<b>guendér</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
+    "annotationsPlain": "m.",
+    "redirectHtml": "→ voir <a href=\"?q=guended\" data-q=\"guended\">guended</a>"
   },
   {
     "vedette": "guendr",
@@ -63732,8 +63737,10 @@
   {
     "vedette": "hual",
     "variants": [],
-    "body": ".<i>v. n.</i> huer.",
-    "headHtml": "<b>hual</b>"
+    "body": "huer.",
+    "headHtml": "<b>hual</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
+    "annotationsHtml": "<i>v. n.</i>",
+    "annotationsPlain": "v. n."
   },
   {
     "vedette": "huan",
@@ -69110,13 +69117,17 @@
   {
     "vedette": "jotek",
     "variants": [],
-    "body": "joufflu; <b>jotus</b>, id.",
-    "aliases": [
-      "jotus"
-    ],
+    "body": "joufflu ;",
     "headHtml": "<b>jotek</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
     "annotationsPlain": "adj."
+  },
+  {
+    "vedette": "jotus",
+    "variants": [],
+    "body": "id.",
+    "headHtml": "<b>jotus</b>",
+    "redirectHtml": "→ voir <a href=\"?q=jotek\" data-q=\"jotek\">jotek</a>"
   },
   {
     "vedette": "joubius",
@@ -70014,16 +70025,10 @@
   {
     "vedette": "kamuz",
     "variants": [],
-    "body": "camus\u0002361\u0002, camard\u0002362\u0002 ; <i>f.</i> <b>el</b>, dim.",
+    "body": "camus\u0002361\u0002, camard\u0002362\u0002 ; <i>f.</i> <b>el</b>, dim. <b>kamuzellig</b>.",
     "headHtml": "<b>kamuz</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
     "annotationsPlain": "adj."
-  },
-  {
-    "vedette": "kamuzellig",
-    "variants": [],
-    "body": ".",
-    "headHtml": "<b>kamuzellig</b>"
   },
   {
     "vedette": "kan",
@@ -80047,7 +80052,8 @@
     "vedette": "krabotek",
     "variants": [],
     "body": "id. à Pontivy (Bul.) ;",
-    "headHtml": "<b>krabotek</b>"
+    "headHtml": "<b>krabotek</b>",
+    "redirectHtml": "→ voir <a href=\"?q=krabosek\" data-q=\"krabosek\">krabosek</a>"
   },
   {
     "vedette": "krabotennig",
@@ -80869,7 +80875,8 @@
     "body": "id ; <i>kreskein </i> <i>e hra er stér</i>, la rivière s’enfle ;",
     "headHtml": "<b>kreskein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i></span>",
     "annotationsHtml": "<i>v. a.</i> et <i>n.</i>",
-    "annotationsPlain": "v. a. et n."
+    "annotationsPlain": "v. a. et n.",
+    "redirectHtml": "→ voir <a href=\"?q=kreskat\" data-q=\"kreskat\">kreskat</a>"
   },
   {
     "vedette": "kresken",
@@ -87034,7 +87041,8 @@
     "body": "id. (Gr.).",
     "headHtml": "<b>loérek</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
+    "annotationsPlain": "adj.",
+    "redirectHtml": "→ voir <a href=\"?q=lo%C3%A9raour\" data-q=\"loéraour\">loéraour</a>"
   },
   {
     "vedette": "logoden",
@@ -92641,7 +92649,8 @@
     "body": "id ; <i>er</i> <i>m.</i> <i>tra</i> la même chose.",
     "headHtml": "<b>memes</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
+    "annotationsPlain": "adj.",
+    "redirectHtml": "→ voir <a href=\"?q=memb\" data-q=\"memb\">memb</a>"
   },
   {
     "vedette": "men",
@@ -107531,7 +107540,8 @@
     "body": "id., <i>poderi-argand</i>, orfèvrerie ;",
     "headHtml": "<b>poderi</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "<i>f.</i> pl.<span class=\"form\"><b> eu</b></span>",
-    "annotationsPlain": "f. pl. eu"
+    "annotationsPlain": "f. pl. eu",
+    "redirectHtml": "→ voir <a href=\"?q=podereh\" data-q=\"podereh\">podereh</a>"
   },
   {
     "vedette": "podéz",
@@ -108537,7 +108547,8 @@
     "body": "id. (l’A.).",
     "headHtml": "<b>poulennein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
     "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
+    "annotationsPlain": "v. a.",
+    "redirectHtml": "→ voir <a href=\"?q=poulein\" data-q=\"poulein\">poulein</a>"
   },
   {
     "vedette": "pouli",
@@ -119814,7 +119825,8 @@
     "body": "id. (Ch., l’A.).",
     "headHtml": "<b>sklaseréz</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl.<span class=\"form\"><b> ed</b></span></span>",
     "annotationsHtml": "<i>f.</i> pl.<span class=\"form\"><b> ed</b></span>",
-    "annotationsPlain": "f. pl. ed"
+    "annotationsPlain": "f. pl. ed",
+    "redirectHtml": "→ voir <a href=\"?q=sklasereh\" data-q=\"sklasereh\">sklasereh</a>"
   },
   {
     "vedette": "sklat",
@@ -128215,7 +128227,8 @@
     "body": "id. (Ch., Ch. ms.). Voir <i><a href=\"?q=tio%C3%A9l\" data-q=\"tioél\">tioél</a></i>.",
     "headHtml": "<b>téoualijen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i></span>",
     "annotationsHtml": "<i>f.</i>",
-    "annotationsPlain": "f."
+    "annotationsPlain": "f.",
+    "redirectHtml": "→ voir <a href=\"?q=t%C3%A9oualigeh\" data-q=\"téoualigeh\">téoualigeh</a>"
   },
   {
     "vedette": "téour",
@@ -129071,7 +129084,8 @@
     "body": "id. (l’A.).",
     "headHtml": "<b>tiekat</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> p. <span class=\"form\"><b>eit</b></span></span>",
     "annotationsHtml": "<i>v. n.</i> p. <span class=\"form\"><b>eit</b></span>",
-    "annotationsPlain": "v. n. p. eit"
+    "annotationsPlain": "v. n. p. eit",
+    "redirectHtml": "→ voir <a href=\"?q=tiegein\" data-q=\"tiegein\">tiegein</a>"
   },
   {
     "vedette": "tignol",
@@ -132765,7 +132779,8 @@
     "body": "id., traversin, coussin.",
     "headHtml": "<b>tresplu</b><span class=\"sep\">, </span><b>tresplun</b><span class=\"sep\">, </span><b>tresplueg</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "annotationsHtml": "<i>m.</i>",
-    "annotationsPlain": "m."
+    "annotationsPlain": "m.",
+    "redirectHtml": "→ voir <a href=\"?q=trespleg\" data-q=\"trespleg\">trespleg</a>"
   },
   {
     "vedette": "trest",
@@ -133815,7 +133830,8 @@
     "body": "id. ; guimbarde ;",
     "headHtml": "<b>tronpilh</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "<i>f.</i> pl.<span class=\"form\"><b> eu</b></span>",
-    "annotationsPlain": "f. pl. eu"
+    "annotationsPlain": "f. pl. eu",
+    "redirectHtml": "→ voir <a href=\"?q=tronpet\" data-q=\"tronpet\">tronpet</a>"
   },
   {
     "vedette": "tronpilhereh",
@@ -134669,7 +134685,8 @@
     "body": "id., <i>t. é</i>, il fait une touffeur\u00021207\u0002 (Ch. ms.) ;",
     "headHtml": "<b>tuforek</b><span class=\"sep\">, </span><b>tufourek</b><span class=\"sep\">, </span><i>tuferek</i><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "annotationsHtml": "<i>adj.</i>",
-    "annotationsPlain": "adj."
+    "annotationsPlain": "adj.",
+    "redirectHtml": "→ voir <a href=\"?q=tufek\" data-q=\"tufek\">tufek</a>"
   },
   {
     "vedette": "tufour",
