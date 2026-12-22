@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11427 articles', run.entries.length === 11427, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '0df78deae02cbdd3d2a657ce0115e226ee4af68188b4dfad489697aa93728c01',
+  === '8ff8b5c90f5e32b6d0f61deb94221604879bf1b9e8b596214427b91ebb0bffec',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1164,6 +1164,29 @@ check('renvois simples : pas de lien imbriqué ni de cible tronquée', (() => {
     && bailhog && bailhog.body.includes('data-q="mailhog"')
     && !bailhog.body.includes('data-q="mailhog et"');
 })(), 'lien simple modifié');
+
+// 52. exposants de l'ODT : le style est conservé dans le HTML, tandis que
+// l'index texte reste « 2e », « 1re », « xive », sans espace parasite.
+const supBody = run.entries.find(e => e.body.includes('2<sup>e</sup> personne'));
+check('exposants : « 2e » conserve <sup> et son index texte', (() => {
+  return supBody && supBody.plain.includes('2e personne');
+})(), supBody ? supBody.plain.slice(0, 180) : 'article absent');
+const rSupOrdinal = q('2e');
+check('exposants : la recherche « 2e » retrouve le corps balisé', rSupOrdinal.results.some(s =>
+  s.e.body.includes('2<sup>e</sup>')), rSupOrdinal.results.slice(0, 3).map(s => s.e.vedette).join(','));
+const supFirst = entryByName('-eemb');
+check('exposants : « 1re » conserve <sup> et son index texte', (() => {
+  return supFirst && supFirst.body.includes('1<sup>re</sup>')
+    && supFirst.plain.includes('1re pers.');
+})(), supFirst ? supFirst.body : 'article absent');
+const supNote = entryByName('barrein');
+check('exposants : les notes conservent le style et leur index', (() => {
+  return supNote && supNote.notesHtml.includes('xiv<sup>e</sup>')
+    && supNote.notesPlain.includes('xives');
+})(), supNote ? supNote.notesPlain.slice(0, 180) : 'article absent');
+check('exposants : aucun conteneur vide', run.entries.every(e =>
+  !/<sup>\s*<\/sup>/.test((e.body || '') + (e.headHtml || '') + (e.notesHtml || ''))),
+  'exposant vide');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

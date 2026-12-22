@@ -67,8 +67,8 @@ def q(prefix, tag):
 
 # --------------------------------------------------------------- styles
 def char_style_map(styles_root, content_root):
-    """Nom de style → (gras, italique, masqué), résolution de l'héritage.
-    « masqué » : text:display="none" (texte invisible dans LibreOffice)."""
+    """Nom de style → (gras, italique, masqué, exposant), héritage.
+    « masqué » : text:display="none" ; « exposant » : text-position super."""
     raw = {}
     for root in (styles_root, content_root):
         for st in root.iter(q('style', 'style')):
@@ -76,34 +76,39 @@ def char_style_map(styles_root, content_root):
                 continue
             name = st.get(q('style', 'name'))
             props = st.find(q('style', 'text-properties'))
-            bold = italic = hidden = None  # None : hérité
+            bold = italic = hidden = superscript = None  # None : hérité
             if props is not None:
                 fw = props.get(q('fo', 'font-weight'))
                 fs = props.get(q('fo', 'font-style'))
+                position = props.get(q('style', 'text-position'))
                 if fw:
                     bold = fw in ('bold', '900', '700')
                 if fs:
                     italic = fs == 'italic'
                 if props.get(q('text', 'display')) is not None:
                     hidden = props.get(q('text', 'display')) == 'none'
+                if position is not None:
+                    superscript = position.startswith('super')
             raw[name] = {
                 'parent': st.get(q('style', 'parent-style-name')),
                 'bold': bold, 'italic': italic, 'hidden': hidden,
+                'superscript': superscript,
             }
 
     def resolve(name, seen=None):
         seen = set() if seen is None else seen
         if not name or name in seen or name not in raw:
-            return (False, False, False)
+            return (False, False, False, False)
         seen.add(name)
         e = raw[name]
-        b, i, h = e['bold'], e['italic'], e['hidden']
-        if b is None or i is None or h is None:
-            pb, pi, ph = resolve(e['parent'], seen)
+        b, i, h, sup = e['bold'], e['italic'], e['hidden'], e['superscript']
+        if b is None or i is None or h is None or sup is None:
+            pb, pi, ph, ps = resolve(e['parent'], seen)
             b = pb if b is None else b
             i = pi if i is None else i
             h = ph if h is None else h
-        return (bool(b), bool(i), bool(h))
+            sup = ps if sup is None else sup
+        return (bool(b), bool(i), bool(h), bool(sup))
 
     return {name: resolve(name) for name in raw}
 
@@ -120,7 +125,7 @@ def render_inline(el, smap, notes, note_ctx):
         tail = ch.tail or ''
         tag = ch.tag
         if tag == q('text', 'span'):
-            b, i, h = smap.get(ch.get(q('text', 'style-name')), (False, False, False))
+            b, i, h, sup = smap.get(ch.get(q('text', 'style-name')), (False, False, False, False))
             inner = render_inline(ch, smap, notes, note_ctx)
             if h and i and inner:
                 # texte masqué italique = contenu corrigé d'une annotation
@@ -144,6 +149,11 @@ def render_inline(el, smap, notes, note_ctx):
                 inner = '<b>' + inner + '</b>'
             elif i:
                 inner = '<i>' + inner + '</i>'
+            # Les notes ont déjà leur propre appel <sup class="fn"> :
+            # ne pas surélever le span qui contient text:note. L'exposant
+            # reste à l'extérieur du gras/italique pour l'analyseur.
+            if sup and inner.strip() and ch.find('.//' + q('text', 'note')) is None:
+                inner = '<sup>' + inner + '</sup>'
             out.append(inner)
         elif tag == q('text', 'note'):
             note_ctx['n'] += 1

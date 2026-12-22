@@ -64,18 +64,45 @@ function atParaStart(content, idx) {
     return j >= 0 && content[j] === '\u0001';
 }
 
+function makeTextToken(raw, start, end) {
+    const text = raw.replace(/<\/?sup>/g, '');
+    if (!text) return null;
+    const token = { type: 'text', text, start, end };
+    if (text !== raw) {
+        token.rawText = raw;
+        token.positions = [];
+        const re = /<\/?sup>/g;
+        let last = 0, m;
+        while ((m = re.exec(raw)) !== null) {
+            for (let i = last; i < m.index; i++) token.positions.push(start + i);
+            last = re.lastIndex;
+        }
+        for (let i = last; i < raw.length; i++) token.positions.push(start + i);
+    }
+    return token;
+}
+
+function tokenOffset(token, index) {
+    if (!token.positions) return token.start + index;
+    return index >= token.text.length ? token.end : token.positions[index];
+}
+
 function tokenize(content) {
     const tokens = [];
+    const pushText = (raw, start, end) => {
+        const token = makeTextToken(raw, start, end);
+        if (token) tokens.push(token);
+    };
     const re = /<b>([^<]*)<\/b>|<i>([^<]*)<\/i>/g;
     let last = 0, m;
     while ((m = re.exec(content)) !== null) {
-        if (m.index > last) tokens.push({ type: 'text', text: content.slice(last, m.index), start: last, end: m.index });
+        if (m.index > last) pushText(content.slice(last, m.index), last, m.index);
         const paraStart = atParaStart(content, m.index);
         if (m[1] !== undefined) tokens.push({ type: 'b', text: m[1], start: m.index, end: re.lastIndex, paraStart });
         else tokens.push({ type: 'i', text: m[2], start: m.index, end: re.lastIndex, paraStart });
         last = re.lastIndex;
     }
-    if (last < content.length) tokens.push({ type: 'text', text: content.slice(last), start: last, end: content.length });
+    if (last < content.length) pushText(content.slice(last), last, content.length);
     return tokens;
 }
 
@@ -218,7 +245,7 @@ function suffixHyphenPos(tokens, bi) {
     const words = before.trim().split(/\s+/).filter(w => /[\p{L}]/u.test(w));
     if (words.length && words.every(w => ABBR.has(w.toLowerCase()))) return -1;
     if (!/(?:\u0001|\.)\s*$/.test(before)) return -1;
-    return t.start + hm.index;
+    return tokenOffset(t, hm.index);
 }
 
 // position du tiret si le jeton texte qui précède le gras se TERMINE par un
@@ -240,7 +267,7 @@ function elidedDerivedHyphenPos(tokens, bi) {
     }
     // énumération inachevée : « ; » ou « , » avant le tiret
     if (!/[;,]\s*$/.test(before)) return -1;
-    return t.start + hm.index;
+    return tokenOffset(t, hm.index);
 }
 
 // Une balise stylée peut contenir à la fois une ou plusieurs variantes et
@@ -549,11 +576,12 @@ function extract(content) {
 
         // article entièrement (ou partiellement) en italique : <i><b>abiet </b>ged er guin</i>, part. ...
         const prev = tokens[bi - 1];
-        if (prev && prev.type === 'text' && /<i>\s*$/.test(prev.text)) {
+        const prevRaw = prev && (prev.rawText || prev.text);
+        if (prev && prev.type === 'text' && /<i>\s*$/.test(prevRaw)) {
             const italicClose = content.indexOf('</i>', tok.end);
             if (italicClose !== -1) {
-                const li = prev.text.lastIndexOf('<i>');
-                const open = prev.end - (prev.text.length - li);
+                const li = prevRaw.lastIndexOf('<i>');
+                const open = prev.end - (prevRaw.length - li);
                 const vedette = content.slice(tok.start, italicClose)
                     .replace(/<\/?b>/g, '').replace(/\s+/g, ' ').trim();
                 if (vedette) {
@@ -661,7 +689,7 @@ function extract(content) {
             let opened = false;
             for (let k = t.text.length - 1; k >= 0; k--) {
                 const ch = t.text[k];
-                const abs = t.start + k;
+                const abs = tokenOffset(t, k);
                 if (ch === '\u0001') { if (inDef) continue; opened = true; break; }   // ¶ : l'article s'ouvre
                 if (ch === '\u0002' || ch === '\u0006') {   // ancre de note ou masqué : transparent
                     // k > 0 requis : lastIndexOf avec fromIndex négatif est
@@ -718,7 +746,7 @@ function extract(content) {
             // compte pas, celui sous une coquille si
             let tx0 = '';
             for (let k = 0; k < t.text.length; k++) {
-                if (!inClosed[t.start + k]) tx0 += t.text[k];
+                if (!inClosed[tokenOffset(t, k)]) tx0 += t.text[k];
             }
             tx0 = tx0.replace(/\u0002[^\u0002]*\u0002/g, '').replace(/\u0006[^\u0006]*\u0006/g, '').replace(/\u0001/g, ' ');
             if (/\bid\./i.test(tx0)) break;
@@ -843,7 +871,7 @@ function extract(content) {
         for (let k = s.preHead >= 0 ? s.preHead : s.boldTok; k <= (s.headEnd || s.boldTok); k++) {
             const t = tokens[k];
             vedette += t.text;
-            vedetteHtml += t.type === 'b' ? '<b>' + t.text + '</b>' : t.type === 'i' ? '<i>' + t.text + '</i>' : t.text;
+            vedetteHtml += t.type === 'b' ? '<b>' + t.text + '</b>' : t.type === 'i' ? '<i>' + t.text + '</i>' : (t.rawText || t.text);
         }
         vedette = vedette.replace(/\s+/g, ' ').trim();
         vedetteHtml = vedetteHtml.replace(/\s+/g, ' ').trim();
@@ -944,8 +972,8 @@ function extract(content) {
         if (annotationsHtml) head += '<span class="sep">, </span><span class="anno">' + annotationsHtml + '</span>';
         a.headHtml = head;
         a.annotationsHtml = annotationsHtml || undefined;
-        const annoPlain = ((a.preVariantAnno ? a.preVariantAnno.replace(/<[^>]+>/g, ' ') + ' ' : '')
-            + (annotationsHtml ? annotationsHtml.replace(/<[^>]+>/g, ' ') : ''))
+        const annoPlain = ((a.preVariantAnno ? a.preVariantAnno.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ') + ' ' : '')
+            + (annotationsHtml ? annotationsHtml.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ') : ''))
             .replace(/\s+/g, ' ').replace(/\s+([,;.])/g, '$1').trim().toLowerCase() || undefined;
         a.annotationsPlain = annoPlain;
         delete a.preVariantAnno;
@@ -982,7 +1010,7 @@ function cleanupEtcBodies(articles) {
             if (split && (split.rest || split.hasCite || split.annotationsHtml)) {
                 annotationsHtml += ', ' + split.annotationsHtml;
                 restHtml = split.rest;
-                extraPlain = split.annotationsHtml.replace(/<[^>]+>/g, ' ')
+                extraPlain = split.annotationsHtml.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ')
                     .replace(/\s+/g, ' ').trim();
             }
         }
@@ -1105,7 +1133,7 @@ function applyManualFixes(articles) {
 // Utilitaires de résolution des renvois « id. » : normalisation du texte,
 // validation lexicale de la cible et recherche dans le même paragraphe.
 function referencePlain(value) {
-    return String(value || '').replace(/<[^>]+>/g, ' ')
+    return String(value || '').replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ')
         .replace(MARK_RE, ' ').replace(MSK_RE, ' ')
         .replace(/\s+/g, ' ').trim();
 }
@@ -1343,7 +1371,7 @@ function annotateRefs(articles) {
                 const etcRest = a.body.replace(/^etc\.,?\s+/i, '');
                 const etcSplit = etcRest !== a.body ? splitAnnotations(etcRest) : null;
                 if (etcSplit && /class="form"/.test(etcSplit.annotationsHtml)
-                    && /(?:^|\s)part\./.test(etcSplit.annotationsHtml.replace(/<[^>]+>/g, ' '))) {
+                    && /(?:^|\s)part\./.test(etcSplit.annotationsHtml.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' '))) {
                     continue;
                 }
                 const root = list[0];
@@ -1429,7 +1457,7 @@ const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part|prés|comp|sup)\s*\.?$/i;
 // ville », « n. de n. ». La virgule ou les deux-points qui suit marque la
 // fin de l'étiquette ; on déplace cette continuation sans avaler la définition.
 function extendNounNotice(annotationsHtml, restHtml) {
-    const plain = annotationsHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const plain = annotationsHtml.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     const nounNotice = /(?:^|\s)(?:[mf]\.\s+)?n\.\s*(?:[\p{L}]+\.\s*)*$/u.test(plain)
         && !/\b(?:v|adj|adv)\.\s+n\.$/i.test(plain);
     const regimeNotice = /(?:^|\s)rég\.$/.test(plain);
@@ -1476,7 +1504,7 @@ function takeLeadingPluralForm(body, annotationsHtml) {
     const separator = String.raw`\s*(?:<i>)?\s*[,;.](?:\s*<\/i>)?`;
     let m = body.match(new RegExp('^pl\\.\\s*(' + form + ')' + separator, 'iu'));
     let prefix = 'pl. ';
-    const annotationPlain = (annotationsHtml || '').replace(/<[^>]+>/g, ' ')
+    const annotationPlain = (annotationsHtml || '').replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ')
         .replace(/\s+/g, ' ').trim();
     if (!m && /(?:^|\s)pl\.$/i.test(annotationPlain)) {
         m = body.match(new RegExp('^(' + form + ')' + separator, 'iu'));
@@ -1491,17 +1519,21 @@ function takeLeadingPluralForm(body, annotationsHtml) {
 
 function splitAnnotations(html) {
     const tokens = [];
+    const pushPlainText = (raw, start, end) => {
+        const token = makeTextToken(raw, start, end);
+        if (token) tokens.push(token);
+    };
     // un texte est découpé aux groupes de parenthèses pour permettre de
     // consommer une citation (« (Ch. ms.) ») sans avaler la glose qui suit
     const pushText = (text, start) => {
         const pr = /(\([^()]*\)|\b(?:pl|plur|v|n|a|ord|interr|relat|rég|p)\.(?!\s*[-–—])\s*)/g;
         let p = 0, pm;
         while ((pm = pr.exec(text)) !== null) {
-            if (pm.index > p) tokens.push({ type: 'text', text: text.slice(p, pm.index), start: start + p, end: start + pm.index });
+            if (pm.index > p) pushPlainText(text.slice(p, pm.index), start + p, start + pm.index);
             tokens.push({ type: pm[1].charAt(0) === '(' ? 'paren' : 'text', text: pm[1], start: start + pm.index, end: start + pr.lastIndex });
             p = pr.lastIndex;
         }
-        if (p < text.length) tokens.push({ type: 'text', text: text.slice(p), start: start + p, end: start + text.length });
+        if (p < text.length) pushPlainText(text.slice(p), start + p, start + text.length);
     };
     // les corrections « […] so » et les passages masqués (\u0006…\u0006)
     // sont des jetons à part : ils peuvent contenir des balises et ne doivent
@@ -1603,7 +1635,7 @@ function splitAnnotations(html) {
                 && /^(pl|plur)\.?$/i.test(lastNotice)
                 && t.text.match(/^[\s,;]*id\.?(?=\s*[,;:]|\s|$)/i);
             if (identicalPlural) {
-                consumedEnd = t.start + identicalPlural[0].length;
+                consumedEnd = tokenOffset(t, identicalPlural[0].length);
                 lastNotice = 'id.';
                 break;   // la définition qui suit reste intégralement dans le corps
             }
@@ -2017,7 +2049,7 @@ function generateHTML(articles, notes) {
         const notesHtml = noteItems.map(it =>
             '<div class="note" data-n="' + it.n + '"><span class="n-n">' + it.n + '</span>'
             + it.html + '</div>').join('');
-        const notesPlain = noteItems.map(it => it.html.replace(/<[^>]+>/g, ' '))
+        const notesPlain = noteItems.map(it => it.html.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' '))
             .join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
         body = editorHtml(body);
@@ -2027,7 +2059,7 @@ function generateHTML(articles, notes) {
         const rb = /<b>([\s\S]*?)<\/b>/g;
         let mb;
         while ((mb = rb.exec(a.body)) !== null) {
-            boldSegs.push(mb[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase());
+            boldSegs.push(mb[1].replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase());
         }
         return {
             id: i,
@@ -2054,7 +2086,7 @@ function generateHTML(articles, notes) {
             // la ligne de vedette) : la recherche doit continuer à les trouver
             plain: ((a.vedetteMention || '')
                 + ' ' + (a.variants || []).map(v => v.mention || '').join(' ')
-                + ' ' + a.body.replace(MARK_RE, '').replace(/<[^>]+>/g, ' '))
+                + ' ' + a.body.replace(MARK_RE, '').replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' '))
                 .replace(/\s+/g, ' ').trim().toLowerCase()
         };
     });
