@@ -106,7 +106,8 @@ function isNotice(text) {
     // « n. », « pr. », « géo. » : noms propres (« Roehon, Roahon, n. pr. géo. Rennes ») ;
     // étiquette nue isolée par le style (« <i>pron</i>. » découpé en deux tokens)
     return /[vmfsn]\.|adj\.|adv\.|prép\.|prep\.|part\.|pron\.|pr\.|conj\.|interj\.|int\.|suff\.|préf\.|fém\.|réfl|géo|comp\.|sup\./i.test(s)
-        || /^(int|interj|pron|adj|adv|part|conj|pr[ée]p|prep|subst|r[ée]fl|superl|interrog|impers)$/i.test(s);
+        || /^(int|interj|pron|adj|adv|part|conj|pr[ée]p|prep|subst|r[ée]fl|superl|interrog|impers)$/i.test(s)
+        || /^(pl|p|art|loc|geogr|ord|a|plur|interr|relat|rég)\.$/i.test(s);
 }
 
 // « pl. <b>eu</b> » ou « pl. <b>ed</b>, <b>eu</b> » : forme fléchie, pas une vedette.
@@ -917,6 +918,12 @@ function extract(content) {
         } else if (split) {
             nbKeptWhole++;   // pas de définition restante : on ne scinde pas
         }
+        const pluralForm = takeLeadingPluralForm(a.body, annotationsHtml);
+        if (pluralForm) {
+            annotationsHtml += (annotationsHtml ? ' ' : '') + pluralForm.annotation;
+            a.body = pluralForm.rest;
+            nbSplit++;
+        }
         // ligne de vedette : vedette, [notice de l'adjectif fusionné], variantes,
         // annotations ; les séparateurs sont ceux du rendu actuel
         let head = renderVedette(a);
@@ -1254,7 +1261,7 @@ function mergeBareAdjectiveEntries(articles) {
 // rattachent au champ qui les précède —, les glosses sans point (« (tonneau)
 // aviné ») restent dans le corps. Renvoie null si le corps ne commence pas
 // par des annotations.
-const ANNO_MARKER = /^(pl|plur|sg|f|m|fém|p|part|prés|comp|sup)\s*\.?$/i;
+const ANNO_MARKER = /^(pl|plur|sg|f|m|fém|p|part|prés|comp|sup|v|n|a|ord|interr|relat|rég)\s*\.?$/i;
 const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part|prés|comp|sup)\s*\.?$/i;
 
 // Dans les noms propres et les noms de nombre, la notice peut se poursuivre
@@ -1265,7 +1272,16 @@ function extendNounNotice(annotationsHtml, restHtml) {
     const plain = annotationsHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     const nounNotice = /(?:^|\s)(?:[mf]\.\s+)?n\.\s*(?:[\p{L}]+\.\s*)*$/u.test(plain)
         && !/\b(?:v|adj|adv)\.\s+n\.$/i.test(plain);
-    if (!nounNotice || !/^de\s+/i.test(restHtml)) return null;
+    const regimeNotice = /(?:^|\s)rég\.$/.test(plain);
+    if ((!nounNotice && !regimeNotice) || !/^de\s+/i.test(restHtml)) return null;
+    if (regimeNotice) {
+        const m = restHtml.match(/^de\s+(?:<i>)?prép\.\s*(?:<\/i>)?/i);
+        if (!m) return null;
+        return {
+            annotationsHtml: annotationsHtml + ' ' + m[0].trim(),
+            restHtml: restHtml.slice(m[0].length)
+        };
+    }
     // « n. de n. » est une étiquette complète : dans « n. de n. neuf »,
     // « neuf » est la définition, pas une continuation de la notice
     const numberLabel = restHtml.match(/^de\s+(?:<i>)?n\.\s*(?:<\/i>)?/i);
@@ -1290,16 +1306,39 @@ function extendNounNotice(annotationsHtml, restHtml) {
     };
 }
 
+// Retire une forme plurielle en tête de corps (« pl. <b>ed</b> »,
+// « pl. -zerion », « pl. eu »). Les définitions commençant par « pl. »
+// suivi d'un mot plein ne sont pas touchées. Si splitAnnotations a déjà
+// consommé « pl. » en texte simple, la forme peut rester seule au début du
+// corps : on la rattache alors à la notice existante.
+function takeLeadingPluralForm(body, annotationsHtml) {
+    const form = String.raw`(?:<b>(?:<i>)?[^<]+(?:</i>)?</b>|<i>[^<]+</i>|-[\p{L}][\p{L}’'-]*|ed|eu|ieu|on|ion|iou|ez)`;
+    const separator = String.raw`\s*(?:<i>)?\s*[,;.](?:\s*<\/i>)?`;
+    let m = body.match(new RegExp('^pl\\.\\s*(' + form + ')' + separator, 'iu'));
+    let prefix = 'pl. ';
+    const annotationPlain = (annotationsHtml || '').replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ').trim();
+    if (!m && /(?:^|\s)pl\.$/i.test(annotationPlain)) {
+        m = body.match(new RegExp('^(' + form + ')' + separator, 'iu'));
+        prefix = '';
+    }
+    if (!m) return null;
+    return {
+        annotation: prefix + '<span class="form">' + m[1] + '</span>',
+        rest: body.slice(m[0].length).replace(/^[\s,;:]+/, '')
+    };
+}
+
 function splitAnnotations(html) {
     const tokens = [];
     // un texte est découpé aux groupes de parenthèses pour permettre de
     // consommer une citation (« (Ch. ms.) ») sans avaler la glose qui suit
     const pushText = (text, start) => {
-        const pr = /(\([^()]*\))/g;
+        const pr = /(\([^()]*\)|\b(?:pl|plur|v|n|a|ord|interr|relat|rég|p)\.(?!\s*[-–—])\s*)/g;
         let p = 0, pm;
         while ((pm = pr.exec(text)) !== null) {
             if (pm.index > p) tokens.push({ type: 'text', text: text.slice(p, pm.index), start: start + p, end: start + pm.index });
-            tokens.push({ type: 'paren', text: pm[1], start: start + pm.index, end: start + pr.lastIndex });
+            tokens.push({ type: pm[1].charAt(0) === '(' ? 'paren' : 'text', text: pm[1], start: start + pm.index, end: start + pr.lastIndex });
             p = pr.lastIndex;
         }
         if (p < text.length) tokens.push({ type: 'text', text: text.slice(p), start: start + p, end: start + text.length });
@@ -1345,9 +1384,11 @@ function splitAnnotations(html) {
     };
     const sepCore = t => t.text.replace(/^[(),;:\s]+/, '').replace(/[(),;:\s]+$/, '');
     const isFormNotice = s => FORM_NOTICE.test(s);
+    // « hum r. » est une forme pronominale bretonne, pas une étiquette française.
+    const isHumForm = s => /^hum\s+[a-z]\.$/i.test(s.trim());
     // étiquette grammaticale, y compris les labels coupés en plusieurs balises
-    // (« <i>v.</i> <i>a.</i> ») : « a. » seul n'est pas une notice pour isNotice
-    const isAnnoLabel = s => isNotice(s) || FORM_NOTICE.test(s.trim())
+    // (« <i>v.</i> <i>a.</i> »)
+    const isAnnoLabel = s => isNotice(s) || FORM_NOTICE.test(s.trim()) || isHumForm(s)
         || /^([a-z]|prép|prep|adj|adv|part|pron|conj|interj|int|suff|subst|fém|n)\.$/i.test(s.trim());
     const isEditorMark = t => t.type === 'correction' || t.type === 'masked';
     const isAnnotationStart = j => {
@@ -1389,7 +1430,7 @@ function splitAnnotations(html) {
             }
             break;
         }
-        if (t.type === 'i' && isAnnoLabel(t.text)) {
+        if (t.type === 'i' && isAnnoLabel(t.text) && !isHumForm(t.text)) {
             consumedEnd = t.end; i++; inForms = false; lastNotice = t.text.trim();
             continue;
         }
@@ -1398,12 +1439,31 @@ function splitAnnotations(html) {
             // le tiret solidaire d'une forme (« p. -<b>seit</b> ») suit le marqueur
             const markerCore = core.replace(/\s*[-–—]\s*$/, '');
             if (ANNO_MARKER.test(markerCore)) {
-                // marqueur de forme fléchie : consommé seulement si une forme
-                // stylée le suit (« pl. <b>eu</b> », « pl. (peu usité) <b>eu</b> »)
+                // marqueur de forme fléchie : une forme stylée le suit
+                // (« pl. <b>eu</b> », « pl. (peu usité) <b>eu</b> ») ; le cas
+                // d'une définition en texte simple est traité juste après
+                // Les étiquettes non fléchies (v., n., a., plur., ord., etc.)
+                // ne sont pas des marqueurs de forme fléchie.
+                if (/^(v|n|a|plur|ord|interr|relat|rég)\.?$/i.test(markerCore)) {
+                    consumedEnd = t.end;
+                    lastNotice = markerCore;
+                    inForms = false;
+                    i++;
+                    continue;
+                }
                 let j = nextSignificant(i + 1);
                 if (j < n && tokens[j].type === 'paren') j = nextSignificant(j + 1);
                 if (j < n && (tokens[j].type === 'b' || tokens[j].type === 'i')) {
                     i++; inForms = true; continue;
+                }
+                // « pl. » ou « p. » suivi d'une définition en texte simple :
+                // le marqueur rejoint les annotations sans forme typographiée.
+                if (/^(pl|p)\.$/i.test(markerCore)) {
+                    consumedEnd = t.end;
+                    lastNotice = markerCore;
+                    inForms = false;
+                    i++;
+                    continue;
                 }
                 break;
             }
@@ -1433,7 +1493,7 @@ function splitAnnotations(html) {
         }
         // token stylé : forme fléchie si on est dans une série de formes ou
         // après une notice de genre/nombre (« f. -éz », « part. dalhet »)
-        if ((t.type === 'b' || t.type === 'i') && (inForms || isFormNotice(lastNotice))) {
+        if ((t.type === 'b' || t.type === 'i') && (inForms || isFormNotice(lastNotice) || isHumForm(t.text))) {
             consumedEnd = t.end; formRanges.push({ start: t.start, end: t.end }); i++; inForms = true; continue;
         }
         break;

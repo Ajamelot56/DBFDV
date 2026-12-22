@@ -271,6 +271,11 @@ def fix_source_formatting(html, stats):
         ('v. a extrémiser', '<i>v. a.</i> extrémiser'),
         # merboriein : le trait d'union appartient à la variante mor-
         ('<b>mor</b>-', '<b>mor-</b>'),
+        # notices « v. a. » coupées par le style dans terén, diarrumein et grouien
+        ('<i>v</i>. <i>a.</i>', '<i>v.</i> <i>a.</i>'),
+        ('v.<i>a.</i>', 'v. <i>a.</i>'),
+        # reval : point double après l'étiquette grammaticale « m. »
+        ('<i>m.</i>. pl.', '<i>m.</i> pl.'),
         # libr : graphies du comparatif et du superlatif signalées par A. Jamelot
         ('comp. <b>liproh</b>, sup. <b>lipran</b>',
          'comp. <b>libroh</b>, sup. <b>libran</b>'),

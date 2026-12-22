@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11427 articles', run.entries.length === 11427, String(run.entries.length));
+check('corpus : 11428 articles', run.entries.length === 11428, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '711496ca66eb47b2207d6aec35f5bb430e08da1bf28a2ca2514627a5fba69b6b',
+  === 'a1206ae16da0f2c4e879efbc8dabd49aef7a8cbf621a96b7aa2684d56cb7693f',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -936,6 +936,120 @@ check('spés : comp. et ses formes rejoignent les annotations de tête', (() => 
     && /spésoh/.test(spesEntry.headHtml) && /spisoh/.test(spesEntry.headHtml)
     && /^\(Son\)/.test(plainText(spesEntry.body));
 })(), spesEntry ? spesEntry.headHtml + ' | ' + spesEntry.body : 'article absent');
+
+// 49. audit des abréviations : les étiquettes repérées aux points suivis
+// d'une minuscule sont des notices, jamais des variantes. Les formes
+// plurielles en texte simple ou dans un balisage imbriqué rejoignent le titre.
+const { splitAnnotations } = require('../extract.js');
+const abbreviationLabels = ['pl.', 'p.', 'art.', 'loc.', 'geogr.', 'ord.', 'a.',
+  'plur.', 'interr.', 'relat.', 'rég.'];
+check('abréviations : étiquettes grammaticales reconnues',
+  abbreviationLabels.every(label => isNotice(label)),
+  abbreviationLabels.filter(label => !isNotice(label)).join(','));
+const annotationCases = [
+  ['pl. gens d’Auray', 'pl.', 'gens d’Auray'],
+  ['v. armerh.', 'v.', 'armerh.'],
+  ['rég. de prép. Toi.', 'rég. de prép.', 'Toi.']
+];
+for (const [source, annotation, definition] of annotationCases) {
+  check('splitAnnotations : « ' + source + ' »', (() => {
+    const split = splitAnnotations(source);
+    return split && plainText(split.annotationsHtml) === annotation
+      && plainText(split.rest) === definition;
+  })(), JSON.stringify(splitAnnotations(source)));
+}
+check('aucune variante réduite à une abréviation grammaticale', run.entries.every(e =>
+  (e.variants || []).every(v => !/^(?:pl|plur|p|art|loc|geogr|ord|a|interr|relat|rég|v|n)\.$/i.test(v.text))),
+  'variante abréviative résiduelle');
+check('aucun point double dans les annotations ou les titres', run.entries.every(e =>
+  !/\.\./.test(plainText(e.annotationsPlain)) && !/\.\./.test(plainText(e.headHtml))),
+  'point double résiduel');
+
+const entryByName = name => run.entries.find(e => e.vedette === name);
+const abbreviationNoticeCases = {
+  'a vagad': ['loc.', 'par bande.'],
+  'erùiigeu': ['pl.', 'de petits sillons.'],
+  'goal-dailhet': ['p.', 'mal taillé ;'],
+  'milvet': ['adj. ord.', 'millième.'],
+  'uinekvet': ['adj. ord.', 'onzième.'],
+  'tregontved': ['m., tregontvet, adj. ord.', 'trentième.'],
+  'amerh': ['v.', 'armerh.'],
+  'Izenah': ['n. de lieu :', 'en Izenah, l’Ile-aux-Moines.'],
+  'artichaud': ['m. plur.', 'id., artichaut (l’A.) ; sing.'],
+  'guérennet': ['p.', '(yeux) vitreux ; (fenêtre) vitrée ;'],
+  'oud': ['pron. pers. rég. de prép.', 'Toi.']
+};
+for (const [name, [annotation, definition]] of Object.entries(abbreviationNoticeCases)) {
+  check(name + ' : notice et définition séparées', (() => {
+    const e = entryByName(name);
+    return e && e.annotationsPlain === annotation && plainText(e.body) === definition;
+  })(), entryByName(name) ? entryByName(name).headHtml + ' | ' + entryByName(name).body : 'article absent');
+}
+check('Pourlet : géogr. et le pluriel restent dans le titre', (() => {
+  const e = entryByName('Pourlet');
+  return e && /geogr\./.test(e.annotationsPlain) && /^Pourlet/.test(plainText(e.body));
+})(), 'notice ou définition incorrecte');
+check('el : art. est une notice, pas une variante', (() => {
+  const e = run.entries.find(x => x.vedette === 'el' && x.annotationsPlain === 'art.');
+  return e && e.variants.length === 0 && /^devant un/.test(plainText(e.body));
+})(), 'article art. incorrect');
+check('baouz : les deux formes plurielles sont dans le titre', (() => {
+  const e = entryByName('baouz');
+  return e && /pl\.\s*<span class="form"><b>ed<\/b><\/span>/.test(e.headHtml)
+    && plainText(e.body) === 'baveur ; bavard ;';
+})(), 'formes ou définition incorrectes');
+for (const [name, form, definition] of [
+  ['konfizour', '-zerion', 'confiseur.'],
+  ['lardonen', '-oned', 'grosse femme, dondon.']
+]) {
+  check(name + ' : forme plurielles en titre et définition au corps', (() => {
+    const e = entryByName(name);
+    return e && plainText(e.headHtml).includes(form) && plainText(e.body) === definition;
+  })(), 'forme ou définition incorrecte');
+}
+const plainPluralForms = {
+  anbrugour: '-gerion', ansansoér: 'ieu', levé: 'eu', mouz: 'eu',
+  propikadur: 'eu', rekord: 'ed', toulad: 'eu', triket: 'eu'
+};
+for (const [name, form] of Object.entries(plainPluralForms)) {
+  check(name + ' : forme plurielles plain-text rattachée au titre', (() => {
+    const e = entryByName(name);
+    return e && plainText(e.headHtml).includes('pl. ' + form)
+      && !new RegExp('^' + form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\s|[,;.]|$)', 'u').test(plainText(e.body));
+  })(), entryByName(name) ? entryByName(name).headHtml + ' | ' + entryByName(name).body : 'article absent');
+}
+check('reval : notice m. pl. eu sans point double', (() => {
+  const e = entryByName('reval');
+  return e && e.annotationsPlain === 'm. pl. eu' && /^ravalement/.test(plainText(e.body));
+})(), 'notice ou définition incorrecte');
+check('rodellein : hum r. est une forme pronominale dans le titre', (() => {
+  const e = entryByName('rodellein');
+  return e && /<span class="form"><i>hum r\.<\/i><\/span>/.test(e.headHtml)
+    && /^se carrer/.test(plainText(e.body)) && e.variants.length === 0;
+})(), 'forme ou définition incorrecte');
+check('terén et diarrumein : v. a. n’est pas une variante', (() => {
+  const ter = entryByName('terén'), dia = entryByName('diarrumein');
+  return ter && dia && ter.annotationsPlain === 'v. a. et n.'
+    && JSON.stringify(ter.variants.map(v => v.text)) === JSON.stringify(['terénein', 'derén', '-ein'])
+    && dia.annotationsPlain === 'v. a.' && dia.variants.length === 0;
+})(), 'variantes ou notices incorrectes');
+check('grouien : v. a. est rétabli dans le corps', (() => {
+  const e = entryByName('grouien');
+  return e && e.body.includes('v. <i>a.</i> et n.') && !e.variants.some(v => v.text === 'a.');
+})(), 'notice coupée non corrigée');
+check('péhani : interr. et relat. restent dans les annotations', (() => {
+  const e = entryByName('péhani');
+  return e && /interr\./.test(e.annotationsPlain) && /relat\./.test(e.annotationsPlain)
+    && /^lequel/.test(plainText(e.body));
+})(), 'notice ou définition incorrecte');
+check('goal-zesaùet : article restauré hors de goal-zén', (() => {
+  const z = entryByName('goal-zesaùet'), parent = entryByName('goal-zén');
+  return z && parent && z.annotationsPlain === 'p.' && !parent.body.includes('goal-zesaùet');
+})(), 'article absent ou corps non séparé');
+check('rebond : nt. est conservé pour vérification, sans invention', (() => {
+  const e = entryByName('rebond');
+  return e && /^nt\. pl\.\s*eu/.test(plainText(e.body));
+})(), 'mention nt. perdue ou modifiée');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
