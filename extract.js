@@ -105,7 +105,7 @@ function isNotice(text) {
     }
     // « n. », « pr. », « géo. » : noms propres (« Roehon, Roahon, n. pr. géo. Rennes ») ;
     // étiquette nue isolée par le style (« <i>pron</i>. » découpé en deux tokens)
-    return /[vmfsn]\.|adj\.|adv\.|prép\.|prep\.|part\.|pron\.|pr\.|conj\.|interj\.|int\.|suff\.|préf\.|fém\.|réfl|géo/i.test(s)
+    return /[vmfsn]\.|adj\.|adv\.|prép\.|prep\.|part\.|pron\.|pr\.|conj\.|interj\.|int\.|suff\.|préf\.|fém\.|réfl|géo|comp\.|sup\./i.test(s)
         || /^(int|interj|pron|adj|adv|part|conj|pr[ée]p|prep|subst|r[ée]fl|superl|interrog|impers)$/i.test(s);
 }
 
@@ -115,6 +115,9 @@ const MARKER_PL = /(^|[\s>])(pl|plur|sg)\s*\.?,?\s*$/;
 const MARKER_G = /(^|[\s>])(f|m|fém)\s*\.\s*,?\s*$/;
 // temps du présent (« prés. <b>a</b> ») : forme fléchie, pas une vedette
 const MARKER_PRES = /(^|[\s>])prés\s*\.?,?\s*$/i;
+// comparatif et superlatif (« comp. <b>liproh</b> », « sup. <b>lipran</b> ») :
+// formes fléchies de l'article en cours, jamais de nouvelles vedettes
+const MARKER_COMP = /(^|[\s>])(comp|sup)\s*\.?,?\s*$/i;
 
 function isInflected(tokens, idx, depth) {
     depth = depth || 0;
@@ -129,7 +132,7 @@ function isInflected(tokens, idx, depth) {
     // expressions MARKER_PL / MARKER_G
     let before;
     do { before = tr; tr = tr.replace(/\([^()]*\)\s*$/, '').trim(); } while (tr !== before);
-    if (MARKER_PL.test(tr) || MARKER_G.test(tr) || MARKER_PRES.test(tr)) return true;
+    if (MARKER_PL.test(tr) || MARKER_G.test(tr) || MARKER_PRES.test(tr) || MARKER_COMP.test(tr)) return true;
     const prevTok = tokens[idx - 1];
     if (prevTok && prevTok.type === 'text' && /^[\s(),;:\u0001]+$/.test(prevTok.text.trim()) && /,/.test(prevTok.text)) {
         for (let i = idx - 2; i >= 0; i--) {
@@ -174,7 +177,7 @@ const ABBR = new Set(['part.', 'prés.', 'pl.', 'sg.', 'f.', 'm.', 'n.', 's.', '
     'pron.', 'conj.', 'interj.', 'int.', 'suff.', 'préf.', 'loc.', 'fig.', 'lit.', 't.', 'id.', 'fam.',
     'hum.', 'absol.', 'métaph.', 'réfl.', 'fém.', 'inv.', 'ext.', 'p.', 'syn.', 'var.', 'redupl.',
     'onomat.', 'did.', 'ellipt.', 'pop.', 'subst.', 'pass.', 'impers.', 'interrog.', 'exclam.',
-    'affaibl.', 'dér.', 'c.', 'cf.', 'comp.', 'contr.', 'dial.', 'b.', 'a.',
+    'affaibl.', 'dér.', 'c.', 'cf.', 'comp.', 'sup.', 'contr.', 'dial.', 'b.', 'a.',
     'van.', 'h.', 'haut.', 'bas.', 'dim.']);
 
 // une tranche de texte réduite à des abréviations grammaticales (« p. »,
@@ -1251,8 +1254,8 @@ function mergeBareAdjectiveEntries(articles) {
 // rattachent au champ qui les précède —, les glosses sans point (« (tonneau)
 // aviné ») restent dans le corps. Renvoie null si le corps ne commence pas
 // par des annotations.
-const ANNO_MARKER = /^(pl|plur|sg|f|m|fém|p|part|prés)\s*\.?$/i;
-const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part|prés)\s*\.?$/i;
+const ANNO_MARKER = /^(pl|plur|sg|f|m|fém|p|part|prés|comp|sup)\s*\.?$/i;
+const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part|prés|comp|sup)\s*\.?$/i;
 
 // Dans les noms propres et les noms de nombre, la notice peut se poursuivre
 // en texte simple après le segment italique : « n. pr. de lieu », « n. f. de

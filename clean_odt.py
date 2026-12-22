@@ -259,8 +259,8 @@ def fix_source_formatting(html, stats):
     """Répare les défauts de balisage repérés dans la source numérisée.
 
     Ces corrections sont reproductibles à partir d'un nouvel ODT : elles
-    restaurent les notices grammaticales et le trait d'union sans modifier le
-    texte des articles. Les cas sont aussi consignés dans anomalies-source.md.
+    restaurent les notices grammaticales, le trait d'union et les graphies
+    signalées. Les cas sont aussi consignés dans anomalies-source.md.
     """
     replacements = [
         # notices « v. a. et n. » avec n. en texte simple ou en gras
@@ -271,6 +271,9 @@ def fix_source_formatting(html, stats):
         ('v. a extrémiser', '<i>v. a.</i> extrémiser'),
         # merboriein : le trait d'union appartient à la variante mor-
         ('<b>mor</b>-', '<b>mor-</b>'),
+        # libr : graphies du comparatif et du superlatif signalées par A. Jamelot
+        ('comp. <b>liproh</b>, sup. <b>lipran</b>',
+         'comp. <b>libroh</b>, sup. <b>libran</b>'),
     ]
     for old, new in replacements:
         count = html.count(old)

@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11430 articles', run.entries.length === 11430, String(run.entries.length));
+check('corpus : 11427 articles', run.entries.length === 11427, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'aac01594a560364cc2c80be011b846504cdfca757679ba26e195b2def00489e7',
+  === '711496ca66eb47b2207d6aec35f5bb430e08da1bf28a2ca2514627a5fba69b6b',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -895,6 +895,47 @@ check('liens internes : retour en haut après la recherche', (() => {
   new Function('window', 'document', scrollHelper[0] + '\nscrollToTop();')(fakeWindow, {});
   return calls.length === 1 && calls[0][0] === 0 && calls[0][1] === 0;
 })(), 'retour en haut absent ou non appelé par les liens');
+
+// 48. comparatifs et superlatifs : comp. et sup. introduisent des formes
+// fléchies de l'article en cours, jamais de nouvelles vedettes. Les graphies
+// de libr sont celles corrigées dans la source, et les formes restent cherchables.
+const { isNotice, tokenize, isInflected } = require('../extract.js');
+check('comp. et sup. : abréviations grammaticales reconnues', isNotice('comp.') && isNotice('sup.'));
+const compTokens = tokenize('comp. <b>libroh</b>, sup. <b>libran</b>');
+check('comp. et sup. : les deux formes sont fléchies', compTokens[1].type === 'b'
+  && compTokens[3].type === 'b' && isInflected(compTokens, 1) && isInflected(compTokens, 3));
+const librEntry = run.entries.find(e => e.vedette === 'libr');
+check('libr : comparatif libroh et superlatif libran dans le corps complet', (() => {
+  return librEntry && plainText(librEntry.body) ===
+    'libre, facile ; librement, facilement ; comp. libroh, sup. libran ;';
+})(), librEntry ? plainText(librEntry.body) : 'article absent');
+check('comp./sup. : aucune vedette parasite résiduelle', (() => {
+  const parasites = ['liañnoh', 'liproh', 'lipran', 'libroh', 'libran', 'liésan'];
+  return parasites.every(v => !run.entries.some(e => e.vedette === v));
+})(), 'vedette parasite résiduelle');
+const libransEntry = run.entries.find(e => e.vedette === 'librans');
+check('librans : article distinct avec pluriel et définition', (() => {
+  return libransEntry && /pl\.\s*eu/.test(plainText(libransEntry.headHtml))
+    && plainText(libransEntry.body) === 'délivrance (l’A.).';
+})(), libransEntry ? plainText(libransEntry.headHtml + ' ' + libransEntry.body) : 'article absent');
+for (const [term, parent] of [['libroh', 'libr'], ['libran', 'libr'],
+  ['liañnoh', 'lian'], ['liésan', 'liés']]) {
+  const r = q(term);
+  check(term + ' : retrouvé via ' + parent, r.results.some(s => s.e.vedette === parent),
+    r.results.slice(0, 3).map(s => s.e.vedette).join(','));
+}
+const lianEntry = run.entries.find(e => e.vedette === 'lian');
+const liesEntry = run.entries.find(e => e.vedette === 'liés');
+check('lian et liés : les formes comp./sup. restent dans leur article', (() => {
+  return lianEntry && /comp\. liañnoh/.test(plainText(lianEntry.body))
+    && liesEntry && /sup\. liésan/.test(plainText(liesEntry.body));
+})(), 'forme ou article incomplet');
+const spesEntry = run.entries.find(e => e.vedette === 'spés');
+check('spés : comp. et ses formes rejoignent les annotations de tête', (() => {
+  return spesEntry && /comp\./.test(spesEntry.headHtml)
+    && /spésoh/.test(spesEntry.headHtml) && /spisoh/.test(spesEntry.headHtml)
+    && /^\(Son\)/.test(plainText(spesEntry.body));
+})(), spesEntry ? spesEntry.headHtml + ' | ' + spesEntry.body : 'article absent');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

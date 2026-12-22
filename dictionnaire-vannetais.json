@@ -85636,16 +85636,10 @@
   {
     "vedette": "lian",
     "variants": [],
-    "body": "vite, comp.",
+    "body": "vite, comp. <b>liañnoh</b>.",
     "headHtml": "<b>lian</b><span class=\"sep\">, </span><span class=\"anno\">(2 <i>s.</i>) <i>adv.</i></span>",
     "annotationsHtml": "(2 <i>s.</i>) <i>adv.</i>",
     "annotationsPlain": "(2 s. ) adv."
-  },
-  {
-    "vedette": "liañnoh",
-    "variants": [],
-    "body": ".",
-    "headHtml": "<b>liañnoh</b>"
   },
   {
     "vedette": "liañnen",
@@ -85710,34 +85704,16 @@
   {
     "vedette": "libr",
     "variants": [],
-    "body": "libre, facile ; librement, facilement ; comp.",
+    "body": "libre, facile ; librement, facilement ; comp. <b>libroh</b>, sup. <b>libran</b> ;",
     "headHtml": "<b>libr</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> et <i>adv.</i></span>",
     "annotationsHtml": "<i>adj.</i> et <i>adv.</i>",
     "annotationsPlain": "adj. et adv."
   },
   {
-    "vedette": "liproh",
+    "vedette": "librans",
     "variants": [],
-    "body": "sup.",
-    "headHtml": "<b>liproh</b>"
-  },
-  {
-    "vedette": "lipran",
-    "variants": [
-      {
-        "text": "librans",
-        "italic": false,
-        "tokIdx": 51570,
-        "parts": [
-          {
-            "text": "librans",
-            "italic": false
-          }
-        ]
-      }
-    ],
     "body": "délivrance (l’A.).",
-    "headHtml": "<b>lipran</b><span class=\"sep\">, </span><b>librans</b><span class=\"sep\">, </span><span class=\"anno\">pl.<span class=\"form\"><b> eu</b></span></span>",
+    "headHtml": "<b>librans</b><span class=\"sep\">, </span><span class=\"anno\">pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "pl.<span class=\"form\"><b> eu</b></span>",
     "annotationsPlain": "pl. eu"
   },
@@ -85928,39 +85904,10 @@
   {
     "vedette": "liés",
     "variants": [],
-    "body": "souvent, sup.",
+    "body": "souvent, sup. <b>liésan</b> ; <i>liés a huéh</i>, <i>liés guéh</i>, bien des fois ; <i>liés liés</i>, bien souvent.",
     "headHtml": "<b>liés</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
     "annotationsHtml": "<i>adv.</i>",
     "annotationsPlain": "adv."
-  },
-  {
-    "vedette": "liésan",
-    "variants": [
-      {
-        "text": "liés a huéh",
-        "italic": true,
-        "tokIdx": 51680,
-        "parts": [
-          {
-            "text": "liés a huéh",
-            "italic": true
-          }
-        ]
-      },
-      {
-        "text": "liés guéh",
-        "italic": true,
-        "tokIdx": 51682,
-        "parts": [
-          {
-            "text": "liés guéh",
-            "italic": true
-          }
-        ]
-      }
-    ],
-    "body": "bien des fois ; <i>liés liés</i>, bien souvent.",
-    "headHtml": "<b>liésan</b><span class=\"sep\">, </span><i>liés a huéh</i><span class=\"sep\">, </span><i>liés guéh</i>"
   },
   {
     "vedette": "ligeañnadur",
@@ -123084,10 +123031,10 @@
         ]
       }
     ],
-    "body": "comp. <i>spésoh</i>, <i>spisoh</i>. (Son) clair, distinct, bruyant ; voir <i><a href=\"?q=spis\" data-q=\"spis\">spis</a></i>.",
-    "headHtml": "<b>spés</b><span class=\"sep\">, </span><i>spéz</i><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> et <i>adv.</i></span>",
-    "annotationsHtml": "<i>adj.</i> et <i>adv.</i>",
-    "annotationsPlain": "adj. et adv."
+    "body": "(Son) clair, distinct, bruyant ; voir <i><a href=\"?q=spis\" data-q=\"spis\">spis</a></i>.",
+    "headHtml": "<b>spés</b><span class=\"sep\">, </span><i>spéz</i><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> et <i>adv.</i> comp. <span class=\"form\"><i>spésoh</i></span>, <span class=\"form\"><i>spisoh</i></span>.</span>",
+    "annotationsHtml": "<i>adj.</i> et <i>adv.</i> comp. <span class=\"form\"><i>spésoh</i></span>, <span class=\"form\"><i>spisoh</i></span>.",
+    "annotationsPlain": "adj. et adv. comp. spésoh, spisoh."
   },
   {
     "vedette": "spésial",
