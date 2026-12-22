@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11428 articles', run.entries.length === 11428, String(run.entries.length));
+check('corpus : 11427 articles', run.entries.length === 11427, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '92edb52d1f30a085c608e095ea3e621f58d1dddc22745f8df49b4298e04594a1',
+  === '3aeaf0de08d9db346c4cb7fdf88c34d8f434cfdd143748e47930e1aa73b7ae1a',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -975,7 +975,7 @@ const abbreviationNoticeCases = {
   'tregontved': ['m., tregontvet, adj. ord.', 'trentième.'],
   'amerh': ['v.', 'armerh.'],
   'Izenah': ['n. de lieu :', 'en Izenah, l’Ile-aux-Moines.'],
-  'artichaud': ['m. plur.', 'id., artichaut (l’A.) ; sing.'],
+  'artichaud': ['m. plur. id.', 'artichaut (l’A.) ; sing. artichauden f. (Gr.).'],
   'guérennet': ['p.', '(yeux) vitreux ; (fenêtre) vitrée ;'],
   'oud': ['pron. pers. rég. de prép.', 'Toi.']
 };
@@ -1058,6 +1058,20 @@ const dimTokens = tokenize('dim. <b>kamuzellig</b>');
 const dimSuffixTokens = tokenize('dim. <b>-ig</b>');
 check('dim. : forme pleine fléchie, suffixe à tiret inchangé',
   isInflected(dimTokens, 1) && !isInflected(dimSuffixTokens, 1), 'marqueur dim. incorrect');
+const singTokens = tokenize('sing. <b>artichauden</b>');
+const singSuffixTokens = tokenize('sing. <b>-ñnien</b>');
+check('sing. : forme pleine absorbée, suffixe à tiret inchangé',
+  isInflected(singTokens, 1) && !isInflected(singSuffixTokens, 1), 'marqueur sing. incorrect');
+const identicalPluralSplit = splitAnnotations('<i>f.</i> pl. id., galère ;');
+const referredPluralSplit = splitAnnotations('<i>m.</i> pl.<b> eu</b>, id., vitonnières.');
+check('pl. id. : annotation de pluriel identique, définition conservée', (() => {
+  return identicalPluralSplit && plainText(identicalPluralSplit.annotationsHtml) === 'f. pl. id.'
+    && plainText(identicalPluralSplit.rest) === 'galère ;';
+})(), 'pluriel identique mal séparé');
+check('pl. eu, id. : le renvoi reste dans le corps', (() => {
+  return referredPluralSplit && !/id\./.test(plainText(referredPluralSplit.annotationsHtml))
+    && plainText(referredPluralSplit.rest).startsWith('id.');
+})(), 'renvoi confondu avec un pluriel identique');
 check('kamuzellig : absorbé dans kamuz, pas de fausse vedette', (() => {
   const kamuz = entryByName('kamuz');
   return kamuz && kamuz.body.includes('dim. <b>kamuzellig</b>')
@@ -1074,7 +1088,7 @@ check('hual : point isolé supprimé et notice v. n. en tête', (() => {
 
 const idRedirects = {
   loérek: 'loéraour', gourdakoh: 'gourdadieu', poulennein: 'poulein', tronpilh: 'tronpet',
-  divegluemmein: 'diveg', guendér: 'guended', sklaseréz: 'sklasereh', tiekat: 'tiegein',
+  divegluemmein: 'diveg', guendér: 'guended', sklaseréz: 'sklasereh', tiekat: 'tiegein', limiradur: 'limérieu',
   balbeseh: 'balbereh', bandennad: 'banden', krabotek: 'krabosek', kreskein: 'kreskat',
   memes: 'memb', poderi: 'podereh', tresplu: 'trespleg', tuforek: 'tufek',
   téoualijen: 'téoualigeh'
@@ -1094,12 +1108,26 @@ check('jotek/jotus : le renvoi va de jotus vers jotek, jamais l’inverse', (() 
   return jotek && jotus && !jotek.redirectHtml && /data-q="jotek"/.test(jotus.redirectHtml || '')
     && !(jotek.aliases || []).includes('jotus');
 })(), 'direction ou article jotus incorrect');
-for (const name of ['artichaud', 'galéeu', 'grenozel', 'limiradur']) {
-  check(name + ' : pas de redirection inventée sans cible fiable', (() => {
+check('artichauden : singulier absorbé dans artichaud, sans article autonome', (() => {
+  const e = entryByName('artichaud');
+  return e && e.annotationsPlain === 'm. plur. id.'
+    && plainText(e.body) === 'artichaut (l’A.) ; sing. artichauden f. (Gr.).'
+    && !run.entries.some(x => x.vedette === 'artichauden');
+})(), 'découpage ou forme singulière incorrect');
+const rArtichauden = q('artichauden');
+check('artichauden : retrouvé dans l’article artichaud', rArtichauden.results.some(s => s.e.vedette === 'artichaud'),
+  rArtichauden.results.slice(0, 3).map(s => s.e.vedette).join(','));
+for (const name of ['grenozel', 'galéeu']) {
+  check(name + ' : pluriel identique en titre, pas de redirection', (() => {
     const e = entryByName(name);
-    return e && !e.redirectHtml;
-  })(), 'redirection ambiguë');
+    return e && e.annotationsPlain === 'f. pl. id.' && !e.redirectHtml
+      && !plainText(e.body).startsWith('id.');
+  })(), 'pluriel identique mal analysé');
 }
+check('limiradur : la glose vitonnières est conservée avec le renvoi', (() => {
+  const e = entryByName('limiradur');
+  return e && /vitonnières/.test(plainText(e.body)) && /data-q="limérieu"/.test(e.redirectHtml || '');
+})(), 'glose ou redirection incorrecte');
 check('Sauz : pas de redirection homonyme ambiguë', (() => {
   const entries = run.entries.filter(e => e.vedette === 'Sauz');
   return entries.length === 2 && entries.every(e => !e.redirectHtml);

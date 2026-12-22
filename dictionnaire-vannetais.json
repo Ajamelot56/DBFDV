@@ -5870,18 +5870,10 @@
   {
     "vedette": "artichaud",
     "variants": [],
-    "body": "id., artichaut (l’A.) ; sing.",
-    "headHtml": "<b>artichaud</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> plur.</span>",
-    "annotationsHtml": "<i>m.</i> plur.",
-    "annotationsPlain": "m. plur."
-  },
-  {
-    "vedette": "artichauden",
-    "variants": [],
-    "body": "",
-    "headHtml": "<b>artichauden</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> (Gr.).</span>",
-    "annotationsHtml": "<i>f.</i> (Gr.).",
-    "annotationsPlain": "f. (gr.)."
+    "body": "artichaut (l’A.) ; sing. <b>artichauden</b> <i>f.</i> (Gr.).",
+    "headHtml": "<b>artichaud</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> plur. id.</span>",
+    "annotationsHtml": "<i>m.</i> plur. id.",
+    "annotationsPlain": "m. plur. id."
   },
   {
     "vedette": "artikl",
@@ -50152,10 +50144,10 @@
   {
     "vedette": "galéeu",
     "variants": [],
-    "body": "id., galère ;",
-    "headHtml": "<b>galéeu</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl.</span>",
-    "annotationsHtml": "<i>f.</i> pl.",
-    "annotationsPlain": "f. pl."
+    "body": "galère ;",
+    "headHtml": "<b>galéeu</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. id.</span>",
+    "annotationsHtml": "<i>f.</i> pl. id.",
+    "annotationsPlain": "f. pl. id."
   },
   {
     "vedette": "galéour",
@@ -57493,10 +57485,10 @@
         ]
       }
     ],
-    "body": "id., groseille à maquereau ; <i>grenozel kenard</i>, canetaie, herbe mince que mangent les canards (l’A.).",
-    "headHtml": "<b>grenozel</b><span class=\"sep\">, </span><b>gernozel</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl.</span>",
-    "annotationsHtml": "<i>f.</i> pl.",
-    "annotationsPlain": "f. pl."
+    "body": "groseille à maquereau ; <i>grenozel kenard</i>, canetaie, herbe mince que mangent les canards (l’A.).",
+    "headHtml": "<b>grenozel</b><span class=\"sep\">, </span><b>gernozel</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. id.</span>",
+    "annotationsHtml": "<i>f.</i> pl. id.",
+    "annotationsPlain": "f. pl. id."
   },
   {
     "vedette": "gres",
@@ -86147,7 +86139,8 @@
     "body": "id., vitonnières (canaux à fond de cale pour faire conduire les eaux à la pompe), (l’A.).",
     "headHtml": "<b>limiradur</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
+    "annotationsPlain": "m. pl. eu",
+    "redirectHtml": "→ voir <a href=\"?q=lim%C3%A9rieu\" data-q=\"limérieu\">limérieu</a>"
   },
   {
     "vedette": "limon",

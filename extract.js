@@ -119,10 +119,12 @@ const MARKER_PRES = /(^|[\s>])prés\s*\.?,?\s*$/i;
 // comparatif et superlatif (« comp. <b>liproh</b> », « sup. <b>lipran</b> ») :
 // formes fléchies de l'article en cours, jamais de nouvelles vedettes
 const MARKER_COMP = /(^|[\s>])(comp|sup)\s*\.?,?\s*$/i;
-// Diminutif d'une forme pleine (« dim. <b>kamuzellig</b> ») : le mot ne
-// doit pas ouvrir un article. Les suffixes à tiret (« dim. -ig ») suivent
-// leur propre règle de fusion et ne sont pas concernés par ce marqueur.
+// Diminutif ou singulier d'une forme pleine (« dim. <b>kamuzellig</b> »,
+// « sing. <b>artichauden</b> ») : le mot ne doit pas ouvrir un article.
+// Les suffixes à tiret (« dim. -ig », « sing. -ñnien ») suivent leur propre
+// règle de fusion et ne sont pas concernés par ce marqueur.
 const MARKER_DIM = /(^|[\s>])dim\s*\.?,?\s*$/i;
+const MARKER_SING = /(^|[\s>])sing\s*\.?,?\s*$/i;
 
 function isInflected(tokens, idx, depth) {
     depth = depth || 0;
@@ -137,8 +139,8 @@ function isInflected(tokens, idx, depth) {
     // expressions MARKER_PL / MARKER_G
     let before;
     do { before = tr; tr = tr.replace(/\([^()]*\)\s*$/, '').trim(); } while (tr !== before);
-    const dimForm = MARKER_DIM.test(tr) && !/^[-–—]/.test(tokens[idx].text);
-    if (MARKER_PL.test(tr) || MARKER_G.test(tr) || MARKER_PRES.test(tr) || MARKER_COMP.test(tr) || dimForm) return true;
+    const fullForm = (MARKER_DIM.test(tr) || MARKER_SING.test(tr)) && !/^[-–—]/.test(tokens[idx].text);
+    if (MARKER_PL.test(tr) || MARKER_G.test(tr) || MARKER_PRES.test(tr) || MARKER_COMP.test(tr) || fullForm) return true;
     const prevTok = tokens[idx - 1];
     if (prevTok && prevTok.type === 'text' && /^[\s(),;:\u0001]+$/.test(prevTok.text.trim()) && /,/.test(prevTok.text)) {
         for (let i = idx - 2; i >= 0; i--) {
@@ -1123,8 +1125,8 @@ function referenceCategory(entry) {
 
 // Une cible de « id. » doit être plausible dans le paragraphe : mention
 // explicite de la forme, racine commune suffisamment longue, ou racine courte
-// avec la même catégorie grammaticale. Cela évite les renvois absurdes vers un
-// voisin sans rapport (par exemple « artichaud » après « arsenis »).
+// avec la même catégorie grammaticale ou une forme plurielle explicite. Cela
+// évite les renvois absurdes vers un voisin sans rapport.
 function referenceRelation(entry, target) {
     const currentKey = referenceKey(entry.vedette);
     const targetKey = referenceKey(target.vedette);
@@ -1140,7 +1142,8 @@ function referenceRelation(entry, target) {
         && currentKey[prefix] === targetKey[prefix]) prefix++;
     if (prefix >= 4) return true;
     const category = referenceCategory(entry);
-    return prefix >= 3 && !!category && category === referenceCategory(target);
+    const explicitPluralForm = /class="form"/.test(entry.headHtml || '') && /pl\./.test(entry.headHtml || '');
+    return prefix >= 3 && (explicitPluralForm || (!!category && category === referenceCategory(target)));
 }
 
 function findIdReferenceTarget(list, index) {
@@ -1539,6 +1542,17 @@ function splitAnnotations(html) {
         }
         if (t.type === 'text') {
             const core = sepCore(t);
+            // « pl. id. » sans forme explicite signifie que le pluriel est
+            // identique à la vedette. En revanche, « pl. <b>eu</b>, id. »
+            // conserve un véritable renvoi : inForms est alors vrai.
+            const identicalPlural = consumedEnd > 0 && !inForms
+                && /^(pl|plur)\.?$/i.test(lastNotice)
+                && t.text.match(/^[\s,;]*id\.?(?=\s*[,;:]|\s|$)/i);
+            if (identicalPlural) {
+                consumedEnd = t.start + identicalPlural[0].length;
+                lastNotice = 'id.';
+                break;   // la définition qui suit reste intégralement dans le corps
+            }
             // le tiret solidaire d'une forme (« p. -<b>seit</b> ») suit le marqueur
             const markerCore = core.replace(/\s*[-–—]\s*$/, '');
             if (ANNO_MARKER.test(markerCore)) {
