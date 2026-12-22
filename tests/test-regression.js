@@ -1128,10 +1128,16 @@ check('limiradur : la glose vitonnières est conservée avec le renvoi', (() => 
   const e = entryByName('limiradur');
   return e && /vitonnières/.test(plainText(e.body)) && /data-q="limérieu"/.test(e.redirectHtml || '');
 })(), 'glose ou redirection incorrecte');
-check('Sauz : pas de redirection homonyme ambiguë', (() => {
+check('Sauz (2) : redirection vers bro-Sauz', (() => {
   const entries = run.entries.filter(e => e.vedette === 'Sauz');
-  return entries.length === 2 && entries.every(e => !e.redirectHtml);
-})(), 'redirection vers la même recherche');
+  return entries.length === 2 && !entries[0].redirectHtml
+    && entries[1].redirectHtml.includes('data-q="bro-Sauz"');
+})(), 'redirection absente ou incorrecte');
+const rBroSauzHyphen = q('bro-Sauz');
+check('« bro-Sauz » : recherche aboutissant à la première entrée Sauz', (() => {
+  const first = rBroSauzHyphen.results[0];
+  return first && first.e.vedette === 'Sauz' && /bro-Sauz/.test(first.e.body);
+})(), rBroSauzHyphen.results.slice(0, 3).map(s => s.e.vedette).join(','));
 
 // 51. renvois vers des expressions de plusieurs mots : le lien porte sur
 // l'expression entière, conserve son libellé d'origine et ne coupe pas les

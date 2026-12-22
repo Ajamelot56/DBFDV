@@ -1164,6 +1164,25 @@ function findIdReferenceTarget(list, index) {
     return null;
 }
 
+// Lorsque deux articles homonymes se succèdent et que le second se réduit à
+// « id. », la redirection vers la même recherche ?q=… ne permet pas de les
+// distinguer. Si le premier article atteste un composé dont le préfixe est
+// lui-même une vedette du dictionnaire, ce composé donne une cible explicite
+// (« Sauz (2) » → « bro-Sauz »). Sans composé identifiable, on ne redirige pas.
+function findHomonymIdReference(entry, previous, articles) {
+    if (!previous || referenceKey(entry.vedette) !== referenceKey(previous.vedette)) return null;
+    const knownVedettes = new Set(articles.map(a => referenceKey(a.vedette)));
+    const plain = referencePlain(previous.body);
+    for (const match of plain.matchAll(/[\p{L}’]+(?:-[\p{L}’]+)+/gu)) {
+        const parts = match[0].split('-');
+        const suffix = parts.pop();
+        const prefix = parts.join('-');
+        if (referenceKey(suffix) === referenceKey(entry.vedette)
+            && knownVedettes.has(referenceKey(prefix))) return match[0];
+    }
+    return null;
+}
+
 function startsWithIdReference(text) {
     if (/^etc\.?/i.test(text)) return false;
     let rest = String(text || '');
@@ -1281,9 +1300,11 @@ function annotateRefs(articles) {
             const leadingId = startsWithIdReference(plain);
             if (!idOnly && leadingId) {
                 const target = findIdReferenceTarget(list, i);
-                if (target) {
-                    a.redirectHtml = '→ voir ' + linkTo(target.vedette);
-                    nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
+                const homonymTarget = target ? null : findHomonymIdReference(a, list[i - 1], articles);
+                const targetName = target ? target.vedette : homonymTarget;
+                if (targetName) {
+                    a.redirectHtml = '→ voir ' + linkTo(targetName);
+                    nbRefs++; log(a.vedette + ' → ' + targetName + '  ::  ' + plain);
                 }
                 continue;
             }
@@ -1298,10 +1319,18 @@ function annotateRefs(articles) {
                             + '  ::  ' + plain);
                     }
                 } else if (i > 0) {
-                    // « id. » seul : l'article qui précède dans le paragraphe
-                    const target = list[i - 1];
-                    a.redirectHtml = '→ voir ' + linkTo(target.vedette);
-                    nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
+                    // « id. » seul : l'article qui précède dans le paragraphe,
+                    // sauf entre homonymes où il faut une cible explicite.
+                    const previous = list[i - 1];
+                    const sameHomonym = previous
+                        && referenceKey(previous.vedette) === referenceKey(a.vedette);
+                    const targetName = sameHomonym
+                        ? findHomonymIdReference(a, previous, articles)
+                        : previous && previous.vedette;
+                    if (targetName) {
+                        a.redirectHtml = '→ voir ' + linkTo(targetName);
+                        nbRefs++; log(a.vedette + ' → ' + targetName + '  ::  ' + plain);
+                    }
                 }
                 continue;
             }
