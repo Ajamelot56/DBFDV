@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11430 articles', run.entries.length === 11430, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'f558af6da8c2e791938cf4a735e5a2810792e9dd0546dc1bbcdf2f557e62cf4a',
+  === 'aac01594a560364cc2c80be011b846504cdfca757679ba26e195b2def00489e7',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -463,6 +463,40 @@ check('tanpl : article restauré, sans vedette parasite « m. »', (() => {
   return a && a.variants.some(v => v.text === 'templ') && a.annotationsPlain === 'm. pl. eu'
     && !run.entries.some(e => e.vedette === 'm.');
 })(), 'tanpl mal analysé');
+
+// 30 bis. Défauts de balisage corrigés dans DBFV-cleaned.html.
+check('nouiein : v. a. en annotation et extrémiser au corps', (() => {
+  const a = run.entries.find(e => e.vedette === 'nouiein');
+  return a && a.annotationsPlain === 'v. a.' && /extrémiser/.test(a.body)
+    && JSON.stringify(a.variants.map(v => v.text)) === JSON.stringify(['nouein', 'nuéein']);
+})(), 'nouiein mal analysé');
+const noticeCases = {
+  ivet: ['v. a. et n.', 'boire.'],
+  merboriein: ['v. a.', 'assoupir (Ch. ms.).'],
+  santuhein: ['v. a.', 'éblouir, ébaubir (l’A.).'],
+  jedein: ['v. a. et n.', 'compter de mémoire.'],
+  mallohein: ['v. a. et n.', 'maudire, blasphémer.'],
+  poèhein: ['v. a. et n.', 'brûler, cuire, griller, rôtir ;']
+};
+for (const [vedette, [annotation, definition]] of Object.entries(noticeCases)) {
+  check(vedette + ' : notice et définition correctement séparées', (() => {
+    const a = run.entries.find(e => e.vedette === vedette);
+    return a && a.annotationsPlain === annotation
+      && a.body.replace(/<[^>]+>/g, '').trim() === definition;
+  })(), 'notice ou définition incorrecte');
+}
+check('merboriein : le trait d’union appartient à la variante mor-', (() => {
+  const a = run.entries.find(e => e.vedette === 'merboriein');
+  return a && a.variants.some(v => v.text === 'mor-') && !a.body.trim().startsWith('-');
+})(), 'mor- mal balisé');
+check('horos : la seconde entrée a v. a. et n. en annotation', (() => {
+  const a = run.entries.find(e => e.vedette === 'horos' && (e.variants || []).some(v => v.text === '-ein'));
+  return a && a.annotationsPlain === 'v. a. et n.' && /heurter, secouer, cahoter/.test(a.body);
+})(), 'horos mal analysé');
+check('pahum : v. a. rétabli dans le dérivé -ein', (() => {
+  const a = run.entries.find(e => e.vedette === 'pahum');
+  return a && a.body.includes('<i>v. a.</i> entraver');
+})(), 'pahum/-ein mal balisé');
 
 // 31. URL des notes de bas de page rendues cliquables, la ponctuation
 // fermante restant hors du lien

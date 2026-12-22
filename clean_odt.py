@@ -255,6 +255,31 @@ def fix_skrid_orin(html, stats):
     stats['masques'] += out.count('\u0006')
     return out
 
+def fix_source_formatting(html, stats):
+    """Répare les défauts de balisage repérés dans la source numérisée.
+
+    Ces corrections sont reproductibles à partir d'un nouvel ODT : elles
+    restaurent les notices grammaticales et le trait d'union sans modifier le
+    texte des articles. Les cas sont aussi consignés dans anomalies-source.md.
+    """
+    replacements = [
+        # notices « v. a. et n. » avec n. en texte simple ou en gras
+        ('v. a.</i> et n.', 'v. a.</i> et <i>n.</i>'),
+        ('v. a.</i> et <b>n.</b>', 'v. a.</i> et <i>n.</i>'),
+        # nouiein, santuhein et -ein après pahum : v. a, ou v. a sans point
+        ('v. a, ', '<i>v. a.</i> '),
+        ('v. a extrémiser', '<i>v. a.</i> extrémiser'),
+        # merboriein : le trait d'union appartient à la variante mor-
+        ('<b>mor</b>-', '<b>mor-</b>'),
+    ]
+    for old, new in replacements:
+        count = html.count(old)
+        if count:
+            stats['balisage_corrige'] += count
+            html = html.replace(old, new)
+    return html
+
+
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SRC
     z = zipfile.ZipFile(src)
@@ -278,7 +303,8 @@ def main():
     parts = []
     note_ctx = {'n': 0, 'vedette': ''}
     counts = {}
-    stats = {'so_ajoutes': 0, 'sentinelles_restantes': 0, 'masques': 0}
+    stats = {'so_ajoutes': 0, 'sentinelles_restantes': 0, 'masques': 0,
+             'balisage_corrige': 0}
 
     for el in text:
         if el.tag not in (q('text', 'p'), q('text', 'h')):
@@ -321,6 +347,7 @@ def main():
         # HTML les retirait avec les <li data-list-text> ; même traitement ici
         html = re.sub(r'^\d+[.]?\s+(?=<b>)', '', html)
         html = re.sub(r'\s+', ' ', html.replace('\u0005', ' ')).strip()   # par sécurité : pas de \u0005 dans le flux
+        html = fix_source_formatting(html, stats)
         parts.append(html)
 
     flow = ' \u0001 '.join(parts)
@@ -337,6 +364,7 @@ def main():
     print('Annotations « so » rétablies :', stats['so_ajoutes'],
           '— sentinelles \\u0004 résiduelles :', stats['sentinelles_restantes'],
           '— passages masqués \\u0006 (bulles) :', stats['masques'])
+    print('Balisages de source corrigés :', stats['balisage_corrige'])
     print('Notes mises de côté :', len(notes),
           '(text:note :', sum(1 for n in notes if n['type'] == 'text:note'), ')')
     print('Flux :', len(flow) // 1024, 'Ko')
