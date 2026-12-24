@@ -1065,6 +1065,326 @@ function linkTo(v, label) {
 // Là où la segmentation a dispersé les formes d'une même entrée de la source
 // ou volé sa définition, on réunit les articles et on reconstruit la ligne de
 // vedette avec le style d'origine (gras/italique des formes et notices).
+function repairHeadContinuations(articles) {
+    const sep = '<span class="sep">, </span>';
+    const anno = html => '<span class="anno">' + html + '</span>';
+    const plain = html => String(html || '').replace(/<\/?sup>/g, '')
+        .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+        .replace(/\s+([,.;])/g, '$1').trim().toLowerCase();
+    const v = (text, italic = false, extra = {}) => ({ text, italic, ...extra });
+    const find = predicate => articles.findIndex(predicate);
+    const merge = (i, data) => {
+        const a = articles[i], b = articles[i + 1];
+        a.headHtml = data.headHtml;
+        a.variants = data.variants || a.variants || [];
+        a.body = data.body === undefined ? b.body : data.body;
+        a.annotationsHtml = data.annotationsHtml;
+        a.annotationsPlain = data.annotationsPlain;
+        if (b.aliases && b.aliases.length) {
+            a.aliases = (a.aliases || []).concat(b.aliases.filter(x => !(a.aliases || []).includes(x)));
+        }
+        articles.splice(i + 1, 1);
+    };
+
+    // Fragments de formes et de variantes scindés avant la définition.
+    let i = find(a => a.vedette === 'añnoér'
+        && a.body === '<i>f.</i> pl. <b>ed</b> et <b>-ézed</b>,');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'añnoérzi') {
+        const a = articles[i], b = articles[i + 1];
+        const forms = '<i>f.</i> pl. <span class="form"><b>ed</b></span> et <span class="form"><b>-ézed</b></span>';
+        merge(i, {
+            headHtml: a.headHtml + sep + anno(forms) + sep + '<b>añnoérzi</b>',
+            variants: a.variants.concat(v('añnoérzi')),
+            annotationsHtml: forms,
+            annotationsPlain: 'f. pl. ed et -ézed'
+        });
+    }
+
+    i = find(a => a.vedette === 'dorn'
+        && a.body === '<i>m.</i> pl. <b>eu</b> et <b>deu</b> <b>zorn</b>,');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'dehorn'
+        && /^main ;/.test(articles[i + 1].body)) {
+        const a = articles[i];
+        const forms = '<i>m.</i> pl. <span class="form"><b>eu</b></span>';
+        merge(i, {
+            headHtml: a.headHtml + sep + anno(forms)
+                + '<span class="sep"> et </span><b>deu</b> <b>zorn</b>'
+                + sep + '<b>dehorn</b>' + sep + '<i>deuhorn</i>' + sep + '<i>deourn</i>',
+            variants: a.variants.concat([
+                v('deu zorn', false, { parts: [{ text: 'deu', italic: false }, { text: 'zorn', italic: false }] }),
+                v('dehorn'), v('deuhorn', true), v('deourn', true)
+            ]),
+            annotationsHtml: forms,
+            annotationsPlain: 'm. pl. eu'
+        });
+    }
+
+    i = find(a => a.vedette === 'guéren'
+        && a.body === '<i>f.</i> pl. <b>-nneu</b>, et <b>guér</b>,');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'guir'
+        && articles[i + 1].body === 'verre, vitre.') {
+        const a = articles[i];
+        const forms = '<i>f.</i> pl. <span class="form"><b>-nneu</b></span>';
+        merge(i, {
+            headHtml: a.headHtml + sep + anno(forms)
+                + '<span class="sep"> et </span><b>guér</b>' + sep + '<b>guir</b>',
+            variants: a.variants.concat([v('guér'), v('guir')]),
+            annotationsHtml: forms,
+            annotationsPlain: 'f. pl. -nneu'
+        });
+    }
+
+    i = find(a => a.vedette === 'krogen' && a.body === '<i>f.</i> Pl. -<b>nneu</b>,');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'kergad') {
+        const a = articles[i];
+        const forms = '<i>f.</i> Pl. -<span class="form"><b>nneu</b></span>';
+        merge(i, {
+            headHtml: a.headHtml + sep + anno(forms) + sep + '<b>kergad</b>',
+            variants: [v('kergad')],
+            annotationsHtml: forms,
+            annotationsPlain: 'f. pl. -nneu'
+        });
+    }
+
+    i = find(a => a.vedette === 'bilien' && a.body === 'pl ;');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'bili'
+        && (articles[i + 1].variants || []).length === 2) {
+        const a = articles[i], b = articles[i + 1];
+        merge(i, {
+            headHtml: '<b>bilien</b>' + sep + anno('<i>f.</i> pl.')
+                + '<span class="sep">; </span><b>bili</b><span class="sep">; </span>'
+                + '<i>biliad</i>' + sep + '<i>bilied</i>',
+            variants: [v('bili'), ...b.variants],
+            annotationsHtml: '<i>f.</i> pl.',
+            annotationsPlain: 'f. pl.'
+        });
+    }
+
+    i = find(a => a.vedette === 'fachemant'
+        && a.body === '<i>m.</i>, <b>facheris</b>, <i>s.</i>,');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'fachoni') {
+        const a = articles[i], b = articles[i + 1];
+        merge(i, {
+            headHtml: '<b>fachemant</b>' + sep + anno('<i>m.</i>') + sep
+                + '<b>facheris</b>' + sep + anno('<i>s.</i>') + sep
+                + '<b>fachoni</b>' + sep + anno(b.annotationsHtml),
+            variants: [v('facheris'), v('fachoni')],
+            annotationsHtml: '<i>m.</i> <i>s.</i> ' + b.annotationsHtml,
+            annotationsPlain: 'm. s. ' + (b.annotationsPlain || '')
+        });
+    }
+
+    // Mentions dialectales placées avant une variante.
+    i = find(a => a.vedette === 'kouifet' && a.body === 'bas van.');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'koupian') {
+        const a = articles[i];
+        merge(i, {
+            headHtml: a.headHtml + sep + '<span class="mention">bas van.</span> <b>koupian</b>',
+            variants: [v('koupian', false, { mention: 'bas van.', mentionBefore: true })],
+            annotationsHtml: a.annotationsHtml,
+            annotationsPlain: a.annotationsPlain
+        });
+    }
+
+    i = find(a => a.vedette === 'kuh' && a.body === 'bas-van,');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'kuhet') {
+        const a = articles[i], b = articles[i + 1];
+        merge(i, {
+            headHtml: a.headHtml + sep + '<span class="mention">bas-van</span> ' + b.headHtml,
+            variants: a.variants.concat([v('kuhet', false, { mention: 'bas-van', mentionBefore: true })]),
+            annotationsHtml: b.annotationsHtml,
+            annotationsPlain: b.annotationsPlain
+        });
+    }
+
+    i = find(a => a.vedette === 'ledein' && a.body === 'bas van.');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'ledek') {
+        const a = articles[i], b = articles[i + 1];
+        merge(i, {
+            headHtml: a.headHtml + sep + '<span class="mention">bas van.</span> ' + b.headHtml,
+            variants: [v('ledek', false, { mention: 'bas van.', mentionBefore: true }), ...b.variants],
+            annotationsHtml: b.annotationsHtml,
+            annotationsPlain: b.annotationsPlain
+        });
+    }
+
+    i = find(a => a.vedette === 'na' && a.body === 'devant voy.');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'nag') {
+        const a = articles[i], b = articles[i + 1];
+        merge(i, {
+            headHtml: a.headHtml + sep + '<span class="mention">devant voy.</span> ' + b.headHtml,
+            variants: [v('nag', false, { mention: 'devant voy.', mentionBefore: true }), ...b.variants],
+            annotationsHtml: b.annotationsHtml,
+            annotationsPlain: b.annotationsPlain
+        });
+    }
+
+    i = find(a => a.vedette === 'vureh' && a.body === '<i>s.</i> :');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'er vureh') {
+        merge(i, {
+            headHtml: '<b>vureh</b>' + sep + anno('<i>s.</i>')
+                + '<span class="sep">: </span><b>er vureh</b>',
+            variants: [v('er vureh')],
+            annotationsHtml: '<i>s.</i>',
+            annotationsPlain: 's.'
+        });
+    }
+
+    // « ken » : les deux allomorphes et la mention « toujours ken » restent
+    // dans la notice, seule la définition commence après « adv. ».
+    i = find(a => a.vedette === 'ken' && a.body === 'devant <i>t</i>, <i>d</i> et les voyelles ;');
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'ker'
+        && articles[i + 1].body.includes('<i>adv.</i> si, tellement')) {
+        const a = articles[i], b = articles[i + 1];
+        const at = b.body.indexOf('<i>adv.</i>');
+        const beforeAdv = b.body.slice(0, at);
+        const definition = b.body.slice(at + '<i>adv.</i>'.length).replace(/^\s+/, '');
+        const notice = a.body + ' ' + b.headHtml + ' ' + beforeAdv + '<i>adv.</i>';
+        merge(i, {
+            headHtml: '<b>ken</b>' + sep + anno(notice),
+            variants: [v('ker')],
+            annotationsHtml: notice,
+            annotationsPlain: plain(notice),
+            body: definition
+        });
+    }
+
+    // « hun, hur, hul » : une seule entrée possessive, avec ses trois
+    // allomorphes et leurs notices dans l’ordre de la source.
+    i = find(a => a.vedette === 'hun' && /^<b>hur<\/b>, devant cons\./.test(a.body));
+    if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'hul') {
+        const a = articles[i], b = articles[i + 1];
+        const hurNotice = a.body.replace(/^<b>hur<\/b>,\s*/, '').replace(/;\s*$/, '');
+        const adjAt = b.body.indexOf('<i>adj. poss.</i>');
+        const notreAt = b.body.indexOf(' notre ;', adjAt);
+        if (adjAt >= 0 && notreAt >= 0) {
+            const hulNotice = b.body.slice(0, adjAt).trim();
+            const labels = b.body.slice(adjAt, notreAt).trim();
+            const definition = b.body.slice(notreAt).replace(/^\s+/, '');
+            const notice = '(devant voy. et consonnes) ; ' + hurNotice + ' ; '
+                + hulNotice + ' ' + labels;
+            merge(i, {
+                headHtml: a.headHtml + '<span class="sep">; </span><b>hur</b>' + sep
+                    + anno(hurNotice) + '<span class="sep">; </span><b>hul</b> '
+                    + anno(hulNotice + ' ' + labels),
+                variants: [v('hur'), v('hul')],
+                annotationsHtml: notice,
+                annotationsPlain: plain(notice),
+                body: definition
+            });
+        }
+    }
+
+    // « m’ » appartient à l’article « me » déjà défini, pas à un article
+    // autonome : on conserve le passage à sa place dans le corps.
+    i = find(a => a.vedette === 'm’' && /^devant voyelle :/.test(a.body));
+    if (i > 0 && articles[i - 1].vedette === 'me'
+        && /^sujet, je :/.test(articles[i - 1].body)) {
+        articles[i - 1].body += ' <b>m’</b> ' + articles[i].body;
+        articles.splice(i, 1);
+    }
+
+    // Restaurations des allomorphes dont la fusion de saut de page avait
+    // inversé la tête et la variante.
+    i = find(a => a.vedette === 'hous' && (a.variants || []).some(x => x.text === 'hou')
+        && /^devant voyelle/.test(a.body));
+    if (i >= 0) {
+        const a = articles[i];
+        const labels = '<i>adj. poss.</i> et <i>pron. pers.</i>';
+        const at = a.body.indexOf(labels);
+        if (at >= 0) {
+            a.vedette = 'hou';
+            a.vedetteHtml = '<b>hou</b>';
+            a.headHtml = '<b>hou</b>' + sep + '<span class="mention">devant voyelle</span> '
+                + '<b>hous</b>' + sep + anno(labels);
+            a.variants = [v('hous', false, { mention: 'devant voyelle', mentionBefore: true })];
+            a.annotationsHtml = labels;
+            a.annotationsPlain = plain(labels);
+            a.body = a.body.slice(at + labels.length).replace(/^[\s,;:]+/, '');
+        }
+    }
+
+    i = find(a => a.vedette === 'dremehad' && (a.variants || []).some(x => x.text === 'dremad')
+        && /^devant voyelle/.test(a.body));
+    if (i >= 0) {
+        const a = articles[i];
+        const label = '<i>prép. </i>';
+        const at = a.body.indexOf(label);
+        if (at >= 0) {
+            a.vedette = 'dremad';
+            a.vedetteHtml = '<b>dremad</b>';
+            a.headHtml = '<b>dremad</b>' + sep + '<b>dremeha</b>' + sep
+                + '<span class="mention">devant voyelle</span> <b>dremehad</b>' + sep + anno(label);
+            a.variants = [v('dremeha'), v('dremehad')];
+            a.annotationsHtml = label;
+            a.annotationsPlain = 'prép.';
+            a.body = a.body.slice(at + label.length).replace(/^[\s,;:]+/, '');
+        }
+    }
+
+    i = find(a => a.vedette === 'marsen' && /^et \(ordinairement devant voyelle\)/.test(a.body));
+    if (i >= 0) {
+        const a = articles[i];
+        a.vedette = 'marsé';
+        a.vedetteHtml = '<b>marsé</b>';
+        a.headHtml = '<b>marsé</b>' + sep + '<b>martezé</b>' + sep
+            + '<span class="mention">et (ordinairement devant voyelle)</span> <b>marsen</b>'
+            + sep + anno('<i>adv.</i>');
+        a.variants = [v('martezé'), v('marsen')];
+        a.annotationsHtml = '<i>adv.</i>';
+        a.annotationsPlain = 'adv.';
+        a.body = a.body.replace(/^et \(ordinairement devant voyelle\)\s*<i>adv\.<\/i>\s*/, '');
+    }
+
+    // La mention « et devant voyelle » d’avazé avait été absorbée par la
+    // coordination sans être conservée dans la tête.
+    i = find(a => a.vedette === 'avazé' && (a.variants || []).some(x => x.text === 'avazen'));
+    if (i >= 0) {
+        const a = articles[i];
+        a.headHtml = '<b>avazé</b>' + sep + '<span class="mention">et devant voyelle</span> '
+            + '<b>avazen</b><span class="sep">; </span><b>ava-zé</b>' + sep + anno('<i>adv.</i>');
+        a.variants = [
+            v('avazen', false, { mention: 'et devant voyelle', mentionBefore: true }),
+            v('ava-zé', false, { sep: ';' })
+        ];
+    }
+
+    // « ha » : la mention allomorphe suit la forme et précède la notice.
+    i = find(a => a.vedette === 'ha' && /^devant voyelle ou h muet, <i>adj\. poss\.<\/i>/.test(a.body));
+    if (i >= 0) {
+        const a = articles[i];
+        const label = '<i>adj. poss.</i>';
+        const at = a.body.indexOf(label);
+        a.headHtml += sep + '<span class="mention">devant voyelle ou h muet</span>' + sep + anno(label);
+        const has = a.variants.find(x => x.text === 'has');
+        if (has) has.postMention = 'devant voyelle ou h muet';
+        a.annotationsHtml = label;
+        a.annotationsPlain = 'adj. poss.';
+        a.body = a.body.slice(at + label.length).replace(/^[\s,;:]+/, '');
+    }
+
+    i = find(a => a.vedette === 'ha' && /^devant consonnes, ordinairement <b>hag<\/b>/.test(a.body));
+    if (i >= 0) {
+        const a = articles[i];
+        const label = 'conj.';
+        const at = a.body.indexOf(label);
+        if (at >= 0) {
+            a.headHtml = '<b>ha</b>' + sep + '<span class="mention">devant consonnes, ordinairement</span> '
+                + '<b>hag</b>' + sep + '<span class="mention">devant voyelles</span>' + sep + anno(label);
+            a.variants = [v('hag', false, {
+                mention: 'devant consonnes, ordinairement', mentionBefore: true,
+                postMention: 'devant voyelles'
+            })];
+            a.annotationsHtml = label;
+            a.annotationsPlain = 'conj.';
+            a.body = a.body.slice(at + label.length).replace(/^[\s,;:]+/, '');
+        }
+    }
+
+    return articles;
+}
+
+
 function applyManualFixes(articles) {
     // aheurtis : « aheurtans, f. pl. eu ; aheurtaj, aheurtemant, m., aheurtereh,
     // m., pl. eu ; aheurtis, et ahurtans, etc., entêtement… » est UNE entrée :
@@ -1127,6 +1447,47 @@ function applyManualFixes(articles) {
         li.headHtml = li.headHtml.replace('<b>et</b>',
             '<span class="anno"><i>part.</i> <span class="form"><b>et</b></span></span>');
         li.annotationsPlain = 'part. et, ' + (li.annotationsPlain || '');
+    }
+    // benùeg : la source porte une seule entrée jusqu'à « instrument, outil, ».
+    // Les formes qui suivaient ont été scindées dans un second article.
+    const iBen = articles.findIndex(x => x.vedette === 'benùeg');
+    if (iBen >= 0 && iBen + 1 < articles.length) {
+        const a = articles[iBen], b = articles[iBen + 1];
+        if (a.headHtml === '<b>benùeg</b>'
+            && a.body === '<i>m.</i>, pl. <b>ér</b> et <b>benùigér</b>,'
+            && b.vedette === 'benùiér' && b.body === 'instrument, outil,') {
+            a.headHtml = '<b>benùeg</b><span class="sep">, </span>'
+                + '<span class="anno"><i>m.</i></span><span class="sep">, </span>'
+                + '<span class="anno">pl. </span><span class="form"><b>ér</b></span>'
+                + '<span class="sep"> et </span><b>benùigér</b>'
+                + '<span class="sep">, </span><b>benùiér</b>'
+                + '<span class="sep">, </span><b>benùieu</b>';
+            a.body = b.body;
+            a.variants = [
+                { text: 'benùigér', italic: false, sep: 'et' },
+                { text: 'benùiér', italic: false },
+                { text: 'benùieu', italic: false }
+            ];
+            a.annotationsHtml = '<i>m.</i> pl. <span class="form"><b>ér</b></span>';
+            a.annotationsPlain = 'm. pl. ér';
+            articles.splice(iBen + 1, 1);
+        }
+    }
+    repairHeadContinuations(articles);
+    // un : la notice qui accompagne directement la vedette reste dans le
+    // titre ; seule la définition (« un, une ; avec adj. … ») reste au corps.
+    const u = articles.find(x => x.vedette === 'un' && x.headHtml === '<b>un</b>'
+        && /^dev\. voyelles/.test(x.body));
+    if (u) {
+        const marker = 'Article indéf.';
+        const at = u.body.indexOf(marker);
+        if (at >= 0) {
+            const notice = u.body.slice(0, at + marker.length).trim();
+            u.headHtml += ' <span class="anno">' + notice + '</span>';
+            u.body = u.body.slice(at + marker.length).replace(/^\s+/, '');
+            u.annotationsHtml = notice;
+            u.annotationsPlain = referencePlain(notice).toLowerCase();
+        }
     }
     return articles;
 }

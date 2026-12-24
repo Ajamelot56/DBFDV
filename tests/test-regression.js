@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11427 articles', run.entries.length === 11427, String(run.entries.length));
+check('corpus : 11412 articles', run.entries.length === 11412, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '8ff8b5c90f5e32b6d0f61deb94221604879bf1b9e8b596214427b91ebb0bffec',
+  === 'f74dac5b7602d0f16e6cdcd50981ef313386d3d91d6f5dcd1d187e47745eea9d',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -248,10 +248,12 @@ check('kasat : participe -seit harmonisé en annotation', (() => {
 
 // 20. vedette en début de paragraphe sans notice et article long : « un »
 // ne doit plus être absorbé dans uloh ; fenêtre de rattrapage élargie
-check('un : article propre (article indéfini)', (() => {
+check('un : notice allomorphe en titre, définition seule au corps', (() => {
   const a = run.entries.find(e => e.vedette === 'un');
+  const head = a ? a.headHtml.replace(/<[^>]+>/g, '') : '';
   const plain = a ? a.body.replace(/<[^>]+>/g, '') : '';
-  return a && /Article indéf\./.test(plain) && /ul, ur/.test(plain);
+  return a && /dev\. voyelles/.test(head) && /Article indéf\./.test(head)
+    && /^un, une ;/.test(plain) && !/dev\. voyelles/.test(plain);
 })(), 'article un absent ou incomplet');
 const uloh = run.entries.find(e => e.vedette === 'uloh');
 check('uloh : corps épuré', !!uloh && /épineuse\.$/.test(uloh.body.replace(/<[^>]+>/g, '')), uloh ? uloh.body : 'absent');
@@ -1187,6 +1189,122 @@ check('exposants : les notes conservent le style et leur index', (() => {
 check('exposants : aucun conteneur vide', run.entries.every(e =>
   !/<sup>\s*<\/sup>/.test((e.body || '') + (e.headHtml || '') + (e.notesHtml || ''))),
   'exposant vide');
+
+// 53. fragments de formes et allomorphes : une entrée, les formes dans le
+// titre, la définition au corps, sans articles parasites ni perte de mention.
+const beneg = entryByName('benùeg');
+check('benùeg : formes et définition réunies dans une seule entrée', (() => {
+  return beneg && !entryByName('benùiér')
+    && ['benùigér', 'benùiér', 'benùieu'].every(x => beneg.variants.some(v => v.text === x))
+    && /^instrument, outil/.test(plainText(beneg.body));
+})(), 'article benùeg incorrect');
+const anoner = entryByName('añnoér');
+check('añnoér : añnoérzi est une forme de l’entrée, pas un article orphelin', (() => {
+  return anoner && !entryByName('añnoérzi') && anoner.variants.some(v => v.text === 'añnoérzi')
+    && plainText(anoner.body) === 'génisse.';
+})(), 'article añnoér incorrect');
+const dorn = entryByName('dorn');
+check('dorn : variantes multiples et definition « main » réunies', (() => {
+  return dorn && ['deu zorn', 'dehorn', 'deuhorn', 'deourn'].every(x => dorn.variants.some(v => v.text === x))
+    && /^main ;/.test(plainText(dorn.body));
+})(), 'article dorn incorrect');
+const gueren = entryByName('guéren');
+check('guéren : guér et guir sont des variantes, avec « verre, vitre »', (() => {
+  return gueren && gueren.variants.some(v => v.text === 'guér') && gueren.variants.some(v => v.text === 'guir')
+    && plainText(gueren.body) === 'verre, vitre.';
+})(), 'article guéren incorrect');
+check('krogen : kergad et « coquille » sont rattachés à krogen', (() => {
+  const e = entryByName('krogen');
+  return e && !entryByName('kergad') && e.variants.some(v => v.text === 'kergad')
+    && plainText(e.body) === 'coquille ;';
+})(), 'article krogen incorrect');
+const bilien = entryByName('bilien');
+check('bilien : bili, biliad et bilied restent dans la même entrée', (() => {
+  return bilien && ['bili', 'biliad', 'bilied'].every(x => bilien.variants.some(v => v.text === x))
+    && /^caillou, pierre/.test(plainText(bilien.body));
+})(), 'article bilien incorrect');
+const fachemant = entryByName('fachemant');
+check('fachemant : facheris et fachoni sont des variantes du nom', (() => {
+  return fachemant && !entryByName('fachoni') && fachemant.variants.some(v => v.text === 'facheris')
+    && fachemant.variants.some(v => v.text === 'fachoni') && plainText(fachemant.body) === 'fâcherie, colère.';
+})(), 'article fachemant incorrect');
+
+const kouifet = entryByName('kouifet');
+check('kouifet : koupian et la mention bas van. sont conservés', (() => {
+  return kouifet && !entryByName('koupian') && kouifet.variants.some(v => v.text === 'koupian')
+    && /bas van\./.test(plainText(kouifet.headHtml)) && plainText(kouifet.body) === 'petite coiffe ;';
+})(), 'article kouifet incorrect');
+const kuhVerb = run.entries.find(e => e.vedette === 'kuh' && /^cacher/.test(plainText(e.body)));
+check('kuh (verbe) : kuhet et la mention bas-van. sont conservés', (() => {
+  return kuhVerb && !entryByName('kuhet') && kuhVerb.variants.some(v => v.text === 'kuhet')
+    && /bas-van/.test(plainText(kuhVerb.headHtml));
+})(), 'article kuh verbe incorrect');
+const ledein = entryByName('ledein');
+check('ledein : ledek, led et lideg sont des variantes dialectales', (() => {
+  return ledein && !entryByName('ledek') && ['ledek', 'led', 'lideg'].every(x => ledein.variants.some(v => v.text === x))
+    && /bas van\./.test(plainText(ledein.headHtml)) && plainText(ledein.body) === 'tendre, étendre, coucher.';
+})(), 'article ledein incorrect');
+const na = entryByName('na');
+check('na : nag et nak sont des variantes, avec la notice conj.', (() => {
+  return na && !entryByName('nag') && na.variants.some(v => v.text === 'nag') && na.variants.some(v => v.text === 'nak')
+    && /devant voy\./.test(plainText(na.headHtml)) && /^ni ;/.test(plainText(na.body));
+})(), 'article na incorrect');
+const vureh = entryByName('vureh');
+check('vureh : er vureh est la forme de l’expression, pas un article distinct', (() => {
+  return vureh && !entryByName('er vureh') && vureh.variants.some(v => v.text === 'er vureh')
+    && /^la chaleur/.test(plainText(vureh.body));
+})(), 'article vureh incorrect');
+
+const ken = run.entries.find(e => e.vedette === 'ken' && /^si, tellement/.test(plainText(e.body)));
+check('ken : les allomorphes et « toujours ken » restent dans la notice', (() => {
+  return ken && /ker/.test(plainText(ken.headHtml)) && /toujours ken/.test(plainText(ken.headHtml))
+    && /adv\./.test(plainText(ken.headHtml));
+})(), 'article ken incorrect');
+const hunEntries = run.entries.filter(e => e.vedette === 'hun');
+check('hun : hur et hul sont les allomorphes de la même entrée possessive', (() => {
+  const e = hunEntries.find(x => x.variants.some(v => v.text === 'hur'));
+  return hunEntries.length === 2 && e && !entryByName('hul') && e.variants.some(v => v.text === 'hul')
+    && /^notre ;/.test(plainText(e.body)) && /devant 1/.test(plainText(e.headHtml));
+})(), 'article hun incorrect');
+check('m’ : passage absorbé dans me, sans article autonome', (() => {
+  const me = run.entries.find(e => e.vedette === 'me' && /sujet, je :/.test(plainText(e.body)));
+  return !entryByName('m’') && me && /<b>m’<\/b> devant voyelle/.test(me.body);
+})(), 'article m’ parasite');
+
+const houAllomorph = run.entries.find(e => e.vedette === 'hou' && e.variants.some(v => v.text === 'hous'));
+check('hou : hous est rétabli comme variante de la seconde entrée hou', (() => {
+  return houAllomorph && /^votre ;/.test(plainText(houAllomorph.body))
+    && /devant voyelle/.test(plainText(houAllomorph.headHtml)) && !entryByName('hous');
+})(), 'article hou/hous incorrect');
+const dremad = entryByName('dremad');
+check('dremad : dremeha et dremehad sont rétablis dans la même entrée', (() => {
+  return dremad && !entryByName('dremehad') && dremad.variants.some(v => v.text === 'dremeha')
+    && dremad.variants.some(v => v.text === 'dremehad') && /^vers, du côté de/.test(plainText(dremad.body));
+})(), 'article dremad incorrect');
+const marse = entryByName('marsé');
+check('marsé : martezé et marsen sont rétablis, avec « peut-être » au corps', (() => {
+  return marse && !entryByName('marsen') && marse.variants.some(v => v.text === 'martezé')
+    && marse.variants.some(v => v.text === 'marsen') && plainText(marse.body) === 'peut-être.';
+})(), 'article marsé incorrect');
+const avaze = entryByName('avazé');
+check('avazé : la mention « et devant voyelle » est conservée dans le titre', (() => {
+  return avaze && /et devant voyelle/.test(plainText(avaze.headHtml))
+    && avaze.variants.some(v => v.text === 'avazen') && avaze.variants.some(v => v.text === 'ava-zé' && v.sep === ';');
+})(), 'mention avazé perdue');
+const haEntries = run.entries.filter(e => e.vedette === 'ha');
+check('ha : les mentions allomorphes restent dans les titres', (() => {
+  return haEntries.some(e => /^qui adoucit/.test(plainText(e.body)) && /devant voyelle ou h muet/.test(plainText(e.headHtml)))
+    && haEntries.some(e => /^Et\./.test(plainText(e.body)) && /hag/.test(plainText(e.headHtml))
+      && /devant consonnes/.test(plainText(e.headHtml)) && /devant voyelles/.test(plainText(e.headHtml)));
+})(), 'mentions ha incorrectes');
+
+for (const [term, parent] of [['benùiér', 'benùeg'], ['añnoérzi', 'añnoér'],
+  ['deu zorn', 'dorn'], ['koupian', 'kouifet'], ['nag', 'na'],
+  ['hous', 'hou'], ['dremehad', 'dremad'], ['marsen', 'marsé']]) {
+  const r = q(term);
+  check('recherche « ' + term + ' » : retrouvée via ' + parent, r.results.some(s => s.e.vedette === parent),
+    r.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(','));
+}
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

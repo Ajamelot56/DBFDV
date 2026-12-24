@@ -3724,16 +3724,16 @@
             "italic": true
           }
         ]
+      },
+      {
+        "text": "añnoérzi",
+        "italic": false
       }
     ],
-    "body": "<i>f.</i> pl. <b>ed</b> et <b>-ézed</b>,",
-    "headHtml": "<b>añnoér</b><span class=\"sep\">, </span><i>añnuér</i><span class=\"sep\">, </span><i>añnér</i>"
-  },
-  {
-    "vedette": "añnoérzi",
-    "variants": [],
     "body": "génisse.",
-    "headHtml": "<b>añnoérzi</b>"
+    "headHtml": "<b>añnoér</b><span class=\"sep\">, </span><i>añnuér</i><span class=\"sep\">, </span><i>añnér</i><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>ed</b></span> et <span class=\"form\"><b>-ézed</b></span></span><span class=\"sep\">, </span><b>añnoérzi</b>",
+    "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>ed</b></span> et <span class=\"form\"><b>-ézed</b></span>",
+    "annotationsPlain": "f. pl. ed et -ézed"
   },
   {
     "vedette": "anont",
@@ -7299,28 +7299,17 @@
       {
         "text": "avazen",
         "italic": false,
-        "tokIdx": 4546,
-        "parts": [
-          {
-            "text": "avazen",
-            "italic": false
-          }
-        ]
+        "mention": "et devant voyelle",
+        "mentionBefore": true
       },
       {
         "text": "ava-zé",
         "italic": false,
-        "tokIdx": 4548,
-        "parts": [
-          {
-            "text": "ava-zé",
-            "italic": false
-          }
-        ]
+        "sep": ";"
       }
     ],
     "body": "de là.",
-    "headHtml": "<b>avazé</b><span class=\"sep\">, </span><b>avazen</b><span class=\"sep\">, </span><b>ava-zé</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
+    "headHtml": "<b>avazé</b><span class=\"sep\">, </span><span class=\"mention\">et devant voyelle</span> <b>avazen</b><span class=\"sep\">; </span><b>ava-zé</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
     "annotationsHtml": "<i>adv.</i>",
     "annotationsPlain": "adv."
   },
@@ -11017,27 +11006,25 @@
   },
   {
     "vedette": "benùeg",
-    "variants": [],
-    "body": "<i>m.</i>, pl. <b>ér</b> et <b>benùigér</b>,",
-    "headHtml": "<b>benùeg</b>"
-  },
-  {
-    "vedette": "benùiér",
     "variants": [
       {
-        "text": "benùieu",
+        "text": "benùigér",
         "italic": false,
-        "tokIdx": 6818,
-        "parts": [
-          {
-            "text": "benùieu",
-            "italic": false
-          }
-        ]
+        "sep": "et"
+      },
+      {
+        "text": "benùiér",
+        "italic": false
+      },
+      {
+        "text": "benùieu",
+        "italic": false
       }
     ],
     "body": "instrument, outil,",
-    "headHtml": "<b>benùiér</b><span class=\"sep\">, </span><b>benùieu</b>"
+    "headHtml": "<b>benùeg</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span><span class=\"sep\">, </span><span class=\"anno\">pl. </span><span class=\"form\"><b>ér</b></span><span class=\"sep\"> et </span><b>benùigér</b><span class=\"sep\">, </span><b>benùiér</b><span class=\"sep\">, </span><b>benùieu</b>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>ér</b></span>",
+    "annotationsPlain": "m. pl. ér"
   },
   {
     "vedette": "benùegig",
@@ -12607,15 +12594,11 @@
   },
   {
     "vedette": "bilien",
-    "variants": [],
-    "body": "pl ;",
-    "headHtml": "<b>bilien</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i></span>",
-    "annotationsHtml": "<i>f.</i>",
-    "annotationsPlain": "f."
-  },
-  {
-    "vedette": "bili",
     "variants": [
+      {
+        "text": "bili",
+        "italic": false
+      },
       {
         "text": "biliad",
         "italic": true,
@@ -12640,7 +12623,9 @@
       }
     ],
     "body": "caillou, pierre ; <i>bili</i>, <i>mein bili</i>, grès, <i>pod bili</i>, pot de grès.",
-    "headHtml": "<b>bili</b><span class=\"sep\">, </span><i>biliad</i><span class=\"sep\">, </span><i>bilied</i>"
+    "headHtml": "<b>bilien</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl.</span><span class=\"sep\">; </span><b>bili</b><span class=\"sep\">; </span><i>biliad</i><span class=\"sep\">, </span><i>bilied</i>",
+    "annotationsHtml": "<i>f.</i> pl.",
+    "annotationsPlain": "f. pl."
   },
   {
     "vedette": "bindedeu",
@@ -39770,28 +39755,38 @@
             "italic": false
           }
         ]
-      }
-    ],
-    "body": "<i>m.</i> pl. <b>eu</b> et <b>deu</b> <b>zorn</b>,",
-    "headHtml": "<b>dorn</b><span class=\"sep\">, </span><b>dourn</b>"
-  },
-  {
-    "vedette": "dehorn",
-    "variants": [
+      },
       {
-        "text": "deuhorn, deourn",
-        "italic": true,
-        "tokIdx": 22489,
+        "text": "deu zorn",
+        "italic": false,
         "parts": [
           {
-            "text": "deuhorn, deourn",
-            "italic": true
+            "text": "deu",
+            "italic": false
+          },
+          {
+            "text": "zorn",
+            "italic": false
           }
         ]
+      },
+      {
+        "text": "dehorn",
+        "italic": false
+      },
+      {
+        "text": "deuhorn",
+        "italic": true
+      },
+      {
+        "text": "deourn",
+        "italic": true
       }
     ],
     "body": "main ; poignée (d’une épée, etc.), <i>dorn arauk</i>, avant-main (Ch. ms.) ;",
-    "headHtml": "<b>dehorn</b><span class=\"sep\">, </span><i>deuhorn, deourn</i>"
+    "headHtml": "<b>dorn</b><span class=\"sep\">, </span><b>dourn</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span><span class=\"sep\"> et </span><b>deu</b> <b>zorn</b><span class=\"sep\">, </span><b>dehorn</b><span class=\"sep\">, </span><i>deuhorn</i><span class=\"sep\">, </span><i>deourn</i>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. pl. eu"
   },
   {
     "vedette": "dornad",
@@ -39904,7 +39899,7 @@
     "body": "",
     "headHtml": "<b>dournad</b><span class=\"sep\">, </span><b>ig</b><span class=\"sep\">, </span><span class=\"anno\">etc.</span>",
     "annotationsPlain": "etc.",
-    "redirectHtml": "→ voir <a href=\"?q=dorn\" data-q=\"dorn\">dorn</a>, <a href=\"?q=dehorn\" data-q=\"dehorn\">dehorn</a>, <a href=\"?q=dornad\" data-q=\"dornad\">dornad</a>, <a href=\"?q=dornatein\" data-q=\"dornatein\">dornatein</a>, <a href=\"?q=dornatereh\" data-q=\"dornatereh\">dornatereh</a>, <a href=\"?q=dornein\" data-q=\"dornein\">dornein</a>, <a href=\"?q=dornel\" data-q=\"dornel\">dornel</a>, <a href=\"?q=dorn%C3%A9r\" data-q=\"dornér\">dornér</a>, <a href=\"?q=dornereh\" data-q=\"dornereh\">dornereh</a>, <a href=\"?q=dorner%C3%A9z\" data-q=\"dorneréz\">dorneréz</a>, <a href=\"?q=dornet%20mat\" data-q=\"dornet mat\">dornet mat</a>, <a href=\"?q=dornig\" data-q=\"dornig\">dornig</a>"
+    "redirectHtml": "→ voir <a href=\"?q=dorn\" data-q=\"dorn\">dorn</a>, <a href=\"?q=dornad\" data-q=\"dornad\">dornad</a>, <a href=\"?q=dornatein\" data-q=\"dornatein\">dornatein</a>, <a href=\"?q=dornatereh\" data-q=\"dornatereh\">dornatereh</a>, <a href=\"?q=dornein\" data-q=\"dornein\">dornein</a>, <a href=\"?q=dornel\" data-q=\"dornel\">dornel</a>, <a href=\"?q=dorn%C3%A9r\" data-q=\"dornér\">dornér</a>, <a href=\"?q=dornereh\" data-q=\"dornereh\">dornereh</a>, <a href=\"?q=dorner%C3%A9z\" data-q=\"dorneréz\">dorneréz</a>, <a href=\"?q=dornet%20mat\" data-q=\"dornet mat\">dornet mat</a>, <a href=\"?q=dornig\" data-q=\"dornig\">dornig</a>"
   },
   {
     "vedette": "dosein",
@@ -40516,15 +40511,22 @@
     "annotationsPlain": "m."
   },
   {
-    "vedette": "dremehad",
+    "vedette": "dremad",
     "variants": [
       {
-        "text": "dremad",
+        "text": "dremeha",
+        "italic": false
+      },
+      {
+        "text": "dremehad",
         "italic": false
       }
     ],
-    "body": "devant voyelle <i>prép. </i>vers, du côté de. Voir <i><a href=\"?q=trema\" data-q=\"trema\">trema</a></i>.",
-    "headHtml": "<b>dremehad</b><span class=\"sep\">, </span><b>dremad</b>"
+    "body": "vers, du côté de. Voir <i><a href=\"?q=trema\" data-q=\"trema\">trema</a></i>.",
+    "headHtml": "<b>dremad</b><span class=\"sep\">, </span><b>dremeha</b><span class=\"sep\">, </span><span class=\"mention\">devant voyelle</span> <b>dremehad</b><span class=\"sep\">, </span><span class=\"anno\"><i>prép. </i></span>",
+    "annotationsHtml": "<i>prép. </i>",
+    "annotationsPlain": "prép.",
+    "vedetteHtml": "<b>dremad</b>"
   },
   {
     "vedette": "dren",
@@ -44346,17 +44348,20 @@
   },
   {
     "vedette": "fachemant",
-    "variants": [],
-    "body": "<i>m.</i>, <b>facheris</b>, <i>s.</i>,",
-    "headHtml": "<b>fachemant</b>"
-  },
-  {
-    "vedette": "fachoni",
-    "variants": [],
+    "variants": [
+      {
+        "text": "facheris",
+        "italic": false
+      },
+      {
+        "text": "fachoni",
+        "italic": false
+      }
+    ],
     "body": "fâcherie, colère.",
-    "headHtml": "<b>fachoni</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "f. pl. eu"
+    "headHtml": "<b>fachemant</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span><span class=\"sep\">, </span><b>facheris</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span><span class=\"sep\">, </span><b>fachoni</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> <i>s.</i> <i>f.</i> pl. <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. s. f. pl. eu"
   },
   {
     "vedette": "fagodein",
@@ -59062,16 +59067,20 @@
             "italic": false
           }
         ]
+      },
+      {
+        "text": "guér",
+        "italic": false
+      },
+      {
+        "text": "guir",
+        "italic": false
       }
     ],
-    "body": "<i>f.</i> pl. <b>-nneu</b>, et <b>guér</b>,",
-    "headHtml": "<b>guéren</b><span class=\"sep\">, </span><b>guirén</b>"
-  },
-  {
-    "vedette": "guir",
-    "variants": [],
     "body": "verre, vitre.",
-    "headHtml": "<b>guir</b>"
+    "headHtml": "<b>guéren</b><span class=\"sep\">, </span><b>guirén</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>-nneu</b></span></span><span class=\"sep\"> et </span><b>guér</b><span class=\"sep\">, </span><b>guir</b>",
+    "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>-nneu</b></span>",
+    "annotationsPlain": "f. pl. -nneu"
   },
   {
     "vedette": "guérénen",
@@ -60409,11 +60418,14 @@
             "italic": false
           }
         ],
-        "sep": "et"
+        "sep": "et",
+        "postMention": "devant voyelle ou h muet"
       }
     ],
-    "body": "devant voyelle ou h muet, <i>adj. poss.</i>, qui adoucit l’initiale muable. Ton ; <i>ha zorn</i>, ta main, <i>ha hanù</i>, <i>has hanù</i>, ton nom.",
-    "headHtml": "<b>ha</b><span class=\"sep\">, </span><b>he</b> <span class=\"sep\">et</span> <b>has</b>"
+    "body": "qui adoucit l’initiale muable. Ton ; <i>ha zorn</i>, ta main, <i>ha hanù</i>, <i>has hanù</i>, ton nom.",
+    "headHtml": "<b>ha</b><span class=\"sep\">, </span><b>he</b> <span class=\"sep\">et</span> <b>has</b><span class=\"sep\">, </span><span class=\"mention\">devant voyelle ou h muet</span><span class=\"sep\">, </span><span class=\"anno\"><i>adj. poss.</i></span>",
+    "annotationsHtml": "<i>adj. poss.</i>",
+    "annotationsPlain": "adj. poss."
   },
   {
     "vedette": "ha",
@@ -60425,9 +60437,19 @@
   },
   {
     "vedette": "ha",
-    "variants": [],
-    "body": "devant consonnes, ordinairement <b>hag</b> devant voyelles, conj. Et. <i>D’em zud hag amied</i>, à mes parents et amis, <i>be zou iliz hag iliz</i>, le mot « église » a deux sens ; <i>en dra men hag en dra</i>, telle et telle chose ; <i>dé ha dé</i>, (croître) de jour en jour ; <i>blé ha blé</i>, d’une année à l’autre ; <i>deu ha deu</i>, deux à deux ; <i>tam ha tam</i>, par morceaux ; <i>taul ha taul</i>, de temps à autre. <i>Mar dant ha displij</i>, s’ils viennent à déplaire. <i>Un dén hag e gar é nésan</i>, un homme qui aime son prochain. <i>Hag é teliehen merùel</i>, quand même je devrais mourir. Interrogatif : <i>Ha hui e zou klan ?</i> est-ce que vous êtes malade ? <i>Hag hou nan e zou torret ?</i> est-ce que votre faim est apaisée?",
-    "headHtml": "<b>ha</b>"
+    "variants": [
+      {
+        "text": "hag",
+        "italic": false,
+        "mention": "devant consonnes, ordinairement",
+        "mentionBefore": true,
+        "postMention": "devant voyelles"
+      }
+    ],
+    "body": "Et. <i>D’em zud hag amied</i>, à mes parents et amis, <i>be zou iliz hag iliz</i>, le mot « église » a deux sens ; <i>en dra men hag en dra</i>, telle et telle chose ; <i>dé ha dé</i>, (croître) de jour en jour ; <i>blé ha blé</i>, d’une année à l’autre ; <i>deu ha deu</i>, deux à deux ; <i>tam ha tam</i>, par morceaux ; <i>taul ha taul</i>, de temps à autre. <i>Mar dant ha displij</i>, s’ils viennent à déplaire. <i>Un dén hag e gar é nésan</i>, un homme qui aime son prochain. <i>Hag é teliehen merùel</i>, quand même je devrais mourir. Interrogatif : <i>Ha hui e zou klan ?</i> est-ce que vous êtes malade ? <i>Hag hou nan e zou torret ?</i> est-ce que votre faim est apaisée?",
+    "headHtml": "<b>ha</b><span class=\"sep\">, </span><span class=\"mention\">devant consonnes, ordinairement</span> <b>hag</b><span class=\"sep\">, </span><span class=\"mention\">devant voyelles</span><span class=\"sep\">, </span><span class=\"anno\">conj.</span>",
+    "annotationsHtml": "conj.",
+    "annotationsPlain": "conj."
   },
   {
     "vedette": "habaskat",
@@ -63590,15 +63612,20 @@
     "annotationsPlain": "pron. pers."
   },
   {
-    "vedette": "hous",
+    "vedette": "hou",
     "variants": [
       {
-        "text": "hou",
-        "italic": false
+        "text": "hous",
+        "italic": false,
+        "mention": "devant voyelle",
+        "mentionBefore": true
       }
     ],
-    "body": "devant voyelle <i>adj. poss.</i> et <i>pron. pers.</i> votre ; à vous, vous : <i>hous inean</i>, votre âme ; <i>hous unan</i>, vous seul, vous-même ; <i>hou peét</i>, ayez ; <i>m’hou kar</i>, je vous aime.",
-    "headHtml": "<b>hous</b><span class=\"sep\">, </span><b>hou</b>"
+    "body": "votre ; à vous, vous : <i>hous inean</i>, votre âme ; <i>hous unan</i>, vous seul, vous-même ; <i>hou peét</i>, ayez ; <i>m’hou kar</i>, je vous aime.",
+    "headHtml": "<b>hou</b><span class=\"sep\">, </span><span class=\"mention\">devant voyelle</span> <b>hous</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj. poss.</i> et <i>pron. pers.</i></span>",
+    "annotationsHtml": "<i>adj. poss.</i> et <i>pron. pers.</i>",
+    "annotationsPlain": "adj. poss. et pron. pers.",
+    "vedetteHtml": "<b>hou</b>"
   },
   {
     "vedette": "houbl",
@@ -64749,17 +64776,20 @@
   },
   {
     "vedette": "hun",
-    "variants": [],
-    "body": "<b>hur</b>, devant cons., sauf <i>d</i>, <i>n</i>, <i>t</i>, (change <i>k</i> en <i>h</i>) ;",
-    "headHtml": "<b>hun</b><span class=\"sep\">, </span><span class=\"anno\">(devant voy. et consonnes)</span>",
-    "annotationsHtml": "(devant voy. et consonnes)",
-    "annotationsPlain": "(devant voy. et consonnes)"
-  },
-  {
-    "vedette": "hul",
-    "variants": [],
-    "body": "devant <i>1</i> ; <i>adj. poss.</i> et <i>pron. pers.</i> notre ; à nous ; nous : <i>hun bro</i>, <i>hur bro</i>, notre pays ; <i>hur bou</i>, nous aurons ; <i>ean hul lam</i>, il nous délivre.",
-    "headHtml": "<b>hul</b>"
+    "variants": [
+      {
+        "text": "hur",
+        "italic": false
+      },
+      {
+        "text": "hul",
+        "italic": false
+      }
+    ],
+    "body": "notre ; à nous ; nous : <i>hun bro</i>, <i>hur bro</i>, notre pays ; <i>hur bou</i>, nous aurons ; <i>ean hul lam</i>, il nous délivre.",
+    "headHtml": "<b>hun</b><span class=\"sep\">, </span><span class=\"anno\">(devant voy. et consonnes)</span><span class=\"sep\">; </span><b>hur</b><span class=\"sep\">, </span><span class=\"anno\">devant cons., sauf <i>d</i>, <i>n</i>, <i>t</i>, (change <i>k</i> en <i>h</i>) </span><span class=\"sep\">; </span><b>hul</b> <span class=\"anno\">devant <i>1</i> ; <i>adj. poss.</i> et <i>pron. pers.</i></span>",
+    "annotationsHtml": "(devant voy. et consonnes) ; devant cons., sauf <i>d</i>, <i>n</i>, <i>t</i>, (change <i>k</i> en <i>h</i>)  ; devant <i>1</i> ; <i>adj. poss.</i> et <i>pron. pers.</i>",
+    "annotationsPlain": "(devant voy. et consonnes); devant cons., sauf d, n, t, (change k en h ); devant 1; adj. poss. et pron. pers."
   },
   {
     "vedette": "hun",
@@ -73060,15 +73090,16 @@
   },
   {
     "vedette": "ken",
-    "variants": [],
-    "body": "devant <i>t</i>, <i>d</i> et les voyelles ;",
-    "headHtml": "<b>ken</b>"
-  },
-  {
-    "vedette": "ker",
-    "variants": [],
-    "body": "devant les autres consonnes, sauf <i>l</i>, (voir <i><a href=\"?q=kel\" data-q=\"kel\">kel</a></i>), en bas-van. toujours <i>ken</i>, <i>adv.</i> si, tellement ; si bien (que) ; aussi (<i>avel</i>, que) ; <i>ken e</i>, <i>ken ne</i>, <i>ke ne</i>, tant que ; tellement que... ne. Il vaut mieux écrire <i>ken e hell</i>, si bien qu’il peut, et <i>ken ne hell ket</i>, si bien qu’il ne peut pas ; <i>bet ken</i>, jusqu’à ce que.",
-    "headHtml": "<b>ker</b>"
+    "variants": [
+      {
+        "text": "ker",
+        "italic": false
+      }
+    ],
+    "body": "si, tellement ; si bien (que) ; aussi (<i>avel</i>, que) ; <i>ken e</i>, <i>ken ne</i>, <i>ke ne</i>, tant que ; tellement que... ne. Il vaut mieux écrire <i>ken e hell</i>, si bien qu’il peut, et <i>ken ne hell ket</i>, si bien qu’il ne peut pas ; <i>bet ken</i>, jusqu’à ce que.",
+    "headHtml": "<b>ken</b><span class=\"sep\">, </span><span class=\"anno\">devant <i>t</i>, <i>d</i> et les voyelles ; <b>ker</b> devant les autres consonnes, sauf <i>l</i>, (voir <i>kel</i>), en bas-van. toujours <i>ken</i>, <i>adv.</i></span>",
+    "annotationsHtml": "devant <i>t</i>, <i>d</i> et les voyelles ; <b>ker</b> devant les autres consonnes, sauf <i>l</i>, (voir <i>kel</i>), en bas-van. toujours <i>ken</i>, <i>adv.</i>",
+    "annotationsPlain": "devant t, d et les voyelles; ker devant les autres consonnes, sauf l, (voir kel ), en bas-van. toujours ken, adv."
   },
   {
     "vedette": "kenailh",
@@ -78914,17 +78945,18 @@
   },
   {
     "vedette": "kouifet",
-    "variants": [],
-    "body": "bas van.",
-    "headHtml": "<b>kouifet</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
+    "variants": [
+      {
+        "text": "koupian",
+        "italic": false,
+        "mention": "bas van.",
+        "mentionBefore": true
+      }
+    ],
+    "body": "petite coiffe ;",
+    "headHtml": "<b>kouifet</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span><span class=\"sep\">, </span><span class=\"mention\">bas van.</span> <b>koupian</b>",
     "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> eu</b></span>",
     "annotationsPlain": "m. pl. eu"
-  },
-  {
-    "vedette": "koupian",
-    "variants": [],
-    "body": "petite coiffe ;",
-    "headHtml": "<b>koupian</b>"
   },
   {
     "vedette": "kouifour",
@@ -81812,15 +81844,16 @@
   },
   {
     "vedette": "krogen",
-    "variants": [],
-    "body": "<i>f.</i> Pl. -<b>nneu</b>,",
-    "headHtml": "<b>krogen</b>"
-  },
-  {
-    "vedette": "kergad",
-    "variants": [],
+    "variants": [
+      {
+        "text": "kergad",
+        "italic": false
+      }
+    ],
     "body": "coquille ;",
-    "headHtml": "<b>kergad</b>"
+    "headHtml": "<b>krogen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> Pl. -<span class=\"form\"><b>nneu</b></span></span><span class=\"sep\">, </span><b>kergad</b>",
+    "annotationsHtml": "<i>f.</i> Pl. -<span class=\"form\"><b>nneu</b></span>",
+    "annotationsPlain": "f. pl. -nneu"
   },
   {
     "vedette": "krogennek",
@@ -82295,16 +82328,16 @@
             "italic": false
           }
         ]
+      },
+      {
+        "text": "kuhet",
+        "italic": false,
+        "mention": "bas-van",
+        "mentionBefore": true
       }
     ],
-    "body": "bas-van,",
-    "headHtml": "<b>kuh</b><span class=\"sep\">, </span><b>kuhein</b>"
-  },
-  {
-    "vedette": "kuhet",
-    "variants": [],
     "body": "cacher ; se cacher (<i>doh</i>, de) ;",
-    "headHtml": "<b>kuhet</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i></span>",
+    "headHtml": "<b>kuh</b><span class=\"sep\">, </span><b>kuhein</b><span class=\"sep\">, </span><span class=\"mention\">bas-van</span> <b>kuhet</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i></span>",
     "annotationsHtml": "<i>v. a.</i> et <i>n.</i>",
     "annotationsPlain": "v. a. et n."
   },
@@ -84434,13 +84467,13 @@
   },
   {
     "vedette": "ledein",
-    "variants": [],
-    "body": "bas van.",
-    "headHtml": "<b>ledein</b>"
-  },
-  {
-    "vedette": "ledek",
     "variants": [
+      {
+        "text": "ledek",
+        "italic": false,
+        "mention": "bas van.",
+        "mentionBefore": true
+      },
       {
         "text": "led",
         "italic": true,
@@ -84465,7 +84498,7 @@
       }
     ],
     "body": "tendre, étendre, coucher.",
-    "headHtml": "<b>ledek</b><span class=\"sep\">, </span><i>led</i><span class=\"sep\">, </span><i>lideg</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> p. <span class=\"form\"><b>ledet</b></span></span>",
+    "headHtml": "<b>ledein</b><span class=\"sep\">, </span><span class=\"mention\">bas van.</span> <b>ledek</b><span class=\"sep\">, </span><i>led</i><span class=\"sep\">, </span><i>lideg</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> p. <span class=\"form\"><b>ledet</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> p. <span class=\"form\"><b>ledet</b></span>",
     "annotationsPlain": "v. a. p. ledet"
   },
@@ -90627,15 +90660,22 @@
     "annotationsPlain": "f. pl. eu"
   },
   {
-    "vedette": "marsen",
+    "vedette": "marsé",
     "variants": [
       {
-        "text": "marsé",
+        "text": "martezé",
+        "italic": false
+      },
+      {
+        "text": "marsen",
         "italic": false
       }
     ],
-    "body": "et (ordinairement devant voyelle) <i>adv.</i> peut-être.",
-    "headHtml": "<b>marsen</b><span class=\"sep\">, </span><b>marsé</b>"
+    "body": "peut-être.",
+    "headHtml": "<b>marsé</b><span class=\"sep\">, </span><b>martezé</b><span class=\"sep\">, </span><span class=\"mention\">et (ordinairement devant voyelle)</span> <b>marsen</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
+    "annotationsHtml": "<i>adv.</i>",
+    "annotationsPlain": "adv.",
+    "vedetteHtml": "<b>marsé</b>"
   },
   {
     "vedette": "martelod",
@@ -90679,7 +90719,7 @@
         ]
       }
     ],
-    "body": "peut-être ; <i>ar martezé</i>, hypothétique (l’A.). Voir <i>marsé</i>.",
+    "body": "peut-être ; <i>ar martezé</i>, hypothétique (l’A.). Voir <i><a href=\"?q=mars%C3%A9\" data-q=\"marsé\">marsé</a></i>.",
     "headHtml": "<b>martezé</b><span class=\"sep\">, </span><i>martreze</i><span class=\"sep\">, </span><i>matrezen</i><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
     "annotationsHtml": "<i>adv.</i>",
     "annotationsPlain": "adv."
@@ -91046,16 +91086,10 @@
   {
     "vedette": "me",
     "variants": [],
-    "body": "sujet, je : <i>me zou</i>, je suis ;",
+    "body": "sujet, je : <i>me zou</i>, je suis ; <b>m’</b> devant voyelle : <i>m’hou ped</i>, je vous prie ; <i>m’ha kuél</i> ; je te vois.",
     "headHtml": "<b>me</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
     "annotationsHtml": "<i>pron. pers.</i>",
     "annotationsPlain": "pron. pers."
-  },
-  {
-    "vedette": "m’",
-    "variants": [],
-    "body": "devant voyelle : <i>m’hou ped</i>, je vous prie ; <i>m’ha kuél</i> ; je te vois.",
-    "headHtml": "<b>m’</b>"
   },
   {
     "vedette": "mé",
@@ -97264,13 +97298,13 @@
   },
   {
     "vedette": "na",
-    "variants": [],
-    "body": "devant voy.",
-    "headHtml": "<b>na</b>"
-  },
-  {
-    "vedette": "nag",
     "variants": [
+      {
+        "text": "nag",
+        "italic": false,
+        "mention": "devant voy.",
+        "mentionBefore": true
+      },
       {
         "text": "nak",
         "italic": false,
@@ -97284,7 +97318,7 @@
       }
     ],
     "body": "ni ; <i>ne hrein ket na ne hrein</i>, non, je ne le ferai point (Bul.) ; <i>adv.</i> et, avec interrogation : <i>na huélet-hui ?</i> ne voyez-vous pas ? <i>na hui ?</i> et vous ? ô, ah ! avec exclamation : <i>na péh kem</i>, quelle différence ! <i>na kaer</i>, ou <i>na kaeret é !</i> que c’est beau ! <i>nag euruset ur stad !</i> quel heureux état ! <i>nag é</i>, quand même : <i>nag é vehé màrù</i>, quand il serait mort.",
-    "headHtml": "<b>nag</b><span class=\"sep\">, </span><b>nak</b><span class=\"sep\">, </span><span class=\"anno\"><i>conj.</i></span>",
+    "headHtml": "<b>na</b><span class=\"sep\">, </span><span class=\"mention\">devant voy.</span> <b>nag</b><span class=\"sep\">, </span><b>nak</b><span class=\"sep\">, </span><span class=\"anno\"><i>conj.</i></span>",
     "annotationsHtml": "<i>conj.</i>",
     "annotationsPlain": "conj."
   },
@@ -135132,8 +135166,10 @@
   {
     "vedette": "un",
     "variants": [],
-    "body": "dev. voyelles et <i>t</i>, <i>d</i> ; <b>ul</b>, <i>ur</i>, devant <i>l</i> ; <b>ur</b> devant les autres consonnes. Article indéf. un, une ; avec adj. : <i>ur haer a di</i>, une belle maison ; <i>en ti-zé zou bet ur haer</i>, cette maison a été belle ; <i>nen doh ket mui ur vraù</i>, vous n’êtes plus belle ; avec un plur. : <i>ardro ur pemzek dé</i>, environ quinze jours (<i>Est</i> 49) ; <i>un deu gant paz benak</i>, deux centaines de pas (<i>F. V.</i> 29). Les noms (et adj.) fém. adoucissent après <i>un</i>, l’initiale <i>t</i> ; et après <i>ur</i>, toutes les autres muables (Ch. donne même <i>ur zrézen</i>, une ronce, pour <i>un drézen</i>) ; <i>én un</i>, ou <i>én ur</i>, signe du participe prés., adoucit, même le <i>d</i> en <i>z</i> (alors on met <i>én ur</i>) ; <i>én ur</i> peut se trouver même dev. voyelle. <i>Én un drouzal</i>, en faisant du bruit (<i>Est</i> 70), <i>én ur drouzal</i>, 51 ; <i>én ur zichen</i>, en descendant (62), <i>én ur ivet</i>, en buvant (37) ; <i>én un arriù</i>, en arrivant ; devant <i>l</i> on peut mettre <i>ur</i> et <i>ul</i> : <i>én ur laret</i> ou <i>én ul laret</i>, en disant ;",
-    "headHtml": "<b>un</b>"
+    "body": "un, une ; avec adj. : <i>ur haer a di</i>, une belle maison ; <i>en ti-zé zou bet ur haer</i>, cette maison a été belle ; <i>nen doh ket mui ur vraù</i>, vous n’êtes plus belle ; avec un plur. : <i>ardro ur pemzek dé</i>, environ quinze jours (<i>Est</i> 49) ; <i>un deu gant paz benak</i>, deux centaines de pas (<i>F. V.</i> 29). Les noms (et adj.) fém. adoucissent après <i>un</i>, l’initiale <i>t</i> ; et après <i>ur</i>, toutes les autres muables (Ch. donne même <i>ur zrézen</i>, une ronce, pour <i>un drézen</i>) ; <i>én un</i>, ou <i>én ur</i>, signe du participe prés., adoucit, même le <i>d</i> en <i>z</i> (alors on met <i>én ur</i>) ; <i>én ur</i> peut se trouver même dev. voyelle. <i>Én un drouzal</i>, en faisant du bruit (<i>Est</i> 70), <i>én ur drouzal</i>, 51 ; <i>én ur zichen</i>, en descendant (62), <i>én ur ivet</i>, en buvant (37) ; <i>én un arriù</i>, en arrivant ; devant <i>l</i> on peut mettre <i>ur</i> et <i>ul</i> : <i>én ur laret</i> ou <i>én ul laret</i>, en disant ;",
+    "headHtml": "<b>un</b> <span class=\"anno\">dev. voyelles et <i>t</i>, <i>d</i> ; <b>ul</b>, <i>ur</i>, devant <i>l</i> ; <b>ur</b> devant les autres consonnes. Article indéf.</span>",
+    "annotationsHtml": "dev. voyelles et <i>t</i>, <i>d</i> ; <b>ul</b>, <i>ur</i>, devant <i>l</i> ; <b>ur</b> devant les autres consonnes. Article indéf.",
+    "annotationsPlain": "dev. voyelles et t , d ; ul , ur , devant l ; ur devant les autres consonnes. article indéf."
   },
   {
     "vedette": "unan",
@@ -136772,15 +136808,16 @@
   },
   {
     "vedette": "vureh",
-    "variants": [],
-    "body": "<i>s.</i> :",
-    "headHtml": "<b>vureh</b>"
-  },
-  {
-    "vedette": "er vureh",
-    "variants": [],
+    "variants": [
+      {
+        "text": "er vureh",
+        "italic": false
+      }
+    ],
     "body": "la chaleur très forte produite par un foyer intense ou par la réverbération (Bul.). Voir <i><a href=\"?q=bureh\" data-q=\"bureh\">bureh</a></i>.",
-    "headHtml": "<b>er vureh</b>"
+    "headHtml": "<b>vureh</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span><span class=\"sep\">: </span><b>er vureh</b>",
+    "annotationsHtml": "<i>s.</i>",
+    "annotationsPlain": "s."
   },
   {
     "vedette": "z",
