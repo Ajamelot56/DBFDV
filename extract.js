@@ -287,6 +287,13 @@ function compoundHeadToken(text) {
 }
 
 function groupTest(content, tokens, bi) {
+    // Conserver d'abord l'analyse historique : la gestion des parenthèses
+    // multiblocs ne sert qu'en dernier recours, lorsqu'elle échoue.
+    const original = groupTestImpl(content, tokens, bi, false);
+    return original || groupTestImpl(content, tokens, bi, true);
+}
+
+function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
     const variants = [];
     // article de suffixe à tiret hors du gras (« -<b>ig</b> ») : la vedette est
     // le tiret + le gras, sans variantes ; le corps court jusqu'à l'article
@@ -346,6 +353,9 @@ function groupTest(content, tokens, bi) {
         }
     }
     let parenDepth = 0;
+    let mentionStart = -1;
+    let mentionToken = -1;
+    let mentionEndToken = -1;
     let i = headEnd + 1;
     let scan = 0;
     let coordSep = false;   // un préambule « et plus souvent » précède la forme suivante
@@ -356,14 +366,57 @@ function groupTest(content, tokens, bi) {
     while (i < tokens.length) {
         if (scan > 500) return null;
         const t = tokens[i];
+        if (allowMultitokenMention && t.type !== 'text' && parenDepth > 0) {
+            scan += t.text.length;
+            i++;
+            continue;
+        }
         if (t.type === 'text') {
-            for (const ch of t.text) {
-                if (ch === '(') parenDepth++;
-                else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
+            let closedMultitokenMention = false;
+            let lastClose = -1;
+            if (allowMultitokenMention) {
+                for (let ci = 0; ci < t.text.length; ci++) {
+                    const ch = t.text[ci];
+                    if (ch === '(') {
+                        parenDepth++;
+                        if (parenDepth === 1 && variants.length) {
+                            mentionStart = tokenOffset(t, ci);
+                            mentionToken = i;
+                        }
+                    } else if (ch === ')' && parenDepth > 0) {
+                        parenDepth--;
+                        if (parenDepth === 0 && mentionStart >= 0) {
+                            const end = tokenOffset(t, ci + 1);
+                            const mention = headText(content.slice(mentionStart, end)).replace(/\s+,/g, ',');
+                            if (variants.length) {
+                                const v = variants[variants.length - 1];
+                                v.mention = mention;
+                                if (mentionToken !== i) {
+                                    // La mention multiblocs est consommée avec la
+                                    // variante : le corps reprendra après sa fermeture.
+                                    v.lastTokIdx = i;
+                                    mentionEndToken = i;
+                                    closedMultitokenMention = true;
+                                }
+                            }
+                            mentionStart = -1;
+                            mentionToken = -1;
+                        }
+                        lastClose = ci;
+                    }
+                }
+            } else {
+                for (const ch of t.text) {
+                    if (ch === '(') parenDepth++;
+                    else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
+                }
             }
             const tr = t.text.trim();
             if (/^(?:\s|\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006)*$/.test(t.text)) { scan += t.text.length; i++; continue; }
-            if (tr !== '' && !chunkOk(tr)) {
+            const inMultitokenMention = allowMultitokenMention && parenDepth > 0 && mentionStart >= 0;
+            const afterClosedMention = allowMultitokenMention && closedMultitokenMention
+                && /^[\s,;:]*$/.test(t.text.slice(lastClose + 1));
+            if (tr !== '' && !chunkOk(tr) && !inMultitokenMention && !afterClosedMention) {
                 // préambule de coordination d'un article de suffixe :
                 // « -a, et plus souvent -at », « -a, et quelquefois infinitif » —
                 // transparent si une forme stylée (la coordonnée) suit
@@ -393,7 +446,9 @@ function groupTest(content, tokens, bi) {
                 return null;
             }
             // capture des mentions traversées (chunkOk les a admises)
-            if (/^(?:\([^()]*\))+[,;:]?$/.test(tr)) {
+            if ((!allowMultitokenMention
+                || (!inMultitokenMention && !closedMultitokenMention && parenDepth === 0))
+                && /^(?:\([^()]*\))+[,;:]?$/.test(tr)) {
                 const mention = tr.replace(/[\s,;:]+$/, '');
                 if (variants.length) variants[variants.length - 1].mention = mention;
                 else headTrail = mention;
@@ -439,7 +494,7 @@ function groupTest(content, tokens, bi) {
         }
         if (isNotice(t.text)) {
             if (parenDepth > 0) { scan += t.text.length; i++; continue; }
-            if (coordSep || chunkOk(before)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
+            if (coordSep || chunkOk(before) || mentionEndToken === i - 1) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
             return null;
         }
         if (parenDepth > 0) { scan += t.text.length; i++; continue; }

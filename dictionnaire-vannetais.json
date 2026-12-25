@@ -89566,8 +89566,30 @@
   {
     "vedette": "malitouch",
     "variants": [],
-    "body": "chancre, cancer ; <b>malloh</b>, <i>maluéh</i> (b. van. <i>maloah</i>, <i>malah</i>, et <i>malach</i>, <i>malech</i>, devant <i>Tou</i>, Dieu), <i>m.</i> pl. <b>eu</b>, malédiction, imprécation ; <i>polpegan a valloh</i>, corrigan de malheur, maudit ; <i>ur malloh de Zoué</i>, un blasphème ;",
+    "body": "chancre, cancer ;",
     "headHtml": "<b>malitouch</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. pl. eu"
+  },
+  {
+    "vedette": "malloh",
+    "variants": [
+      {
+        "text": "maluéh",
+        "italic": true,
+        "tokIdx": 53888,
+        "lastTokIdx": 53899,
+        "parts": [
+          {
+            "text": "maluéh",
+            "italic": true
+          }
+        ],
+        "mention": "(b. van. maloah, malah, et malach, malech, devant Tou, Dieu)"
+      }
+    ],
+    "body": "malédiction, imprécation ; <i>polpegan a valloh</i>, corrigan de malheur, maudit ; <i>ur malloh de Zoué</i>, un blasphème ;",
+    "headHtml": "<b>malloh</b><span class=\"sep\">, </span><i>maluéh</i> <span class=\"mention\">(b. van. maloah, malah, et malach, malech, devant Tou, Dieu)</span><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
     "annotationsPlain": "m. pl. eu"
   },

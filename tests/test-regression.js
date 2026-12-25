@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11412 articles', run.entries.length === 11412, String(run.entries.length));
+check('corpus : 11413 articles', run.entries.length === 11413, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '5d5cda4b78704e4fbb5a523560614c988e142937a0b38ad99530f205148b44a0',
+  === 'e697ab9c6504c48970132ae6215777422c274134ed0cdcf825066f96556c2b56',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1461,6 +1461,23 @@ const mixedRanking = syntheticSearch([
 check('parenthèses : une occurrence hors parenthèses revalorise l’article', (() => {
   return mixedRanking[0] && mixedRanking[0].vedette === 'mixte' && mixedRanking[0].sc === 75;
 })(), JSON.stringify(mixedRanking));
+
+// 56. malloh : la parenthèse dialectale de sa variante ne doit pas
+// l'absorber dans malitouch ; les deux entrées ont leur définition propre.
+const malitouchEntry = entryByName('malitouch');
+const mallohEntry = entryByName('malloh');
+check('malloh : entrée autonome avec variante, mention et définition', (() => {
+  return malitouchEntry && mallohEntry
+    && plainText(malitouchEntry.body) === 'chancre, cancer ;'
+    && !/malloh/.test(malitouchEntry.body)
+    && mallohEntry.variants.some(v => v.text === 'maluéh' && /b\. van\./.test(v.mention || ''))
+    && mallohEntry.annotationsPlain === 'm. pl. eu'
+    && /^malédiction, imprécation/.test(plainText(mallohEntry.body));
+})(), mallohEntry ? mallohEntry.headHtml + ' | ' + mallohEntry.body : 'article absent');
+const rMalloh = q('malloh');
+check('malloh : la recherche renvoie son entrée autonome en premier', (() => {
+  return rMalloh.results[0] && rMalloh.results[0].e.vedette === 'malloh' && rMalloh.results[0].sc === 100;
+})(), rMalloh.results.slice(0, 3).map(s => s.sc + ':' + s.e.vedette).join(','));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
