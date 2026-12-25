@@ -524,6 +524,114 @@ function extendNotice(tokens, noticeIdx) {
     return end;
 }
 
+// ------------------------------------------------------------------ formes de la ligne de vedette
+
+// Les annotations reprennent parfois des formes bretonnes sans les baliser
+// comme les formes fléchies (« part. anbréet », « b. van. raouein »). On les
+// enveloppe dans span.form pour conserver la couleur brun et les rendre
+// recherchables comme des mots de la ligne de vedette.
+function headText(html) {
+    return String(html || '')
+        .replace(/\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006|\u0007\d+\u0007/g, ' ')
+        .replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ').trim();
+}
+
+function isHeadFormText(value, explicitForm = false) {
+    const text = headText(value).replace(/^[\s,;:]+|[\s,;:]+$/g, '');
+    if (!text || text.length <= 1 || isNotice(text)) return false;
+    if (/^(?:ed|eu|ieu|on|ion|iou|ez)$/i.test(text)) return false;
+    // Les étiquettes de temps sont françaises même après « part. ».
+    if (/^(?:passé|present|présent|future|futur|conditionnel|imparfait|participe|participe passé|participe présent|gérondif|supin)$/i.test(text)) return false;
+    // Dans une mention dialectale, « et »/« mais » sont des conjonctions ;
+    // après « part. », en revanche, « et » peut être une forme bretonne.
+    if (!explicitForm && /^(?:mais|et|ou|de|des|du|le|la|les|un|une|loth|lotb)$/i.test(text)) return false;
+    return true;
+}
+
+function tagWrap(tag, text) {
+    return text ? '<' + tag + '>' + text + '</' + tag + '>' : '';
+}
+
+function markParticipleSegments(html) {
+    return html.replace(/<([ib])>([^<]*)<\/\1>/g, (whole, tag, inner) => {
+        const marker = /(part|p)\.\s+([\p{L}’'-]+)(?=\s*[,;]|\s|$)/iu.exec(inner);
+        if (!marker || !isHeadFormText(marker[2], true)) return whole;
+        const formStart = marker.index + marker[0].length - marker[2].length;
+        const before = inner.slice(0, formStart);
+        const after = inner.slice(formStart + marker[2].length);
+        return tagWrap(tag, before) + '<span class="form">' + tagWrap(tag, marker[2]) + '</span>'
+            + tagWrap(tag, after);
+    });
+}
+
+function isDialectAnnotation(html) {
+    return /(?:\bb\.?\s*(?:van|vann?|v)\.?|\bbas[- ]van)/i.test(headText(html));
+}
+
+function markDialectSegments(html) {
+    return html.replace(/<([ib])>([\s\S]*?)<\/\1>/g, whole => {
+        return isHeadFormText(whole) ? '<span class="form">' + whole + '</span>' : whole;
+    });
+}
+
+function normalizeHeadHtml(html) {
+    // Protéger les formes déjà balisées : une annotation peut contenir des
+    // spans imbriqués, et le balisage nouveau ne doit pas les modifier.
+    const forms = [];
+    let out = String(html || '').replace(/<span class="form">[\s\S]*?<\/span>/g, whole => {
+        forms.push(whole);
+        return '\u0007' + (forms.length - 1) + '\u0007';
+    });
+    out = out.replace(/<span class="anno">([\s\S]*?)<\/span>/g, (whole, inner) => {
+        let marked = markParticipleSegments(inner);
+        if (isDialectAnnotation(marked)) marked = markDialectSegments(marked);
+        return '<span class="anno">' + marked + '</span>';
+    });
+    return out.replace(/\u0007(\d+)\u0007/g, (whole, index) => forms[Number(index)]);
+}
+
+function isHeadFormIndexText(value) {
+    const text = headText(value).toLowerCase().replace(/^[\s,;:]+|[\s,;:]+$/g, '');
+    // Les suffixes et terminaisons ne sont pas des mots de titre autonomes.
+    if (!text || /^[-–—]/.test(text) || /^(?:ed|eu|ieu|on|ion|iou|ez|eit|et)$/i.test(text)) return false;
+    // Les exemples après « : » et les abréviations pronominales ne sont pas
+    // des formes de vedette ; les expressions dialectales « en … » le sont.
+    if (/\./.test(text) || (/\s/.test(text) && !/^en\s+\p{L}/u.test(text))) return false;
+    return isHeadFormText(text, true);
+}
+
+function collectHeadForms(html) {
+    const forms = [], seen = new Set();
+    for (const match of String(html || '').matchAll(/<span class="form">[\s\S]*?<\/span>/g)) {
+        const before = headText(html.slice(0, match.index));
+        const dialects = [...before.matchAll(/(?:\bb\.?\s*(?:van|vann?|v)\.?|\bbas[- ]van)/giu)];
+        const lastDialect = dialects[dialects.length - 1];
+        const markers = [...before.matchAll(/(?:^|[^\p{L}])(pl|plur|sg|f|m)\./giu)];
+        const lastMarker = markers[markers.length - 1];
+        // Un pluriel antérieur ne masque pas une variante dialectale qui le
+        // suit (« f. pl. … (b. vann. zéiaou) »), mais un pluriel ultérieur
+        // reste une termination (« … (b. v. …), pl. treu »).
+        if (lastMarker && (!lastDialect || lastMarker.index > lastDialect.index)) continue;
+        const text = headText(match[0]).toLowerCase().replace(/^[\s,;:]+|[\s,;:]+$/g, '');
+        if (isHeadFormIndexText(text) && !seen.has(text)) {
+            seen.add(text);
+            forms.push(text);
+        }
+    }
+    return forms;
+}
+
+function prepareHeadForms(articles) {
+    for (const article of articles) {
+        article.headHtml = normalizeHeadHtml(article.headHtml || '');
+        const forms = collectHeadForms(article.headHtml);
+        if (forms.length) article.headForms = forms;
+        else delete article.headForms;
+    }
+    return articles;
+}
+
 // ------------------------------------------------------------------ pipeline
 
 function extract(content) {
@@ -984,7 +1092,7 @@ function extract(content) {
     extract.nbKeptWhole = nbKeptWhole;
     // corrections ciblées de segmentation, harmonisation des participes,
     // règles générales de renvois, puis nettoyage des « etc. » en tête de corps
-    return cleanupEtcBodies(annotateRefs(harmonizeParticiples(applyManualFixes(final))));
+    return prepareHeadForms(cleanupEtcBodies(annotateRefs(harmonizeParticiples(applyManualFixes(final)))));
 }
 
 // ------------------------------------------------------- nettoyage « etc. » en tête de corps
@@ -2323,6 +2431,7 @@ function check(articles, term) {
 // ------------------------------------------------------------------ HTML
 
 function generateHTML(articles, notes) {
+    prepareHeadForms(articles);
     // annotations « skrid orin » : le texte d'origine corrigé par F. Louis est
     // entre crochets avec la marque « so » (« ouf ![ouf ! so] ») — rendu en
     // bulle discrète, visible au survol, au focus ou au toucher
@@ -2432,6 +2541,7 @@ function generateHTML(articles, notes) {
             // ligne de vedette complète (vedette, variantes, annotations) :
             // l'ordre et le style de la source sont conservés
             headHtml: editorHtml(a.headHtml || ''),
+            headForms: a.headForms || [],
             annotationsPlain: a.annotationsPlain || '',
             body,
             notesHtml,
@@ -2596,11 +2706,11 @@ function highlight(html, term, wholeOnly) {
 }
 
 // Classement : 1° vedette/variante/alias égale au terme (100) ; 1° bis mot complet
-// dans une vedette composée (95) ; mot complet en gras dans le corps, hors
-// terminaisons (90) ; préfixe de vedette (85) ; mot complet dans le corps, bonifié
-// s'il est proche du début (75/70) ; correspondance interne vedette (60) ;
-// correspondance interne corps (30) ; annotation de la ligne de vedette (25) ;
-// correspondance dans les notes (20).
+// dans une vedette composée ou une forme de titre (95) ; mot complet en gras dans
+// le corps, hors terminaisons (90) ; mot complet dans le corps, bonifié s'il est
+// proche du début (75/70) ; préfixe de vedette ou de forme de titre (65) ;
+// correspondance interne vedette (60) ; correspondance interne corps (30) ;
+// annotation de la ligne de vedette (25) ; correspondance dans les notes (20).
 // Critère secondaire : densité du terme (occurrences rapportées à la longueur
 // de la zone où le mot est trouvé : vedette pour une correspondance de tête,
 // notes pour une correspondance de note, corps sinon), puis ordre alphabétique.
@@ -2614,21 +2724,25 @@ function search() {
     for (const e of entries) {
         let sc = 0;
         for (const h of e.heads) { if (h === currentTerm) { sc = 100; break; } }
-        // mot entier dans une vedette composée (« bara » dans « digreùen er bara ») :
-        // un cran sous la vedette exacte, sinon la densité le porterait au-dessus
-        if (!sc) for (const h of e.heads) { if (findWord(h, currentTerm) !== -1) { sc = 95; break; } }
+        const titleHeads = e.heads.concat(e.headForms || []);
+        // mot entier dans une vedette composée (« bara » dans « digreùen er bara »)
+        // ou dans une forme de titre (« taulet » chez taulein) : un cran sous la
+        // vedette exacte, sinon la densité le porterait au-dessus
+        if (!sc) for (const h of titleHeads) { if (findWord(h, currentTerm) !== -1) { sc = 95; break; } }
         if (!sc) for (const seg of e.boldSegs) {
             if (!seg || seg.charAt(0) === '-' || seg.length <= 2 || ENDINGS.test(seg)) continue;
             if (findWord(seg, currentTerm) !== -1) { sc = 90; break; }
         }
-        if (!sc) for (const h of e.heads) { if (h.startsWith(currentTerm) && h.length > currentTerm.length) { sc = 85; break; } }
+        // Une occurrence en mot entier du corps doit précéder un simple préfixe
+        // de titre ; les scores 75/70 sont donc supérieurs au préfixe (65).
         if (!sc) { const pos = findWord(e.plain, currentTerm); if (pos !== -1) sc = pos < 100 ? 75 : 70; }
-        if (!sc) for (const h of e.heads) { if (h.indexOf(currentTerm) !== -1) { sc = 60; break; } }
+        if (!sc) for (const h of titleHeads) { if (h.startsWith(currentTerm) && h.length > currentTerm.length) { sc = 65; break; } }
+        if (!sc) for (const h of titleHeads) { if (h.indexOf(currentTerm) !== -1) { sc = 60; break; } }
         if (!sc && e.plain.indexOf(currentTerm) !== -1) sc = 30;
         if (!sc && e.annotationsPlain && e.annotationsPlain.indexOf(currentTerm) !== -1) sc = 25;
         if (!sc && e.notesPlain && e.notesPlain.indexOf(currentTerm) !== -1) sc = 20;
         if (sc) {
-            const zone = (sc === 100 || sc === 95 || sc === 85) ? 'head'
+            const zone = (sc === 100 || sc === 95 || sc === 65 || sc === 60) ? 'head'
                 : (sc === 90 ? 'bold' : (sc === 25 ? 'anno' : (sc === 20 ? 'notes' : 'body')));
             // mot complet (vedette, gras, corps, annotation) ou partie de mot
             // (préfixe de vedette, correspondance interne) : détermine le mode
@@ -2641,7 +2755,8 @@ function search() {
             let densSrc;
             if (zone === 'head') {
                 if (!e._headText) {
-                    e._headText = (e.vedette + ' ' + e.variants.map(function(v) { return v.text; }).join(' ')).toLowerCase();
+                    e._headText = (e.vedette + ' ' + e.variants.map(function(v) { return v.text; }).join(' ')
+                        + ' ' + (e.headForms || []).join(' ')).toLowerCase();
                 }
                 densSrc = e._headText;
             } else if (zone === 'notes') {

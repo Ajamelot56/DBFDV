@@ -2885,9 +2885,12 @@
       }
     ],
     "body": "radoter, délirer.",
-    "headHtml": "<b>anbren</b><span class=\"sep\">, </span><b>anbréein</b><span class=\"sep\">, </span><span class=\"anno\"><i>part. anbréet, v. n. </i></span>",
+    "headHtml": "<b>anbren</b><span class=\"sep\">, </span><b>anbréein</b><span class=\"sep\">, </span><span class=\"anno\"><i>part. </i><span class=\"form\"><i>anbréet</i></span><i>, v. n. </i></span>",
     "annotationsHtml": "<i>part. anbréet, v. n. </i>",
-    "annotationsPlain": "part. anbréet, v. n."
+    "annotationsPlain": "part. anbréet, v. n.",
+    "headForms": [
+      "anbréet"
+    ]
   },
   {
     "vedette": "anbridein",
@@ -7339,7 +7342,10 @@
     "body": "atteler, harnacher ;",
     "headHtml": "<b>avéein</b><span class=\"sep\">, </span><b>aven</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> ; <i>part.</i> <span class=\"form\"><b>avéet</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> ; <i>part.</i> <span class=\"form\"><b>avéet</b></span>",
-    "annotationsPlain": "v. a.; part. avéet"
+    "annotationsPlain": "v. a.; part. avéet",
+    "headForms": [
+      "avéet"
+    ]
   },
   {
     "vedette": "aveiein",
@@ -20058,9 +20064,12 @@
     "vedette": "bugad",
     "variants": [],
     "body": "buée, lessive ; le linge de la lessive ;",
-    "headHtml": "<b>bugad</b><span class=\"sep\">, </span><span class=\"anno\">(bas van. <i>bigoad</i> Loth) <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>bugad</b><span class=\"sep\">, </span><span class=\"anno\">(bas van. <span class=\"form\"><i>bigoad</i></span> Loth) <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "(bas van. <i>bigoad</i> Loth) <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "(bas van. bigoad loth) m. pl. eu"
+    "annotationsPlain": "(bas van. bigoad loth) m. pl. eu",
+    "headForms": [
+      "bigoad"
+    ]
   },
   {
     "vedette": "bugadein",
@@ -22093,7 +22102,10 @@
     "body": "rester (Voir <i><a href=\"?q=chom\" data-q=\"chom\">chom</a></i>).",
     "headHtml": "<b>chemel</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i>, part. <span class=\"form\"><b>chomet</b></span></span>",
     "annotationsHtml": "<i>v. n.</i>, part. <span class=\"form\"><b>chomet</b></span>",
-    "annotationsPlain": "v. n., part. chomet"
+    "annotationsPlain": "v. n., part. chomet",
+    "headForms": [
+      "chomet"
+    ]
   },
   {
     "vedette": "cheminal",
@@ -26578,7 +26590,10 @@
     "body": "tenir, retenir, soutenir, fixer, arrêter ; continuer, persévérer (<i>de</i>, à) ; <i>derhel mat de</i>, tenir tête, résister à (Voir <i><a href=\"?q=dalhein\" data-q=\"dalhein\">dalhein</a></i>).",
     "headHtml": "<b>derhel</b><span class=\"sep\">, </span><span class=\"anno\"><i>part.</i> <span class=\"form\"><b>dalhet</b></span>, <i>v. a.</i></span>",
     "annotationsHtml": "<i>part.</i> <span class=\"form\"><b>dalhet</b></span>, <i>v. a.</i>",
-    "annotationsPlain": "part. dalhet, v. a."
+    "annotationsPlain": "part. dalhet, v. a.",
+    "headForms": [
+      "dalhet"
+    ]
   },
   {
     "vedette": "deridein",
@@ -36853,7 +36868,10 @@
     "body": "rejeter.",
     "headHtml": "<b>disturel</b><span class=\"sep\">, </span><span class=\"anno\"><i>part.</i> <span class=\"form\"><b>distaulet</b></span>, <i>v. a.</i></span>",
     "annotationsHtml": "<i>part.</i> <span class=\"form\"><b>distaulet</b></span>, <i>v. a.</i>",
-    "annotationsPlain": "part. distaulet, v. a."
+    "annotationsPlain": "part. distaulet, v. a.",
+    "headForms": [
+      "distaulet"
+    ]
   },
   {
     "vedette": "disuañnein",
@@ -38916,7 +38934,10 @@
     "body": "prés. 3<sup>e</sup> pers. <i>dizolo</i>, découvrir, déceler ; se montrer, apparaître, parl. du soleil (<i>L. el l.</i> 158) ; trouver.",
     "headHtml": "<b>dizolein</b><span class=\"sep\">, </span><b>dizolo</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i> part. <span class=\"form\"><b>dizoleit</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> et <i>n.</i> part. <span class=\"form\"><b>dizoleit</b></span>",
-    "annotationsPlain": "v. a. et n. part. dizoleit"
+    "annotationsPlain": "v. a. et n. part. dizoleit",
+    "headForms": [
+      "dizoleit"
+    ]
   },
   {
     "vedette": "dizolhein",
@@ -39522,7 +39543,10 @@
     "body": "venir (<i>a</i>, de), <i>donet de vout</i>, devenir ; <i>s.</i> <i>m.</i> venue ; <i>donet ha monet er mor</i>, le flux et le reflux ; <i>donet mat</i>, <i>doné mat</i>, bienvenue, étrenne.",
     "headHtml": "<b>donet</b><span class=\"sep\">, </span><b>dont</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i>, part. <span class=\"form\"><b>deit</b></span></span>",
     "annotationsHtml": "<i>v. n.</i>, part. <span class=\"form\"><b>deit</b></span>",
-    "annotationsPlain": "v. n., part. deit"
+    "annotationsPlain": "v. n., part. deit",
+    "headForms": [
+      "deit"
+    ]
   },
   {
     "vedette": "donézon",
@@ -48872,9 +48896,12 @@
     "vedette": "fréieu",
     "variants": [],
     "body": "frais, dépenses ; <i>fréieu fal</i>, faux frais.",
-    "headHtml": "<b>fréieu</b><span class=\"sep\">, </span><span class=\"anno\">(bas-van. <i>frejaou</i>), pl.</span>",
+    "headHtml": "<b>fréieu</b><span class=\"sep\">, </span><span class=\"anno\">(bas-van. <span class=\"form\"><i>frejaou</i></span>), pl.</span>",
     "annotationsHtml": "(bas-van. <i>frejaou</i>), pl.",
-    "annotationsPlain": "(bas-van. frejaou ), pl."
+    "annotationsPlain": "(bas-van. frejaou ), pl.",
+    "headForms": [
+      "frejaou"
+    ]
   },
   {
     "vedette": "freilh",
@@ -49368,9 +49395,12 @@
       }
     ],
     "body": "frire ; dissiper (son bien) ;",
-    "headHtml": "<b>frintein</b><span class=\"sep\">, </span><b>fritein</b><span class=\"sep\">, </span><span class=\"anno\">(bas van. <b>fritat</b>), <i>v. a.</i></span>",
+    "headHtml": "<b>frintein</b><span class=\"sep\">, </span><b>fritein</b><span class=\"sep\">, </span><span class=\"anno\">(bas van. <span class=\"form\"><b>fritat</b></span>), <i>v. a.</i></span>",
     "annotationsHtml": "(bas van. <b>fritat</b>), <i>v. a.</i>",
-    "annotationsPlain": "(bas van. fritat ), v. a."
+    "annotationsPlain": "(bas van. fritat ), v. a.",
+    "headForms": [
+      "fritat"
+    ]
   },
   {
     "vedette": "frintel",
@@ -51180,7 +51210,10 @@
     "body": "naître ; enfanter.",
     "headHtml": "<b>genel</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> et <i>a.</i> p. <span class=\"form\"><b>gañnet</b></span></span>",
     "annotationsHtml": "<i>v. n.</i> et <i>a.</i> p. <span class=\"form\"><b>gañnet</b></span>",
-    "annotationsPlain": "v. n. et a. p. gañnet"
+    "annotationsPlain": "v. n. et a. p. gañnet",
+    "headForms": [
+      "gañnet"
+    ]
   },
   {
     "vedette": "geneu",
@@ -51214,9 +51247,12 @@
     "vedette": "genvér",
     "variants": [],
     "body": "janvier.",
-    "headHtml": "<b>genvér</b><span class=\"sep\">, </span><span class=\"anno\">(bas van. <i>geneur</i>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>genvér</b><span class=\"sep\">, </span><span class=\"anno\">(bas van. <span class=\"form\"><i>geneur</i></span>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "(bas van. <i>geneur</i>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "(bas van. geneur ), m. pl. eu"
+    "annotationsPlain": "(bas van. geneur ), m. pl. eu",
+    "headForms": [
+      "geneur"
+    ]
   },
   {
     "vedette": "geol",
@@ -51306,7 +51342,10 @@
     "body": "appeler.",
     "headHtml": "<b>gerùel</b><span class=\"sep\">, </span><b>gervel</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> <i>p.</i> <span class=\"form\"><b>galùet</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> <i>p.</i> <span class=\"form\"><b>galùet</b></span>",
-    "annotationsPlain": "v. a. p. galùet"
+    "annotationsPlain": "v. a. p. galùet",
+    "headForms": [
+      "galùet"
+    ]
   },
   {
     "vedette": "Gervér",
@@ -53156,7 +53195,10 @@
     ],
     "headHtml": "<b>goal-obér</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>goal-hroeit</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>goal-hroeit</b></span>",
-    "annotationsPlain": "v. a. et n. p. goal-hroeit"
+    "annotationsPlain": "v. a. et n. p. goal-hroeit",
+    "headForms": [
+      "goal-hroeit"
+    ]
   },
   {
     "vedette": "goal-séh",
@@ -54110,7 +54152,10 @@
     "body": "faire ; exercer (un métier) ; monter (la garde) ; <i>hum hobér doh</i>, se faire s’habituer à ; <i>gobér seùel</i>, faire bâtir (une maison) ; <i>vagañnein e hran</i>, je languis ; <i>gobér ar dro</i>, s’occuper de, desservir (le tabernacle) ; <i>pé hanù e vé groeit a nehou ?</i> quel nom lui donne-t-on ? <i>Iehann e vé groeit a nehou</i>, on l’appelle Jean ; <i>s.</i> <i>m.</i> pl. <b>eu</b>, oeuvre ;",
     "headHtml": "<b>gobér</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> p. <span class=\"form\"><b>groeit</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> p. <span class=\"form\"><b>groeit</b></span>",
-    "annotationsPlain": "v. a. p. groeit"
+    "annotationsPlain": "v. a. p. groeit",
+    "headForms": [
+      "groeit"
+    ]
   },
   {
     "vedette": "gobérour mad",
@@ -54859,7 +54904,10 @@
     "body": "attendre ; <i>gorto</i>, <i>gorta</i>, il attend.",
     "headHtml": "<b>gortoz</b><span class=\"sep\">, </span><i>gortein</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i>, p. <span class=\"form\"><b>gorteit</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> et <i>n.</i>, p. <span class=\"form\"><b>gorteit</b></span>",
-    "annotationsPlain": "v. a. et n., p. gorteit"
+    "annotationsPlain": "v. a. et n., p. gorteit",
+    "headForms": [
+      "gorteit"
+    ]
   },
   {
     "vedette": "gospéreu",
@@ -55681,7 +55729,11 @@
     "body": "gagner, acquérir ; vaincre, conquérir ; convaincre, persuader ; séduire, suborner ; <i>gouni tré</i>, gagner entièrement, achever la victoire ; <i>men gouni d’er péhed</i>, me faire pécher ; <i>me hounias ar nehi d’em gortoz</i>, j’obtins d’elle qu’elle m’attendit ;",
     "headHtml": "<b>gouni</b><span class=\"sep\">, </span><b>gounid</b><span class=\"sep\">, </span><b>gouniein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> <i>p.</i> <span class=\"form\"><i>gouniet</i></span>, <span class=\"form\"><i>gounidet</i></span></span>",
     "annotationsHtml": "<i>v. a.</i> <i>p.</i> <span class=\"form\"><i>gouniet</i></span>, <span class=\"form\"><i>gounidet</i></span>",
-    "annotationsPlain": "v. a. p. gouniet, gounidet"
+    "annotationsPlain": "v. a. p. gouniet, gounidet",
+    "headForms": [
+      "gouniet",
+      "gounidet"
+    ]
   },
   {
     "vedette": "gounideg",
@@ -56614,7 +56666,10 @@
     "body": "savoir ; <i>hemb gout de</i>, à l’insu de ; <i>gout grad de</i>, savoir gré à.",
     "headHtml": "<b>gout</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>gouiet</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>gouiet</b></span>",
-    "annotationsPlain": "v. a. et n. p. gouiet"
+    "annotationsPlain": "v. a. et n. p. gouiet",
+    "headForms": [
+      "gouiet"
+    ]
   },
   {
     "vedette": "gouteu",
@@ -57063,7 +57118,10 @@
     "body": "promettre ; annoncer, prédire ;",
     "headHtml": "<b>gratat</b><span class=\"sep\">, </span><b>grateah</b><span class=\"sep\">, </span><b>gratein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> p. <span class=\"form\"><b>grateit</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> p. <span class=\"form\"><b>grateit</b></span>",
-    "annotationsPlain": "v. a. p. grateit"
+    "annotationsPlain": "v. a. p. grateit",
+    "headForms": [
+      "grateit"
+    ]
   },
   {
     "vedette": "gratereh",
@@ -70312,7 +70370,10 @@
     "body": "pêcher des cancres.",
     "headHtml": "<b>kangretat</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> part. <span class=\"form\"><b>teit</b></span></span>",
     "annotationsHtml": "<i>v. n.</i> part. <span class=\"form\"><b>teit</b></span>",
-    "annotationsPlain": "v. n. part. teit"
+    "annotationsPlain": "v. n. part. teit",
+    "headForms": [
+      "teit"
+    ]
   },
   {
     "vedette": "kaniblen",
@@ -71714,7 +71775,10 @@
     "body": "haïr.",
     "headHtml": "<b>kasat</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i>, p. -<span class=\"form\"><b>seit</b></span></span>",
     "annotationsHtml": "<i>v. a.</i>, p. -<span class=\"form\"><b>seit</b></span>",
-    "annotationsPlain": "v. a., p. - seit"
+    "annotationsPlain": "v. a., p. - seit",
+    "headForms": [
+      "seit"
+    ]
   },
   {
     "vedette": "kaserolen",
@@ -73097,9 +73161,14 @@
       }
     ],
     "body": "si, tellement ; si bien (que) ; aussi (<i>avel</i>, que) ; <i>ken e</i>, <i>ken ne</i>, <i>ke ne</i>, tant que ; tellement que... ne. Il vaut mieux écrire <i>ken e hell</i>, si bien qu’il peut, et <i>ken ne hell ket</i>, si bien qu’il ne peut pas ; <i>bet ken</i>, jusqu’à ce que.",
-    "headHtml": "<b>ken</b><span class=\"sep\">, </span><span class=\"anno\">devant <i>t</i>, <i>d</i> et les voyelles ; <b>ker</b> devant les autres consonnes, sauf <i>l</i>, (voir <i>kel</i>), en bas-van. toujours <i>ken</i>, <i>adv.</i></span>",
+    "headHtml": "<b>ken</b><span class=\"sep\">, </span><span class=\"anno\">devant <i>t</i>, <i>d</i> et les voyelles ; <span class=\"form\"><b>ker</b></span> devant les autres consonnes, sauf <i>l</i>, (voir <span class=\"form\"><i>kel</i></span>), en bas-van. toujours <span class=\"form\"><i>ken</i></span>, <i>adv.</i></span>",
     "annotationsHtml": "devant <i>t</i>, <i>d</i> et les voyelles ; <b>ker</b> devant les autres consonnes, sauf <i>l</i>, (voir <i>kel</i>), en bas-van. toujours <i>ken</i>, <i>adv.</i>",
-    "annotationsPlain": "devant t, d et les voyelles; ker devant les autres consonnes, sauf l, (voir kel ), en bas-van. toujours ken, adv."
+    "annotationsPlain": "devant t, d et les voyelles; ker devant les autres consonnes, sauf l, (voir kel ), en bas-van. toujours ken, adv.",
+    "headForms": [
+      "ker",
+      "kel",
+      "ken"
+    ]
   },
   {
     "vedette": "kenailh",
@@ -73151,7 +73220,10 @@
     "body": "maintenir. Voir <i><a href=\"?q=kanderhel\" data-q=\"kanderhel\">kanderhel</a></i>.",
     "headHtml": "<b>kenderhel</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i>, p. <span class=\"form\"><b>kendalhet</b></span></span>",
     "annotationsHtml": "<i>v. a.</i>, p. <span class=\"form\"><b>kendalhet</b></span>",
-    "annotationsPlain": "v. a., p. kendalhet"
+    "annotationsPlain": "v. a., p. kendalhet",
+    "headForms": [
+      "kendalhet"
+    ]
   },
   {
     "vedette": "kenderù",
@@ -74820,7 +74892,10 @@
     "body": "chercher. Voir <i><a href=\"?q=klask\" data-q=\"klask\">klask</a></i>.",
     "headHtml": "<b>klah</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> part. <span class=\"form\"><b>klasket</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> part. <span class=\"form\"><b>klasket</b></span>",
-    "annotationsPlain": "v. a. part. klasket"
+    "annotationsPlain": "v. a. part. klasket",
+    "headForms": [
+      "klasket"
+    ]
   },
   {
     "vedette": "klan",
@@ -75849,9 +75924,12 @@
     "vedette": "klud",
     "variants": [],
     "body": "claie, barrière à claire-voie d’un champ ;",
-    "headHtml": "<b>klud</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>kleud</i>), <i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>klud</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>kleud</i></span>), <i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "(b. van. <i>kleud</i>), <i>f.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "(b. van. kleud ), f. pl. eu"
+    "annotationsPlain": "(b. van. kleud ), f. pl. eu",
+    "headForms": [
+      "kleud"
+    ]
   },
   {
     "vedette": "kludat",
@@ -82864,7 +82942,10 @@
     "body": "voler ;",
     "headHtml": "<b>laereh</b><span class=\"sep\">, </span><b>laerein</b><span class=\"sep\">, </span><i>laerat</i><span class=\"sep\">, </span><i>laerah</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> part. <span class=\"form\"><b>laeret</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> part. <span class=\"form\"><b>laeret</b></span>",
-    "annotationsPlain": "v. a. part. laeret"
+    "annotationsPlain": "v. a. part. laeret",
+    "headForms": [
+      "laeret"
+    ]
   },
   {
     "vedette": "laerereh",
@@ -83137,7 +83218,10 @@
     "body": "ôter, enlever, ravir (<i>get</i>, à) ; abolir, abroger ; délivrer (<i>a</i>, <i>get</i>, de) ; partir, s’en aller (<i>a</i>, de) , <i>lemel adal on</i>, s’éloigner de moi, me quitter.",
     "headHtml": "<b>lammein</b><span class=\"sep\">, </span><b>lemel</b><span class=\"sep\">, </span><i>namein</i><span class=\"sep\">, </span><i>lemer</i><span class=\"sep\">, </span><i>namel</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>lammet</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>lammet</b></span>",
-    "annotationsPlain": "v. a. et n. p. lammet"
+    "annotationsPlain": "v. a. et n. p. lammet",
+    "headForms": [
+      "lammet"
+    ]
   },
   {
     "vedette": "lan",
@@ -83432,9 +83516,12 @@
     "vedette": "lann",
     "variants": [],
     "body": "lande.",
-    "headHtml": "<b>lann</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span>, (b. van. <i>lannaouier</i>, Loth)</span>",
+    "headHtml": "<b>lann</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span>, (b. van. <span class=\"form\"><i>lannaouier</i></span>, Loth)</span>",
     "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>eu</b></span>, (b. van. <i>lannaouier</i>, Loth)",
-    "annotationsPlain": "f. pl. eu, (b. van. lannaouier, loth)"
+    "annotationsPlain": "f. pl. eu, (b. van. lannaouier, loth)",
+    "headForms": [
+      "lannaouier"
+    ]
   },
   {
     "vedette": "lañn",
@@ -84023,7 +84110,11 @@
     "body": "lâcher, relâcher ; laisser ; <i>de</i>, laisser, permettre de (faire).",
     "headHtml": "<b>lauskein</b><span class=\"sep\">, </span><i>laukein</i><span class=\"sep\">, </span><b>leskel</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> p. <span class=\"form\"><b>lausket</b></span>, <span class=\"form\"><i>lesket</i></span></span>",
     "annotationsHtml": "<i>v. a.</i> p. <span class=\"form\"><b>lausket</b></span>, <span class=\"form\"><i>lesket</i></span>",
-    "annotationsPlain": "v. a. p. lausket, lesket"
+    "annotationsPlain": "v. a. p. lausket, lesket",
+    "headForms": [
+      "lausket",
+      "lesket"
+    ]
   },
   {
     "vedette": "lavagnon",
@@ -84500,7 +84591,10 @@
     "body": "tendre, étendre, coucher.",
     "headHtml": "<b>ledein</b><span class=\"sep\">, </span><span class=\"mention\">bas van.</span> <b>ledek</b><span class=\"sep\">, </span><i>led</i><span class=\"sep\">, </span><i>lideg</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> p. <span class=\"form\"><b>ledet</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> p. <span class=\"form\"><b>ledet</b></span>",
-    "annotationsPlain": "v. a. p. ledet"
+    "annotationsPlain": "v. a. p. ledet",
+    "headForms": [
+      "ledet"
+    ]
   },
   {
     "vedette": "légad",
@@ -84845,7 +84939,10 @@
     "body": "mettre, placer, poser. Voir <i><a href=\"?q=lakat\" data-q=\"lakat\">lakat</a></i>.",
     "headHtml": "<b>lekel</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> part. <span class=\"form\"><b>lakeit</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> part. <span class=\"form\"><b>lakeit</b></span>",
-    "annotationsPlain": "v. a. part. lakeit"
+    "annotationsPlain": "v. a. part. lakeit",
+    "headForms": [
+      "lakeit"
+    ]
   },
   {
     "vedette": "lemer",
@@ -85540,9 +85637,13 @@
     "vedette": "lezeuen",
     "variants": [],
     "body": "plante, herbe ; remède, drogue ; <i>fal lezeuen</i>, mauvaise herbe ; <i>lezeuen en dervoed</i>, fausse renoncule ; <i>lezeuen en Intron Varia</i>, parelle ; <i>lezeuen er gal</i>, scabieuse ; <i>lezeuen er goulieu</i>, vulnéraire ; <i>lezeuen er hah</i>, valériane ; l<i>ezeuen sant Iehann</i>, lierre terrestre ; <i>lezeuen santéz Apolin</i>, jusquiame (voir <i><a href=\"?q=kro%C3%A9z\" data-q=\"kroéz\">kroéz</a></i>, <i>mam</i>, etc.) ;",
-    "headHtml": "<b>lezeuen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>lezeu</b></span> (b. van. <i>louzaouen</i>, <i>louzaou</i>)</span>",
+    "headHtml": "<b>lezeuen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>lezeu</b></span> (b. van. <span class=\"form\"><i>louzaouen</i></span>, <span class=\"form\"><i>louzaou</i></span>)</span>",
     "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>lezeu</b></span> (b. van. <i>louzaouen</i>, <i>louzaou</i>)",
-    "annotationsPlain": "f. pl. lezeu (b. van. louzaouen, louzaou )"
+    "annotationsPlain": "f. pl. lezeu (b. van. louzaouen, louzaou )",
+    "headForms": [
+      "louzaouen",
+      "louzaou"
+    ]
   },
   {
     "vedette": "lezeuour",
@@ -85620,7 +85721,7 @@
     "vedette": "liañnen",
     "variants": [],
     "body": "langes (Ch.).",
-    "headHtml": "<b>liañnen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>liañneu</b></span>, (b. van. id., pl. <i>-naou</i>)</span>",
+    "headHtml": "<b>liañnen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>liañneu</b></span>, (b. van. id., pl. <span class=\"form\"><i>-naou</i></span>)</span>",
     "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>liañneu</b></span>, (b. van. id., pl. <i>-naou</i>)",
     "annotationsPlain": "f. pl. liañneu, (b. van. id., pl. -naou )"
   },
@@ -85816,9 +85917,12 @@
       }
     ],
     "body": "linge, toile, au plur. langes ;",
-    "headHtml": "<b>lién</b><span class=\"sep\">, </span><i>liein</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>liañn</i>) <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>lién</b><span class=\"sep\">, </span><i>liein</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>liañn</i></span>) <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "(b. van. <i>liañn</i>) <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "(b. van. liañn ) m. pl. eu"
+    "annotationsPlain": "(b. van. liañn ) m. pl. eu",
+    "headForms": [
+      "liañn"
+    ]
   },
   {
     "vedette": "liénaj",
@@ -87136,9 +87240,12 @@
     "aliases": [
       "lojein"
     ],
-    "headHtml": "<b>loj</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>lonch</i>), <i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
+    "headHtml": "<b>loj</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>lonch</i></span>), <i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "(b. van. <i>lonch</i>), <i>m.</i> pl.<span class=\"form\"><b> eu</b></span>",
-    "annotationsPlain": "(b. van. lonch ), m. pl. eu"
+    "annotationsPlain": "(b. van. lonch ), m. pl. eu",
+    "headForms": [
+      "lonch"
+    ]
   },
   {
     "vedette": "lojel",
@@ -87440,9 +87547,12 @@
       }
     ],
     "body": "bas, chausse.",
-    "headHtml": "<b>lor</b><span class=\"sep\">, </span><i>loér</i><span class=\"sep\">, </span><i>lores</i><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>loreu</b></span>, <span class=\"form\"><i>lereu</i></span>, (bas-vann. <i>leraouiér</i>)</span>",
+    "headHtml": "<b>lor</b><span class=\"sep\">, </span><i>loér</i><span class=\"sep\">, </span><i>lores</i><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>loreu</b></span>, <span class=\"form\"><i>lereu</i></span>, (bas-vann. <span class=\"form\"><i>leraouiér</i></span>)</span>",
     "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>loreu</b></span>, <span class=\"form\"><i>lereu</i></span>, (bas-vann. <i>leraouiér</i>)",
-    "annotationsPlain": "f. pl. loreu, lereu, (bas-vann. leraouiér )"
+    "annotationsPlain": "f. pl. loreu, lereu, (bas-vann. leraouiér )",
+    "headForms": [
+      "leraouiér"
+    ]
   },
   {
     "vedette": "lorbaj",
@@ -90143,9 +90253,12 @@
     "vedette": "marchausi",
     "variants": [],
     "body": "écurie.",
-    "headHtml": "<b>marchausi</b><span class=\"sep\">, </span><span class=\"anno\">(bas-van. <i>masosi</i>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>marchausi</b><span class=\"sep\">, </span><span class=\"anno\">(bas-van. <span class=\"form\"><i>masosi</i></span>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "(bas-van. <i>masosi</i>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "(bas-van. masosi ), m. pl. eu"
+    "annotationsPlain": "(bas-van. masosi ), m. pl. eu",
+    "headForms": [
+      "masosi"
+    ]
   },
   {
     "vedette": "marchen",
@@ -90341,7 +90454,7 @@
     "vedette": "marhadour",
     "variants": [],
     "body": "marchand, <i>f.</i> <b>-éz</b>, pl.<b> ed</b> ; <i>adj.</i> : <i>gunéh marhadour</i>, froment marchand, qui est de bon débit ;",
-    "headHtml": "<b>marhadour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-derion</b></span>, <span class=\"form\"><b>-dizion</b></span> (b.van. <i>-dijañn</i>, <i>-douriañn</i>)</span>",
+    "headHtml": "<b>marhadour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-derion</b></span>, <span class=\"form\"><b>-dizion</b></span> (b.van. <span class=\"form\"><i>-dijañn</i></span>, <span class=\"form\"><i>-douriañn</i></span>)</span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>-derion</b></span>, <span class=\"form\"><b>-dizion</b></span> (b.van. <i>-dijañn</i>, <i>-douriañn</i>)",
     "annotationsPlain": "m. pl. -derion, -dizion (b.van. -dijañn, -douriañn )"
   },
@@ -91556,7 +91669,10 @@
     "body": "nourrir.",
     "headHtml": "<b>méhur</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> part. <span class=\"form\"><b>maget</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> part. <span class=\"form\"><b>maget</b></span>",
-    "annotationsPlain": "v. a. part. maget"
+    "annotationsPlain": "v. a. part. maget",
+    "headForms": [
+      "maget"
+    ]
   },
   {
     "vedette": "méhus",
@@ -93348,9 +93464,12 @@
     "vedette": "merh",
     "variants": [],
     "body": "mardi, <i>merh el lard</i>, le mardi gras ; (mois de) mars ; <i>gouil Maria é merh</i>, l’Annonciation.",
-    "headHtml": "<b>merh</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>meurh</i>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>merh</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>meurh</i></span>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "(b. van. <i>meurh</i>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "(b. van. meurh ), m. pl. eu"
+    "annotationsPlain": "(b. van. meurh ), m. pl. eu",
+    "headForms": [
+      "meurh"
+    ]
   },
   {
     "vedette": "merhat",
@@ -93537,7 +93656,10 @@
     "body": "mourir ; <i>ér groéz en des marùet</i>, il est mort sur la croix,<i> er ré e zou marùet é gres Doué</i>, ceux qui sont morts en état de grâce ;",
     "headHtml": "<b>merùel</b><span class=\"sep\">, </span><b>marùein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> p. <span class=\"form\"><b>marùet</b></span></span>",
     "annotationsHtml": "<i>v. n.</i> p. <span class=\"form\"><b>marùet</b></span>",
-    "annotationsPlain": "v. n. p. marùet"
+    "annotationsPlain": "v. n. p. marùet",
+    "headForms": [
+      "marùet"
+    ]
   },
   {
     "vedette": "merùen",
@@ -94179,9 +94301,13 @@
       "miañnalnereh",
       "-neinnereh"
     ],
-    "headHtml": "<b>miañnal</b><span class=\"sep\">, </span><b>-nein</b><span class=\"sep\">, </span><span class=\"anno\">(<i>viañual</i>, Ch. ms ; b. van. <i>mignañoual</i>), <i>v. n.</i>, prés. <span class=\"form\"><b>a</b></span></span>",
+    "headHtml": "<b>miañnal</b><span class=\"sep\">, </span><b>-nein</b><span class=\"sep\">, </span><span class=\"anno\">(<span class=\"form\"><i>viañual</i></span>, Ch. ms ; b. van. <span class=\"form\"><i>mignañoual</i></span>), <i>v. n.</i>, prés. <span class=\"form\"><b>a</b></span></span>",
     "annotationsHtml": "(<i>viañual</i>, Ch. ms ; b. van. <i>mignañoual</i>), <i>v. n.</i>, prés. <span class=\"form\"><b>a</b></span>",
-    "annotationsPlain": "( viañual, ch. ms; b. van. mignañoual ), v. n., prés. a"
+    "annotationsPlain": "( viañual, ch. ms; b. van. mignañoual ), v. n., prés. a",
+    "headForms": [
+      "viañual",
+      "mignañoual"
+    ]
   },
   {
     "vedette": "miaouér",
@@ -95919,7 +96045,10 @@
     "body": "aller ; <i>de vonet</i>, (<i>de honet</i>, <i>de monet</i>), à aller.",
     "headHtml": "<b>monet</b><span class=\"sep\">, </span><b>mont</b><span class=\"sep\">, </span><i>mounet</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> part. <span class=\"form\"><b>oeit</b></span></span>",
     "annotationsHtml": "<i>v. n.</i> part. <span class=\"form\"><b>oeit</b></span>",
-    "annotationsPlain": "v. n. part. oeit"
+    "annotationsPlain": "v. n. part. oeit",
+    "headForms": [
+      "oeit"
+    ]
   },
   {
     "vedette": "montand",
@@ -96289,9 +96418,12 @@
     "vedette": "morous",
     "variants": [],
     "body": "morveux ; (cheval) qui a la morve ;",
-    "headHtml": "<b>morous</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>mourous</i>), <i>adj.</i></span>",
+    "headHtml": "<b>morous</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>mourous</i></span>), <i>adj.</i></span>",
     "annotationsHtml": "(b. van. <i>mourous</i>), <i>adj.</i>",
-    "annotationsPlain": "(b. van. mourous ), adj."
+    "annotationsPlain": "(b. van. mourous ), adj.",
+    "headForms": [
+      "mourous"
+    ]
   },
   {
     "vedette": "morouz",
@@ -98899,9 +99031,13 @@
       }
     ],
     "body": "rien ; néant ; <i>lakat de nitra</i>, anéantir ; <i>adv.</i> point, pas du tout ;",
-    "headHtml": "<b>nitra</b><span class=\"sep\">, </span><b>netra</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>nitrè</i>, <i>nitè</i>) <i>m.</i> et <i>pron.</i></span>",
+    "headHtml": "<b>nitra</b><span class=\"sep\">, </span><b>netra</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>nitrè</i></span>, <span class=\"form\"><i>nitè</i></span>) <i>m.</i> et <i>pron.</i></span>",
     "annotationsHtml": "(b. van. <i>nitrè</i>, <i>nitè</i>) <i>m.</i> et <i>pron.</i>",
-    "annotationsPlain": "(b. van. nitrè, nitè ) m. et pron."
+    "annotationsPlain": "(b. van. nitrè, nitè ) m. et pron.",
+    "headForms": [
+      "nitrè",
+      "nitè"
+    ]
   },
   {
     "vedette": "nitraig",
@@ -99290,7 +99426,7 @@
       }
     ],
     "body": "temps de la nuit, nuitée, veillée, soirée ; <i>a nozeh</i>, <i>a nozeah</i>, de nuit, nuitamment.",
-    "headHtml": "<b>nozeh</b><span class=\"sep\">, </span><b>-eah</b> <b>-eoh</b><span class=\"sep\">, </span><i>-oh</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>-ah</i>), <i>f.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
+    "headHtml": "<b>nozeh</b><span class=\"sep\">, </span><b>-eah</b> <b>-eoh</b><span class=\"sep\">, </span><i>-oh</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>-ah</i></span>), <i>f.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "(b. van. <i>-ah</i>), <i>f.</i> pl.<span class=\"form\"><b> eu</b></span>",
     "annotationsPlain": "(b. van. -ah ), f. pl. eu"
   },
@@ -99414,7 +99550,10 @@
     ],
     "headHtml": "<b>obér</b><span class=\"sep\">, </span><b>gobér</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> p. <span class=\"form\"><b>groeit</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> p. <span class=\"form\"><b>groeit</b></span>",
-    "annotationsPlain": "v. a. p. groeit"
+    "annotationsPlain": "v. a. p. groeit",
+    "headForms": [
+      "groeit"
+    ]
   },
   {
     "vedette": "obérour",
@@ -102515,9 +102654,12 @@
     "vedette": "pautr",
     "variants": [],
     "body": "garçon ; fils ; <i>pautr ur heginour</i>, marmiton, <i>pautr iouank</i>, jeune homme non marié ; <i>f.</i> <b>-éz</b>, pl. <b>ed</b>, gardeuse de troupeaux, en quelques endroits coureuse (Ch.) ; gaillarde fille (l’A.) ;",
-    "headHtml": "<b>pautr</b><span class=\"sep\">, </span><span class=\"anno\">(bas-vann. <i>pot</i>), <i>m.</i> pl. <span class=\"form\"><b>ed</b></span></span>",
+    "headHtml": "<b>pautr</b><span class=\"sep\">, </span><span class=\"anno\">(bas-vann. <span class=\"form\"><i>pot</i></span>), <i>m.</i> pl. <span class=\"form\"><b>ed</b></span></span>",
     "annotationsHtml": "(bas-vann. <i>pot</i>), <i>m.</i> pl. <span class=\"form\"><b>ed</b></span>",
-    "annotationsPlain": "(bas-vann. pot ), m. pl. ed"
+    "annotationsPlain": "(bas-vann. pot ), m. pl. ed",
+    "headForms": [
+      "pot"
+    ]
   },
   {
     "vedette": "pautrig",
@@ -102705,9 +102847,12 @@
       }
     ],
     "body": "paix.",
-    "headHtml": "<b>peah</b><span class=\"sep\">, </span><i>pioh</i><span class=\"sep\">, </span><span class=\"anno\">(bas van. <i>peuh</i>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>peah</b><span class=\"sep\">, </span><i>pioh</i><span class=\"sep\">, </span><span class=\"anno\">(bas van. <span class=\"form\"><i>peuh</i></span>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "(bas van. <i>peuh</i>), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "(bas van. peuh ), m. pl. eu"
+    "annotationsPlain": "(bas van. peuh ), m. pl. eu",
+    "headForms": [
+      "peuh"
+    ]
   },
   {
     "vedette": "péajour",
@@ -102975,9 +103120,12 @@
     "vedette": "pegement",
     "variants": [],
     "body": "combien ; <i>pegement ne zeint ket</i>, combien ne reviendront pas ! <i>pegement benak ma</i>, quoique, bien que.",
-    "headHtml": "<b>pegement</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>pigemet</i>), <i>adv.</i> et <i>pron.</i></span>",
+    "headHtml": "<b>pegement</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>pigemet</i></span>), <i>adv.</i> et <i>pron.</i></span>",
     "annotationsHtml": "(b. v. <i>pigemet</i>), <i>adv.</i> et <i>pron.</i>",
-    "annotationsPlain": "(b. v. pigemet ), adv. et pron."
+    "annotationsPlain": "(b. v. pigemet ), adv. et pron.",
+    "headForms": [
+      "pigemet"
+    ]
   },
   {
     "vedette": "pegen",
@@ -103216,9 +103364,13 @@
     "vedette": "pèl",
     "variants": [],
     "body": "loin (<i>doh</i>, <i>de</i>, de) ; <i>a hed pèl</i>, tant s’en faut ; <i>pèl</i> ou <i>pèl amzér</i>, longtemps ; <i>pèl kent</i>, longtemps auparavant, <i>kent pèl</i>, bientôt, avant peu, <i>a bèl</i>, <i>a bèl kent</i>, <i>a bèl amzér</i>, depuis longtemps, <i>de bèl goudé</i>, longtemps après ; <i>ahanemen de bèl amzér</i>, d’ici longtemps ; <i>pèl mat</i>, <i>pèl bras</i>, <i>forh pèl</i>, bien loin ; comp. <i>pelloh</i>, sup. <i>pellan</i> ;",
-    "headHtml": "<b>pèl</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>pèll</i>, et <i>pél</i>, si on appuie sur le mot, et aussi de préférence quand il s’agit du temps, Loth), <i>adv.</i></span>",
+    "headHtml": "<b>pèl</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>pèll</i></span>, et <span class=\"form\"><i>pél</i></span>, si on appuie sur le mot, et aussi de préférence quand il s’agit du temps, Loth), <i>adv.</i></span>",
     "annotationsHtml": "(b. van. <i>pèll</i>, et <i>pél</i>, si on appuie sur le mot, et aussi de préférence quand il s’agit du temps, Loth), <i>adv.</i>",
-    "annotationsPlain": "(b. van. pèll, et pél, si on appuie sur le mot, et aussi de préférence quand il s’agit du temps, loth), adv."
+    "annotationsPlain": "(b. van. pèll, et pél, si on appuie sur le mot, et aussi de préférence quand il s’agit du temps, loth), adv.",
+    "headForms": [
+      "pèll",
+      "pél"
+    ]
   },
   {
     "vedette": "pèl",
@@ -104719,9 +104871,12 @@
       }
     ],
     "body": "raccommoder, rapiécer, ravauder,",
-    "headHtml": "<b>peséliat</b><span class=\"sep\">, </span><b>-liein</b><span class=\"sep\">, </span><i>pi-</i><span class=\"sep\">, </span><i>pin-</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>peseyat</i>, Loth) ; <i>v. a.</i>, prés. <span class=\"form\"><b>a</b></span></span>",
+    "headHtml": "<b>peséliat</b><span class=\"sep\">, </span><b>-liein</b><span class=\"sep\">, </span><i>pi-</i><span class=\"sep\">, </span><i>pin-</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>peseyat</i></span>, Loth) ; <i>v. a.</i>, prés. <span class=\"form\"><b>a</b></span></span>",
     "annotationsHtml": "(b. van. <i>peseyat</i>, Loth) ; <i>v. a.</i>, prés. <span class=\"form\"><b>a</b></span>",
-    "annotationsPlain": "(b. van. peseyat, loth); v. a., prés. a"
+    "annotationsPlain": "(b. van. peseyat, loth); v. a., prés. a",
+    "headForms": [
+      "peseyat"
+    ]
   },
   {
     "vedette": "peséliour",
@@ -104953,9 +105108,13 @@
     "vedette": "peur",
     "variants": [],
     "body": "pauvre, pauvrement, <i>peur keh</i>, <i>peur keah</i>, cher infortuné, un homme misérable : <i>s. m.</i> pl. <b>peurerion</b>, <b>peurizion</b>, <b>peurion</b>, <i>peurian</i>, pauvre, <i>f.</i> <b>-éz</b>, pl.<b> ed</b> ;",
-    "headHtml": "<b>peur</b><span class=\"sep\">, </span><span class=\"anno\">(b. van., <i>paor</i>, <i>por</i>, Lotb), <i>adj.</i> et <i>adv.</i></span>",
+    "headHtml": "<b>peur</b><span class=\"sep\">, </span><span class=\"anno\">(b. van., <span class=\"form\"><i>paor</i></span>, <span class=\"form\"><i>por</i></span>, Lotb), <i>adj.</i> et <i>adv.</i></span>",
     "annotationsHtml": "(b. van., <i>paor</i>, <i>por</i>, Lotb), <i>adj.</i> et <i>adv.</i>",
-    "annotationsPlain": "(b. van., paor, por, lotb), adj. et adv."
+    "annotationsPlain": "(b. van., paor, por, lotb), adj. et adv.",
+    "headForms": [
+      "paor",
+      "por"
+    ]
   },
   {
     "vedette": "peuranté",
@@ -106981,9 +107140,13 @@
     "vedette": "plijein",
     "variants": [],
     "body": "plaire, <i>en drougeu e blij getou degas</i>, les maux qu’il se plaît à envoyer, <i>m’hum blij é andur</i>, je me plais à supporter.",
-    "headHtml": "<b>plijein</b><span class=\"sep\">, </span><span class=\"anno\">(b. v, -<b>jout</b>, -<b>jet</b>), <i>v. n.</i></span>",
+    "headHtml": "<b>plijein</b><span class=\"sep\">, </span><span class=\"anno\">(b. v, -<span class=\"form\"><b>jout</b></span>, -<span class=\"form\"><b>jet</b></span>), <i>v. n.</i></span>",
     "annotationsHtml": "(b. v, -<b>jout</b>, -<b>jet</b>), <i>v. n.</i>",
-    "annotationsPlain": "(b. v, - jout, - jet ), v. n."
+    "annotationsPlain": "(b. v, - jout, - jet ), v. n.",
+    "headForms": [
+      "jout",
+      "jet"
+    ]
   },
   {
     "vedette": "plioñnein",
@@ -107195,9 +107358,12 @@
     "aliases": [
       "pluad"
     ],
-    "headHtml": "<b>plu</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>pleu</i>), <i>m.</i></span>",
+    "headHtml": "<b>plu</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>pleu</i></span>), <i>m.</i></span>",
     "annotationsHtml": "(b. van. <i>pleu</i>), <i>m.</i>",
-    "annotationsPlain": "(b. van. pleu ), m."
+    "annotationsPlain": "(b. van. pleu ), m.",
+    "headForms": [
+      "pleu"
+    ]
   },
   {
     "vedette": "pluasér",
@@ -108166,9 +108332,13 @@
     "vedette": "porhen",
     "variants": [],
     "body": "mèche (de chandelle).",
-    "headHtml": "<b>porhen</b><span class=\"sep\">, </span><span class=\"anno\">(b.-van. <i>pourhien</i>) , <i>m.</i> pl. <span class=\"form\"><b>-nneu</b></span>, <span class=\"form\"><b>porhad</b></span> (b. van. <i>pourhiat</i>)</span>",
+    "headHtml": "<b>porhen</b><span class=\"sep\">, </span><span class=\"anno\">(b.-van. <span class=\"form\"><i>pourhien</i></span>) , <i>m.</i> pl. <span class=\"form\"><b>-nneu</b></span>, <span class=\"form\"><b>porhad</b></span> (b. van. <span class=\"form\"><i>pourhiat</i></span>)</span>",
     "annotationsHtml": "(b.-van. <i>pourhien</i>) , <i>m.</i> pl. <span class=\"form\"><b>-nneu</b></span>, <span class=\"form\"><b>porhad</b></span> (b. van. <i>pourhiat</i>)",
-    "annotationsPlain": "(b.-van. pourhien ), m. pl. -nneu, porhad (b. van. pourhiat )"
+    "annotationsPlain": "(b.-van. pourhien ), m. pl. -nneu, porhad (b. van. pourhiat )",
+    "headForms": [
+      "pourhien",
+      "pourhiat"
+    ]
   },
   {
     "vedette": "porhér",
@@ -108516,9 +108686,12 @@
     "vedette": "pouizetat",
     "variants": [],
     "body": "soupeser ;",
-    "headHtml": "<b>pouizetat</b><span class=\"sep\">, </span><span class=\"anno\">(b. van, <i>poézetat</i>, Loth), <i>v. a.</i></span>",
+    "headHtml": "<b>pouizetat</b><span class=\"sep\">, </span><span class=\"anno\">(b. van, <span class=\"form\"><i>poézetat</i></span>, Loth), <i>v. a.</i></span>",
     "annotationsHtml": "(b. van, <i>poézetat</i>, Loth), <i>v. a.</i>",
-    "annotationsPlain": "(b. van, poézetat, loth), v. a."
+    "annotationsPlain": "(b. van, poézetat, loth), v. a.",
+    "headForms": [
+      "poézetat"
+    ]
   },
   {
     "vedette": "pouizour",
@@ -112228,9 +112401,12 @@
       }
     ],
     "body": "refuser (<i>a vout</i>, d’être) ;",
-    "headHtml": "<b>refuz</b><span class=\"sep\">, </span><b>-ein</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>reùis</i>, Loth), <i>v. a.</i> et <i>n.</i></span>",
+    "headHtml": "<b>refuz</b><span class=\"sep\">, </span><b>-ein</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>reùis</i></span>, Loth), <i>v. a.</i> et <i>n.</i></span>",
     "annotationsHtml": "(b. van. <i>reùis</i>, Loth), <i>v. a.</i> et <i>n.</i>",
-    "annotationsPlain": "(b. van. reùis, loth), v. a. et n."
+    "annotationsPlain": "(b. van. reùis, loth), v. a. et n.",
+    "headForms": [
+      "reùis"
+    ]
   },
   {
     "vedette": "refuzour",
@@ -112568,7 +112744,11 @@
     "body": "donner ; <i>en hani e zou reit d’ein</i>, mon mari (l’A.).",
     "headHtml": "<b>rein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> part. <span class=\"form\"><b>reit</b></span>, prés. <span class=\"form\"><b>ra</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> part. <span class=\"form\"><b>reit</b></span>, prés. <span class=\"form\"><b>ra</b></span>",
-    "annotationsPlain": "v. a. part. reit, prés. ra"
+    "annotationsPlain": "v. a. part. reit, prés. ra",
+    "headForms": [
+      "reit",
+      "ra"
+    ]
   },
   {
     "vedette": "rejimant",
@@ -113478,9 +113658,12 @@
     "vedette": "reùein",
     "variants": [],
     "body": "enrouer, enrhumer, part. <b>reùet</b>, enroué, rauque.",
-    "headHtml": "<b>reùein</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>raouein</i>), <i>v. a.</i></span>",
+    "headHtml": "<b>reùein</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>raouein</i></span>), <i>v. a.</i></span>",
     "annotationsHtml": "(b. van. <i>raouein</i>), <i>v. a.</i>",
-    "annotationsPlain": "(b. van. raouein ), v. a."
+    "annotationsPlain": "(b. van. raouein ), v. a.",
+    "headForms": [
+      "raouein"
+    ]
   },
   {
     "vedette": "rèuein",
@@ -113976,7 +114159,10 @@
     "body": "courir ; couler, s’écouler ; <i>rimandel rid-ruieu</i> , vaudeville\u0002884\u0002 (couplets qui courent les rues), (l’A.).",
     "headHtml": "<b>ridek</b><span class=\"sep\">, </span><b>ridein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> part. <span class=\"form\"><b>ridet</b></span></span>",
     "annotationsHtml": "<i>v. n.</i> part. <span class=\"form\"><b>ridet</b></span>",
-    "annotationsPlain": "v. n. part. ridet"
+    "annotationsPlain": "v. n. part. ridet",
+    "headForms": [
+      "ridet"
+    ]
   },
   {
     "vedette": "ridein",
@@ -115102,7 +115288,10 @@
     "body": "arrondir.",
     "headHtml": "<b>rondisal</b><span class=\"sep\">, </span><b>-sein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> prés. <span class=\"form\"><b>-is</b></span> et <span class=\"form\"><b>isa</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> prés. <span class=\"form\"><b>-is</b></span> et <span class=\"form\"><b>isa</b></span>",
-    "annotationsPlain": "v. a. prés. -is et isa"
+    "annotationsPlain": "v. a. prés. -is et isa",
+    "headForms": [
+      "isa"
+    ]
   },
   {
     "vedette": "ronsed",
@@ -117512,9 +117701,12 @@
       }
     ],
     "body": "robe d’enfant, habit, veste.",
-    "headHtml": "<b>sé</b><span class=\"sep\">, </span><b>sei</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>séieu</b></span> (b. vann. <i>zéiaou</i>, Loth)</span>",
+    "headHtml": "<b>sé</b><span class=\"sep\">, </span><b>sei</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>séieu</b></span> (b. vann. <span class=\"form\"><i>zéiaou</i></span>, Loth)</span>",
     "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>séieu</b></span> (b. vann. <i>zéiaou</i>, Loth)",
-    "annotationsPlain": "f. pl. séieu (b. vann. zéiaou, loth)"
+    "annotationsPlain": "f. pl. séieu (b. vann. zéiaou, loth)",
+    "headForms": [
+      "zéiaou"
+    ]
   },
   {
     "vedette": "-sé",
@@ -117700,9 +117892,12 @@
     "vedette": "séhed",
     "variants": [],
     "body": "soif,",
-    "headHtml": "<b>séhed</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>zihiet</i>, Loth), <i>m.</i></span>",
+    "headHtml": "<b>séhed</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>zihiet</i></span>, Loth), <i>m.</i></span>",
     "annotationsHtml": "(b. v. <i>zihiet</i>, Loth), <i>m.</i>",
-    "annotationsPlain": "(b. v. zihiet, loth), m."
+    "annotationsPlain": "(b. v. zihiet, loth), m.",
+    "headForms": [
+      "zihiet"
+    ]
   },
   {
     "vedette": "séhedik",
@@ -118622,9 +118817,12 @@
       }
     ],
     "body": "vaches, troupeau de vaches, bétail.",
-    "headHtml": "<b>seud</b><span class=\"sep\">, </span><i>seu</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>saout</i>, Loth), <i>pl.</i></span>",
+    "headHtml": "<b>seud</b><span class=\"sep\">, </span><i>seu</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>saout</i></span>, Loth), <i>pl.</i></span>",
     "annotationsHtml": "(b. van. <i>saout</i>, Loth), <i>pl.</i>",
-    "annotationsPlain": "(b. van. saout, loth), pl."
+    "annotationsPlain": "(b. van. saout, loth), pl.",
+    "headForms": [
+      "saout"
+    ]
   },
   {
     "vedette": "seul",
@@ -118675,7 +118873,10 @@
     "body": "lever, élever. Voir <i>saùein</i>.",
     "headHtml": "<b>seùel</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> et <i>a.</i>, part. <span class=\"form\"><b>saùet</b></span></span>",
     "annotationsHtml": "<i>v. n.</i> et <i>a.</i>, part. <span class=\"form\"><b>saùet</b></span>",
-    "annotationsPlain": "v. n. et a., part. saùet"
+    "annotationsPlain": "v. n. et a., part. saùet",
+    "headForms": [
+      "saùet"
+    ]
   },
   {
     "vedette": "sézi",
@@ -119203,9 +119404,12 @@
     "vedette": "skan",
     "variants": [],
     "body": "léger ; peu important ; étourdi, <i>skan a ben</i>, inconstant ; <i>skan a houél</i>, bon voilier\u0002953\u0002 (Ch.), <i>a ziar skan</i>, (faire une chose) à la légère, étourdiment ; comp. <i>skañnoh</i> ;",
-    "headHtml": "<b>skan</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>skañù</i>, Loth), <i>adj.</i></span>",
+    "headHtml": "<b>skan</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>skañù</i></span>, Loth), <i>adj.</i></span>",
     "annotationsHtml": "(b. v. <i>skañù</i>, Loth), <i>adj.</i>",
-    "annotationsPlain": "(b. v. skañù, loth), adj."
+    "annotationsPlain": "(b. v. skañù, loth), adj.",
+    "headForms": [
+      "skañù"
+    ]
   },
   {
     "vedette": "skanboellik",
@@ -120298,7 +120502,10 @@
     "body": "frapper (<i>u. b.</i> ou <i>get u.</i> <i>b.</i>, qlqn) ; heurter, se heurter, donner (<i>doh</i>, contre) ; <i>skoein ar en annean</i>, battre l’enclume ; <i>skoein ar er sabl</i> : échouer sur le sable ; <i>skoeit é er vag</i>, le bateau est échoué.",
     "headHtml": "<b>skoein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>skoeit</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>skoeit</b></span>",
-    "annotationsPlain": "v. a. et n. p. skoeit"
+    "annotationsPlain": "v. a. et n. p. skoeit",
+    "headForms": [
+      "skoeit"
+    ]
   },
   {
     "vedette": "skoharn",
@@ -120315,9 +120522,12 @@
     "aliases": [
       "skolaér"
     ],
-    "headHtml": "<b>skol</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>skoul</i>, Loth), <i>f.</i> pl. <span class=\"form\"><b>ieu</b></span></span>",
+    "headHtml": "<b>skol</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>skoul</i></span>, Loth), <i>f.</i> pl. <span class=\"form\"><b>ieu</b></span></span>",
     "annotationsHtml": "(b. v. <i>skoul</i>, Loth), <i>f.</i> pl. <span class=\"form\"><b>ieu</b></span>",
-    "annotationsPlain": "(b. v. skoul, loth), f. pl. ieu"
+    "annotationsPlain": "(b. v. skoul, loth), f. pl. ieu",
+    "headForms": [
+      "skoul"
+    ]
   },
   {
     "vedette": "skolaérig",
@@ -121769,9 +121979,12 @@
     "aliases": [
       "sorhennnour"
     ],
-    "headHtml": "<b>sorhen</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>sorhien</i>, Loth), <i>f.</i> pl. <span class=\"form\"><b>-nneu</b></span></span>",
+    "headHtml": "<b>sorhen</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>sorhien</i></span>, Loth), <i>f.</i> pl. <span class=\"form\"><b>-nneu</b></span></span>",
     "annotationsHtml": "(b. van. <i>sorhien</i>, Loth), <i>f.</i> pl. <span class=\"form\"><b>-nneu</b></span>",
-    "annotationsPlain": "(b. van. sorhien, loth), f. pl. -nneu"
+    "annotationsPlain": "(b. van. sorhien, loth), f. pl. -nneu",
+    "headForms": [
+      "sorhien"
+    ]
   },
   {
     "vedette": "sorhennus",
@@ -122888,7 +123101,11 @@
     "body": "(Son) clair, distinct, bruyant ; voir <i><a href=\"?q=spis\" data-q=\"spis\">spis</a></i>.",
     "headHtml": "<b>spés</b><span class=\"sep\">, </span><i>spéz</i><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> et <i>adv.</i> comp. <span class=\"form\"><i>spésoh</i></span>, <span class=\"form\"><i>spisoh</i></span>.</span>",
     "annotationsHtml": "<i>adj.</i> et <i>adv.</i> comp. <span class=\"form\"><i>spésoh</i></span>, <span class=\"form\"><i>spisoh</i></span>.",
-    "annotationsPlain": "adj. et adv. comp. spésoh, spisoh."
+    "annotationsPlain": "adj. et adv. comp. spésoh, spisoh.",
+    "headForms": [
+      "spésoh",
+      "spisoh"
+    ]
   },
   {
     "vedette": "spésial",
@@ -125001,9 +125218,12 @@
     "vedette": "strimpeu",
     "variants": [],
     "body": "des tripes.",
-    "headHtml": "<b>strimpeu</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>chtrimpaou</i>) <i>pl.</i></span>",
+    "headHtml": "<b>strimpeu</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>chtrimpaou</i></span>) <i>pl.</i></span>",
     "annotationsHtml": "(b. v. <i>chtrimpaou</i>) <i>pl.</i>",
-    "annotationsPlain": "(b. v. chtrimpaou ) pl."
+    "annotationsPlain": "(b. v. chtrimpaou ) pl.",
+    "headForms": [
+      "chtrimpaou"
+    ]
   },
   {
     "vedette": "strink",
@@ -125103,9 +125323,12 @@
       }
     ],
     "body": "éternuer.",
-    "headHtml": "<b>striùein</b><span class=\"sep\">, </span><b>-ùal</b><span class=\"sep\">, </span><b>streùial</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>chtrèùein</i>, Loth), <i>v. n.</i></span>",
+    "headHtml": "<b>striùein</b><span class=\"sep\">, </span><b>-ùal</b><span class=\"sep\">, </span><b>streùial</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>chtrèùein</i></span>, Loth), <i>v. n.</i></span>",
     "annotationsHtml": "(b. v. <i>chtrèùein</i>, Loth), <i>v. n.</i>",
-    "annotationsPlain": "(b. v. chtrèùein, loth), v. n."
+    "annotationsPlain": "(b. v. chtrèùein, loth), v. n.",
+    "headForms": [
+      "chtrèùein"
+    ]
   },
   {
     "vedette": "strobellek",
@@ -125307,9 +125530,12 @@
     "vedette": "suañnein",
     "variants": [],
     "body": "savonner ;",
-    "headHtml": "<b>suañnein</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>zoewonein</i>, Loth), <i>v.</i> <i>a.</i></span>",
+    "headHtml": "<b>suañnein</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>zoewonein</i></span>, Loth), <i>v.</i> <i>a.</i></span>",
     "annotationsHtml": "(b. van. <i>zoewonein</i>, Loth), <i>v.</i> <i>a.</i>",
-    "annotationsPlain": "(b. van. zoewonein, loth), v. a."
+    "annotationsPlain": "(b. van. zoewonein, loth), v. a.",
+    "headForms": [
+      "zoewonein"
+    ]
   },
   {
     "vedette": "suèu",
@@ -125386,9 +125612,12 @@
     "aliases": [
       "suhuniad"
     ],
-    "headHtml": "<b>suhun</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>seuheun</i>, Loth), pl. <span class=\"form\"><b>ieu</b></span></span>",
+    "headHtml": "<b>suhun</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>seuheun</i></span>, Loth), pl. <span class=\"form\"><b>ieu</b></span></span>",
     "annotationsHtml": "(b. v. <i>seuheun</i>, Loth), pl. <span class=\"form\"><b>ieu</b></span>",
-    "annotationsPlain": "(b. v. seuheun, loth), pl. ieu"
+    "annotationsPlain": "(b. v. seuheun, loth), pl. ieu",
+    "headForms": [
+      "seuheun"
+    ]
   },
   {
     "vedette": "suhunour",
@@ -127436,9 +127665,13 @@
       }
     ],
     "body": "jeter (<i>ér méz</i>, dehors), lancer ; verser ; <i>t. sklerdér</i>, jeter de la lumière, de l’éclat ; <i>t. </i> <i>ar</i>, enchérir sur ; <i>t. diar er galon</i>, vomir, rejeter ; <i>hum d. de</i>, s’abandonner, s’adonner, s’appliquer, se livrer à (la joie, l’idolâtrie, la pénitence... ) ; <i>taulet de, doh,</i> ou <i>get</i>, porté, enclin à (la gourmandise) ; <i>taulet get er bed</i>, mondain ;",
-    "headHtml": "<b>taulein</b><span class=\"sep\">, </span><b>turel</b><span class=\"sep\">, </span><i>turul</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>toler</i>, Loth) <i>v. a.</i> p. <span class=\"form\"><b>taulet</b></span></span>",
+    "headHtml": "<b>taulein</b><span class=\"sep\">, </span><b>turel</b><span class=\"sep\">, </span><i>turul</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>toler</i></span>, Loth) <i>v. a.</i> p. <span class=\"form\"><b>taulet</b></span></span>",
     "annotationsHtml": "(b. van. <i>toler</i>, Loth) <i>v. a.</i> p. <span class=\"form\"><b>taulet</b></span>",
-    "annotationsPlain": "(b. van. toler, loth) v. a. p. taulet"
+    "annotationsPlain": "(b. van. toler, loth) v. a. p. taulet",
+    "headForms": [
+      "toler",
+      "taulet"
+    ]
   },
   {
     "vedette": "taulen",
@@ -127642,9 +127875,12 @@
       }
     ],
     "body": "langue, organe de la parole et du goût ; <i>tead ijon</i>, buglosse\u00021096\u0002 ; <i>tead kah</i>, langue de chat, poisson ;",
-    "headHtml": "<b>tead</b><span class=\"sep\">, </span><i>teiad</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>tèd</i>, Loth) <i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
+    "headHtml": "<b>tead</b><span class=\"sep\">, </span><i>teiad</i><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>tèd</i></span>, Loth) <i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "(b. van. <i>tèd</i>, Loth) <i>m.</i> pl.<span class=\"form\"><b> eu</b></span>",
-    "annotationsPlain": "(b. van. tèd, loth) m. pl. eu"
+    "annotationsPlain": "(b. van. tèd, loth) m. pl. eu",
+    "headForms": [
+      "tèd"
+    ]
   },
   {
     "vedette": "teadad",
@@ -128460,9 +128696,12 @@
       "terhenañnek",
       "darianañnek"
     ],
-    "headHtml": "<b>terhian</b><span class=\"sep\">, </span><b>terhien</b><span class=\"sep\">, </span><i>tarhian</i><span class=\"sep\">, </span><i>terhen</i><span class=\"sep\">, </span><i>darian</i><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>terhien</i>, Loth), <i>f.</i> pl. <span class=\"form\"><b>-añneu</b></span>, <span class=\"form\"><b>-enneu</b></span></span>",
+    "headHtml": "<b>terhian</b><span class=\"sep\">, </span><b>terhien</b><span class=\"sep\">, </span><i>tarhian</i><span class=\"sep\">, </span><i>terhen</i><span class=\"sep\">, </span><i>darian</i><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>terhien</i></span>, Loth), <i>f.</i> pl. <span class=\"form\"><b>-añneu</b></span>, <span class=\"form\"><b>-enneu</b></span></span>",
     "annotationsHtml": "(b. v. <i>terhien</i>, Loth), <i>f.</i> pl. <span class=\"form\"><b>-añneu</b></span>, <span class=\"form\"><b>-enneu</b></span>",
-    "annotationsPlain": "(b. v. terhien, loth), f. pl. -añneu, -enneu"
+    "annotationsPlain": "(b. v. terhien, loth), f. pl. -añneu, -enneu",
+    "headForms": [
+      "terhien"
+    ]
   },
   {
     "vedette": "terhiañnus",
@@ -129021,9 +129260,12 @@
     "vedette": "tieg",
     "variants": [],
     "body": "laboureur, ménager, chef, père de famille,",
-    "headHtml": "<b>tieg</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>qek</i> Loth), <i>m.</i> pl. <span class=\"form\"><b>tieion</b></span>, <span class=\"form\"><b>tierion</b></span></span>",
+    "headHtml": "<b>tieg</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>qek</i></span> Loth), <i>m.</i> pl. <span class=\"form\"><b>tieion</b></span>, <span class=\"form\"><b>tierion</b></span></span>",
     "annotationsHtml": "(b. v. <i>qek</i> Loth), <i>m.</i> pl. <span class=\"form\"><b>tieion</b></span>, <span class=\"form\"><b>tierion</b></span>",
-    "annotationsPlain": "(b. v. qek loth), m. pl. tieion, tierion"
+    "annotationsPlain": "(b. v. qek loth), m. pl. tieion, tierion",
+    "headForms": [
+      "qek"
+    ]
   },
   {
     "vedette": "tiegeh",
@@ -129536,9 +129778,12 @@
       "téoéladur",
       "tihoéladur"
     ],
-    "headHtml": "<b>tioél</b><span class=\"sep\">, </span><b>téoél</b><span class=\"sep\">, </span><b>tihoél</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>tañouél</i> Loth), <i>adj.</i></span>",
+    "headHtml": "<b>tioél</b><span class=\"sep\">, </span><b>téoél</b><span class=\"sep\">, </span><b>tihoél</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>tañouél</i></span> Loth), <i>adj.</i></span>",
     "annotationsHtml": "(b. v. <i>tañouél</i> Loth), <i>adj.</i>",
-    "annotationsPlain": "(b. v. tañouél loth), adj."
+    "annotationsPlain": "(b. v. tañouél loth), adj.",
+    "headForms": [
+      "tañouél"
+    ]
   },
   {
     "vedette": "tioélat",
@@ -129737,9 +129982,12 @@
       "tiùadur",
       "téùadur"
     ],
-    "headHtml": "<b>tiù</b><span class=\"sep\">, </span><b>téù</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>téñù</i>, Loth), <i>adj.</i></span>",
+    "headHtml": "<b>tiù</b><span class=\"sep\">, </span><b>téù</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>téñù</i></span>, Loth), <i>adj.</i></span>",
     "annotationsHtml": "(b. v. <i>téñù</i>, Loth), <i>adj.</i>",
-    "annotationsPlain": "(b. v. téñù, loth), adj."
+    "annotationsPlain": "(b. v. téñù, loth), adj.",
+    "headForms": [
+      "téñù"
+    ]
   },
   {
     "vedette": "tiùaj",
@@ -130679,7 +130927,11 @@
     "body": "approcher (<i>de</i>, de) ;",
     "headHtml": "<b>tostat</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> prés. <span class=\"form\"><b>tosta</b></span> et <span class=\"form\"><b>tost</b></span></span>",
     "annotationsHtml": "<i>v. n.</i> prés. <span class=\"form\"><b>tosta</b></span> et <span class=\"form\"><b>tost</b></span>",
-    "annotationsPlain": "v. n. prés. tosta et tost"
+    "annotationsPlain": "v. n. prés. tosta et tost",
+    "headForms": [
+      "tosta",
+      "tost"
+    ]
   },
   {
     "vedette": "tostedigeh",
@@ -131364,9 +131616,16 @@
     "vedette": "tra",
     "variants": [],
     "body": "chose ; mot traité comme fém. seulement pour la mutation après les articles : <i>en dra souéhus-sé e vé laret a nehou</i>, cette chose merveilleuse s’appelle (<i>H. s.</i> 124) ; <i>er haeran tra</i>, la plus belle chose (51) ; <i>un dra vat</i>, une bonne chose ; <i>a dra sur</i>, certainement ; <i>bihan dra é</i>, c’est peu de chose (Ch. ms.) ; <i>er heah tra</i>, la pauvre créature, le pauvre homme (<i>F. V.</i> 8), <i>er hoh treu</i>, les bêtes (chevaux) de rebut (19) ; <i>treu</i>, effets, hardes, nippes ; <i>tra’hoalh</i>, assez (2, 30), <i>treu erhoalh</i> (<i>treu erhoal</i>, <i>treu arhoal</i>), id., <i>treu erhoalh a zoustér</i>, assez d’humidité (<i>Est</i> 82) ; <i>treu’diegeh</i>, <i>treu-digeh</i>, ustensiles, objets de ménage ;",
-    "headHtml": "<b>tra</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>tra</i>, mais <i>en trè-man</i>, <i>en trè-zé</i> Loth ; dial. de B. <i>treo</i>, <i>tro</i>), pl. <span class=\"form\"><b>treu</b></span></span>",
+    "headHtml": "<b>tra</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>tra</i></span>, mais <span class=\"form\"><i>en trè-man</i></span>, <span class=\"form\"><i>en trè-zé</i></span> Loth ; dial. de B. <span class=\"form\"><i>treo</i></span>, <span class=\"form\"><i>tro</i></span>), pl. <span class=\"form\"><b>treu</b></span></span>",
     "annotationsHtml": "(b. v. <i>tra</i>, mais <i>en trè-man</i>, <i>en trè-zé</i> Loth ; dial. de B. <i>treo</i>, <i>tro</i>), pl. <span class=\"form\"><b>treu</b></span>",
-    "annotationsPlain": "(b. v. tra, mais en trè-man, en trè-zé loth; dial. de b. treo, tro ), pl. treu"
+    "annotationsPlain": "(b. v. tra, mais en trè-man, en trè-zé loth; dial. de b. treo, tro ), pl. treu",
+    "headForms": [
+      "tra",
+      "en trè-man",
+      "en trè-zé",
+      "treo",
+      "tro"
+    ]
   },
   {
     "vedette": "traig",
@@ -132499,9 +132758,12 @@
       "treankadur",
       "trankadur"
     ],
-    "headHtml": "<b>trenk</b><span class=\"sep\">, </span><b>treank</b><span class=\"sep\">, </span><b>trank</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>tringnk</i>, Loth), <i>adj.</i></span>",
+    "headHtml": "<b>trenk</b><span class=\"sep\">, </span><b>treank</b><span class=\"sep\">, </span><b>trank</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>tringnk</i></span>, Loth), <i>adj.</i></span>",
     "annotationsHtml": "(b. v. <i>tringnk</i>, Loth), <i>adj.</i>",
-    "annotationsPlain": "(b. v. tringnk, loth), adj."
+    "annotationsPlain": "(b. v. tringnk, loth), adj.",
+    "headForms": [
+      "tringnk"
+    ]
   },
   {
     "vedette": "trenkein",
@@ -132817,9 +133079,12 @@
     "aliases": [
       "trestig"
     ],
-    "headHtml": "<b>trest</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>iér</b></span> (b. v. <i>treucht</i>, pl. <i>treuchtér</i>, Loth)</span>",
+    "headHtml": "<b>trest</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>iér</b></span> (b. v. <span class=\"form\"><i>treucht</i></span>, pl. <span class=\"form\"><i>treuchtér</i></span>, Loth)</span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>iér</b></span> (b. v. <i>treucht</i>, pl. <i>treuchtér</i>, Loth)",
-    "annotationsPlain": "m. pl. iér (b. v. treucht, pl. treuchtér, loth)"
+    "annotationsPlain": "m. pl. iér (b. v. treucht, pl. treuchtér, loth)",
+    "headForms": [
+      "treucht"
+    ]
   },
   {
     "vedette": "tret",
@@ -132957,9 +133222,12 @@
     "aliases": [
       "trézein"
     ],
-    "headHtml": "<b>tréz</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>treuz</i> Loth), <i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
+    "headHtml": "<b>tréz</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>treuz</i></span> Loth), <i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "(b. v. <i>treuz</i> Loth), <i>m.</i> pl.<span class=\"form\"><b> eu</b></span>",
-    "annotationsPlain": "(b. v. treuz loth), m. pl. eu"
+    "annotationsPlain": "(b. v. treuz loth), m. pl. eu",
+    "headForms": [
+      "treuz"
+    ]
   },
   {
     "vedette": "trézel",
@@ -132981,9 +133249,12 @@
     "vedette": "trézeu",
     "variants": [],
     "body": "seuil ;",
-    "headHtml": "<b>trézeu</b><span class=\"sep\">, </span><span class=\"anno\">(b.v. <i>trezaou</i> Loth), <i>m.</i> pl. <span class=\"form\"><b>iér</b></span></span>",
+    "headHtml": "<b>trézeu</b><span class=\"sep\">, </span><span class=\"anno\">(b.v. <span class=\"form\"><i>trezaou</i></span> Loth), <i>m.</i> pl. <span class=\"form\"><b>iér</b></span></span>",
     "annotationsHtml": "(b.v. <i>trezaou</i> Loth), <i>m.</i> pl. <span class=\"form\"><b>iér</b></span>",
-    "annotationsPlain": "(b.v. trezaou loth), m. pl. iér"
+    "annotationsPlain": "(b.v. trezaou loth), m. pl. iér",
+    "headForms": [
+      "trezaou"
+    ]
   },
   {
     "vedette": "tréziad",
@@ -134197,9 +134468,12 @@
       }
     ],
     "body": "miséricorde ; merci ; remercîment, reconnaissance, <i>t. d’is</i>, je te remercie, <i>t. Doué</i>, Dieu merci, grâce à Dieu, <i>mil t.</i>, mille remercîments ;",
-    "headHtml": "<b>trugèré</b><span class=\"sep\">, </span><b>trugaré</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>trougéré</i>, Loth), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>, et <i>adv.</i></span>",
+    "headHtml": "<b>trugèré</b><span class=\"sep\">, </span><b>trugaré</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>trougéré</i></span>, Loth), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>, et <i>adv.</i></span>",
     "annotationsHtml": "(b. v. <i>trougéré</i>, Loth), <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>, et <i>adv.</i>",
-    "annotationsPlain": "(b. v. trougéré, loth), m. pl. eu, et adv."
+    "annotationsPlain": "(b. v. trougéré, loth), m. pl. eu, et adv.",
+    "headForms": [
+      "trougéré"
+    ]
   },
   {
     "vedette": "trugèrékat",
@@ -134228,9 +134502,12 @@
       }
     ],
     "body": "remercier ; <i>t.</i>, ou <i>hou t.</i>, merci ;",
-    "headHtml": "<b>trugèrékat</b><span class=\"sep\">, </span><i>rikat</i><span class=\"sep\">, </span><b>trugarekat</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>trougèrékat</i>, Loth), <i>v. a.</i> p. <span class=\"form\"><b>eit</b></span></span>",
+    "headHtml": "<b>trugèrékat</b><span class=\"sep\">, </span><i>rikat</i><span class=\"sep\">, </span><b>trugarekat</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>trougèrékat</i></span>, Loth), <i>v. a.</i> p. <span class=\"form\"><b>eit</b></span></span>",
     "annotationsHtml": "(b. v. <i>trougèrékat</i>, Loth), <i>v. a.</i> p. <span class=\"form\"><b>eit</b></span>",
-    "annotationsPlain": "(b. v. trougèrékat, loth), v. a. p. eit"
+    "annotationsPlain": "(b. v. trougèrékat, loth), v. a. p. eit",
+    "headForms": [
+      "trougèrékat"
+    ]
   },
   {
     "vedette": "truhé",
@@ -134490,17 +134767,24 @@
     "vedette": "tuel",
     "variants": [],
     "body": "nappe, drap.",
-    "headHtml": "<b>tuel</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>toèl</i> Loth), <i>f.</i> pl. <span class=\"form\"><b>-lleu</b></span></span>",
+    "headHtml": "<b>tuel</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>toèl</i></span> Loth), <i>f.</i> pl. <span class=\"form\"><b>-lleu</b></span></span>",
     "annotationsHtml": "(b. v. <i>toèl</i> Loth), <i>f.</i> pl. <span class=\"form\"><b>-lleu</b></span>",
-    "annotationsPlain": "(b. v. toèl loth), f. pl. -lleu"
+    "annotationsPlain": "(b. v. toèl loth), f. pl. -lleu",
+    "headForms": [
+      "toèl"
+    ]
   },
   {
     "vedette": "tuem",
     "variants": [],
     "body": "chaud, <i>ar en t.</i> à la chaude, au premier moment, tout d’un coup, sur-le-champ (Ch.), <i>tuem-skaut</i>, tout chaud ;",
-    "headHtml": "<b>tuem</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>kyom</i>, <i>kom</i> Loth), <i>adj.</i></span>",
+    "headHtml": "<b>tuem</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>kyom</i></span>, <span class=\"form\"><i>kom</i></span> Loth), <i>adj.</i></span>",
     "annotationsHtml": "(b. v. <i>kyom</i>, <i>kom</i> Loth), <i>adj.</i>",
-    "annotationsPlain": "(b. v. kyom, kom loth), adj."
+    "annotationsPlain": "(b. v. kyom, kom loth), adj.",
+    "headForms": [
+      "kyom",
+      "kom"
+    ]
   },
   {
     "vedette": "tuemdér",
@@ -134796,7 +135080,10 @@
     "body": "jeter ; donner (sa bénédiction) (<i>H.</i> <i>s.</i> 20). Voir <i><a href=\"?q=taulein\" data-q=\"taulein\">taulein</a></i>.",
     "headHtml": "<b>turel</b><span class=\"sep\">, </span><i>turul</i><span class=\"sep\">, </span><i>trul</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> part. <span class=\"form\"><b>taulet</b></span></span>",
     "annotationsHtml": "<i>v. a.</i> part. <span class=\"form\"><b>taulet</b></span>",
-    "annotationsPlain": "v. a. part. taulet"
+    "annotationsPlain": "v. a. part. taulet",
+    "headForms": [
+      "taulet"
+    ]
   },
   {
     "vedette": "turhunel",
@@ -134822,9 +135109,12 @@
     "vedette": "turiellat",
     "variants": [],
     "body": "fouir, fouiller la terre comme les porcs et les taupes ; patrouiller\u00021208\u0002 (Ch. ms.).",
-    "headHtml": "<b>turiellat</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <i>tourhiellat</i>, Loth), <i>v.</i> <i>a.</i></span>",
+    "headHtml": "<b>turiellat</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>tourhiellat</i></span>, Loth), <i>v.</i> <i>a.</i></span>",
     "annotationsHtml": "(b. v. <i>tourhiellat</i>, Loth), <i>v.</i> <i>a.</i>",
-    "annotationsPlain": "(b. v. tourhiellat, loth), v. a."
+    "annotationsPlain": "(b. v. tourhiellat, loth), v. a.",
+    "headForms": [
+      "tourhiellat"
+    ]
   },
   {
     "vedette": "Turk",
@@ -134954,7 +135244,10 @@
     "body": "(l’A-), hurler, rugir ;",
     "headHtml": "<b>udal</b><span class=\"sep\">, </span><b>udein</b><span class=\"sep\">, </span><span class=\"anno\">(<b>hudal</b>, <i>hudein</i>, <i>iudal</i>, <i>judal</i> Gr.), <i>v. n.</i>, prés. <span class=\"form\"><b>udé</b></span></span>",
     "annotationsHtml": "(<b>hudal</b>, <i>hudein</i>, <i>iudal</i>, <i>judal</i> Gr.), <i>v. n.</i>, prés. <span class=\"form\"><b>udé</b></span>",
-    "annotationsPlain": "( hudal, hudein, iudal, judal gr.), v. n., prés. udé"
+    "annotationsPlain": "( hudal, hudein, iudal, judal gr.), v. n., prés. udé",
+    "headForms": [
+      "udé"
+    ]
   },
   {
     "vedette": "udereh",
@@ -135127,9 +135420,12 @@
       "uinekved",
       "unekved"
     ],
-    "headHtml": "<b>uinek</b><span class=\"sep\">, </span><b>unek</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <i>ùenek</i>, Loth), <i>n. de n.</i></span>",
+    "headHtml": "<b>uinek</b><span class=\"sep\">, </span><b>unek</b><span class=\"sep\">, </span><span class=\"anno\">(b. van. <span class=\"form\"><i>ùenek</i></span>, Loth), <i>n. de n.</i></span>",
     "annotationsHtml": "(b. van. <i>ùenek</i>, Loth), <i>n. de n.</i>",
-    "annotationsPlain": "(b. van. ùenek, loth), n. de n."
+    "annotationsPlain": "(b. van. ùenek, loth), n. de n.",
+    "headForms": [
+      "ùenek"
+    ]
   },
   {
     "vedette": "uinekvet",

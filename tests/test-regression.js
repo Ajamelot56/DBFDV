@@ -42,7 +42,7 @@ check('rennes : 6 résultats', r1.n === 6, 'n=' + r1.n);
 check('rennes : Roan ou Roehon en tête', titles1[0] === 'Roan' || titles1[0] === 'Roehon', titles1.join(' | '));
 check('rennes : Roehon et Roan dans les 2 premiers', ['Roan', 'Roehon'].every(t => titles1.slice(0, 2).includes(t)), titles1.join(' | '));
 
-// 2. cheleu : article mot complet en tête (100), cheleueréz en préfixe de vedette (85)
+// 2. cheleu : article mot complet en tête (100), cheleueréz en préfixe de vedette (65)
 const r2 = q('cheleu');
 check('cheleu : 2 résultats (cheleu puis cheleueréz)', r2.n === 2 && r2.results[0].e.vedette === 'cheleu' && r2.results[1].e.vedette === 'cheleueréz',
   'n=' + r2.n + ' ' + r2.results.map(s => s.sc + ':' + s.e.vedette).join(','));
@@ -120,18 +120,18 @@ check('renumérotation : numéros 1..n dans l\'ordre', (() => {
 })(), multiEntry ? multiEntry.vedette : 'aucun article multi-notes');
 
 // 8. surlignage : mot complet vs partie de mot
-// « cheleu » : préfixe de vedette (85) → mode partie de mot : préfixe surligné
+// « cheleu » : préfixe de vedette (65) → mode partie de mot : préfixe surligné
 // dans la vedette de cheleueréz ; l'article cheleu (mot complet, 100) sans marque interne
 const rc = q('cheleu');
 check('cheleu : partie de mot surlignée (<mark>cheleu</mark>eréz)', /<mark>cheleu<\/mark>eréz/.test(rc.html), 'pas de marque de préfixe');
-// « cheleuer » : préfixe de vedette (85) → partie de mot surlignée
+// « cheleuer » : préfixe de vedette (65) → partie de mot surlignée
 const rcs = q('cheleuer');
-check('cheleuer : 1 résultat, score 85', rcs.n === 1 && rcs.results[0].sc === 85, rcs.results.slice(0, 3).map(s => s.sc + ':' + s.e.vedette).join(', '));
+check('cheleuer : 1 résultat, score 65', rcs.n === 1 && rcs.results[0].sc === 65, rcs.results.slice(0, 3).map(s => s.sc + ':' + s.e.vedette).join(', '));
 check('cheleuer : partie de mot surlignée (<mark>cheleuer</mark>éz)', /<mark>cheleuer<\/mark>éz/.test(rcs.html), rcs.html.slice(0, 200));
-// « ren » : rankad (préfixe 85) → préfixe surligné dans la vedette (variante renkad)
+// « ren » : rankad (préfixe 65) → préfixe surligné dans la vedette (variante renkad)
 const rr = q('ren');
 const rk = rr.results.find(s => s.e.vedette === 'rankad');
-check('ren : rankad score 85', !!rk, rr.results.slice(0, 3).map(s => s.sc + ':' + s.e.vedette).join(', '));
+check('ren : rankad score 65', !!rk && rk.sc === 65, rr.results.slice(0, 3).map(s => s.sc + ':' + s.e.vedette).join(', '));
 const rkHtml = rr.html.split('class="entry').filter(x => x.includes('rankad'))[0] || '';
 check('ren : préfixe surligné dans la vedette de rankad', /<mark>ren<\/mark>/.test(rkHtml), rkHtml.slice(0, 150));
 // « rennes » → Roan/Roehon (75, whole) : marque en mot entier seulement ;
@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11412 articles', run.entries.length === 11412, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'f74dac5b7602d0f16e6cdcd50981ef313386d3d91d6f5dcd1d187e47745eea9d',
+  === '7e2b1e005bc701a675e1c155dffb425a46b1567a5bac062932ca61b329e7e962',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -311,18 +311,19 @@ check('chargement ?q=cheleu : champ prérempli et résultats affichés',
   el('inputTextArea').value === 'cheleu' && /cheleueréz/.test(el('results').innerHTML.replace(/<[^>]+>/g, '')),
   el('results').innerHTML.slice(0, 120));
 
-// 25. annotations de la ligne de vedette : cherchables (score 25, zone
-// « anno »), au-dessus des notes (20) et sous le corps (30) ; presentation
-// plus discrète (CSS)
+// 25. annotations de la ligne de vedette : les formes bretonnes explicites
+// rejoignent la zone titre (95), les notices et pluriels restent en zone anno
+// (25), au-dessus des notes (20) et sous le corps (30) ; presentation plus
+// discrète (CSS)
 check('CSS : annotations plus petites et liseré zone-anno',
   /\.vedette \.anno \{ font-size: \.82em;/.test(html) && /\.zone-anno \{ border-left-color:/.test(html),
   'règles absentes');
 const rDal = q('dalhet');
-check('« dalhet » : retrouvé dans les annotations de derhel (zone anno)', (() => {
+check('« dalhet » : forme de titre de derhel (zone head)', (() => {
   const s = rDal.results.find(x => x.e.vedette === 'derhel');
-  return !!s && s.zone === 'anno' && s.e.annotationsPlain.includes('dalhet');
+  return !!s && s.zone === 'head' && s.sc === 95 && s.e.headForms.includes('dalhet');
 })(), rDal.results.slice(0, 3).map(s => s.e.vedette + ':' + s.zone).join(','));
-const rAnno = q('dalhet');
+const rAnno = q('behiér');
 check('annotations : liseré zone-anno dans le rendu', /entry zone-anno/.test(rAnno.html), rAnno.html.slice(0, 200));
 check('aucun article vide (corps ou annotations)', run.entries.every(e =>
   (e.body && e.body.trim()) || e.annotationsPlain), 'article vide');
@@ -816,8 +817,9 @@ check('aucune bulle « skrid orin » imbriquée dans un passage masqué', (() =>
   });
 })(), 'imbrication détectée');
 const rGaluet = q('galùet');
-check('galùet : retrouvé dans les annotations de gerùel', rGaluet.results.some(s =>
-  s.e.vedette === 'gerùel' && s.zone === 'anno'), rGaluet.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
+check('galùet : forme de titre de gerùel (zone head)', rGaluet.results.some(s =>
+  s.e.vedette === 'gerùel' && s.zone === 'head' && s.sc === 95 && s.e.headForms.includes('galùet')),
+  rGaluet.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
 
 // 45. rendu synthétique des annotations : la correction du titre et le
 // passage masqué du corps conservent chacun un seul astérisque, sans imbrication
@@ -1305,6 +1307,56 @@ for (const [term, parent] of [['benùiér', 'benùeg'], ['añnoérzi', 'añnoér
   check('recherche « ' + term + ' » : retrouvée via ' + parent, r.results.some(s => s.e.vedette === parent),
     r.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(','));
 }
+
+// 48. formes bretonnes des annotations : couleur, index titre et exclusions
+const rAnbreet = q('anbréet');
+const sAnbreet = rAnbreet.results.find(s => s.e.vedette === 'anbren'
+  && (s.e.headForms || []).includes('anbréet'));
+check('anbréet : forme de titre balisée et classée (95/head)', !!sAnbreet && sAnbreet.sc === 95
+  && sAnbreet.zone === 'head' && /<span class="form"><i>anbréet<\/i><\/span>/.test(sAnbreet.e.headHtml),
+  rAnbreet.results.slice(0, 3).map(s => s.sc + ':' + s.zone + ':' + s.e.vedette).join(', '));
+
+const rRaou = q('raouein');
+const sRaou = rRaou.results.find(s => s.e.vedette === 'reùein');
+check('raouein : variante dialectale en zone titre', !!sRaou && sRaou.sc === 95 && sRaou.zone === 'head'
+  && sRaou.e.headForms.includes('raouein') && /<span class="form"><i>raouein<\/i><\/span>/.test(sRaou.e.headHtml),
+  rRaou.results.slice(0, 3).map(s => s.sc + ':' + s.zone + ':' + s.e.vedette).join(', '));
+
+const rZeiaou = q('zéiaou');
+const sZeiaou = rZeiaou.results.find(s => s.e.vedette === 'sé');
+check('zéiaou : mention dialectale prioritaire sur le pluriel antérieur', !!sZeiaou && sZeiaou.sc === 95
+  && sZeiaou.e.headForms.includes('zéiaou') && !sZeiaou.e.headForms.includes('séieu'),
+  JSON.stringify(sZeiaou && sZeiaou.e.headForms));
+
+const rTreo = q('treo');
+const sTreo = rTreo.results.find(s => s.e.vedette === 'tra');
+check('tra : formes dialectales et expressions en zone titre', !!sTreo && sTreo.sc === 95
+  && ['tra', 'en trè-man', 'en trè-zé', 'treo', 'tro'].every(f => sTreo.e.headForms.includes(f))
+  && !sTreo.e.headForms.includes('treu')
+  && /<span class="form"><i>en trè-man<\/i><\/span>/.test(sTreo.e.headHtml),
+  JSON.stringify(sTreo && sTreo.e.headForms));
+
+const rTaulet = q('taulet');
+const tauTitles = rTaulet.results.map(s => s.e.vedette);
+const iTaulein = tauTitles.indexOf('taulein'), iTurel = tauTitles.indexOf('turel');
+const iEueh = tauTitles.indexOf('eùeh'), iDisturel = tauTitles.indexOf('disturel');
+check('taulet : taulein et turel avant eùeh', iTaulein >= 0 && iTurel >= 0 && iEueh >= 0
+  && iTaulein < iEueh && iTurel < iEueh
+  && rTaulet.results[iTaulein].sc === 95 && rTaulet.results[iTurel].sc === 95,
+  tauTitles.slice(0, 5).join(' | '));
+check('taulet : mot entier du corps avant partie de mot du titre', iEueh >= 0 && iDisturel >= 0
+  && iEueh < iDisturel && rTaulet.results[iEueh].zone === 'body' && rTaulet.results[iDisturel].zone === 'head',
+  tauTitles.slice(0, 5).join(' | '));
+
+const betEntry = run.entries.find(e => e.vedette === 'bet');
+const arfleietEntry = run.entries.find(e => e.vedette === 'arfleiet');
+const ankoehatEntry = run.entries.find(e => e.vedette === 'ankoéhat');
+check('formes de titre : pas de faux positif passé, exemple ou terminaison', !!betEntry && !!arfleietEntry
+  && !!ankoehatEntry && !betEntry.headForms.includes('passé')
+  && !/<span class="form"><i>passé<\/i><\/span>/.test(betEntry.headHtml)
+  && !arfleietEntry.headForms.includes('m’em es ean') && !ankoehatEntry.headForms.includes('eit'),
+  JSON.stringify({ bet: betEntry && betEntry.headForms, arfleiet: arfleietEntry && arfleietEntry.headForms,
+    ankoehat: ankoehatEntry && ankoehatEntry.headForms }));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
