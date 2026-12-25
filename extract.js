@@ -387,10 +387,12 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
                         parenDepth--;
                         if (parenDepth === 0 && mentionStart >= 0) {
                             const end = tokenOffset(t, ci + 1);
-                            const mention = headText(content.slice(mentionStart, end)).replace(/\s+,/g, ',');
+                            const mentionHtml = content.slice(mentionStart, end);
+                            const mention = headText(mentionHtml).replace(/\s+,/g, ',');
                             if (variants.length) {
                                 const v = variants[variants.length - 1];
                                 v.mention = mention;
+                                if (mentionHtml !== mention) v.mentionHtml = mentionHtml;
                                 if (mentionToken !== i) {
                                     // La mention multiblocs est consommée avec la
                                     // variante : le corps reprendra après sa fermeture.
@@ -1076,6 +1078,7 @@ function extract(content) {
                 if (v.parts) o.parts = v.parts.map(p => ({ text: p.text, italic: p.italic }));
                 if (v.sep) o.sep = v.sep;
                 if (v.mention) o.mention = v.mention;
+                if (v.mentionHtml) o.mentionHtml = v.mentionHtml;
                 return o;
             })
         });
@@ -2396,7 +2399,7 @@ function renderVariants(variants) {
         out += (idx > 0 && v.sep ? ' <span class="sep">' + v.sep + '</span> ' : '<span class="sep">, </span>');
         const st = renderVariant(v);
         if (!v.mention) { out += st; return; }
-        const men = '<span class="mention">' + v.mention + '</span>';
+        const men = '<span class="mention">' + (v.mentionHtml || v.mention) + '</span>';
         out += /^[(]/.test(v.mention) ? st + ' ' + men : men + ' ' + st;
     });
     return out;
@@ -2531,7 +2534,8 @@ function mergeSuffixEntries(articles, content) {
                 const vhtml = (a.variants || []).map(v => {
                     const st = (v.sep ? v.sep + ' ' : '') + renderVariant(v);
                     if (!v.mention) return st;
-                    return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
+                    const mention = v.mentionHtml || v.mention;
+                    return /^[(]/.test(v.mention) ? st + ' ' + mention : mention + ' ' + st;
                 }).join(', ');
                 prev.body += sep + (a.vedetteItalic ? '<i>' + a.vedette + '</i>' : '<b>' + a.vedette + '</b>')
                     + (vhtml ? ', ' + vhtml : '')
@@ -2595,7 +2599,8 @@ function mergeIdEntries(articles) {
             const vhtml = (a.variants || []).map(v => {
                     const st = (v.sep ? v.sep + ' ' : '') + renderVariant(v);
                     if (!v.mention) return st;
-                    return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
+                    const mention = v.mentionHtml || v.mention;
+                    return /^[(]/.test(v.mention) ? st + ' ' + mention : mention + ' ' + st;
                 }).join(', ');
             const sameHead = a.vedette.toLowerCase() === prev.vedette.toLowerCase() && !vhtml;
             prev.body = prev.body.replace(/[\s,;:]+$/, '');

@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11413 articles', run.entries.length === 11413, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'e697ab9c6504c48970132ae6215777422c274134ed0cdcf825066f96556c2b56',
+  === 'a44220b01c2ab85c36421289168b01180d676c36af71ea9e1b27d472f2dd6fdc',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1466,12 +1466,15 @@ check('parenthèses : une occurrence hors parenthèses revalorise l’article', 
 // l'absorber dans malitouch ; les deux entrées ont leur définition propre.
 const malitouchEntry = entryByName('malitouch');
 const mallohEntry = entryByName('malloh');
+const mallohMentionHtml = '(b. van. <i>maloah</i>, <i>malah</i>, et <i>malach</i>, <i>malech</i>, devant <i>Tou</i>, Dieu)';
 check('malloh : entrée autonome avec variante, mention et définition', (() => {
   return malitouchEntry && mallohEntry
     && plainText(malitouchEntry.body) === 'chancre, cancer ;'
     && !/malloh/.test(malitouchEntry.body)
-    && mallohEntry.variants.some(v => v.text === 'maluéh' && /b\. van\./.test(v.mention || ''))
+    && mallohEntry.variants.some(v => v.text === 'maluéh' && /b\. van\./.test(v.mention || '')
+      && v.mentionHtml === mallohMentionHtml)
     && mallohEntry.annotationsPlain === 'm. pl. eu'
+    && !/<\/?[a-z]/i.test(mallohEntry.plain)
     && /^malédiction, imprécation/.test(plainText(mallohEntry.body));
 })(), mallohEntry ? mallohEntry.headHtml + ' | ' + mallohEntry.body : 'article absent');
 const rMalloh = q('malloh');
