@@ -2546,8 +2546,9 @@
       }
     ],
     "body": "conduire une vache par l’attache.",
-    "headHtml": "<b>amhéliat</b><span class=\"sep\">, </span><span class=\"anno\"><i>amhéliein ur vuoh, v. a. p.</i> <span class=\"form\"><b>-et</b></span></span>",
-    "annotationsPlain": "amhéliein ur vuoh, v. a. p. -et"
+    "headHtml": "<b>amhéliat</b><span class=\"sep\">, </span><i>amhéliein ur vuoh</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a. p.</i> <span class=\"form\"><b>-et</b></span></span>",
+    "annotationsHtml": "<i>v. a. p.</i> <span class=\"form\"><b>-et</b></span>",
+    "annotationsPlain": "v. a. p. -et"
   },
   {
     "vedette": "ami",
@@ -2719,11 +2720,16 @@
   },
   {
     "vedette": "amourabl",
-    "variants": [],
+    "variants": [
+      {
+        "text": "amurabl",
+        "italic": true
+      }
+    ],
     "body": "(temps) favorable, opportun ; (air) serein ;<i> </i>",
-    "headHtml": "<b>amourabl</b><span class=\"sep\">, </span><span class=\"anno\"><i>amurabl, adj. </i></span>",
-    "annotationsHtml": "<i>amurabl, adj. </i>",
-    "annotationsPlain": "amurabl, adj."
+    "headHtml": "<b>amourabl</b><span class=\"sep\">, </span><i>amurabl</i><span class=\"sep\">, </span><span class=\"anno\"><i>adj. </i></span>",
+    "annotationsHtml": "<i>adj. </i>",
+    "annotationsPlain": "adj."
   },
   {
     "vedette": "amourus",
@@ -2855,11 +2861,16 @@
   },
   {
     "vedette": "anbregérein",
-    "variants": [],
+    "variants": [
+      {
+        "text": "imbergerein",
+        "italic": true
+      }
+    ],
     "body": "manier.",
-    "headHtml": "<b>anbregérein</b><span class=\"sep\">, </span><span class=\"anno\"><i>imbergerein, v. a. </i></span>",
-    "annotationsHtml": "<i>imbergerein, v. a. </i>",
-    "annotationsPlain": "imbergerein, v. a."
+    "headHtml": "<b>anbregérein</b><span class=\"sep\">, </span><i>imbergerein</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a. </i></span>",
+    "annotationsHtml": "<i>v. a. </i>",
+    "annotationsPlain": "v. a."
   },
   {
     "vedette": "anbren",
@@ -135463,9 +135474,13 @@
     "vedette": "un",
     "variants": [],
     "body": "un, une ; avec adj. : <i>ur haer a di</i>, une belle maison ; <i>en ti-zé zou bet ur haer</i>, cette maison a été belle ; <i>nen doh ket mui ur vraù</i>, vous n’êtes plus belle ; avec un plur. : <i>ardro ur pemzek dé</i>, environ quinze jours (<i>Est</i> 49) ; <i>un deu gant paz benak</i>, deux centaines de pas (<i>F. V.</i> 29). Les noms (et adj.) fém. adoucissent après <i>un</i>, l’initiale <i>t</i> ; et après <i>ur</i>, toutes les autres muables (Ch. donne même <i>ur zrézen</i>, une ronce, pour <i>un drézen</i>) ; <i>én un</i>, ou <i>én ur</i>, signe du participe prés., adoucit, même le <i>d</i> en <i>z</i> (alors on met <i>én ur</i>) ; <i>én ur</i> peut se trouver même dev. voyelle. <i>Én un drouzal</i>, en faisant du bruit (<i>Est</i> 70), <i>én ur drouzal</i>, 51 ; <i>én ur zichen</i>, en descendant (62), <i>én ur ivet</i>, en buvant (37) ; <i>én un arriù</i>, en arrivant ; devant <i>l</i> on peut mettre <i>ur</i> et <i>ul</i> : <i>én ur laret</i> ou <i>én ul laret</i>, en disant ;",
-    "headHtml": "<b>un</b> <span class=\"anno\">dev. voyelles et <i>t</i>, <i>d</i> ; <b>ul</b>, <i>ur</i>, devant <i>l</i> ; <b>ur</b> devant les autres consonnes. Article indéf.</span>",
+    "headHtml": "<b>un</b> <span class=\"anno\">dev. voyelles et <i>t</i>, <i>d</i> ; <span class=\"form\"><b>ul</b></span>, <span class=\"form\"><i>ur</i></span>, devant <i>l</i> ; <span class=\"form\"><b>ur</b></span> devant les autres consonnes. Article indéf.</span>",
     "annotationsHtml": "dev. voyelles et <i>t</i>, <i>d</i> ; <b>ul</b>, <i>ur</i>, devant <i>l</i> ; <b>ur</b> devant les autres consonnes. Article indéf.",
-    "annotationsPlain": "dev. voyelles et t , d ; ul , ur , devant l ; ur devant les autres consonnes. article indéf."
+    "annotationsPlain": "dev. voyelles et t , d ; ul , ur , devant l ; ur devant les autres consonnes. article indéf.",
+    "headForms": [
+      "ul",
+      "ur"
+    ]
   },
   {
     "vedette": "unan",

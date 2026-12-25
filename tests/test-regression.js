@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11412 articles', run.entries.length === 11412, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '7e2b1e005bc701a675e1c155dffb425a46b1567a5bac062932ca61b329e7e962',
+  === '823ebcae04f4097dddc999030d67463338ac923635d8f1c3c177c270f1f0e75c',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1357,6 +1357,32 @@ check('formes de titre : pas de faux positif passé, exemple ou terminaison', !!
   && !arfleietEntry.headForms.includes('m’em es ean') && !ankoehatEntry.headForms.includes('eit'),
   JSON.stringify({ bet: betEntry && betEntry.headForms, arfleiet: arfleietEntry && arfleietEntry.headForms,
     ankoehat: ankoehatEntry && ankoehatEntry.headForms }));
+
+// 49. variantes absorbées avec leurs notices et allomorphes de « un »
+const mixedVariantCases = [
+  ['amhéliat', 'amhéliein ur vuoh', 'v. a. p. -et'],
+  ['anbregérein', 'imbergerein', 'v. a.'],
+  ['amourabl', 'amurabl', 'adj.']
+];
+for (const [vedette, variant, annotation] of mixedVariantCases) {
+  const e = run.entries.find(x => x.vedette === vedette);
+  check(vedette + ' : variante rétablie dans la ligne de vedette', !!e
+    && e.variants.some(v => v.text === variant)
+    && e.headHtml.includes('<i>' + variant + '</i><span class="sep">, </span><span class="anno"><i>')
+    && e.annotationsPlain === annotation,
+    e ? e.headHtml + ' | ' + e.annotationsPlain : 'article absent');
+}
+const unEntry = run.entries.find(e => e.vedette === 'un');
+check('un : ul et ur balisés et indexés comme formes de titre', !!unEntry
+  && /<span class="form"><b>ul<\/b><\/span>/.test(unEntry.headHtml)
+  && /<span class="form"><i>ur<\/i><\/span>/.test(unEntry.headHtml)
+  && unEntry.headForms.includes('ul') && unEntry.headForms.includes('ur'),
+  unEntry ? unEntry.headHtml + ' | ' + JSON.stringify(unEntry.headForms) : 'article absent');
+const rUr = q('ur');
+const urUn = rUr.results.find(s => s.e.vedette === 'un');
+check('ur : article un retrouvé en zone titre', !!urUn && urUn.sc === 95 && urUn.zone === 'head'
+  && rUr.results.indexOf(urUn) < 50,
+  rUr.results.slice(0, 5).map(s => s.sc + ':' + s.zone + ':' + s.e.vedette).join(' | '));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

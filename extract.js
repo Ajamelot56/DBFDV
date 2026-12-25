@@ -575,6 +575,15 @@ function markDialectSegments(html) {
     });
 }
 
+function markAllomorphSegments(html) {
+    if (!/(?:\bdev\.|\bdevant\b)/i.test(headText(html))) return html;
+    return html.replace(/<([ib])>([^<]*)<\/\1>/g, whole => {
+        const text = headText(whole);
+        if (!/^[\p{L}’'-]+$/u.test(text) || !isHeadFormText(whole)) return whole;
+        return '<span class="form">' + whole + '</span>';
+    });
+}
+
 function normalizeHeadHtml(html) {
     // Protéger les formes déjà balisées : une annotation peut contenir des
     // spans imbriqués, et le balisage nouveau ne doit pas les modifier.
@@ -586,6 +595,7 @@ function normalizeHeadHtml(html) {
     out = out.replace(/<span class="anno">([\s\S]*?)<\/span>/g, (whole, inner) => {
         let marked = markParticipleSegments(inner);
         if (isDialectAnnotation(marked)) marked = markDialectSegments(marked);
+        else marked = markAllomorphSegments(marked);
         return '<span class="anno">' + marked + '</span>';
     });
     return out.replace(/\u0007(\d+)\u0007/g, (whole, index) => forms[Number(index)]);
@@ -622,7 +632,67 @@ function collectHeadForms(html) {
     return forms;
 }
 
+// Une balise italique peut contenir à la fois une variante et sa notice
+// (« amhéliein ur vuoh, v. a. »). On rétablit la variante dans la ligne de
+// vedette, sans déplacer les notices ni les formes de participe qui la suivent.
+function restoreMixedHeadVariants(articles) {
+    for (const article of articles) {
+        const forms = [];
+        const restore = value => String(value || '').replace(/\u0007(\d+)\u0007/g,
+            (whole, index) => forms[Number(index)] || whole);
+        let head = String(article.headHtml || '').replace(/<span class="form">[\s\S]*?<\/span>/g, whole => {
+            forms.push(whole);
+            return '\u0007' + (forms.length - 1) + '\u0007';
+        });
+        const moved = [];
+        head = head.replace(/<span class="anno">([\s\S]*?)<\/span>/g, (whole, inner) => {
+            const match = inner.match(/^(\s*<([ib])>)([^<]+?),\s*([^<]*?)<\/\2>([\s\S]*)$/);
+            if (!match) return whole;
+            const variant = match[3].trim();
+            const notice = match[4];
+            if (!variant || /^(?:part|p)\./i.test(variant) || /^[(]/.test(variant)
+                || !isHeadFormText(variant, true) || !isNotice(notice)) return whole;
+            const tag = match[2];
+            const leading = match[1].match(/^\s*/)[0];
+            const variantHtml = leading + tagWrap(tag, match[3]);
+            const annotationInner = tagWrap(tag, notice) + match[5];
+            moved.push({
+                text: variant,
+                italic: tag === 'i',
+                originalInner: restore(inner),
+                annotationInner: restore(annotationInner)
+            });
+            return variantHtml + '<span class="sep">, </span><span class="anno">'
+                + annotationInner + '</span>';
+        });
+        article.headHtml = restore(head);
+        if (!moved.length) continue;
+
+        article.variants = article.variants || [];
+        let plain = article.annotationsPlain || '';
+        for (const item of moved) {
+            if (!article.variants.some(v => v.text === item.text)) {
+                article.variants.push({ text: item.text, italic: item.italic });
+            }
+            const variantPlain = headText(item.text).toLowerCase();
+            const at = plain.indexOf(variantPlain);
+            if (at === 0) plain = plain.slice(variantPlain.length).replace(/^[\s,]+/, '');
+            else if (at > 0) {
+                plain = (plain.slice(0, at) + plain.slice(at + variantPlain.length))
+                    .replace(/\s+([,;.])/g, '$1').replace(/,\s*,/g, ',');
+            }
+            if (article.annotationsHtml) {
+                article.annotationsHtml = article.annotationsHtml.split(item.originalInner).join(item.annotationInner);
+            }
+        }
+        if (!article.annotationsHtml && moved.length === 1) article.annotationsHtml = moved[0].annotationInner;
+        article.annotationsPlain = plain.replace(/\s+/g, ' ').replace(/\s+([,;.])/g, '$1').trim().toLowerCase() || undefined;
+    }
+    return articles;
+}
+
 function prepareHeadForms(articles) {
+    restoreMixedHeadVariants(articles);
     for (const article of articles) {
         article.headHtml = normalizeHeadHtml(article.headHtml || '');
         const forms = collectHeadForms(article.headHtml);
