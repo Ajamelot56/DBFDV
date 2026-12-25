@@ -322,6 +322,15 @@ function groupTest(content, tokens, bi) {
         while (k < tokens.length) {
             const t = tokens[k];
             if (t.type === 'text' && /^(\s|\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006)*$/.test(t.text)) { glued = false; k++; continue; }
+            // un tiret collé entre deux segments stylés appartient à une même
+            // vedette composée (« <b>podour</b>-<i>argand</i> »). Ne pas
+            // absorber un suffixe ou un dérivé élidé qui suit un tiret.
+            if (t.type === 'text' && /^[-–—]$/.test(t.text)
+                && tokens[k + 1] && (tokens[k + 1].type === 'b' || tokens[k + 1].type === 'i')
+                && !isNotice(tokens[k + 1].text)
+                && suffixHyphenPos(tokens, k + 1) < 0 && elidedDerivedHyphenPos(tokens, k + 1) < 0) {
+                headEnd = k + 1; glued = true; k += 2; continue;
+            }
             // point d'exclamation solidaire du mot qu'il suit : « <b>ah</b> ! <i>interj.</i> »
             if (t.type === 'text' && /^\s+!\s*$/.test(t.text)) { headEnd = k; glued = false; k++; continue; }
             if (t.type === 'b' && !t.paraStart) { headEnd = k; glued = true; k++; continue; }
@@ -492,6 +501,17 @@ function groupTest(content, tokens, bi) {
                         parts: [{ text: cand, italic: t.type === 'i', tokIdx: i }] };
                     if (sepM && !coordSep && !pendingLead) v.sep = sepM[1];
                     if (pendingLead) v.mention = pendingLead;
+                    // Un tiret terminal collé à la forme mais hors de son
+                    // balisage (« <b>goè</b>-, ») fait partie de la variante.
+                    // Le consommer ici évite un corps commençant par « -, ».
+                    const nextText = tokens[i + 1] && tokens[i + 1].type === 'text'
+                        ? tokens[i + 1].text : '';
+                    const trailingHyphen = /^([-–—])(?=\s*[,;])/.exec(nextText);
+                    if (trailingHyphen && !v.sep && !v.mention) {
+                        v.text += trailingHyphen[1];
+                        v.trailingHyphen = trailingHyphen[1];
+                        v.lastTokIdx = i + 1;
+                    }
                     variants.push(v);
                     pendingLead = null;
                 }
@@ -997,6 +1017,7 @@ function extract(content) {
             variants: g.variants.map(function (v) {
                 const o = { text: v.text, italic: v.italic, tokIdx: v.tokIdx };
                 if (v.lastTokIdx) o.lastTokIdx = v.lastTokIdx;
+                if (v.trailingHyphen) o.trailingHyphen = v.trailingHyphen;
                 if (v.parts) o.parts = v.parts.map(p => ({ text: p.text, italic: p.italic }));
                 if (v.sep) o.sep = v.sep;
                 if (v.mention) o.mention = v.mention;
@@ -1762,7 +1783,7 @@ function startsWithIdReference(text) {
         if (paren) { rest = rest.slice(paren[0].length); continue; }
         const label = rest.match(/^[a-zà-ÿ]+\.\s*/i);
         if (label) { rest = rest.slice(label[0].length); continue; }
-        const punctuation = rest.match(/^[,;:.]+\s*/);
+        const punctuation = rest.match(/^[,;:.\-–—]+\s*/);
         if (punctuation) { rest = rest.slice(punctuation[0].length); continue; }
         return false;
     }
@@ -2167,6 +2188,18 @@ function splitAnnotations(html) {
         }
         if (t.type === 'text') {
             const core = sepCore(t);
+            // Dans une série de formes, un tiret seul (éventuellement après
+            // une virgule) est le séparateur de la forme suivante :
+            // « pl. -<b>lherion</b>, -<b>lerion</b> ». Le consommer ici
+            // empêche la deuxième forme de rester dans la définition.
+            if (/^[\s,;]*[-–—][\s,;]*$/.test(t.text) && (inForms || isFormNotice(lastNotice))) {
+                const j = nextSignificant(i + 1);
+                if (j < n && (tokens[j].type === 'b' || tokens[j].type === 'i')
+                    && /[\p{L}\p{N}]/u.test(tokens[j].text) && !isNotice(tokens[j].text)) {
+                    i++;
+                    continue;
+                }
+            }
             // « pl. id. » sans forme explicite signifie que le pluriel est
             // identique à la vedette. En revanche, « pl. <b>eu</b>, id. »
             // conserve un véritable renvoi : inForms est alors vrai.
@@ -2236,7 +2269,23 @@ function splitAnnotations(html) {
         // token stylé : forme fléchie si on est dans une série de formes ou
         // après une notice de genre/nombre (« f. -éz », « part. dalhet »)
         if ((t.type === 'b' || t.type === 'i') && (inForms || isFormNotice(lastNotice) || isHumForm(t.text))) {
-            consumedEnd = t.end; formRanges.push({ start: t.start, end: t.end }); i++; inForms = true; continue;
+            const prev = tokens[i - 1];
+            const previousRange = formRanges[formRanges.length - 1];
+            // « <b>poderion</b>-<i>argand</i> » : un tiret direct unit les
+            // deux segments en une seule forme, sans perdre leur style.
+            const directHyphen = prev && prev.type === 'text'
+                && /^\s*[-–—]\s*$/.test(prev.text)
+                && previousRange && previousRange.lastToken === i - 2;
+            if (directHyphen) {
+                previousRange.end = t.end;
+                previousRange.lastToken = i;
+            } else {
+                // Le tiret qui précède la forme reste dans le texte d'annotation,
+                // hors du span : les formes de participe conservent ainsi leur
+                // indexation (« p. -<b>seit</b> »).
+                formRanges.push({ start: t.start, end: t.end, lastToken: i });
+            }
+            consumedEnd = t.end; i++; inForms = true; continue;
         }
         break;
     }
@@ -2279,13 +2328,18 @@ function renderVedette(a) {
     if (a.vedetteMention) out += ' <span class="mention">' + a.vedetteMention + '</span>';
     return out;
 }
+function renderVariant(v) {
+    const st = (v.parts
+        ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
+        : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>'))
+        + (v.trailingHyphen || '');
+    return st;
+}
 function renderVariants(variants) {
     let out = '';
     variants.forEach(function (v, idx) {
         out += (idx > 0 && v.sep ? ' <span class="sep">' + v.sep + '</span> ' : '<span class="sep">, </span>');
-        const st = v.parts
-            ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
-            : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>');
+        const st = renderVariant(v);
         if (!v.mention) { out += st; return; }
         const men = '<span class="mention">' + v.mention + '</span>';
         out += /^[(]/.test(v.mention) ? st + ' ' + men : men + ' ' + st;
@@ -2335,7 +2389,31 @@ function normVedette(v) {
     return v.toLowerCase().replace(/^[-–—]\s*/, '').replace(/[\s!?.…»]+$/, '');
 }
 
+// Texte brut du document et position de chaque indice d'origine dans ce
+// texte. Évite de retrancher et nettoyer tout le préfixe HTML pour chaque
+// article de suffixe (coût quadratique sur un dictionnaire complet).
+function plainTextWithOffsets(content) {
+    const offsets = new Array(content.length + 1);
+    const chunks = [];
+    const tagRe = /<[^>]+>/g;
+    let last = 0, plainLength = 0, m;
+    while ((m = tagRe.exec(content)) !== null) {
+        const text = content.slice(last, m.index);
+        chunks.push(text);
+        for (let i = last; i < m.index; i++) offsets[i] = plainLength + i - last;
+        plainLength += text.length;
+        for (let i = m.index; i <= tagRe.lastIndex; i++) offsets[i] = plainLength;
+        last = tagRe.lastIndex;
+    }
+    const tail = content.slice(last);
+    chunks.push(tail);
+    for (let i = last; i < content.length; i++) offsets[i] = plainLength + i - last;
+    offsets[content.length] = plainLength + tail.length;
+    return { text: chunks.join(''), offsets };
+}
+
 function mergeSuffixEntries(articles, content) {
+    const plain = plainTextWithOffsets(content);
     const out = [];
     let nbMerged = 0;
     for (let idx = 0; idx < articles.length; idx++) {
@@ -2362,8 +2440,8 @@ function mergeSuffixEntries(articles, content) {
             // Un vrai article de suffixe (« -adur, m. pl. eu ») est précédé d'une phrase finie.
             // Les balises sont retirées d'abord : « … (l’A.) ; <i><b>-ein</b></i> » se termine
             // par « ; » une fois la balise d'italique enlevée.
-            const textBefore = content.slice(0, a.startPos)
-                .replace(/<[^>]+>/g, '').replace(/[\s\u0001]+$/, '');
+            const textBefore = plain.text.slice(0, plain.offsets[a.startPos])
+                .replace(/[\s\u0001]+$/, '');
             // Un dérivé élidé suit une énumération inachevée : « … désossé ; -ein, v. a. … »
             // ou « … goapér, ¶ -pour, … ». Un vrai article de suffixe est précédé d'une phrase finie.
             const continuation = /[;,]\s*$/.test(textBefore);
@@ -2396,10 +2474,7 @@ function mergeSuffixEntries(articles, content) {
                 // dérivé élidé : fusion dans l'article précédent
                 const sep = /\s$/.test(prev.body) ? '' : ' ';
                 const vhtml = (a.variants || []).map(v => {
-                    const st = (v.sep ? v.sep + ' ' : '')
-                        + (v.parts
-                            ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
-                            : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>'));
+                    const st = (v.sep ? v.sep + ' ' : '') + renderVariant(v);
                     if (!v.mention) return st;
                     return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
                 }).join(', ');
@@ -2463,10 +2538,7 @@ function mergeIdEntries(articles) {
             mergeIdEntries.log = mergeIdEntries.log || [];
             mergeIdEntries.log.push(prev.vedette + ' + ' + a.vedette + ' :: ' + plain.slice(0, 60));
             const vhtml = (a.variants || []).map(v => {
-                    const st = (v.sep ? v.sep + ' ' : '')
-                        + (v.parts
-                            ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
-                            : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>'));
+                    const st = (v.sep ? v.sep + ' ' : '') + renderVariant(v);
                     if (!v.mention) return st;
                     return /^[(]/.test(v.mention) ? st + ' ' + v.mention : v.mention + ' ' + st;
                 }).join(', ');
@@ -2737,16 +2809,37 @@ const ENDINGS = /^(ed|eu|ieu|on|ion|iou|ez)$/;
 // caractère de mot (Unicode) ; le tiret n'en fait pas partie (« Roan-doar »)
 function isWordChar(c) { return /[\\p{L}\\p{N}’']/u.test(c); }
 
-// position d'une occurrence en mot entier (\b est resté ASCII : il ignore les accents)
-function findWord(low, term) {
+// Occurrence en mot entier, avec indication si elle est entre parenthèses.
+// Une occurrence hors parenthèses est privilégiée ; si toutes les occurrences
+// en mot entier sont parenthésiques, la première est retournée avec le marqueur.
+// Le parcours du texte est linéaire, même pour les termes très fréquents.
+function findWordMatch(low, term) {
+    let firstWhole = -1, firstWholeParen = false;
+    let depth = 0, cursor = 0;
     let i = low.indexOf(term);
     while (i !== -1) {
+        for (; cursor < i; cursor++) {
+            if (low[cursor] === '(') depth++;
+            else if (low[cursor] === ')' && depth > 0) depth--;
+        }
         const before = i > 0 ? low[i - 1] : ' ';
         const after = i + term.length < low.length ? low[i + term.length] : ' ';
-        if (!isWordChar(before) && !isWordChar(after)) return i;
+        if (!isWordChar(before) && !isWordChar(after)) {
+            if (firstWhole === -1) {
+                firstWhole = i;
+                firstWholeParen = depth > 0;
+            }
+            if (depth === 0) return { pos: firstWhole, parenthesized: false };
+        }
         i = low.indexOf(term, i + 1);
     }
-    return -1;
+    return firstWhole === -1 ? null : { pos: firstWhole, parenthesized: firstWholeParen };
+}
+
+// position d'une occurrence en mot entier (\b est resté ASCII : il ignore les accents)
+function findWord(low, term) {
+    const match = findWordMatch(low, term);
+    return match ? match.pos : -1;
 }
 
 // wholeOnly : l'article a été trouvé par mot complet — on ne surligne que les
@@ -2778,7 +2871,7 @@ function highlight(html, term, wholeOnly) {
 // Classement : 1° vedette/variante/alias égale au terme (100) ; 1° bis mot complet
 // dans une vedette composée ou une forme de titre (95) ; mot complet en gras dans
 // le corps, hors terminaisons (90) ; mot complet dans le corps, bonifié s'il est
-// proche du début (75/70) ; préfixe de vedette ou de forme de titre (65) ;
+// proche du début (75/70), ou entre parenthèses (66) ; préfixe de vedette ou de forme de titre (65) ;
 // correspondance interne vedette (60) ; correspondance interne corps (30) ;
 // annotation de la ligne de vedette (25) ; correspondance dans les notes (20).
 // Critère secondaire : densité du terme (occurrences rapportées à la longueur
@@ -2805,7 +2898,12 @@ function search() {
         }
         // Une occurrence en mot entier du corps doit précéder un simple préfixe
         // de titre ; les scores 75/70 sont donc supérieurs au préfixe (65).
-        if (!sc) { const pos = findWord(e.plain, currentTerm); if (pos !== -1) sc = pos < 100 ? 75 : 70; }
+        // Si la seule occurrence en mot entier est entre parenthèses, on la
+        // dépriorise (66), mais elle reste au-dessus d'une partie de mot.
+        if (!sc) {
+            const match = findWordMatch(e.plain, currentTerm);
+            if (match) sc = match.parenthesized ? 66 : (match.pos < 100 ? 75 : 70);
+        }
         if (!sc) for (const h of titleHeads) { if (h.startsWith(currentTerm) && h.length > currentTerm.length) { sc = 65; break; } }
         if (!sc) for (const h of titleHeads) { if (h.indexOf(currentTerm) !== -1) { sc = 60; break; } }
         if (!sc && e.plain.indexOf(currentTerm) !== -1) sc = 30;
@@ -2817,7 +2915,7 @@ function search() {
             // mot complet (vedette, gras, corps, annotation) ou partie de mot
             // (préfixe de vedette, correspondance interne) : détermine le mode
             // de surlignage
-            const whole = (sc === 100 || sc === 95 || sc === 90 || sc === 75 || sc === 70)
+            const whole = (sc === 100 || sc === 95 || sc === 90 || sc === 75 || sc === 70 || sc === 66)
                 || (sc === 25 && findWord(e.annotationsPlain || '', currentTerm) !== -1);
             // critère secondaire de tri : densité du terme (occurrences rapportées
             // à la longueur de la zone où le mot est trouvé) — vedette et variantes

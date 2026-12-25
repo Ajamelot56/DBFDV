@@ -52789,9 +52789,11 @@
     "vedette": "goaiennek",
     "variants": [
       {
-        "text": "goè",
+        "text": "goè-",
         "italic": false,
         "tokIdx": 30819,
+        "lastTokIdx": 30820,
+        "trailingHyphen": "-",
         "parts": [
           {
             "text": "goè",
@@ -52800,8 +52802,10 @@
         ]
       }
     ],
-    "body": "-, <i>adj.</i> veineux ;",
-    "headHtml": "<b>goaiennek</b><span class=\"sep\">, </span><b>goè</b>"
+    "body": "veineux ;",
+    "headHtml": "<b>goaiennek</b><span class=\"sep\">, </span><b>goè</b>-<span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
+    "annotationsHtml": "<i>adj.</i>",
+    "annotationsPlain": "adj."
   },
   {
     "vedette": "goahiennig",
@@ -66397,10 +66401,10 @@
         ]
       }
     ],
-    "body": "-<b>lerion</b>, répartiteur, distributeur ;",
-    "headHtml": "<b>ingailhour</b><span class=\"sep\">, </span><b>ingalour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. -<span class=\"form\"><b>lherion</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. -<span class=\"form\"><b>lherion</b></span>",
-    "annotationsPlain": "m. pl. - lherion"
+    "body": "répartiteur, distributeur ;",
+    "headHtml": "<b>ingailhour</b><span class=\"sep\">, </span><b>ingalour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. -<span class=\"form\"><b>lherion</b></span>, -<span class=\"form\"><b>lerion</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. -<span class=\"form\"><b>lherion</b></span>, -<span class=\"form\"><b>lerion</b></span>",
+    "annotationsPlain": "m. pl. - lherion, - lerion"
   },
   {
     "vedette": "ingal",
@@ -70721,10 +70725,10 @@
         ]
       }
     ],
-    "body": "-<b>éz</b> pl. <b>ed</b>, compagnon, ami ; <i>er h.</i> le gaillard ;",
-    "headHtml": "<b>kansort</b><span class=\"sep\">, </span><i>konsort</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>ed</b></span>, <i>f.</i></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>ed</b></span>, <i>f.</i>",
-    "annotationsPlain": "m. pl. ed, f."
+    "body": "compagnon, ami ; <i>er h.</i> le gaillard ;",
+    "headHtml": "<b>kansort</b><span class=\"sep\">, </span><i>konsort</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>ed</b></span>, <i>f.</i> -<span class=\"form\"><b>éz</b></span> pl. <span class=\"form\"><b>ed</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>ed</b></span>, <i>f.</i> -<span class=\"form\"><b>éz</b></span> pl. <span class=\"form\"><b>ed</b></span>",
+    "annotationsPlain": "m. pl. ed, f. - éz pl. ed"
   },
   {
     "vedette": "kansortiz",
@@ -92918,7 +92922,8 @@
     "body": "- id. (l’A.).",
     "headHtml": "<b>menahigiah</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span>",
     "annotationsHtml": "<i>s.</i>",
-    "annotationsPlain": "s."
+    "annotationsPlain": "s.",
+    "redirectHtml": "→ voir <a href=\"?q=menahereh\" data-q=\"menahereh\">menahereh</a>"
   },
   {
     "vedette": "menal",
@@ -107764,24 +107769,13 @@
     "annotationsPlain": "m. pl. eu"
   },
   {
-    "vedette": "podour",
-    "variants": [
-      {
-        "text": "argand",
-        "italic": true,
-        "tokIdx": 66342,
-        "parts": [
-          {
-            "text": "argand",
-            "italic": true
-          }
-        ]
-      }
-    ],
-    "body": "-<i>argand</i>, orfèvre (l’A.).",
-    "headHtml": "<b>podour</b><span class=\"sep\">, </span><i>argand</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>poderion</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>poderion</b></span>",
-    "annotationsPlain": "m. pl. poderion"
+    "vedette": "podour-argand",
+    "variants": [],
+    "body": "orfèvre (l’A.).",
+    "vedetteHtml": "<b>podour</b>-<i>argand</i>",
+    "headHtml": "<b>podour</b>-<i>argand</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>poderion</b>-<i>argand</i></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>poderion</b>-<i>argand</i></span>",
+    "annotationsPlain": "m. pl. poderion - argand"
   },
   {
     "vedette": "poeh",
@@ -116716,10 +116710,10 @@
   {
     "vedette": "salour",
     "variants": [],
-    "body": "-<b>lourian</b>, saleur, celui qui sale (Gr.) ;",
-    "headHtml": "<b>salour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. -<span class=\"form\"><b>lerion</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. -<span class=\"form\"><b>lerion</b></span>",
-    "annotationsPlain": "m. pl. - lerion"
+    "body": "saleur, celui qui sale (Gr.) ;",
+    "headHtml": "<b>salour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. -<span class=\"form\"><b>lerion</b></span>, -<span class=\"form\"><b>lourian</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. -<span class=\"form\"><b>lerion</b></span>, -<span class=\"form\"><b>lourian</b></span>",
+    "annotationsPlain": "m. pl. - lerion, - lourian"
   },
   {
     "vedette": "salpestr",
@@ -129382,10 +129376,10 @@
   {
     "vedette": "tigr",
     "variants": [],
-    "body": "-<b>en</b>, (l’A.).",
-    "headHtml": "<b>tigr</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> ed</b></span>, <i>f.</i></span>",
-    "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> ed</b></span>, <i>f.</i>",
-    "annotationsPlain": "m. pl. ed, f."
+    "body": "",
+    "headHtml": "<b>tigr</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> ed</b></span>, <i>f.</i> -<span class=\"form\"><b>en</b></span>, (l’A.).</span>",
+    "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> ed</b></span>, <i>f.</i> -<span class=\"form\"><b>en</b></span>, (l’A.).",
+    "annotationsPlain": "m. pl. ed, f. - en, (l’a.)."
   },
   {
     "vedette": "tihein",
@@ -134531,10 +134525,10 @@
   {
     "vedette": "truheg",
     "variants": [],
-    "body": "-<i>higed</i>, (un) misérable, gredin, malotru ;",
-    "headHtml": "<b>truheg</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. -<span class=\"form\"><b>heged</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. -<span class=\"form\"><b>heged</b></span>",
-    "annotationsPlain": "m. pl. - heged"
+    "body": "(un) misérable, gredin, malotru ;",
+    "headHtml": "<b>truheg</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. -<span class=\"form\"><b>heged</b></span>, -<span class=\"form\"><i>higed</i></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. -<span class=\"form\"><b>heged</b></span>, -<span class=\"form\"><i>higed</i></span>",
+    "annotationsPlain": "m. pl. - heged, - higed"
   },
   {
     "vedette": "truhègeh",

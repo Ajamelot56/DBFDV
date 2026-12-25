@@ -196,7 +196,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11412 articles', run.entries.length === 11412, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '823ebcae04f4097dddc999030d67463338ac923635d8f1c3c177c270f1f0e75c',
+  === '5d5cda4b78704e4fbb5a523560614c988e142937a0b38ad99530f205148b44a0',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1383,6 +1383,84 @@ const urUn = rUr.results.find(s => s.e.vedette === 'un');
 check('ur : article un retrouvé en zone titre', !!urUn && urUn.sc === 95 && urUn.zone === 'head'
   && rUr.results.indexOf(urUn) < 50,
   rUr.results.slice(0, 5).map(s => s.sc + ':' + s.zone + ':' + s.e.vedette).join(' | '));
+
+// 54. tirets de source : composes, formes élidées et renvois « id. »
+const menahigiah = entryByName('menahigiah');
+check('menahigiah : « - id. » produit un renvoi vers menahereh', (() => {
+  return menahigiah && /data-q="menahereh"/.test(menahigiah.redirectHtml || '');
+})(), menahigiah ? menahigiah.redirectHtml || 'renvoi absent' : 'article absent');
+const goaiennek = entryByName('goaiennek');
+check('goaiennek : goè- est une variante et adj. rejoint le titre', (() => {
+  return goaiennek && goaiennek.variants.some(v => v.text === 'goè-' && v.trailingHyphen === '-')
+    && /<b>goè<\/b>-/.test(goaiennek.headHtml)
+    && goaiennek.annotationsPlain === 'adj.' && plainText(goaiennek.body) === 'veineux ;';
+})(), goaiennek ? goaiennek.headHtml + ' | ' + goaiennek.body : 'article absent');
+const podourArgand = entryByName('podour-argand');
+check('podour-argand : compose en une vedette et pluriel complet', (() => {
+  return podourArgand && !entryByName('podour')
+    && podourArgand.vedetteHtml === '<b>podour</b>-<i>argand</i>'
+    && podourArgand.headHtml.includes('<span class="form"><b>poderion</b>-<i>argand</i></span>')
+    && plainText(podourArgand.body) === 'orfèvre (l’A.).';
+})(), podourArgand ? podourArgand.headHtml + ' | ' + podourArgand.body : 'article absent');
+for (const [name, forms, definition] of [
+  ['ingailhour', ['-lherion', '-lerion'], 'répartiteur, distributeur ;'],
+  ['salour', ['-lerion', '-lourian'], 'saleur, celui qui sale (Gr.) ;'],
+  ['truheg', ['-heged', '-higed'], '(un) misérable, gredin, malotru ;'],
+  ['kansort', ['-éz', 'pl. ed'], 'compagnon, ami ; er h. le gaillard ;'],
+  ['tigr', ['-en'], '']
+]) {
+  check(name + ' : formes à tiret dans le titre, définition au corps', (() => {
+    const e = entryByName(name);
+    const head = plainText(e && e.headHtml);
+    return e && forms.every(form => head.includes(form)) && plainText(e.body) === definition;
+  })(), (() => {
+    const e = entryByName(name);
+    return e ? plainText(e.headHtml) + ' | ' + plainText(e.body) : 'article absent';
+  })());
+}
+
+// 55. recherche : une occurrence en mot entier entre parenthèses est
+// dépriorisée, mais reste au-dessus d'une préfixe ou d'une partie de mot.
+function syntheticSearch(articles, term) {
+  const synthetic = generateHTML(articles, []);
+  const script = synthetic.match(/<script>([\s\S]*)<\/script>/)[1];
+  const elements = {};
+  const get = id => {
+    if (!elements[id]) elements[id] = {
+      innerHTML: '', value: '', listeners: {},
+      addEventListener(ev, fn) { this.listeners[ev] = fn; },
+      querySelectorAll() { return []; }
+    };
+    return elements[id];
+  };
+  const doc = { getElementById: get, addEventListener() {}, querySelectorAll() { return []; } };
+  const loc = { search: '', pathname: '/' };
+  const hist = { pushState() {} };
+  const win = { addEventListener() {} };
+  const runner = new Function('document', 'window', 'location', 'history',
+    script + '\n;return { search, getResults: () => lastResults };')(doc, win, loc, hist);
+  get('inputTextArea').value = term;
+  runner.search();
+  return runner.getResults().map(s => ({ vedette: s.e.vedette, sc: s.sc, zone: s.zone, whole: s.whole }));
+}
+const ranking = syntheticSearch([
+  { vedette: 'normal', variants: [], body: 'une cible definition.' },
+  { vedette: 'parenthese', variants: [], body: 'une (cible) definition.' },
+  { vedette: 'cibleextra', variants: [], body: 'autre definition.' },
+  { vedette: 'autre', variants: [], body: 'une anticible definition.' }
+], 'cible');
+check('parenthèses : ordre normal 75, parenthèse 66, préfixe 65, partie 30', (() => {
+  return JSON.stringify(ranking.map(r => r.vedette + ':' + r.sc)) === JSON.stringify([
+    'normal:75', 'parenthese:66', 'cibleextra:65', 'autre:30'
+  ]) && ranking[1].whole;
+})(), JSON.stringify(ranking));
+const mixedRanking = syntheticSearch([
+  { vedette: 'mixte', variants: [], body: '(cible) puis cible.' },
+  { vedette: 'cibleextra', variants: [], body: 'autre definition.' }
+], 'cible');
+check('parenthèses : une occurrence hors parenthèses revalorise l’article', (() => {
+  return mixedRanking[0] && mixedRanking[0].vedette === 'mixte' && mixedRanking[0].sc === 75;
+})(), JSON.stringify(mixedRanking));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
