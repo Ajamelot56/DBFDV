@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11413 articles', run.entries.length === 11413, String(run.entries.length));
+check('corpus : 11412 articles', run.entries.length === 11412, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'a44220b01c2ab85c36421289168b01180d676c36af71ea9e1b27d472f2dd6fdc',
+  === '71c8d0cff12170eb38f10f85d724f75d5f5caa74daf1faff7f96971e784f119b',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1507,6 +1507,18 @@ const rMalloh = q('malloh');
 check('malloh : la recherche renvoie son entrée autonome en premier', (() => {
   return rMalloh.results[0] && rMalloh.results[0].e.vedette === 'malloh' && rMalloh.results[0].sc === 100;
 })(), rMalloh.results.slice(0, 3).map(s => s.sc + ':' + s.e.vedette).join(','));
+
+// 57. « mieux » avant une variante avec notice grammaticale : la mention
+// appartient à la vedette, et la forme ne devient pas un article parasite.
+check('adoratour : « mieux adorér » est une variante et le corps est complet', (() => {
+  const a = entryByName('adoratour');
+  return a && a.variants.some(v => v.text === 'adorér' && v.mention === 'mieux')
+    && /<span class="mention">mieux<\/span> <b>adorér<\/b>/.test(a.headHtml)
+    && /^adorateur/.test(plainText(a.body)) && !entryByName('adorér');
+})(), entryByName('adoratour') ? entryByName('adoratour').headHtml + ' | ' + entryByName('adoratour').body : 'article absent');
+const rAdorer = q('adorér');
+check('adorér : retrouvé comme variante de adoratour', rAdorer.results.some(s => s.e.vedette === 'adoratour'),
+  rAdorer.results.slice(0, 3).map(s => s.e.vedette).join(','));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

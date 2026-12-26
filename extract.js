@@ -293,6 +293,19 @@ function groupTest(content, tokens, bi) {
     return original || groupTestImpl(content, tokens, bi, true);
 }
 
+// « mieux X, notice » : la mention accompagne la variante suivante. La
+// notice immédiate évite d'absorber « mieux » dans une définition ou un
+// article de suffixe dont le texte suit directement la forme.
+function isMieuxVariantLead(tokens, i) {
+    if (!/^(?:[,;:]\s*)?mieux\s*$/i.test(tokens[i].text)) return false;
+    const variant = tokens[i + 1];
+    const separator = tokens[i + 2];
+    const notice = tokens[i + 3];
+    return variant && (variant.type === 'b' || variant.type === 'i')
+        && separator && separator.type === 'text' && /^[,\s]*$/.test(separator.text)
+        && notice && (notice.type === 'i' || notice.type === 'b') && isNotice(notice.text);
+}
+
 function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
     const variants = [];
     // article de suffixe à tiret hors du gras (« -<b>ig</b> ») : la vedette est
@@ -415,6 +428,14 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
             }
             const tr = t.text.trim();
             if (/^(?:\s|\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006)*$/.test(t.text)) { scan += t.text.length; i++; continue; }
+            // « mieux X, notice » : « mieux » est la mention de la variante,
+            // pas le début de la définition de la vedette précédente.
+            if (isMieuxVariantLead(tokens, i)) {
+                pendingLead = t.text.trim().replace(/^[,;:]\s*/, '');
+                scan += t.text.length;
+                i++;
+                continue;
+            }
             const inMultitokenMention = allowMultitokenMention && parenDepth > 0 && mentionStart >= 0;
             const afterClosedMention = allowMultitokenMention && closedMultitokenMention
                 && /^[\s,;:]*$/.test(t.text.slice(lastClose + 1));
@@ -528,7 +549,7 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
             }
             return null;
         }
-        if (coordSep || chunkOk(before)) {
+        if (coordSep || chunkOk(before) || (pendingLead && /^mieux$/i.test(pendingLead))) {
             // une virgule stylée isolée (comme dans les <h1>) n'est pas une variante
             const cand = t.text.replace(/\s+/g, ' ').trim();
             // fragments d'étiquettes coupées par le style (« 3 » + « e » = 3e,

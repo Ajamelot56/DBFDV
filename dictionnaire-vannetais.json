@@ -678,15 +678,22 @@
   },
   {
     "vedette": "adoratour",
-    "variants": [],
-    "body": "mieux",
-    "headHtml": "<b>adoratour</b>"
-  },
-  {
-    "vedette": "adorér",
-    "variants": [],
+    "variants": [
+      {
+        "text": "adorér",
+        "italic": false,
+        "tokIdx": 581,
+        "parts": [
+          {
+            "text": "adorér",
+            "italic": false
+          }
+        ],
+        "mention": "mieux"
+      }
+    ],
     "body": "adorateur ; <i>f.</i> <b>adoreréz</b>, pl.<b> ed</b>, adoratrice.",
-    "headHtml": "<b>adorér</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-rerion</b></span></span>",
+    "headHtml": "<b>adoratour</b><span class=\"sep\">, </span><span class=\"mention\">mieux</span> <b>adorér</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-rerion</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>-rerion</b></span>",
     "annotationsPlain": "m. pl. -rerion"
   },
