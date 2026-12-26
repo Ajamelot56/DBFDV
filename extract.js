@@ -1848,6 +1848,42 @@ function startsWithIdReference(text) {
     return false;
 }
 
+// Un « etc. » terminal peut renvoyer aux différents sens du radical lorsque
+// toute la définition tient en une seule phrase. Les exemples entre
+// parenthèses, les énumérations précédées d'une autre phrase (« De même … »)
+// et les définitions qui continuent après « etc. » ne sont pas assimilés :
+// leur sens dépend du contexte et un renvoi automatique serait trompeur.
+function terminalEtcReference(text) {
+    const plain = referencePlain(text);
+    let depth = 0, last = -1;
+    for (let i = 0; i < plain.length; i++) {
+        if (plain[i] === '(') depth++;
+        else if (plain[i] === ')' && depth > 0) depth--;
+        else if (depth === 0 && plain.slice(i, i + 4).toLowerCase() === 'etc.') {
+            last = i;
+            i += 3;
+        }
+    }
+    if (last < 0) return false;
+    const before = plain.slice(0, last);
+    const after = plain.slice(last + 4).trim();
+    // Seule la ponctuation finale est tolérée après « etc. ». Une phrase ou
+    // une définition précédente exclut le cas (« se faire tard. De même … »).
+    return /^[;.]?$/.test(after) && !/[.!?;]\s+/.test(before);
+}
+
+function findTerminalEtcTarget(list, index) {
+    const currentKey = referenceKey(list[index].vedette);
+    for (let j = index - 1; j >= 0; j--) {
+        const targetKey = referenceKey(list[j].vedette);
+        // Le radical est une vedette antérieure du même paragraphe, avec un
+        // préfixe strict et suffisamment long pour éviter les faux voisins.
+        if (targetKey.length >= 4 && targetKey !== currentKey
+            && currentKey.startsWith(targetKey)) return list[j];
+    }
+    return null;
+}
+
 // Règles générales, sans exception vedette par vedette. Le texte d'origine
 // est toujours conservé (un « etc. » déplacé en ligne de vedette y est
 // réinjecté ; un mot rendu cliquable garde son balisage d'origine) :
@@ -1980,7 +2016,18 @@ function annotateRefs(articles) {
                 }
                 continue;
             }
-            // 3. corps commençant par « etc. » : énumération de formes ou de
+            // 3. définition unique terminée par « etc. » : le renvoi vise le
+            // radical antérieur du paragraphe, qui en rappelle les autres sens
+            const terminalEtc = terminalEtcReference(plain);
+            if (terminalEtc) {
+                const target = findTerminalEtcTarget(list, i);
+                if (target && !a.redirectHtml) {
+                    a.redirectHtml = '→ voir ' + linkTo(target.vedette);
+                    nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
+                }
+                continue;
+            }
+            // 4. corps commençant par « etc. » : énumération de formes ou de
             // variantes
             if (/^etc\.,?\s+/i.test(plain)) {
                 // une série qui contient un participe et sa forme sera déplacée

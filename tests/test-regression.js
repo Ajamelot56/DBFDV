@@ -694,6 +694,32 @@ check('brehonen : formes en vedette, définition au corps', (() => {
     && /^miette, morceau/.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'brehonen mal traité');
 
+// 39 bis. « etc. » terminal dans une définition unique : le renvoi vers le
+// radical est utile, mais les exemples, les phrases supplémentaires et les
+// définitions qui continuent après « etc. » ne doivent pas en produire un.
+check('barlennad : « etc. » terminal renvoie à barlen', (() => {
+  const a = run.entries.find(e => e.vedette === 'barlennad');
+  return a && /data-q="barlen"/.test(a.redirectHtml || '')
+    && /plein le giron, etc\./.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'redirection absente ou incorrecte');
+check('skrapareh : « etc. » terminal renvoie à skrap', (() => {
+  const a = run.entries.find(e => e.vedette === 'skrapareh');
+  return a && /data-q="skrap"/.test(a.redirectHtml || '')
+    && /action d’enlever, etc\./.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'redirection absente ou incorrecte');
+check('splujen et huilhér : « etc. » sans radical identifiable reste sans renvoi', (() => {
+  return ['splujen', 'huilhér'].every(name => {
+    const a = run.entries.find(e => e.vedette === name);
+    return a && !a.redirectHtml;
+  });
+})(), 'renvoi indu');
+check('etc. parenthétique, après « De même » ou suivi d’une autre définition : pas de renvoi', (() => {
+  return ['dibabein', 'devéhatat', 'skarhereh'].every(name => {
+    const a = run.entries.find(e => e.vedette === name);
+    return a && !a.redirectHtml;
+  });
+})(), 'renvoi indu');
+
 // 40. harmonisation des participes : la mention et sa forme sont ensemble
 // dans la ligne de vedette (« part. eit », « part. et ») ; kir reste un cas
 // particulier : son « p. eit » appartient à un dérivé mentionné dans le corps

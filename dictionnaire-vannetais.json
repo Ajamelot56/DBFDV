@@ -9495,7 +9495,8 @@
     "body": "plein le giron, etc.",
     "headHtml": "<b>barlennad</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "annotationsHtml": "<i>f.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "f. pl. eu"
+    "annotationsPlain": "f. pl. eu",
+    "redirectHtml": "→ voir <a href=\"?q=barlen\" data-q=\"barlen\">barlen</a>"
   },
   {
     "vedette": "barlen",
@@ -121182,7 +121183,8 @@
     "body": "action d’enlever, etc. ;",
     "headHtml": "<b>skrapareh</b><span class=\"sep\">, </span><b>-reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
+    "annotationsPlain": "m. pl. eu",
+    "redirectHtml": "→ voir <a href=\"?q=skrap\" data-q=\"skrap\">skrap</a>"
   },
   {
     "vedette": "skrapour",
