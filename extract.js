@@ -1872,8 +1872,8 @@ function startsWithIdReference(text) {
 // Un « etc. » terminal peut renvoyer aux différents sens du radical lorsque
 // toute la définition tient en une seule phrase. Les exemples entre
 // parenthèses, les énumérations précédées d'une autre phrase (« De même … »)
-// et les définitions qui continuent après « etc. » ne sont pas assimilés :
-// leur sens dépend du contexte et un renvoi automatique serait trompeur.
+// et les définitions qui continuent après « etc. » ne sont pas assimilées
+// par cette règle terminale (le cas borné est traité séparément ci-dessous).
 function terminalEtcReference(text) {
     const plain = referencePlain(text);
     let depth = 0, last = -1;
@@ -1891,6 +1891,33 @@ function terminalEtcReference(text) {
     // Seule la ponctuation finale est tolérée après « etc. ». Une phrase ou
     // une définition précédente exclut le cas (« se faire tard. De même … »).
     return /^[;.]?$/.test(after) && !/[.!?;]\s+/.test(before);
+}
+
+// Cas borné d'une definition qui continue après « etc. » : « action de
+// vider, etc. ; raffinage ». On ne retient que la première definition, sans
+// phrase ou definition précédente, et un « etc. » hors parenthèses.
+function continuedEtcReference(text) {
+    const plain = referencePlain(text);
+    let depth = 0;
+    for (let i = 0; i < plain.length; i++) {
+        if (plain[i] === '(') depth++;
+        else if (plain[i] === ')' && depth > 0) depth--;
+        else if (depth === 0 && plain.slice(i, i + 4).toLowerCase() === 'etc.') {
+            const before = plain.slice(0, i);
+            const after = plain.slice(i + 4).trim();
+            if (before.trim() && /^;\s*\S/.test(after) && !/[.!?;]\s+/.test(before)) {
+                return { before };
+            }
+            return null;
+        }
+    }
+    return null;
+}
+
+function referenceWords(value) {
+    const normalized = referencePlain(value).normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return normalized.match(/[a-z0-9]+/g) || [];
 }
 
 function findTerminalEtcTarget(list, index) {
@@ -2048,7 +2075,21 @@ function annotateRefs(articles) {
                 }
                 continue;
             }
-            // 4. corps commençant par « etc. » : énumération de formes ou de
+            // 4. « etc. » qui clôt la première definition et est suivi d'une
+            // autre definition : le voisin lexicalement proche peut donner le
+            // contexte (« action de vider, etc. ; » → skarhein).
+            const continuedEtc = continuedEtcReference(plain);
+            if (continuedEtc) {
+                const target = findIdReferenceTarget(list, i);
+                const targetWord = target && referenceWords(target.body)[0];
+                const beforeWords = referenceWords(continuedEtc.before);
+                if (target && targetWord && beforeWords.includes(targetWord) && !a.redirectHtml) {
+                    a.redirectHtml = '→ voir ' + linkTo(target.vedette);
+                    nbRefs++; log(a.vedette + ' → ' + target.vedette + '  ::  ' + plain);
+                }
+                continue;
+            }
+            // 5. corps commençant par « etc. » : énumération de formes ou de
             // variantes
             if (/^etc\.,?\s+/i.test(plain)) {
                 // une série qui contient un participe et sa forme sera déplacée

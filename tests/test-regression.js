@@ -695,8 +695,8 @@ check('brehonen : formes en vedette, définition au corps', (() => {
 })(), 'brehonen mal traité');
 
 // 39 bis. « etc. » terminal dans une définition unique : le renvoi vers le
-// radical est utile, mais les exemples, les phrases supplémentaires et les
-// définitions qui continuent après « etc. » ne doivent pas en produire un.
+// radical est utile, mais les exemples et les phrases supplémentaires restent
+// sans renvoi, sauf le cas borné de définition continuée testé ci-dessous.
 check('barlennad : « etc. » terminal renvoie à barlen', (() => {
   const a = run.entries.find(e => e.vedette === 'barlennad');
   return a && /data-q="barlen"/.test(a.redirectHtml || '')
@@ -707,14 +707,19 @@ check('skrapareh : « etc. » terminal renvoie à skrap', (() => {
   return a && /data-q="skrap"/.test(a.redirectHtml || '')
     && /action d’enlever, etc\./.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'redirection absente ou incorrecte');
+check('skarhereh : « etc. » suivi d’une autre définition renvoie à skarhein', (() => {
+  const a = run.entries.find(e => e.vedette === 'skarhereh');
+  return a && /data-q="skarhein"/.test(a.redirectHtml || '')
+    && /action de vider, etc\.\s*; raffinage/.test(a.body.replace(/<[^>]+>/g, ''));
+})(), 'redirection absente ou incorrecte');
 check('splujen et huilhér : « etc. » sans radical identifiable reste sans renvoi', (() => {
   return ['splujen', 'huilhér'].every(name => {
     const a = run.entries.find(e => e.vedette === name);
     return a && !a.redirectHtml;
   });
 })(), 'renvoi indu');
-check('etc. parenthétique, après « De même » ou suivi d’une autre définition : pas de renvoi', (() => {
-  return ['dibabein', 'devéhatat', 'skarhereh'].every(name => {
+check('etc. parenthétique ou après « De même » : pas de renvoi', (() => {
+  return ['dibabein', 'devéhatat'].every(name => {
     const a = run.entries.find(e => e.vedette === name);
     return a && !a.redirectHtml;
   });
