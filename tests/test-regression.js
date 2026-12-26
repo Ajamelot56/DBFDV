@@ -87,7 +87,7 @@ check('behiér : forme fléchie de bah déplacée en annotation (zone anno)', z3
   && z3.results[0].e.vedette === 'bah', z3.results.slice(0, 2).map(s => s.zone + ':' + s.e.vedette).join(', '));
 
 // 7. articles du chantier d'extraction
-for (const w of ['-a', 'greilh', 'meurbet', 'rehadein', 'askornet', 'ankoéhenek', 'diskourrein', 'unañnik']) {
+for (const w of ['-a', 'greilh', 'meurbet', 'rehadein', 'askornet', 'ankoéhenek', 'unañnik']) {
   const r = q(w);
   check('recherche « ' + w + ' » : 1er = ' + w, r.results[0] && r.results[0].e.vedette === w, r.results.slice(0, 2).map(s => s.zone + ':' + s.e.vedette).join(', '));
 }
@@ -194,9 +194,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11412 articles', run.entries.length === 11412, String(run.entries.length));
+check('corpus : 11410 articles', run.entries.length === 11410, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '71c8d0cff12170eb38f10f85d724f75d5f5caa74daf1faff7f96971e784f119b',
+  === 'b565b0072957715f1cef6497dcfbbaaa9b60721162a363c27ecfc05c4fe93ab1',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -713,13 +713,15 @@ check('skarhereh : « etc. » suivi d’une autre définition renvoie à skarhei
   return a && /data-q="skarhein"/.test(a.redirectHtml || '')
     && /action de vider, etc\.\s*; raffinage/.test(a.body.replace(/<[^>]+>/g, ''));
 })(), 'redirection absente ou incorrecte');
-check('devéhatat : « De même … etc. » renvoie à toute la série', (() => {
+check('devéhatat sans redirection, deùéhat vers la série', (() => {
   const a = run.entries.find(e => e.vedette === 'devéhatat');
-  const h = a ? a.redirectHtml || '' : '';
-  return a && ['devéhan', 'devéhat', 'devéhadeu'].every(t => h.includes('data-q="' + t + '"'))
-    && !h.includes('data-q="devéhatat"')
-    && /se faire tard\. De même/.test(a.body.replace(/<[^>]+>/g, ''));
-})(), 'redirection absente ou incorrecte');
+  const v = run.entries.find(e => e.vedette === 'deùéhat');
+  const vh = v ? v.redirectHtml || '' : '';
+  return a && v
+    && a.body.replace(/<[^>]+>/g, '').trim() === 'se faire tard.' && !a.redirectHtml
+    && ['devéhan', 'devéhat', 'devéhadeu'].every(t => vh.includes('data-q="' + t + '"'))
+    && v.variants.some(x => x.text === '-han') && /etc\./.test(v.headHtml);
+})(), 'redirection ou séparation incorrecte');
 check('splujen et huilhér : « etc. » sans radical identifiable reste sans renvoi', (() => {
   return ['splujen', 'huilhér'].every(name => {
     const a = run.entries.find(e => e.vedette === name);
@@ -1532,6 +1534,59 @@ check('adoratour : « mieux adorér » est une variante et le corps est complet'
 const rAdorer = q('adorér');
 check('adorér : retrouvé comme variante de adoratour', rAdorer.results.some(s => s.e.vedette === 'adoratour'),
   rAdorer.results.slice(0, 3).map(s => s.e.vedette).join(','));
+
+// 58. fusions de vedettes et connecteurs terminaux de série
+const antEntry = entryByName('ant');
+check('ant et and : une entrée, variantes et notices dans l’ordre de la source', (() => {
+  return antEntry && !entryByName('and')
+    && antEntry.variants.some(v => v.text === 'and')
+    && plainText(antEntry.body) === 'raie, creux entre deux sillons.'
+    && plainText(antEntry.headHtml) === 'ant, m. pl. eu ; and, pl. andeu';
+})(), antEntry ? antEntry.headHtml + ' | ' + antEntry.body : 'article absent');
+check('and : retrouvé comme variante de ant', q('and').results.some(s => s.e.vedette === 'ant'));
+
+const bauzerEntry = entryByName('bauzér');
+check('bauzér et bauzet : fusion dans l’ordre de la source, baujér distinct', (() => {
+  return bauzerEntry && !entryByName('bauzet') && entryByName('baujér')
+    && bauzerEntry.variants.some(v => v.text === 'bauzet')
+    && plainText(bauzerEntry.body) === 'bavette (d’un tablier), piécette.'
+    && plainText(bauzerEntry.headHtml) === 'bauzér, m. pl. ieu ; bauzet, m. pl. eu'
+    && /dalot/.test(entryByName('baujér').body);
+})(), bauzerEntry ? bauzerEntry.headHtml + ' | ' + bauzerEntry.body : 'article absent');
+check('bauzet : retrouvé comme variante de bauzér', q('bauzet').results.some(s => s.e.vedette === 'bauzér'));
+
+check('badailhour : connecteur final et retiré', (() => {
+  const e = entryByName('badailhour');
+  return e && plainText(e.body) === 'bâilleur ;' && !/\bet\s*$/.test(plainText(e.body));
+})(), entryByName('badailhour') ? entryByName('badailhour').body : 'article absent');
+check('dornig : « De même » retiré, dournad suit la règle générale du paragraphe', (() => {
+  const e = entryByName('dornig'), r = entryByName('dournad');
+  return e && plainText(e.body) === 'petite main.' && r && r.redirectHtml
+    && /data-q="dornig"/.test(r.redirectHtml) && /data-q="dornet mat"/.test(r.redirectHtml);
+})(), 'corps ou redirection incorrect');
+check('tigr : aucune définition inventée', (() => {
+  const e = entryByName('tigr');
+  return e && plainText(e.body) === '' && /m\./.test(e.annotationsPlain || '');
+})(), 'définition ou article incorrect');
+
+const diskourEntry = entryByName('diskour');
+check('diskour : « id., -ein » et diskourrein fusionnés, homonyme diskourein conservé', (() => {
+  const homonym = entryByName('diskourein');
+  return diskourEntry && !entryByName('diskourrein')
+    && (diskourEntry.heads || []).includes('diskourein')
+    && (diskourEntry.heads || []).includes('diskourrein')
+    && /dépendre, émonder, ébrancher/.test(plainText(diskourEntry.body))
+    && homonym && plainText(homonym.body) === 'discourir.';
+})(), diskourEntry ? diskourEntry.headHtml + ' | ' + diskourEntry.body : 'article absent');
+check('diskourrein : retrouvé comme forme de diskour', (() => {
+  const r = q('diskourrein');
+  return r.results[0] && r.results[0].e.vedette === 'diskour' && r.results[0].zone === 'head';
+})(), q('diskourrein').results.slice(0, 2).map(s => s.zone + ':' + s.e.vedette).join(','));
+check('diskourein : les deux sens homonymes restent retrouvables', (() => {
+  const r = q('diskourein');
+  return r.results.some(s => s.e.vedette === 'diskour')
+    && r.results.some(s => s.e.vedette === 'diskourein' && plainText(s.e.body) === 'discourir.');
+})(), q('diskourein').results.slice(0, 3).map(s => s.e.vedette).join(','));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

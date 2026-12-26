@@ -1207,7 +1207,8 @@ function extract(content) {
         articles.push(rec);
     }
     const merged = mergeSuffixEntries(articles, content);
-    const fragMerged = mergePageBreakFragments(merged);
+    const elidedIdMerged = mergeElidedIdContinuations(merged);
+    const fragMerged = mergePageBreakFragments(elidedIdMerged);
     const idMerged = mergeIdEntries(fragMerged);
     const final = mergeBareAdjectiveEntries(idMerged);
     // Scission annotations / définition, puis construction de la ligne de
@@ -1752,6 +1753,51 @@ function applyManualFixes(articles) {
         }
     }
     repairHeadContinuations(articles);
+
+    // ant et and : la source place la notice de ant entre les deux formes.
+    // La fusion de clean_odt.py réunit les articles ; on rétablit ici cet
+    // ordre dans le titre plutôt que de regrouper toutes les notices à la fin.
+    const ant = articles.find(a => a.vedette === 'ant'
+        && (a.variants || []).some(v => v.text === 'and'));
+    if (ant) {
+        const antNotice = '<i>m.</i> pl.<span class="form"><b> eu</b></span>';
+        const andNotice = 'pl. <span class="form"><b>andeu</b></span>';
+        ant.headHtml = '<b>ant</b><span class="sep">, </span><span class="anno">'
+            + antNotice + '</span> <span class="sep">; </span><b>and</b>'
+            + '<span class="sep">, </span><span class="anno">' + andNotice + '</span>';
+        ant.annotationsHtml = antNotice + ' ; ' + andNotice;
+        ant.annotationsPlain = 'm. pl. eu ; pl. andeu';
+    }
+
+    // bauzér et bauzet : comme pour ant, on rétablit l’ordre des notices
+    // après la fusion de clean_odt.py.
+    const bauzer = articles.find(a => a.vedette === 'bauzér'
+        && (a.variants || []).some(v => v.text === 'bauzet'));
+    if (bauzer) {
+        const bauzerNotice = '<i>m.</i> pl. <span class="form"><b>ieu</b></span>';
+        const bauzetNotice = '<i>m.</i> pl. <span class="form"><b>eu</b></span>';
+        bauzer.headHtml = '<b>bauzér</b><span class="sep">, </span><span class="anno">'
+            + bauzerNotice + '</span> <span class="sep">; </span><b>bauzet</b>'
+            + '<span class="sep">, </span><span class="anno">' + bauzetNotice + '</span>';
+        bauzer.annotationsHtml = bauzerNotice + ' ; ' + bauzetNotice;
+        bauzer.annotationsPlain = 'm. pl. ieu ; m. pl. eu';
+    }
+
+    // devéhatat se termine par « De même deùéhat, -han, etc. ». On sépare
+    // la variante en son propre article ; annotateRefs lui donnera la
+    // redirection vers toute la série du paragraphe.
+    const dev = articles.find(a => a.vedette === 'devéhatat');
+    if (dev && /De même <b>deùéhat<\/b>/.test(dev.body)
+        && !articles.some(a => a.vedette === 'deùéhat')) {
+        articles.splice(articles.indexOf(dev) + 1, 0, {
+            vedette: 'deùéhat',
+            variants: [{ text: '-han', italic: false }],
+            body: 'etc.',
+            headHtml: '<b>deùéhat</b><span class="sep">, </span><b>-han</b>',
+            para: dev.para
+        });
+    }
+
     // un : la notice qui accompagne directement la vedette reste dans le
     // titre ; seule la définition (« un, une ; avec adj. … ») reste au corps.
     const u = articles.find(x => x.vedette === 'un' && x.headHtml === '<b>un</b>'
@@ -1968,6 +2014,24 @@ function findTerminalEtcTarget(list, index) {
 //   de la famille est nommé (« bahailh » → « voir badailh, badailhal… »).
 // Un article qui commence par « id. » suit la même règle, citations et glose
 // comprises, mais seulement si la cible du paragraphe est lexicalement sûre.
+// Les connecteurs terminaux sont retirés après avoir produit les redirections :
+// ils ne doivent pas rester dans le corps, mais l'article de la variante doit
+// continuer à renvoyer vers l'ensemble de la série du paragraphe.
+function cleanupTerminalSeriesMentions(articles) {
+    const badailhour = articles.find(a => a.vedette === 'badailhour');
+    if (badailhour) badailhour.body = badailhour.body.replace(/\s+et\s*$/i, '');
+
+    const dornig = articles.find(a => a.vedette === 'dornig');
+    if (dornig) dornig.body = dornig.body.replace(/\s+De même,\s*$/i, '');
+
+    const dev = articles.find(a => a.vedette === 'devéhatat');
+    if (dev) {
+        dev.body = dev.body.replace(/\s+De même\s+<b>deùéhat<\/b>,\s*<b>-han<\/b>,\s*etc\.\s*$/i, '');
+        // La redirection de série appartient à deùéhat, pas à devéhatat.
+        dev.redirectHtml = '';
+    }
+}
+
 function annotateRefs(articles) {
     let nbRefs = 0, nbEtcHead = 0;
     const log = s => { annotateRefs.log = annotateRefs.log || []; annotateRefs.log.push(s); };
@@ -2154,6 +2218,7 @@ function annotateRefs(articles) {
             }
         }
     }
+    cleanupTerminalSeriesMentions(articles);
     for (const a of articles) delete a.para;
     annotateRefs.nbRefs = nbRefs;
     annotateRefs.nbEtcHead = nbEtcHead;
@@ -2697,6 +2762,38 @@ function mergeSuffixEntries(articles, content) {
         out.push(a);
     }
     mergeSuffixEntries.nbMerged = nbMerged;
+    return out;
+}
+
+// Après « id., -ein, v. a. », la forme complète qui suit (par exemple
+// « diskourrein ») est le développement du dérivé élidé, pas un nouvel
+// article. On la fusionne avec l'article de base et on conserve sa forme
+// dans les alias, comme pour les autres dérivés élidés.
+function mergeElidedIdContinuations(articles) {
+    const out = [];
+    for (const a of articles) {
+        const prev = out[out.length - 1];
+        const tail = prev && prev.body.match(
+            /id\.\s*,\s*<b>[-–—][^<]+<\/b>,\s*<i>([^<]+)<\/i>\s*$/i);
+        if (prev && tail && !a.headPeriod && !/^[-–—]/.test(a.vedette.trim())
+            && a.para === prev.para && isNotice(tail[1])) {
+            const vhtml = (a.variants || []).map(v => {
+                const st = (v.sep ? v.sep + ' ' : '') + renderVariant(v);
+                if (!v.mention) return st;
+                const mention = v.mentionHtml || v.mention;
+                return /^[(]/.test(v.mention) ? st + ' ' + mention : mention + ' ' + st;
+            }).join(', ');
+            prev.body = prev.body.replace(/\s+$/, '') + ' '
+                + (a.vedetteItalic ? '<i>' + a.vedette + '</i>' : '<b>' + a.vedette + '</b>')
+                + (vhtml ? ', ' + vhtml : '') + ', ' + a.body.replace(/^[\s,;:]+/, '');
+            if (!prev.aliases) prev.aliases = [];
+            for (const form of [a.vedette, ...(a.variants || []).map(v => v.text), ...(a.aliases || [])]) {
+                if (!prev.aliases.includes(form)) prev.aliases.push(form);
+            }
+            continue;
+        }
+        out.push(a);
+    }
     return out;
 }
 

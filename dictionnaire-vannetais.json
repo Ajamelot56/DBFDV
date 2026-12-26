@@ -4156,17 +4156,23 @@
   },
   {
     "vedette": "ant",
-    "variants": [],
-    "body": "<i>m.</i> pl.<b> eu</b> ;",
-    "headHtml": "<b>ant</b>"
-  },
-  {
-    "vedette": "and",
-    "variants": [],
+    "variants": [
+      {
+        "text": "and",
+        "italic": false,
+        "tokIdx": 2526,
+        "parts": [
+          {
+            "text": "and",
+            "italic": false
+          }
+        ]
+      }
+    ],
     "body": "raie, creux entre deux sillons.",
-    "headHtml": "<b>and</b><span class=\"sep\">, </span><span class=\"anno\">pl. <span class=\"form\"><b>andeu</b></span></span>",
-    "annotationsHtml": "pl. <span class=\"form\"><b>andeu</b></span>",
-    "annotationsPlain": "pl. andeu"
+    "headHtml": "<b>ant</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span> <span class=\"sep\">; </span><b>and</b><span class=\"sep\">, </span><span class=\"anno\">pl. <span class=\"form\"><b>andeu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl.<span class=\"form\"><b> eu</b></span> ; pl. <span class=\"form\"><b>andeu</b></span>",
+    "annotationsPlain": "m. pl. eu ; pl. andeu"
   },
   {
     "vedette": "-ant",
@@ -8273,7 +8279,7 @@
   {
     "vedette": "badailhour",
     "variants": [],
-    "body": "bâilleur ; et",
+    "body": "bâilleur ;",
     "headHtml": "<b>badailhour</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-lherion</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>-lherion</b></span>",
     "annotationsPlain": "m. pl. -lherion"
@@ -10013,17 +10019,23 @@
   },
   {
     "vedette": "bauzér",
-    "variants": [],
-    "body": "<i>m.</i> pl. <b>ieu</b> ;",
-    "headHtml": "<b>bauzér</b>"
-  },
-  {
-    "vedette": "bauzet",
-    "variants": [],
+    "variants": [
+      {
+        "text": "bauzet",
+        "italic": false,
+        "tokIdx": 6224,
+        "parts": [
+          {
+            "text": "bauzet",
+            "italic": false
+          }
+        ]
+      }
+    ],
     "body": "bavette (d’un tablier), piécette.",
-    "headHtml": "<b>bauzet</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
-    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
-    "annotationsPlain": "m. pl. eu"
+    "headHtml": "<b>bauzér</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>ieu</b></span></span> <span class=\"sep\">; </span><b>bauzet</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>ieu</b></span> ; <i>m.</i> pl. <span class=\"form\"><b>eu</b></span>",
+    "annotationsPlain": "m. pl. ieu ; m. pl. eu"
   },
   {
     "vedette": "baù",
@@ -27185,14 +27197,27 @@
   {
     "vedette": "devéhatat",
     "variants": [],
-    "body": "se faire tard. De même <b>deùéhat</b>, <b>-han</b>, etc.",
+    "body": "se faire tard.",
     "aliases": [
       "devéhatathan"
     ],
     "headHtml": "<b>devéhatat</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
     "annotationsHtml": "<i>v. n.</i>",
     "annotationsPlain": "v. n.",
-    "redirectHtml": "→ voir <a href=\"?q=dev%C3%A9han\" data-q=\"devéhan\">devéhan</a>, <a href=\"?q=dev%C3%A9hat\" data-q=\"devéhat\">devéhat</a>, <a href=\"?q=dev%C3%A9hadeu\" data-q=\"devéhadeu\">devéhadeu</a>"
+    "redirectHtml": ""
+  },
+  {
+    "vedette": "deùéhat",
+    "variants": [
+      {
+        "text": "-han",
+        "italic": false
+      }
+    ],
+    "body": "",
+    "headHtml": "<b>deùéhat</b><span class=\"sep\">, </span><b>-han</b><span class=\"sep\">, </span><span class=\"anno\">etc.</span>",
+    "redirectHtml": "→ voir <a href=\"?q=dev%C3%A9han\" data-q=\"devéhan\">devéhan</a>, <a href=\"?q=dev%C3%A9hat\" data-q=\"devéhat\">devéhat</a>, <a href=\"?q=dev%C3%A9hadeu\" data-q=\"devéhadeu\">devéhadeu</a>, <a href=\"?q=dev%C3%A9hatat\" data-q=\"devéhatat\">devéhatat</a>",
+    "annotationsPlain": "etc."
   },
   {
     "vedette": "deveit",
@@ -35628,21 +35653,14 @@
   {
     "vedette": "diskour",
     "variants": [],
-    "body": "émondes ; id., <b>-ein</b>, <i>v. a.</i>",
+    "body": "émondes ; id., <b>-ein</b>, <i>v. a.</i> <b>diskourrein</b>, <i>v. a.</i> dépendre, émonder, ébrancher.",
     "aliases": [
-      "diskourein"
+      "diskourein",
+      "diskourrein"
     ],
     "headHtml": "<b>diskour</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span>",
     "annotationsHtml": "<i>s.</i>",
     "annotationsPlain": "s."
-  },
-  {
-    "vedette": "diskourrein",
-    "variants": [],
-    "body": "dépendre, émonder, ébrancher.",
-    "headHtml": "<b>diskourrein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
-    "annotationsHtml": "<i>v. a.</i>",
-    "annotationsPlain": "v. a."
   },
   {
     "vedette": "diskourein",
@@ -39920,7 +39938,7 @@
   {
     "vedette": "dornig",
     "variants": [],
-    "body": "petite main. De même,",
+    "body": "petite main.",
     "headHtml": "<b>dornig</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>dehornigeu</b></span>, <span class=\"form\"><b>deournigeu</b></span></span>",
     "annotationsHtml": "<i>m.</i> pl. <span class=\"form\"><b>dehornigeu</b></span>, <span class=\"form\"><b>deournigeu</b></span>",
     "annotationsPlain": "m. pl. dehornigeu, deournigeu"

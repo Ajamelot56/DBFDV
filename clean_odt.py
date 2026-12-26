@@ -288,6 +288,12 @@ def fix_source_formatting(html, stats):
         ('<i>m.</i>. pl.', '<i>m.</i> pl.'),
         # hual : point isolé après la virgule, avant la notice « v. n. »
         ('<b>hual</b>, .<i>v. n.</i> huer.', '<b>hual</b>, <i>v. n.</i> huer.'),
+        # ant et and : une seule entrée, avec les deux formes et leurs notices
+        ('<b>ant</b>, <i>m.</i> pl.<b> eu</b> ; <b>and</b>, pl. <b>andeu</b>,',
+         '<b>ant</b>, <b>and</b>, <i>m.</i> pl.<b> eu</b>, pl. <b>andeu</b>,'),
+        # bauzér et bauzet : une seule entrée dans leur paragraphe commun
+        ('<b>bauzér</b>, <i>m.</i> pl. <b>ieu</b> ; <b>bauzet</b>, <i>m.</i> pl. <b>eu</b>,',
+         '<b>bauzér</b>, <b>bauzet</b>, <i>m.</i> pl. <b>ieu</b>, <i>m.</i> pl. <b>eu</b>,'),
         # libr : graphies du comparatif et du superlatif signalées par A. Jamelot
         ('comp. <b>liproh</b>, sup. <b>lipran</b>',
          'comp. <b>libroh</b>, sup. <b>libran</b>'),
