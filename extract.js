@@ -1873,7 +1873,8 @@ function startsWithIdReference(text) {
 // toute la définition tient en une seule phrase. Les exemples entre
 // parenthèses, les énumérations précédées d'une autre phrase (« De même … »)
 // et les définitions qui continuent après « etc. » ne sont pas assimilées
-// par cette règle terminale (le cas borné est traité séparément ci-dessous).
+// par cette règle terminale (les cas « De même » et continués sont traités
+// séparément ci-dessous).
 function terminalEtcReference(text) {
     const plain = referencePlain(text);
     let depth = 0, last = -1;
@@ -1912,6 +1913,24 @@ function continuedEtcReference(text) {
         }
     }
     return null;
+}
+
+// « … De même X, Y, etc. » en fin de corps : la mention ouvre toute la
+// série du paragraphe, pas seulement les deux formes explicitement citées.
+function sameSeriesEtcReference(text) {
+    const plain = referencePlain(text);
+    let depth = 0, last = -1;
+    for (let i = 0; i < plain.length; i++) {
+        if (plain[i] === '(') depth++;
+        else if (plain[i] === ')' && depth > 0) depth--;
+        else if (depth === 0 && plain.slice(i, i + 4).toLowerCase() === 'etc.') {
+            last = i;
+            i += 3;
+        }
+    }
+    if (last < 0 || !/^[;.]?$/.test(plain.slice(last + 4).trim())) return false;
+    const before = plain.slice(0, last);
+    return /(?:^|[.!?;]\s+)de même\s+[^.!?]*$/i.test(before);
 }
 
 function referenceWords(value) {
@@ -2064,7 +2083,20 @@ function annotateRefs(articles) {
                 }
                 continue;
             }
-            // 3. définition unique terminée par « etc. » : le renvoi vise le
+            // 3. « De même X, Y, etc. » terminal : renvoi à toute la série
+            // apparentée du paragraphe, dans l’ordre de la source
+            if (sameSeriesEtcReference(plain)) {
+                const others = list.filter(x => x !== a
+                    && referenceKey(x.vedette) !== referenceKey(a.vedette)
+                    && referenceRelation(a, x));
+                if (others.length && !a.redirectHtml) {
+                    a.redirectHtml = '→ voir ' + others.map(x => linkTo(x.vedette)).join(', ');
+                    nbRefs++; log(a.vedette + ' → ' + others.map(x => x.vedette).join(', ')
+                        + '  ::  ' + plain);
+                }
+                continue;
+            }
+            // 4. définition unique terminée par « etc. » : le renvoi vise le
             // radical antérieur du paragraphe, qui en rappelle les autres sens
             const terminalEtc = terminalEtcReference(plain);
             if (terminalEtc) {
@@ -2075,7 +2107,7 @@ function annotateRefs(articles) {
                 }
                 continue;
             }
-            // 4. « etc. » qui clôt la première definition et est suivi d'une
+            // 5. « etc. » qui clôt la première definition et est suivi d'une
             // autre definition : le voisin lexicalement proche peut donner le
             // contexte (« action de vider, etc. ; » → skarhein).
             const continuedEtc = continuedEtcReference(plain);
@@ -2089,7 +2121,7 @@ function annotateRefs(articles) {
                 }
                 continue;
             }
-            // 5. corps commençant par « etc. » : énumération de formes ou de
+            // 6. corps commençant par « etc. » : énumération de formes ou de
             // variantes
             if (/^etc\.,?\s+/i.test(plain)) {
                 // une série qui contient un participe et sa forme sera déplacée
