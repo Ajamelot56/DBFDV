@@ -1304,6 +1304,34 @@ function extract(content) {
         }
         arm.body = '<b>arme</b>.';
     }
+    // betraven/boetraben : deux formes d'un même lexème dans le même
+    // paragraphe. La première n'a pas de définition propre ; on conserve
+    // l'ordre de la source et les deux notices dans la ligne de vedette.
+    const iBetraven = repaired.findIndex(a => a.vedette === 'betraven' && !a.body
+        && /betrav/.test(a.headHtml || ''));
+    if (iBetraven >= 0 && repaired[iBetraven + 1]
+        && repaired[iBetraven + 1].vedette === 'boetraben') {
+        const betraven = repaired[iBetraven];
+        const boetraben = repaired[iBetraven + 1];
+        betraven.headHtml = (betraven.headHtml || '') + ' <span class="sep">; </span>'
+            + (boetraben.headHtml || '');
+        betraven.variants = (betraven.variants || []).concat([
+            { text: boetraben.vedette, italic: !!boetraben.vedetteItalic },
+            ...(boetraben.variants || [])
+        ]);
+        betraven.annotationsPlain = [betraven.annotationsPlain, boetraben.annotationsPlain]
+            .filter(Boolean).join(' ; ');
+        if (betraven.annotationsHtml || boetraben.annotationsHtml) {
+            betraven.annotationsHtml = [betraven.annotationsHtml, boetraben.annotationsHtml]
+                .filter(Boolean).join(' ; ');
+        }
+        betraven.body = boetraben.body;
+        if (boetraben.aliases && boetraben.aliases.length) {
+            betraven.aliases = (betraven.aliases || []).concat(
+                boetraben.aliases.filter(x => !(betraven.aliases || []).includes(x)));
+        }
+        repaired.splice(iBetraven + 1, 1);
+    }
     const referenced = cleanupEtcBodies(annotateRefs(harmonizeParticiples(repaired)));
     moveBodySeriesAnnotations(referenced);
     return prepareHeadForms(normalizeFinalPunctuation(referenced));

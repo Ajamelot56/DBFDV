@@ -201,9 +201,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11409 articles', run.entries.length === 11409, String(run.entries.length));
+check('corpus : 11408 articles', run.entries.length === 11408, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '1d16b7c9d3c578e8742cccf186eb8f4bb922749fc09c0f887847c49e51b1e371',
+  === '2a6350cb964c6ab929ec37f6fd7b00e8d2270be3814fc67e29fde4ffdef4a6c5',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1647,14 +1647,23 @@ check('notices <i>m</i>. : point rétabli et définition séparée', (() => {
   const e = entryByName('achimant');
   return e && e.annotationsPlain === 'm.' && /^fin, achèvement/.test(plainText(e.body));
 })(), entryByName('achimant') ? entryByName('achimant').headHtml : 'article absent');
-check('arm : « arme » est la définition ; betraven conserve son annotation', (() => {
-  const arm = entryByName('arm'), betraven = entryByName('betraven');
-  return arm && betraven && arm.body === '<b>arme</b>.'
+check('arm : « arme » est la définition', (() => {
+  const arm = entryByName('arm');
+  return arm && arm.body === '<b>arme</b>.'
     && arm.annotationsPlain === 'm. pl. eu'
-    && !/arme/.test(arm.headHtml)
-    && betraven.body === ''
-    && /<span class="form"><b>betrav<\/b><\/span>/.test(betraven.headHtml);
+    && !/arme/.test(arm.headHtml);
 })(), 'définition ou annotation incorrecte');
+check('betraven et boetraben : une entrée, ordre de la source et notices réunis', (() => {
+  const e = entryByName('betraven');
+  return e && !entryByName('boetraben')
+    && e.variants.some(v => v.text === 'boetraben')
+    && plainText(e.body) === 'betterave.'
+    && plainText(e.headHtml) === 'betraven, f. pl. betrav ; boetraben, f. pl. boetrab'
+    && e.annotationsPlain === 'f. pl. betrav ; f. pl. boetrab'
+    && q('boetraben').results[0] && q('boetraben').results[0].e.vedette === 'betraven'
+    && q('betrav').results.some(s => s.e.vedette === 'betraven')
+    && q('boetrab').results.some(s => s.e.vedette === 'betraven');
+})(), 'fusion ou recherche incorrecte');
 check('labels plain-text : notices de genre et de nombre remontées', (() => {
   const cases = [
     ['héchennour', 'm. pl. -nerion', 'scieur.'],
