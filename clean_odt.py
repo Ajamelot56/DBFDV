@@ -306,6 +306,42 @@ def fix_source_formatting(html, stats):
         # libr : graphies du comparatif et du superlatif signalées par A. Jamelot
         ('comp. <b>liproh</b>, sup. <b>lipran</b>',
          'comp. <b>libroh</b>, sup. <b>libran</b>'),
+        # défauts typographiques et de balisage de la source
+        ('<b>dihuañnein</b>, <i>v. a.</i> . épousseter.',
+         '<b>dihuañnein</b>, <i>v. a.</i> épousseter.'),
+        ('<b>huinoen</b>.<i>f.</i>', '<b>huinoen</b>, <i>f.</i>'),
+        ('<b>lankreg</b>, <i>s.</i> . pl.', '<b>lankreg</b>, <i>s.</i> pl.'),
+        ('<b>chifrour</b>, m . pl.', '<b>chifrour</b>, <i>m.</i> pl.'),
+        ('<b>diglosadur</b>, m . action', '<b>diglosadur</b>, <i>m.</i> action'),
+        ('<b>tafetas</b>, m, taffetas.', '<b>tafetas</b>, <i>m.</i> taffetas.'),
+        ('<b>hoah</b>, conj. encore.', '<b>hoah</b>, <i>conj.</i> encore.'),
+        ('<b>pétremant</b> <i>conj.</i>', '<b>pétremant</b>, <i>conj.</i>'),
+        ('<b>al</b>,<i> adj</i>.', '<b>al</b>, <i>adj.</i>'),
+        ('<b>bousellek</b>, <i>adj.</i> et <b>-lleg</b> <i>s.</i>',
+         '<b>bousellek</b>, <i>adj.</i> et <b>-lleg</b>, <i>s.</i>'),
+        ('<b>gloèuen</b>, f, pl.', '<b>gloèuen</b>, <i>f.</i> pl.'),
+        ('<b>farsi, farseu</b>', '<b>farsi</b>, <b>farseu</b>'),
+        # ponctuation de source non ambiguë
+        ('<b>morhevrennein</b>, <i>v. n.</i> rêvasser (l’A.). -',
+         '<b>morhevrennein</b>, <i>v. n.</i> rêvasser (l’A.).'),
+        ('<i>oulm-Spagn</i>, du tilleul <b>oulmen</b>',
+         '<i>oulm-Spagn</i>, du tilleul. <b>oulmen</b>'),
+        ('<b>unañnenneu</b>, pl. quelques-uns (<i>F. V.</i> 17) <b>unañnik</b>',
+         '<b>unañnenneu</b>, pl. quelques-uns (<i>F. V.</i> 17). <b>unañnik</b>'),
+        ('<b>égilé</b>, <i>pron.</i> l’autre (<i>m.</i> et <i>f.</i>) ; les autres (<i>Hist. sant. 46</i>)',
+         '<b>égilé</b>, <i>pron.</i> l’autre (<i>m.</i> et <i>f.</i>) ; les autres (<i>Hist. sant. 46</i>).'),
+        ('<b>gleuig</b>, <i>m.</i> alouette (<i>Est</i>, 21)',
+         '<b>gleuig</b>, <i>m.</i> alouette (<i>Est</i>, 21).'),
+        ('<b>kroanùereh</b>, <b>-reah</b>, <i>m.</i> gueuserie',
+         '<b>kroanùereh</b>, <b>-reah</b>, <i>m.</i> gueuserie.'),
+        ('<b>né</b> en vers, pour la rime ; ordinairement',
+         '<b>né</b> en vers, pour la rime ; ordinairement.'),
+        # séparer la mention italique du point-virgule pour permettre son
+        # rattachement à la vedette suivante
+        ('<i> ; en </i><b>ankoéhenek</b>', '; <i>en </i><b>ankoéhenek</b>'),
+        # kapoten : virgule structurelle et point hors des guillemets
+        ('<b>-nned</b> femme qui porte le', '<b>-nned</b>, femme qui porte le'),
+        ('« capot. »', '« capot ».'),
     ]
     for old, new in replacements:
         count = html.count(old)
@@ -325,6 +361,10 @@ def fix_source_formatting(html, stats):
     # l'a incluse dans sa balise en gras (« <b>-ein,</b> »).
     html, count = re.subn(r'<b>([-–—][\w’\'-]+)([,;])(</b>)',
                           r'<b>\1</b>\2', html)
+    if count:
+        stats['balisage_corrige'] += count
+    # Espaces parasites avant le point abréviatif dans les notices.
+    html, count = re.subn(r'\b(pl|m|f|n) \.', r'\1.', html)
     if count:
         stats['balisage_corrige'] += count
     return html

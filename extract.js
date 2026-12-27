@@ -118,6 +118,7 @@ const CONNECTORS = new Set(['et', 'ou', 'au', 'de', 'en', 'réfl', 'pron', 'pré
 function isNotice(text) {
     const s = text.replace(/\s+/g, ' ').trim();
     if (!s || s.length > 40) return false;
+    if (/^expression\s+adv\.$/i.test(s)) return true;
     // labels de métalangage sans point final : « -a, infinitifs, marquant… »,
     // « -a, radical de verbes… » (articles de suffixes)
     if (/^(infinitifs?|radical)$/i.test(s)) return true;
@@ -1085,17 +1086,31 @@ function extract(content) {
         // une espace seule, appartient à la vedette
         let preHead = -1;
         {
-            const it = tokens[bi - 2], sp = tokens[bi - 1];
-            // « hum » n'est pas une abréviation mais le pronom réfléchi
-            // vannetais : il fait partie de l'expression (« hum ansoéhein »)
-            const itw = it && it.type === 'i' ? it.text.trim().replace(/\.$/, '') : '';
-            if (it && it.type === 'i' && sp && sp.type === 'text'
-                && /^[ \u00a0]+$/.test(sp.text) && !/\u0001/.test(sp.text)
-                && /^[\p{L}’'-]+$/u.test(it.text.trim()) && !isNotice(it.text)
-                && !(ABBR.has(itw.toLowerCase() + '.') && itw.toLowerCase() !== 'hum')
-                && !isInflected(tokens, bi - 2)) {
-                preHead = bi - 2;
+            // La balise italique peut contenir elle-même l'espace finale
+            // (« <i>hum </i><b>aroaregein</b> »), sans jeton d'espace distinct.
+            const attached = tokens[bi - 1];
+            const attachedWord = attached && attached.type === 'i' ? attached.text.trim() : '';
+            const attachedKey = attachedWord.replace(/\.$/, '');
+            if (attached && attached.type === 'i' && attachedKey.toLowerCase() === 'hum'
+                && /[ \u00a0]$/.test(attached.text)
+                && /^[\p{L}’'-]+$/u.test(attachedWord) && !isNotice(attached.text)
+                && !(ABBR.has(attachedKey.toLowerCase() + '.') && attachedKey.toLowerCase() !== 'hum')
+                && !isInflected(tokens, bi - 1)) {
+                preHead = bi - 1;
                 consumed.add(preHead);
+            } else {
+                const it = tokens[bi - 2], sp = tokens[bi - 1];
+                // « hum » n'est pas une abréviation mais le pronom réfléchi
+                // vannetais : il fait partie de l'expression (« hum ansoéhein »)
+                const itw = it && it.type === 'i' ? it.text.trim().replace(/\.$/, '') : '';
+                if (it && it.type === 'i' && sp && sp.type === 'text'
+                    && /^[ \u00a0]+$/.test(sp.text) && !/\u0001/.test(sp.text)
+                    && /^[\p{L}’'-]+$/u.test(it.text.trim()) && !isNotice(it.text)
+                    && !(ABBR.has(itw.toLowerCase() + '.') && itw.toLowerCase() !== 'hum')
+                    && !isInflected(tokens, bi - 2)) {
+                    preHead = bi - 2;
+                    consumed.add(preHead);
+                }
             }
         }
         const shPos = suffixHyphenPos(tokens, bi);
@@ -1230,7 +1245,8 @@ function extract(content) {
         if (s.headMention) rec.vedetteMention = s.headMention;
         articles.push(rec);
     }
-    const merged = mergeSuffixEntries(articles, content);
+    const coordinated = mergeCoordinatedEntries(articles);
+    const merged = mergeSuffixEntries(coordinated, content);
     const elidedIdMerged = mergeElidedIdContinuations(merged);
     const fragMerged = mergePageBreakFragments(elidedIdMerged);
     const idMerged = mergeIdEntries(fragMerged);
@@ -1248,6 +1264,9 @@ function extract(content) {
             a.body = '<i>' + notice.text + '</i>' + (notice.dot ? '.' : '') + ' ' + a.body;
             delete a.compoundNotice;
         }
+        const sourceBodyPlain = a.body.replace(/<[^>]+>/g, '').replace(MARK_RE, '').replace(MSK_RE, '')
+            .replace(/\s+/g, ' ').trim();
+        const sourceEndsPeriod = /\.$/.test(sourceBodyPlain);
         const split = splitAnnotations(a.body);
         let annotationsHtml = '';
         if (split && (split.rest || split.hasCite)) {
@@ -1265,6 +1284,7 @@ function extract(content) {
             a.body = pluralForm.rest;
             nbSplit++;
         }
+        a.sourceEndsPeriod = sourceEndsPeriod;
         // ligne de vedette : vedette, [notice de l'adjectif fusionné], variantes,
         // annotations ; les séparateurs sont ceux du rendu actuel
         let head = renderVedette(a);
@@ -1334,6 +1354,15 @@ function extract(content) {
     }
     const referenced = cleanupEtcBodies(annotateRefs(harmonizeParticiples(repaired)));
     moveBodySeriesAnnotations(referenced);
+    // Le point final peut avoir été absorbé par une annotation déplacée dans
+    // une passe ultérieure. Le rendre au corps si la définition en est privée.
+    for (const a of referenced) {
+        if (!a.sourceEndsPeriod || !a.body) continue;
+        const bodyPlain = a.body.replace(/<[^>]+>/g, '').replace(MARK_RE, '').replace(MSK_RE, '')
+            .replace(/\s+/g, ' ').trim();
+        if (bodyPlain && !/[.!?;:,]$/.test(bodyPlain)) a.body = a.body.replace(/\s+$/, '') + '.';
+        delete a.sourceEndsPeriod;
+    }
     return prepareHeadForms(normalizeFinalPunctuation(referenced));
 }
 
@@ -1595,6 +1624,35 @@ function harmonizeParticiples(articles) {
 function escHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function decodeHtmlEntities(value) {
+    const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+    return String(value).replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (whole, code) => {
+        if (code.charAt(0) === '#') {
+            const hex = code.charAt(1).toLowerCase() === 'x';
+            const number = parseInt(code.slice(hex ? 2 : 1), hex ? 16 : 10);
+            return Number.isFinite(number) && number >= 0 && number <= 0x10ffff
+                ? String.fromCodePoint(number) : whole;
+        }
+        return Object.prototype.hasOwnProperty.call(named, code.toLowerCase())
+            ? named[code.toLowerCase()] : whole;
+    });
+}
+
+// Texte utilisé uniquement pour l'index : les passages masqués, les URLs et
+// les balises ne doivent pas produire de faux résultats. Le HTML affiché est
+// construit séparément et conserve les infobulles et les liens cliquables.
+function indexPlainText(value) {
+    return decodeHtmlEntities(String(value || '')
+        .replace(/\u0002[^\u0002]*\u0002/g, ' ')
+        .replace(/\u0006[^\u0006]*\u0006/g, ' ')
+        .replace(/\u0005/g, ' ')
+        .replace(/<\/?sup>/g, '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/(?:https?:\/\/|www\.)[^\s<>"']+/g, ' ')
+        .replace(/tlfi|littré/gi, ' ')
+        .replace(/\s+/g, ' ')).trim().toLowerCase();
 }
 function linkTo(v, label) {
     return '<a href="?q=' + encodeURIComponent(v) + '" data-q="' + escHtml(v) + '">'
@@ -2014,6 +2072,39 @@ function applyManualFixes(articles) {
         }
     }
     repairHeadContinuations(articles);
+
+    // Mentions italique initiales détachées de la vedette suivante. On ne
+    // fusionne pas les vedettes : on déplace seulement la mention, en
+    // conservant son style et l'ordre du texte source.
+    const anko = articles.find(a => a.vedette === 'ankoéheh'
+        && /<i>en <\/i>\s*$/.test(a.body));
+    const ankoNext = articles.find(a => a.vedette === 'ankoéhenek');
+    if (anko && ankoNext) {
+        anko.body = anko.body.replace(/\s*<i>en <\/i>\s*$/, '');
+        ankoNext.headHtml = '<i>en </i>' + ankoNext.headHtml;
+        ankoNext.aliases = (ankoNext.aliases || []).concat(
+            ['en ankoéhenek'].filter(x => !(ankoNext.aliases || []).includes(x)));
+    }
+    const arvor = articles.find(a => a.vedette === 'arvor'
+        && /<i>Arvor, en Arvor, en <\/i>\s*$/.test(a.body));
+    const arvorig = articles.find(a => a.vedette === 'Arvorig');
+    if (arvor && arvorig) {
+        arvor.body = arvor.body.replace(/\s*<i>Arvor, en Arvor, en <\/i>\s*$/, '');
+        arvorig.headHtml = '<i>Arvor, en Arvor, en </i>' + arvorig.headHtml;
+        arvorig.aliases = (arvorig.aliases || []).concat([
+            'Arvor, en Arvor, en Arvorig', 'en Arvorig'
+        ].filter(x => !(arvorig.aliases || []).includes(x)));
+    }
+    const tiner = articles.find(a => a.vedette === 'tinér'
+        && /<i>en t., en <\/i>\s*$/.test(a.body));
+    const tineran = articles.find(a => a.vedette === 'tinéran');
+    if (tiner && tineran) {
+        tiner.body = tiner.body.replace(/\s*<i>en t., en <\/i>\s*$/, '');
+        tineran.headHtml = '<i>en t., en </i>' + tineran.headHtml;
+        tineran.aliases = (tineran.aliases || []).concat([
+            'en t., en tinéran', 'en tinéran'
+        ].filter(x => !(tineran.aliases || []).includes(x)));
+    }
 
     // ant et and : la source place la notice de ant entre les deux formes.
     // La fusion de clean_odt.py réunit les articles ; on rétablit ici cet
@@ -2785,7 +2876,8 @@ function splitAnnotations(html) {
                 if (nt.type === 'i' && isAnnoLabel(nt.text)) ok = true;
                 else if (nt.type === 'paren' && nt.text.includes('.')) ok = true;
                 else if (nt.type === 'text' && ANNO_MARKER.test(sepCore(nt).replace(/\s*[-–—]\s*$/, ''))) ok = true;
-                else if ((nt.type === 'b' || nt.type === 'i') && (inForms || isFormNotice(lastNotice))) ok = true;
+                else if ((nt.type === 'b' || nt.type === 'i') && (inForms || isFormNotice(lastNotice)
+                    || (lastNotice === 'adj.' && nt.type === 'b' && /^[-–—]/.test(nt.text)))) ok = true;
                 else if (isEditorMark(nt) && (consumedEnd > 0 || startsAnnotation(j + 1))) ok = true;
                 if (ok) { i++; continue; }
                 break;
@@ -2802,7 +2894,8 @@ function splitAnnotations(html) {
         }
         // token stylé : forme fléchie si on est dans une série de formes ou
         // après une notice de genre/nombre (« f. -éz », « part. dalhet »)
-        if ((t.type === 'b' || t.type === 'i') && (inForms || isFormNotice(lastNotice) || isHumForm(t.text))) {
+        if ((t.type === 'b' || t.type === 'i') && (inForms || isFormNotice(lastNotice) || isHumForm(t.text)
+            || (lastNotice === 'adj.' && t.type === 'b' && /^[-–—]/.test(t.text)))) {
             const prev = tokens[i - 1];
             const previousRange = formRanges[formRanges.length - 1];
             // « <b>poderion</b>-<i>argand</i> » : un tiret direct unit les
@@ -2851,7 +2944,8 @@ function splitAnnotations(html) {
     // si la définition restante commence par une coordination (« … v. n. et
     // a. p. gañnet, naître »), on ne scinde pas : un « et » orphelin en tête
     // de corps serait trompeur
-    if (/^(?:et|ou)(?=\s|$|[,.;:])/i.test(restHtml)) return null;
+    const orphanCoord = /^(?:et|ou)\s+(?:<\/?[ib]>|(?:v|n|a|adj|adv|part|pron|conj|pl|sg|p)\.)/i.test(restHtml);
+    if (orphanCoord || /^(?:et|ou)\s*$/i.test(restHtml)) return null;
     return { annotationsHtml, rest: restHtml, hasCite };
 }
 
@@ -2909,6 +3003,42 @@ function mergePageBreakFragments(articles) {
         articles.splice(i, 1);
     }
     return articles;
+}
+
+// ------------------------------------------------------- formes coordonnées
+// Certains paragraphes coordonnent deux têtes sans les séparer en articles :
+// « penneg, … -niged et pennek, adj. … ». L'analyse ouvre alors une vedette
+// parasite et laisse le corps précédent se terminer par « et »/« ou ». On
+// réunifie ces têtes avant les autres fusions, en conservant leur balisage.
+function mergeCoordinatedEntries(articles) {
+    const out = [];
+    for (const a of articles) {
+        const prev = out[out.length - 1];
+        const previousPlain = prev && (prev.sourceBody || prev.body || '')
+            .replace(/<[^>]+>/g, '').replace(/\u0002[^\u0002]*\u0002/g, '')
+            .replace(/\s+/g, ' ').trim();
+        const dangling = previousPlain && /(?:^|\s)(?:et|ou)$/i.test(previousPlain)
+            && !/[;]\s*(?:et|ou)$/i.test(previousPlain)
+            && !/\bid\.\s*(?:et|ou)$/i.test(previousPlain);
+        // Exception explicitement validée : « mus, m. odorat, -at -ein,
+        // munsat, … » ne forme pas un article de suffixe autonome.
+        const musAtEin = prev && prev.vedette === 'mus' && a.vedette === '-at -ein';
+        if (prev && (dangling || musAtEin) && prev.para === a.para && !SUFFIX_RE.test(a.vedette)) {
+            const head = a.vedetteHtml || '<b>' + escHtml(a.vedette) + '</b>';
+            const variants = a.variants && a.variants.length ? renderVariants(a.variants) : '';
+            prev.body = prev.body.replace(/\s+$/, '') + ' ' + head + variants
+                + (a.body ? (a.headPeriod ? ' ' : ', ') + a.body : '');
+            prev.sourceBody = prev.body;
+            if (!prev.aliases) prev.aliases = [];
+            for (const form of [a.vedette, ...(a.variants || []).map(v => v.text)]) {
+                if (form && !prev.aliases.includes(form)) prev.aliases.push(form);
+            }
+            mergeCoordinatedEntries.nbMerged = (mergeCoordinatedEntries.nbMerged || 0) + 1;
+            continue;
+        }
+        out.push(a);
+    }
+    return out;
 }
 
 // ------------------------------------------------------- dérivés à vedette élidée
@@ -2995,12 +3125,20 @@ function mergeSuffixEntries(articles, content) {
             const metaSuffix = SUFFIX_META.test(a.body.replace(/<[^>]+>/g, ''));
             const misplaced = next && !continuation && !idRef && !metaSuffix
                 && normVedette(next.vedette).localeCompare(endings[0], 'fr') < 0;
+            const beforeVisible = plain.text.slice(0, plain.offsets[a.startPos])
+                .replace(/\u0002[^\u0002]*\u0002/g, '')
+                .replace(/\u0006[^\u0006]*\u0006/g, '')
+                .replace(/[^\S\u0001]+/g, ' ')
+                .replace(/^[^\S\u0001]+|[^\S\u0001]+$/g, '');
+            const previousParagraph = beforeVisible.replace(/[\s\u0001]+$/, '').split('\u0001').pop() || '';
+            const previousClosed = /[.!?][)\]»”'’]*$/.test(previousParagraph);
+            const autonomous = a.para > prev.para && previousClosed && !continuation && !idRef;
+            const shouldMerge = !autonomous && (alphabetical || continuation || idRef || misplaced);
             mergeSuffixEntries.suffixAudit = mergeSuffixEntries.suffixAudit || [];
-            mergeSuffixEntries.suffixAudit.push((alphabetical || continuation || idRef || misplaced ? '[FUSIONNÉ] ' : '[GARDÉ]   ') + a.vedette + '  «…' + textBefore.slice(-30) + '»  corps: ' + a.body.replace(/<[^>]+>/g, '').slice(0, 50));
-            // Un vrai article de suffixe (métalangage dans le corps) échappe
-            // seulement à la règle de hors-place : « -antéus », « -adur » se
-            // trouvent après leur tête alphabétique sans être des dérivés élidés.
-            if (alphabetical || continuation || idRef || misplaced) {
+            mergeSuffixEntries.suffixAudit.push((shouldMerge ? '[FUSIONNÉ] ' : '[GARDÉ]   ') + a.vedette + '  «…' + textBefore.slice(-30) + '»  corps: ' + a.body.replace(/<[^>]+>/g, '').slice(0, 50));
+            // Un suffixe autonome commence un nouveau paragraphe après une
+            // phrase close. Les dérivés élidés dans le paragraphe restent fusionnés.
+            if (shouldMerge) {
                 if (!alphabetical) {
                     mergeSuffixEntries.continuationMerges = mergeSuffixEntries.continuationMerges || [];
                     mergeSuffixEntries.continuationMerges.push(prev.vedette + ' + ' + a.vedette
@@ -3217,6 +3355,7 @@ function generateHTML(articles, notes) {
         const noteItems = [];
         for (const [cit, n] of numMap) {
             let inner = byCit.get(cit) || '';
+            const indexInner = inner;
             // note à plusieurs paragraphes (note de l'annotateur insérée
             // avant la note d'origine) : un retour à la ligne entre eux
             inner = inner.replace(/\u0005/g, '<br>');
@@ -3224,7 +3363,7 @@ function generateHTML(articles, notes) {
                 ' <sup>(' + c2 + ')</sup>');   // note imbriquée : renvoi simple
             inner = editorHtml(inner);
             inner = linkifyUrls(inner);
-            noteItems.push({ n: n, html: inner });
+            noteItems.push({ n: n, html: inner, plain: indexPlainText(indexInner) });
         }
         body = body.replace(/\u0003(\d+)\u0003/g,
             '<sup class="fn" tabindex="0" data-n="$1">$1</sup>');
@@ -3232,8 +3371,7 @@ function generateHTML(articles, notes) {
         const notesHtml = noteItems.map(it =>
             '<div class="note" data-n="' + it.n + '"><span class="n-n">' + it.n + '</span>'
             + it.html + '</div>').join('');
-        const notesPlain = noteItems.map(it => it.html.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' '))
-            .join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
+        const notesPlain = noteItems.map(it => it.plain).join(' ');
 
         body = editorHtml(body);
         const heads = [a.vedette, ...(a.variants || []).map(v => v.text), ...(a.aliases || []).map(String)]
@@ -3242,7 +3380,7 @@ function generateHTML(articles, notes) {
         const rb = /<b>([\s\S]*?)<\/b>/g;
         let mb;
         while ((mb = rb.exec(a.body)) !== null) {
-            boldSegs.push(mb[1].replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase());
+            boldSegs.push(indexPlainText(mb[1]));
         }
         return {
             id: i,
@@ -3255,7 +3393,7 @@ function generateHTML(articles, notes) {
             // l'ordre et le style de la source sont conservés
             headHtml: editorHtml(a.headHtml || ''),
             headForms: a.headForms || [],
-            annotationsPlain: a.annotationsPlain || '',
+            annotationsPlain: indexPlainText(a.annotationsPlain || ''),
             body,
             notesHtml,
             notesPlain,
@@ -3268,10 +3406,9 @@ function generateHTML(articles, notes) {
             // (notesPlain), avec un niveau de priorité inférieur au corps
             // l'index inclut les mentions dialectales (quittées au profit de
             // la ligne de vedette) : la recherche doit continuer à les trouver
-            plain: ((a.vedetteMention || '')
+            plain: indexPlainText((a.vedetteMention || '')
                 + ' ' + (a.variants || []).map(v => v.mention || '').join(' ')
-                + ' ' + a.body.replace(MARK_RE, '').replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' '))
-                .replace(/\s+/g, ' ').trim().toLowerCase()
+                + ' ' + a.body)
         };
     });
 

@@ -201,9 +201,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11408 articles', run.entries.length === 11408, String(run.entries.length));
+check('corpus : 11419 articles', run.entries.length === 11419, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '2a6350cb964c6ab929ec37f6fd7b00e8d2270be3814fc67e29fde4ffdef4a6c5',
+  === '87ff37213780d09d4b4fbab518960c1b0192e2d07531e2f3471c8099751cbe24',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1719,6 +1719,77 @@ check('recherche avec insécable : la phrase de un est retrouvée', (() => {
   return rNbspPhrase.results.some(s => s.e.vedette === 'un' && s.zone === 'body')
     && /<mark>un, une<\/mark>/.test(rNbspPhrase.html);
 })(), rNbspPhrase.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
+
+// 61. Suffixes autonomes et dérivations dans le même paragraphe
+const suffixCases = ['-aour', '-aù', '-eet', '-el', '-él', '-èt'];
+check('suffixe : les articles autonomes sont restaurés', (() => {
+  return suffixCases.every(name => entryByName(name))
+    && run.entries.filter(e => e.vedette === '-en').length === 3
+    && run.entries.filter(e => e.vedette === '-ér').length === 3
+    && !/<b>-aour<\/b>/.test(entryByName('avoultren').body)
+    && !/<b>-aù<\/b>/.test(entryByName('auzour').body)
+    && !/<b>-el<\/b>/.test(entryByName('èl').body);
+})(), 'suffixes absorbés ou perdus');
+check('suffixe : les dérivations du même paragraphe restent fusionnées', (() => {
+  const eru = entryByName('erù'), musk = entryByName('musk');
+  return eru && musk && /<b>-en<\/b>/.test(eru.body) && /<b>-ad<\/b>/.test(musk.body)
+    && !entryByName('-at -ein');
+})(), 'dérivation scindée');
+
+// 62. Coordinations et exception de mus
+check('coordination : penneg conserve pennek et sa définition', (() => {
+  const e = entryByName('penneg');
+  return e && /pennek/.test(e.headHtml + e.body) && /grosse tête/.test(e.body)
+    && !entryByName('pennek');
+})(), 'pennek séparé ou définition perdue');
+check('coordination : brudein et koustelé conservent leurs formes', (() => {
+  const b = entryByName('brudein'), k = entryByName('koustelé');
+  return b && k && /brudellat/.test(b.body) && /mauvais bruits/.test(b.body)
+    && /kousteléein/.test(k.body) && /parier, gager/.test(k.body)
+    && !entryByName('brudellat') && !entryByName('kousteléein');
+})(), 'forme coordonnée séparée');
+check('mus : -at -ein et munsat sont rattachés à mus', (() => {
+  const e = entryByName('mus');
+  return e && /<b>-at<\/b> <b>-ein<\/b>/.test(e.body) && /munsat/.test(e.body)
+    && !entryByName('-at -ein');
+})(), 'expression de mus scindée');
+
+// 63. Notices et mentions de la source
+check('source : farsi, farseu et expression adv. sont correctement analysés', (() => {
+  const e = entryByName('farsi');
+  return e && /<b>farseu<\/b>/.test(e.headHtml)
+    && /<span class="anno"><i>expression adv.<\/i><\/span>/.test(e.headHtml)
+    && !entryByName('farsi, farseu');
+})(), 'vedette ou annotation incorrecte');
+check('source : notices conj. et adj. et pron. séparées', (() => {
+  const p = entryByName('pétremant'), a = entryByName('al'), b = entryByName('bousellek');
+  return p && a && b && p.annotationsPlain === 'conj.' && plainText(p.body) === 'ou bien.'
+    && a.annotationsPlain === 'adj. et pron.' && plainText(a.body) === 'autre.'
+    && plainText(b.body) === 'joufflu.';
+})(), 'notice restée dans le corps');
+check('ponctuation : le point déplacé revient au corps', (() => {
+  return plainText(entryByName('dog').body) === 'dogue.'
+    && plainText(entryByName('doian').body) === 'doyen.';
+})(), 'point final absent');
+check('mentions : en, Arvor et en t. accompagnent la vedette suivante', (() => {
+  const anko = entryByName('ankoéhenek'), arvor = entryByName('arvor');
+  const arvorig = entryByName('Arvorig'), tineran = entryByName('tinéran');
+  const hum = entryByName('hum aroaregein');
+  return anko && arvor && arvorig && tineran && hum
+    && anko.headHtml.startsWith('<i>en </i>')
+    && arvorig.headHtml.startsWith('<i>Arvor, en Arvor, en </i>')
+    && tineran.headHtml.startsWith('<i>en t., en </i>')
+    && plainText(arvor.body).endsWith('.')
+    && plainText(entryByName('aroaregeh').body) === 'oisiveté.';
+})(), 'mention détachée ou expression hum perdue');
+
+// 64. Index des notes : entités décodées, métadonnées et URLs exclues
+check('notes : index texte nettoyé sans entités ni métadonnées', (() => {
+  const e = entryByName('pahlat');
+  return e && e.notesPlain.includes('pesseler > paisseler')
+    && !/&(?:gt|amp|lt);/.test(e.notesPlain)
+    && !/tlfi|littré|https?:/i.test(e.notesPlain);
+})(), 'index des notes incorrect');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
