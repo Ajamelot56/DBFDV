@@ -281,6 +281,9 @@ def fix_source_formatting(html, stats):
         ('v. a extrémiser', '<i>v. a.</i> extrémiser'),
         # armerhein/amerhein : point manquant après « a » dans « v. a. »
         ('<i>v.</i> <i>a </i>', '<i>v.</i> <i>a.</i> '),
+        # OCR : « 1 » pris pour « l » dans klohad et klauet
+        ('<b>k1ohad</b>', '<b>klohad</b>'),
+        ('divougen k1auet', 'divougen klauet'),
         # merboriein : le trait d'union appartient à la variante mor-
         ('<b>mor</b>-', '<b>mor-</b>'),
         # notices « v. a. » coupées par le style dans terén, diarrumein et grouien
@@ -293,8 +296,12 @@ def fix_source_formatting(html, stats):
         # ant et and : une seule entrée, avec les deux formes et leurs notices
         ('<b>ant</b>, <i>m.</i> pl.<b> eu</b> ; <b>and</b>, pl. <b>andeu</b>,',
          '<b>ant</b>, <b>and</b>, <i>m.</i> pl.<b> eu</b>, pl. <b>andeu</b>,'),
+        ('<b>ant</b>, <i>m.</i> pl.<b> eu</b>\u00a0; <b>and</b>, pl. <b>andeu</b>,',
+         '<b>ant</b>, <b>and</b>, <i>m.</i> pl.<b> eu</b>, pl. <b>andeu</b>,'),
         # bauzér et bauzet : une seule entrée dans leur paragraphe commun
         ('<b>bauzér</b>, <i>m.</i> pl. <b>ieu</b> ; <b>bauzet</b>, <i>m.</i> pl. <b>eu</b>,',
+         '<b>bauzér</b>, <b>bauzet</b>, <i>m.</i> pl. <b>ieu</b>, <i>m.</i> pl. <b>eu</b>,'),
+        ('<b>bauzér</b>, <i>m.</i> pl. <b>ieu</b>\u00a0; <b>bauzet</b>, <i>m.</i> pl. <b>eu</b>,',
          '<b>bauzér</b>, <b>bauzet</b>, <i>m.</i> pl. <b>ieu</b>, <i>m.</i> pl. <b>eu</b>,'),
         # libr : graphies du comparatif et du superlatif signalées par A. Jamelot
         ('comp. <b>liproh</b>, sup. <b>lipran</b>',
@@ -305,6 +312,21 @@ def fix_source_formatting(html, stats):
         if count:
             stats['balisage_corrige'] += count
             html = html.replace(old, new)
+    # Dans la conversion ODT, le point de certaines notices grammaticales
+    # reste hors de la balise italique (« <i>m</i>. » au lieu de
+    # « <i>m.</i> »). Rétablir le point dans l'étiquette permet à l'extraction
+    # de distinguer la notice de la définition qui suit.
+    html, count = re.subn(
+        r'<i>(m|f|adv|pron|interj|adj|part|conj|int|suff|inf|loc|art|prép|prep|subst|réfl|superl|interrog|impers)</i>\.',
+        r'<i>\1.</i>', html)
+    if count:
+        stats['balisage_corrige'] += count
+    # La ponctuation de liste est hors du suffixe, même si la conversion ODT
+    # l'a incluse dans sa balise en gras (« <b>-ein,</b> »).
+    html, count = re.subn(r'<b>([-–—][\w’\'-]+)([,;])(</b>)',
+                          r'<b>\1</b>\2', html)
+    if count:
+        stats['balisage_corrige'] += count
     return html
 
 
@@ -343,7 +365,7 @@ def main():
             continue
         note_ctx['fresh'] = True
         html = render_inline(el, smap, notes, note_ctx)
-        html = re.sub(r'\s+', ' ', html).strip()
+        html = re.sub(r'[^\S\u00a0]+', ' ', html).strip()
         if not html:
             continue
         html = fix_skrid_orin(html, stats)
@@ -374,9 +396,15 @@ def main():
         # numéros d'homonymes en tête d'entrée (« 2. <b>bah</b>… ») : la lignée
         # HTML les retirait avec les <li data-list-text> ; même traitement ici
         html = re.sub(r'^\d+[.]?\s+(?=<b>)', '', html)
-        html = re.sub(r'\s+', ' ', html.replace('\u0005', ' ')).strip()   # par sécurité : pas de \u0005 dans le flux
+        html = re.sub(r'[^\S\u00a0]+', ' ', html.replace('\u0005', ' ')).strip()   # par sécurité : pas de \u0005 dans le flux
         html = fix_source_formatting(html, stats)
         parts.append(html)
+
+    # Les notes extraites dans render_inline n'ont pas passé par le
+    # post-traitement du corps principal : leurs sentinelles \u0004 doivent
+    # aussi être consumées pour former une seule bulle de correction.
+    for note in notes:
+        note['html'] = fix_skrid_orin(note['html'], stats)
 
     flow = ' \u0001 '.join(parts)
     title = 'DBFV nettoyé ODT — ' + os.path.basename(src)

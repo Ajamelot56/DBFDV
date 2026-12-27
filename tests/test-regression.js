@@ -201,9 +201,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11410 articles', run.entries.length === 11410, String(run.entries.length));
+check('corpus : 11409 articles', run.entries.length === 11409, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '96143d042add31094d9bf6f107b362874b4e25d8b5517ed30823cb3ebe05a2df',
+  === '7e8fe217e10f9db9899dd040561a4f553f332796511e98d8ad68717f6030d2e9',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -260,7 +260,7 @@ check('un : notice allomorphe en titre, définition seule au corps', (() => {
   const head = a ? a.headHtml.replace(/<[^>]+>/g, '') : '';
   const plain = a ? a.body.replace(/<[^>]+>/g, '') : '';
   return a && /dev\. voyelles/.test(head) && /Article indéf\./.test(head)
-    && /^un, une ;/.test(plain) && !/dev\. voyelles/.test(plain);
+    && /^un, une\s*;/.test(plain) && !/dev\. voyelles/.test(plain);
 })(), 'article un absent ou incomplet');
 const uloh = run.entries.find(e => e.vedette === 'uloh');
 check('uloh : corps épuré', !!uloh && /épineuse\.$/.test(uloh.body.replace(/<[^>]+>/g, '')), uloh ? uloh.body : 'absent');
@@ -689,7 +689,7 @@ check('aheurtis : entrée unique avec vedette complète de la famille', (() => {
   const a = list[0];
   const head = (a && a.headHtml || '').replace(/<[^>]+>/g, '');
   return list.length === 1 && a
-    && /aheurtans, f\. pl\. eu ; aheurtaj, aheurtemant/.test(head)
+    && /aheurtans, f\. pl\. eu\s*; aheurtaj, aheurtemant/.test(head)
     && /aheurtis, et ahurtans, etc\./.test(head)
     && /^entêtement/.test(a.body.replace(/<[^>]+>/g, ''))
     && !run.entries.some(e => e.vedette === 'aheurtans' || e.vedette === 'aheurtaj');
@@ -1615,6 +1615,84 @@ check('diskourein : les deux sens homonymes restent retrouvables', (() => {
   return r.results.some(s => s.e.vedette === 'diskour')
     && r.results.some(s => s.e.vedette === 'diskourein' && plainText(s.e.body) === 'discourir.');
 })(), q('diskourein').results.slice(0, 3).map(s => s.e.vedette).join(','));
+
+// 59. normalisation des notices, continuations de paragraphe et annotations
+// sans définition, avec conservation des espaces insécables et de « || ».
+check('mignon/el/mignonaj : formes fléchies de mignon, entrée mignonaj distincte', (() => {
+  const m = entryByName('mignon'), n = entryByName('mignonaj');
+  return m && n && n.variants.some(v => v.text === 'niaj')
+    && plainText(n.body) === 'caresse, amitié.'
+    && !/caresse, amitié/.test(m.body) && /ami, favori/.test(m.body)
+    && /<span class="form"><b>el<\/b><\/span>/.test(m.headHtml)
+    && /<span class="form"><b>ellézed<\/b><\/span>/.test(m.headHtml)
+    && !run.entries.some(x => x.vedette === 'el' && x.body === 'caresse, amitié.')
+    && !run.entries.some(x => x.vedette === 'ellézed')
+    && q('niaj').results.some(s => s.e.vedette === 'mignonaj');
+})(), 'segmentation incorrecte');
+check('jal/jalen : la continuation est fusionnée sans supprimer l’homonyme', (() => {
+  const e = run.entries.find(x => x.vedette === 'jal' && x.body === 'engelure.');
+  return e && e.variants.some(v => v.text === 'jalen')
+    && !run.entries.some(x => x.vedette === 'jalen')
+    && run.entries.filter(x => x.vedette === 'jal').length === 2
+    && q('jalen').results.some(s => s.e.vedette === 'jal');
+})(), 'continuation non fusionnée');
+check('menal/-ein, : la ponctuation ne devient pas une vedette', (() => {
+  const e = entryByName('menal');
+  return e && (e.heads || []).includes('menalein')
+    && /<b>-ein<\/b>,/.test(e.body) && !run.entries.some(x => x.vedette === '-ein,')
+    && q('menalein').results.some(s => s.e.vedette === 'menal');
+})(), entryByName('menal') ? entryByName('menal').body : 'article absent');
+check('notices <i>m</i>. : point rétabli et définition séparée', (() => {
+  const e = entryByName('achimant');
+  return e && e.annotationsPlain === 'm.' && /^fin, achèvement/.test(plainText(e.body));
+})(), entryByName('achimant') ? entryByName('achimant').headHtml : 'article absent');
+check('corps d’annotations seulement : arm et betraven sont remontés au titre', (() => {
+  const arm = entryByName('arm'), betraven = entryByName('betraven');
+  return arm && betraven && arm.body === '' && betraven.body === ''
+    && /<span class="form"><b>arme<\/b><\/span>/.test(arm.headHtml)
+    && /<span class="form"><b>betrav<\/b><\/span>/.test(betraven.headHtml);
+})(), 'annotations non remontées');
+check('labels plain-text : notices de genre et de nombre remontées', (() => {
+  const cases = [
+    ['héchennour', 'm. pl. -nerion', 'scieur.'],
+    ['kanton', 'm. pl. ieu', 'canton.'],
+    ['lunetour', 'm. pl. -terion', 'lunettier.'],
+    ['téz', 'm. pl. eu', 'toise'],
+    ['dreskiz', 'f. pl. eu', 'passage pour l’eau']
+  ];
+  return cases.every(([name, annotation, definition]) => {
+    const e = entryByName(name);
+    return e && (e.annotationsPlain || '').includes(annotation)
+      && plainText(e.body).includes(definition);
+  });
+})(), 'notice plain-text restée au corps');
+check('continuations : pas de fusion des entrées sans relation de forme', (() => {
+  return entryByName('skoarneg') && entryByName('skoarnek')
+    && entryByName('arm') && entryByName('armaj');
+})(), 'entrées fusionnées à tort');
+check('source OCR : klohad est présent, k1ohad absent', (() => {
+  return run.entries.some(e => JSON.stringify(e).includes('klohad'))
+    && !run.entries.some(e => JSON.stringify(e).includes('k1ohad'));
+})(), 'graphie incorrecte');
+check('caractères invisibles : pas de U+0004 et les doubles barres sont conservées', (() => {
+  return run.entries.every(e => !/\u0004/.test(JSON.stringify(e)))
+    && run.entries.some(e => ((e.headHtml || '') + (e.body || '') + (e.notesHtml || '')).includes('||'));
+})(), 'caractère invisible ou double barre perdu');
+check('insécables : ils sont conservés dans le texte visible', (() => {
+  return run.entries.some(e => /\u00a0/.test(e.body || ''));
+})(), 'aucune insécable conservée');
+
+// 60. recherche insensible aux accents, avec surlignage du texte d’origine.
+const rZeiaouSansAccent = q('zeiaou');
+check('recherche sans accent : zeyaou retrouve zéiaou et surligne l’original', (() => {
+  return rZeiaouSansAccent.results.some(s => s.e.vedette === 'sé' && s.zone === 'head')
+    && /<mark>zéiaou<\/mark>/.test(rZeiaouSansAccent.html);
+})(), rZeiaouSansAccent.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
+const rNbspPhrase = q('un, une');
+check('recherche avec insécable : la phrase de un est retrouvée', (() => {
+  return rNbspPhrase.results.some(s => s.e.vedette === 'un' && s.zone === 'body')
+    && /<mark>un, une<\/mark>/.test(rNbspPhrase.html);
+})(), rNbspPhrase.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

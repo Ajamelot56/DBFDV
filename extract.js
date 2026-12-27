@@ -41,11 +41,17 @@ const MARK_RE = /\u0002[^\u0002]*\u0002/g;
 // parsing, rendu en bulle-astérisque dans l'application
 const MSK_RE = /\u0006[^\u0006]*\u0006/g;
 
+// Les comparaisons de structure traitent U+00A0 comme une espace ordinaire,
+// sans modifier le texte visible qui est conservé dans les articles.
+function normalizeSpaces(value) {
+    return String(value || '').replace(/\u00a0/g, ' ');
+}
+
 function extractBody(html) {
     const m = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
     if (!m) throw new Error('<body> introuvable');
     // conserver la sentinelle \u0001 (frontières de paragraphe posées par clean_002)
-    return m[1].replace(/<\/?p[^>]*>/gi, '').replace(/\s+/g, ' ').trim();
+    return m[1].replace(/<\/?p[^>]*>/gi, '').replace(/[^\S\u00a0]+/g, ' ').trim();
 }
 
 // Le caractère qui précède (hors espaces) est-il la sentinelle de paragraphe ?
@@ -166,8 +172,16 @@ function isInflected(tokens, idx, depth) {
     // expressions MARKER_PL / MARKER_G
     let before;
     do { before = tr; tr = tr.replace(/\([^()]*\)\s*$/, '').trim(); } while (tr !== before);
+    // Une série fléchie peut se poursuivre par « et/ou -forme » après une
+    // notice de genre, de nombre ou de participe. Ne pas confondre ce contexte
+    // avec un dérivé verbal élidé (« v. a. … et -ein »).
+    const flexSeries = tr.split(';').pop().trim();
+    if (/^(?:\([^)]*\)\s*)*(?:f|m|fém|pl|plur|sg|p|part|prés|comp|sup)\./i.test(flexSeries)
+        && /(?:et|ou)\s*[-–—]\s*$/i.test(flexSeries)) return true;
     const fullForm = (MARKER_DIM.test(tr) || MARKER_SING.test(tr)) && !/^[-–—]/.test(tokens[idx].text);
-    if (MARKER_PL.test(tr) || MARKER_G.test(tr) || MARKER_PRES.test(tr) || MARKER_COMP.test(tr) || fullForm) return true;
+    const markerTr = tr.replace(/[-–—]\s*$/, '');
+    if (MARKER_PL.test(markerTr) || MARKER_G.test(markerTr) || MARKER_PRES.test(markerTr)
+        || MARKER_COMP.test(markerTr) || fullForm) return true;
     const prevTok = tokens[idx - 1];
     if (prevTok && prevTok.type === 'text' && /^[\s(),;:\u0001]+$/.test(prevTok.text.trim()) && /,/.test(prevTok.text)) {
         for (let i = idx - 2; i >= 0; i--) {
@@ -265,8 +279,9 @@ function elidedDerivedHyphenPos(tokens, bi) {
         if (!p || p.type !== 'text') return -1;
         before = clean(p.text);
     }
-    // énumération inachevée : « ; » ou « , » avant le tiret
-    if (!/[;,]\s*$/.test(before)) return -1;
+    // énumération inachevée : « ; », « , » ou une coordination avant le tiret
+    // (« … et -<b>el</b> »)
+    if (!/(?:[;,]|\b(?:et|ou))\s*$/i.test(before)) return -1;
     return tokenOffset(t, hm.index);
 }
 
@@ -551,7 +566,7 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
         }
         if (coordSep || chunkOk(before) || (pendingLead && /^mieux$/i.test(pendingLead))) {
             // une virgule stylée isolée (comme dans les <h1>) n'est pas une variante
-            const cand = t.text.replace(/\s+/g, ' ').trim();
+            const cand = t.text.replace(/[^\S\u00a0]+/g, ' ').trim();
             // fragments d'étiquettes coupées par le style (« 3 » + « e » = 3e,
             // « 1 » + « re » = 1re) : jamais des variantes
             if (/^[\p{L}0-9’'-]/u.test(cand) && /[\p{L}0-9]/u.test(cand)
@@ -632,7 +647,7 @@ function headText(html) {
     return String(html || '')
         .replace(/\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006|\u0007\d+\u0007/g, ' ')
         .replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ')
-        .replace(/\s+/g, ' ').trim();
+        .replace(/[^\S\u00a0]+/g, ' ').trim();
 }
 
 function isHeadFormText(value, explicitForm = false) {
@@ -859,7 +874,7 @@ function extract(content) {
                 const li = prevRaw.lastIndexOf('<i>');
                 const open = prev.end - (prevRaw.length - li);
                 const vedette = content.slice(tok.start, italicClose)
-                    .replace(/<\/?b>/g, '').replace(/\s+/g, ' ').trim();
+                    .replace(/<\/?b>/g, '').replace(/[^\S\u00a0]+/g, ' ').trim();
                 if (vedette) {
                     starts.push({ pos: open, special: true, vedette, italicEnd: italicClose + 4 });
                     consumed.add(bi);
@@ -1130,7 +1145,7 @@ function extract(content) {
         while (paraIdx < paraBreaks.length && paraBreaks[paraIdx] < s.pos) paraIdx++;
         const end = i + 1 < starts.length ? starts[i + 1].pos : content.length;
         if (s.special) {
-            let body = content.slice(s.italicEnd, end).replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
+            let body = content.slice(s.italicEnd, end).replace(/\u0001/g, ' ').replace(/[^\S\u00a0]+/g, ' ').trim();
             body = body.replace(/^[\s,;:]+/, '');
             if (!body) continue;
             articles.push({
@@ -1151,8 +1166,8 @@ function extract(content) {
             vedette += t.text;
             vedetteHtml += t.type === 'b' ? '<b>' + t.text + '</b>' : t.type === 'i' ? '<i>' + t.text + '</i>' : (t.rawText || t.text);
         }
-        vedette = vedette.replace(/\s+/g, ' ').trim();
-        vedetteHtml = vedetteHtml.replace(/\s+/g, ' ').trim();
+        vedette = vedette.replace(/[^\S\u00a0]+/g, ' ').trim();
+        vedetteHtml = vedetteHtml.replace(/[^\S\u00a0]+/g, ' ').trim();
         if (s.headGlueForms) {
             if (!vedetteHtml) vedetteHtml = '<b>' + vedette + '</b>';
             for (const form of s.headGlueForms) {
@@ -1169,7 +1184,7 @@ function extract(content) {
             : (s.variants.length
                 ? tokens[s.variants[s.variants.length - 1].lastTokIdx || s.variants[s.variants.length - 1].tokIdx].end
                 : tokens[s.headEnd || s.boldTok].end);
-        let body = content.slice(groupEnd, end).replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
+        let body = content.slice(groupEnd, end).replace(/\u0001/g, ' ').replace(/[^\S\u00a0]+/g, ' ').trim();
         // « X. id. » est un renvoi d'un article autonome, alors que « X, id. »
         // peut absorber une forme dans l'entrée précédente.
         const headPeriod = /^\s*\./.test(body);
@@ -1197,7 +1212,7 @@ function extract(content) {
             if (rx2.test(body)) body = body.replace(rx2, '');
         }
         if (!vedette || !body) continue;
-        const rec = { vedette, variants: s.variants, body, startPos: s.pos, para: paraIdx,
+        const rec = { vedette, variants: s.variants, body, sourceBody: body, startPos: s.pos, para: paraIdx,
             headPeriod, compoundNotice: s.compoundNotice };
         // conserver le style d'origine de la vedette : segments multiples
         // (gras+italique) ou premier mot italique absorbé (« ki Spagnolig ») —
@@ -1256,14 +1271,176 @@ function extract(content) {
             .replace(/\s+/g, ' ').replace(/\s+([,;.])/g, '$1').trim().toLowerCase() || undefined;
         a.annotationsPlain = annoPlain;
         delete a.preVariantAnno;
-        delete a.startPos;
         delete a.headPeriod;
     }
+    mergeParagraphContinuations(final, content);
+    for (const a of final) { delete a.startPos; delete a.sourceBody; }
     extract.nbSplit = nbSplit;
     extract.nbKeptWhole = nbKeptWhole;
     // corrections ciblées de segmentation, harmonisation des participes,
     // règles générales de renvois, puis nettoyage des « etc. » en tête de corps
-    return prepareHeadForms(normalizeFinalPunctuation(cleanupEtcBodies(annotateRefs(harmonizeParticiples(applyManualFixes(final))))));
+    const repaired = applyManualFixes(final);
+    moveAnnotationOnlyBodies(repaired);
+    const referenced = cleanupEtcBodies(annotateRefs(harmonizeParticiples(repaired)));
+    moveBodySeriesAnnotations(referenced);
+    return prepareHeadForms(normalizeFinalPunctuation(referenced));
+}
+
+// Une entrée ne contenant qu'une notice et une citation entre parenthèses
+// peut être continuée par une forme complète dans le même paragraphe.
+function isCitationOnlyBody(html) {
+    const plain = String(html || '').replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ')
+        .replace(/\u0002[^\u0002]*\u0002/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!plain || !/\(/.test(plain) || /etc\.|\bid\./i.test(plain)) return false;
+    const label = /^(?:f|m|fém|pl|plur|sg|p|part|prés|comp|sup|v|n|a|adj|adv|pron|conj|interj|int|suff|prép|prep)\./i;
+    if (!label.test(plain)) return false;
+    const rest = plain.replace(/\([^()]*\)/g, ' ')
+        .replace(/(?:^|\s)(?:f|m|fém|pl|plur|sg|p|part|prés|comp|sup|v|n|a|adj|adv|pron|conj|interj|int|suff|prép|prep)\./gi, ' ');
+    return !/[^\s,;:.!]/.test(rest);
+}
+
+function isFormContinuation(a, b) {
+    const an = normVedette(a.vedette), bn = normVedette(b.vedette);
+    if (!an || !bn || an === bn || !bn.startsWith(an)) return false;
+    const suffix = bn.slice(an.length);
+    return /^(?:e|en|ein|ez|ed|eu|ieu|on|ion|iou|aj|el|ig)$/i.test(suffix)
+        && /(?:f|m|pl|sg)\./i.test(b.annotationsPlain || '');
+}
+
+// La continuation exige une citation-only dans le corps source, une définition
+// propre à la forme suivante, une virgule et une relation de forme. Les
+// homonymes, les séparateurs forts et les continuations chaînées sont exclus.
+function mergeParagraphContinuations(articles, content) {
+    for (let i = 0; i < articles.length - 1; i++) {
+        const a = articles[i], b = articles[i + 1];
+        if (a.para !== b.para || !isCitationOnlyBody(a.sourceBody)
+            || !b.body || !b.annotationsPlain || !isFormContinuation(a, b)) continue;
+        const between = content.slice(a.startPos, b.startPos)
+            .replace(/<[^>]+>/g, '').replace(/\([^()]*\)/g, ' ')
+            .replace(/\u0002[^\u0002]*\u0002/g, ' ');
+        if (!/,\s*$/.test(between) || /,\s*,\s*$/.test(between)) continue;
+        const structural = between.replace(/(?:^|\s)(?:f|m|fém|pl|plur|sg|p|part|prés|comp|sup|v|n|a|adj|adv|pron|conj|interj|int|suff|prép|prep)\./gi, ' ');
+        if (/(?:^|\s)\d+\s*[.)]\s*[,;]?\s*$/.test(structural) || /\bhomonym/i.test(structural)) continue;
+        a.headHtml += '<span class="sep">, </span>' + b.headHtml;
+        a.body = b.body;
+        a.variants = (a.variants || []).concat([
+            { text: b.vedette, italic: !!b.vedetteItalic },
+            ...(b.variants || [])
+        ]);
+        a.annotationsPlain = [a.annotationsPlain, b.annotationsPlain].filter(Boolean).join(' ');
+        a.annotationsHtml = [a.annotationsHtml, b.annotationsHtml].filter(Boolean).join(' ');
+        articles.splice(i + 1, 1);
+    }
+    return articles;
+}
+
+// Un corps réduit à une notice et à ses formes est une annotation de vedette,
+// pas une définition. Cette passe suit les réparations ciblées, qui ont besoin
+// du corps brut pour reconnaître leur contexte.
+function moveAnnotationOnlyBodies(articles) {
+    for (const a of articles) {
+        if (!a.body) continue;
+        const split = splitAnnotations(a.body);
+        if (!split || split.rest) continue;
+        const annotation = split.annotationsHtml.trim();
+        if (!annotation) continue;
+        const plain = annotation.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ').replace(/\s+([,;.])/g, '$1').trim().toLowerCase();
+        if (!/^(?:f|m|fém|pl|plur|sg|p|part|prés|comp|sup|v|n|a|adj|adv|pron|conj|interj|int|suff|prép|prep)\./i.test(plain)) continue;
+        a.headHtml += '<span class="sep">, </span><span class="anno">' + annotation + '</span>';
+        a.annotationsPlain = ((a.annotationsPlain ? a.annotationsPlain + ' ' : '') + plain).trim();
+        a.annotationsHtml = (a.annotationsHtml ? a.annotationsHtml + ' ' : '') + annotation;
+        a.body = '';
+    }
+    return articles;
+}
+
+// Découpe un corps aux points-virgules hors balises, parenthèses et ancres.
+function splitBodySegments(html) {
+    const out = [];
+    let start = 0, depth = 0;
+    for (let i = 0; i < html.length; i++) {
+        const ch = html[i];
+        if (ch === '<') {
+            const close = html.indexOf('>', i);
+            if (close !== -1) { i = close; continue; }
+        }
+        if (ch === '\u0002' || ch === '\u0006' || ch === '\u0003') {
+            const close = html.indexOf(ch, i + 1);
+            if (close !== -1) { i = close; continue; }
+        }
+        if (ch === '(') depth++;
+        else if (ch === ')' && depth > 0) depth--;
+        else if (ch === ';' && depth === 0) {
+            out.push(html.slice(start, i));
+            start = i + 1;
+        }
+    }
+    out.push(html.slice(start));
+    return out;
+}
+
+// Scission d'un segment dont la première étiquette grammaticale est en texte
+// simple. La balise temporaire ne sert qu'à l'analyse ; le style d'origine
+// est rétabli dans le HTML de l'annotation.
+function splitBodyAnnotation(core) {
+    const direct = splitAnnotations(core);
+    if (direct) return direct;
+    const label = core.match(/^((?:f|m|fém|pl|plur|sg|p|part|prés|comp|sup|v|n|a|adj|adv|pron|conj|interj|int|suff|prép|prep)\.)\s*/i);
+    if (!label) return null;
+    const tagged = '<i>' + label[1] + '</i>' + core.slice(label[1].length);
+    const split = splitAnnotations(tagged);
+    if (!split) return null;
+    const open = '<i>' + label[1] + '</i>';
+    if (split.annotationsHtml.startsWith(open)) {
+        split.annotationsHtml = label[1] + split.annotationsHtml.slice(open.length);
+    }
+    return split;
+}
+
+// Remonte les notices de genre et de nombre et leurs formes en gras qui
+// commencent un segment de corps. Les participes, notices verbales, formes
+// lexicales en italique et annotations incertaines restent au corps.
+function moveBodySeriesAnnotations(articles) {
+    for (const a of articles) {
+        if (!a.body) continue;
+        const segments = splitBodySegments(a.body);
+        const kept = [];
+        const moved = [];
+        for (const raw of segments) {
+            const core = raw.trim();
+            const split = core ? splitBodyAnnotation(core) : null;
+            if (!split || !split.annotationsHtml
+                || !/<span class="form"/.test(split.annotationsHtml)
+                || /<span class="form"><i>/.test(split.annotationsHtml)) {
+                kept.push(raw);
+                continue;
+            }
+            const annotation = split.annotationsHtml.trim();
+            const plain = annotation.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ')
+                .replace(/\s+/g, ' ').trim();
+            if (!/^(?:f|m|fém|pl|plur|sg)\./i.test(plain)) {
+                kept.push(raw);
+                continue;
+            }
+            moved.push(annotation);
+            if (split.rest && split.rest.trim()) {
+                const leading = raw.match(/^\s*/)[0];
+                const trailing = raw.match(/\s*$/)[0];
+                kept.push(leading + split.rest.trim() + trailing);
+            }
+        }
+        if (!moved.length) continue;
+        for (const annotation of moved) {
+            a.headHtml += '<span class="sep">, </span><span class="anno">' + annotation + '</span>';
+            const plain = annotation.replace(/<\/?sup>/g, '').replace(/<[^>]+>/g, ' ')
+                .replace(/\s+/g, ' ').replace(/\s+([,;.])/g, '$1').trim().toLowerCase();
+            a.annotationsPlain = ((a.annotationsPlain ? a.annotationsPlain + ' ' : '') + plain).trim();
+            a.annotationsHtml = (a.annotationsHtml ? a.annotationsHtml + ' ' : '') + annotation;
+        }
+        a.body = kept.join(';').trim().replace(/;(?=\S)/g, '; ');
+    }
+    return articles;
 }
 
 // ------------------------------------------------------- nettoyage « etc. » en tête de corps
@@ -1400,7 +1577,7 @@ function repairHeadContinuations(articles) {
 
     // Fragments de formes et de variantes scindés avant la définition.
     let i = find(a => a.vedette === 'añnoér'
-        && a.body === '<i>f.</i> pl. <b>ed</b> et <b>-ézed</b>,');
+        && normalizeSpaces(a.body) === '<i>f.</i> pl. <b>ed</b> et <b>-ézed</b>,');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'añnoérzi') {
         const a = articles[i], b = articles[i + 1];
         const forms = '<i>f.</i> pl. <span class="form"><b>ed</b></span> et <span class="form"><b>-ézed</b></span>';
@@ -1413,9 +1590,9 @@ function repairHeadContinuations(articles) {
     }
 
     i = find(a => a.vedette === 'dorn'
-        && a.body === '<i>m.</i> pl. <b>eu</b> et <b>deu</b> <b>zorn</b>,');
+        && normalizeSpaces(a.body) === '<i>m.</i> pl. <b>eu</b> et <b>deu</b> <b>zorn</b>,');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'dehorn'
-        && /^main ;/.test(articles[i + 1].body)) {
+        && /^main\s*;/.test(articles[i + 1].body)) {
         const a = articles[i];
         const forms = '<i>m.</i> pl. <span class="form"><b>eu</b></span>';
         merge(i, {
@@ -1432,9 +1609,9 @@ function repairHeadContinuations(articles) {
     }
 
     i = find(a => a.vedette === 'guéren'
-        && a.body === '<i>f.</i> pl. <b>-nneu</b>, et <b>guér</b>,');
+        && normalizeSpaces(a.body) === '<i>f.</i> pl. <b>-nneu</b>, et <b>guér</b>,');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'guir'
-        && articles[i + 1].body === 'verre, vitre.') {
+        && normalizeSpaces(articles[i + 1].body) === 'verre, vitre.') {
         const a = articles[i];
         const forms = '<i>f.</i> pl. <span class="form"><b>-nneu</b></span>';
         merge(i, {
@@ -1446,7 +1623,7 @@ function repairHeadContinuations(articles) {
         });
     }
 
-    i = find(a => a.vedette === 'krogen' && a.body === '<i>f.</i> Pl. -<b>nneu</b>,');
+    i = find(a => a.vedette === 'krogen' && normalizeSpaces(a.body) === '<i>f.</i> Pl. -<b>nneu</b>,');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'kergad') {
         const a = articles[i];
         const forms = '<i>f.</i> Pl. -<span class="form"><b>nneu</b></span>';
@@ -1458,7 +1635,7 @@ function repairHeadContinuations(articles) {
         });
     }
 
-    i = find(a => a.vedette === 'bilien' && a.body === 'pl ;');
+    i = find(a => a.vedette === 'bilien' && normalizeSpaces(a.body) === 'pl ;');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'bili'
         && (articles[i + 1].variants || []).length === 2) {
         const a = articles[i], b = articles[i + 1];
@@ -1473,7 +1650,7 @@ function repairHeadContinuations(articles) {
     }
 
     i = find(a => a.vedette === 'fachemant'
-        && a.body === '<i>m.</i>, <b>facheris</b>, <i>s.</i>,');
+        && normalizeSpaces(a.body) === '<i>m.</i>, <b>facheris</b>, <i>s.</i>,');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'fachoni') {
         const a = articles[i], b = articles[i + 1];
         merge(i, {
@@ -1487,7 +1664,7 @@ function repairHeadContinuations(articles) {
     }
 
     // Mentions dialectales placées avant une variante.
-    i = find(a => a.vedette === 'kouifet' && a.body === 'bas van.');
+    i = find(a => a.vedette === 'kouifet' && normalizeSpaces(a.body) === 'bas van.');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'koupian') {
         const a = articles[i];
         merge(i, {
@@ -1498,7 +1675,7 @@ function repairHeadContinuations(articles) {
         });
     }
 
-    i = find(a => a.vedette === 'kuh' && a.body === 'bas-van,');
+    i = find(a => a.vedette === 'kuh' && normalizeSpaces(a.body) === 'bas-van,');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'kuhet') {
         const a = articles[i], b = articles[i + 1];
         merge(i, {
@@ -1509,7 +1686,7 @@ function repairHeadContinuations(articles) {
         });
     }
 
-    i = find(a => a.vedette === 'ledein' && a.body === 'bas van.');
+    i = find(a => a.vedette === 'ledein' && normalizeSpaces(a.body) === 'bas van.');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'ledek') {
         const a = articles[i], b = articles[i + 1];
         merge(i, {
@@ -1520,7 +1697,7 @@ function repairHeadContinuations(articles) {
         });
     }
 
-    i = find(a => a.vedette === 'na' && a.body === 'devant voy.');
+    i = find(a => a.vedette === 'na' && normalizeSpaces(a.body) === 'devant voy.');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'nag') {
         const a = articles[i], b = articles[i + 1];
         merge(i, {
@@ -1531,7 +1708,7 @@ function repairHeadContinuations(articles) {
         });
     }
 
-    i = find(a => a.vedette === 'vureh' && a.body === '<i>s.</i> :');
+    i = find(a => a.vedette === 'vureh' && normalizeSpaces(a.body) === '<i>s.</i> :');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'er vureh') {
         merge(i, {
             headHtml: '<b>vureh</b>' + sep + anno('<i>s.</i>')
@@ -1544,7 +1721,7 @@ function repairHeadContinuations(articles) {
 
     // « ken » : les deux allomorphes et la mention « toujours ken » restent
     // dans la notice, seule la définition commence après « adv. ».
-    i = find(a => a.vedette === 'ken' && a.body === 'devant <i>t</i>, <i>d</i> et les voyelles ;');
+    i = find(a => a.vedette === 'ken' && normalizeSpaces(a.body) === 'devant <i>t</i>, <i>d</i> et les voyelles ;');
     if (i >= 0 && articles[i + 1] && articles[i + 1].vedette === 'ker'
         && articles[i + 1].body.includes('<i>adv.</i> si, tellement')) {
         const a = articles[i], b = articles[i + 1];
@@ -1568,7 +1745,7 @@ function repairHeadContinuations(articles) {
         const a = articles[i], b = articles[i + 1];
         const hurNotice = a.body.replace(/^<b>hur<\/b>,\s*/, '').replace(/;\s*$/, '');
         const adjAt = b.body.indexOf('<i>adj. poss.</i>');
-        const notreAt = b.body.indexOf(' notre ;', adjAt);
+        const notreAt = normalizeSpaces(b.body).indexOf(' notre ;', adjAt);
         if (adjAt >= 0 && notreAt >= 0) {
             const hulNotice = b.body.slice(0, adjAt).trim();
             const labels = b.body.slice(adjAt, notreAt).trim();
@@ -1589,9 +1766,9 @@ function repairHeadContinuations(articles) {
 
     // « m’ » appartient à l’article « me » déjà défini, pas à un article
     // autonome : on conserve le passage à sa place dans le corps.
-    i = find(a => a.vedette === 'm’' && /^devant voyelle :/.test(a.body));
+    i = find(a => a.vedette === 'm’' && /^devant voyelle\s*:/.test(a.body));
     if (i > 0 && articles[i - 1].vedette === 'me'
-        && /^sujet, je :/.test(articles[i - 1].body)) {
+        && /^sujet, je\s*:/.test(articles[i - 1].body)) {
         articles[i - 1].body += ' <b>m’</b> ' + articles[i].body;
         articles.splice(i, 1);
     }
@@ -1765,9 +1942,9 @@ function applyManualFixes(articles) {
     const iBen = articles.findIndex(x => x.vedette === 'benùeg');
     if (iBen >= 0 && iBen + 1 < articles.length) {
         const a = articles[iBen], b = articles[iBen + 1];
-        if (a.headHtml === '<b>benùeg</b>'
-            && a.body === '<i>m.</i>, pl. <b>ér</b> et <b>benùigér</b>,'
-            && b.vedette === 'benùiér' && b.body === 'instrument, outil,') {
+        if (normalizeSpaces(a.headHtml) === '<b>benùeg</b>'
+            && normalizeSpaces(a.body) === '<i>m.</i>, pl. <b>ér</b> et <b>benùigér</b>,'
+            && b.vedette === 'benùiér' && normalizeSpaces(b.body) === 'instrument, outil,') {
             a.headHtml = '<b>benùeg</b><span class="sep">, </span>'
                 + '<span class="anno"><i>m.</i></span><span class="sep">, </span>'
                 + '<span class="anno">pl. </span><span class="form"><b>ér</b></span>'
@@ -2332,7 +2509,7 @@ function extendNounNotice(annotationsHtml, restHtml) {
     const numberLabel = restHtml.match(/^de\s+(?:<i>)?n\.\s*(?:<\/i>)?/i);
     if (numberLabel) {
         const after = restHtml.slice(numberLabel[0].length);
-        if (!/^\s*(?:et|ou)\b/i.test(after)) {
+        if (!/^\s*(?:et|ou)(?=\s|$|[,.;:])/i.test(after)) {
             return {
                 annotationsHtml: annotationsHtml + ' ' + numberLabel[0].trim(),
                 restHtml: after
@@ -2539,6 +2716,15 @@ function splitAnnotations(html) {
                 }
                 break;
             }
+            // Dans une série fléchie, « et -forme » ou « ou -forme » est un
+            // séparateur de forme, pas le début d'une définition.
+            if (/^(et|ou)\s*[-–—]$/i.test(core) && (inForms || isFormNotice(lastNotice))) {
+                const j = nextSignificant(i + 1);
+                if (j < n && (tokens[j].type === 'b' || tokens[j].type === 'i')) {
+                    i++;
+                    continue;
+                }
+            }
             if (core === '' || /^(et|ou|et\/ou)$/i.test(core)) {
                 // séparateur : consommé seulement si un élément d'annotation suit
                 const j = nextSignificant(i + 1);
@@ -2614,7 +2800,7 @@ function splitAnnotations(html) {
     // si la définition restante commence par une coordination (« … v. n. et
     // a. p. gañnet, naître »), on ne scinde pas : un « et » orphelin en tête
     // de corps serait trompeur
-    if (/^(et|ou)\b/i.test(restHtml)) return null;
+    if (/^(?:et|ou)(?=\s|$|[,.;:])/i.test(restHtml)) return null;
     return { annotationsHtml, rest: restHtml, hasCite };
 }
 
@@ -3038,6 +3224,7 @@ function generateHTML(articles, notes) {
     });
 
     const data = JSON.stringify(entries).replace(/<\//g, '<\\/');
+    generateHTML.lastEntries = entries;
 
     return `<!DOCTYPE html>
 <html lang="fr">
@@ -3072,6 +3259,7 @@ function generateHTML(articles, notes) {
        (gris) : virgules et conjonctions, notices grammaticales, mentions */
     .vedette .sep, .vedette .mention { color: #8a8a8a; }
     .vedette .mention { font-weight: normal; }
+    .vedette .mention i, .vedette .mention b, .vedette .mention .form { color: #8B4513; }
     /* annotations de la ligne de vedette : notices en gris, formes fléchies
        bretonnes en brun, le tout plus petit que les mots de la vedette */
     .vedette .anno { font-size: .82em; color: #8a8a8a; }
@@ -3142,6 +3330,28 @@ const ENDINGS = /^(ed|eu|ieu|on|ion|iou|ez)$/;
 // caractère de mot (Unicode) ; le tiret n'en fait pas partie (« Roan-doar »)
 function isWordChar(c) { return /[\\p{L}\\p{N}’']/u.test(c); }
 
+// Index de recherche : casse, accents et espaces insécables sont normalisés.
+// Les tableaux starts/ends conservent la correspondance avec le texte d'origine
+// pour que le surlignage retrouve les caractères accentués du document.
+function foldWithMap(value) {
+    let text = '', starts = [], ends = [], offset = 0;
+    for (const ch of String(value || '')) {
+        const start = offset;
+        offset += ch.length;
+        let folded = ch.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+            .replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/ø/g, 'o')
+            .replace(/đ/g, 'd').replace(/ł/g, 'l')
+            .replace(/'/g, '’').replace(/\\u00a0/g, ' ');
+        for (let j = 0; j < folded.length; j++) {
+            text += folded.charAt(j);
+            starts.push(start);
+            ends.push(offset - 1);
+        }
+    }
+    return { text: text, starts: starts, ends: ends };
+}
+function fold(value) { return foldWithMap(value).text; }
+
 // Occurrence en mot entier, avec indication si elle est entre parenthèses.
 // Une occurrence hors parenthèses est privilégiée ; si toutes les occurrences
 // en mot entier sont parenthésiques, la première est retournée avec le marqueur.
@@ -3186,19 +3396,35 @@ function highlight(html, term, wholeOnly) {
     // d'une balise et la corrompre, affichant « <b> » en clair)
     return html.split(/(<[^>]*>)/g).map(function(part) {
         if (part.charAt(0) === '<') return part;   // balise : inchangée
-        const low = part.toLowerCase();
+        const folded = foldWithMap(part), low = folded.text;
         let out = '', i = 0, idx = low.indexOf(term);
         while (idx !== -1) {
             const before = idx > 0 ? low[idx - 1] : ' ';
             const after = idx + term.length < low.length ? low[idx + term.length] : ' ';
             if (!wholeOnly || (!isWordChar(before) && !isWordChar(after))) {
-                out += part.slice(i, idx) + '<mark>' + part.slice(idx, idx + term.length) + '</mark>';
-                i = idx + term.length;
+                const start = folded.starts[idx];
+                const end = folded.ends[idx + term.length - 1] + 1;
+                out += part.slice(i, start) + '<mark>' + part.slice(start, end) + '</mark>';
+                i = end;
             }
             idx = low.indexOf(term, idx + 1);
         }
         return out + part.slice(i);
     }).join('');
+}
+
+// Précalcul des index normalisés : la recherche reste instantanée sur le
+// dictionnaire complet, y compris pour les notes et les annotations.
+for (const e of entries) {
+    e._heads = (e.heads || []).map(fold);
+    e._headForms = (e.headForms || []).map(fold);
+    e._boldSegs = (e.boldSegs || []).map(fold);
+    e._plain = fold(e.plain);
+    e._annotationsPlain = fold(e.annotationsPlain);
+    e._notesPlain = fold(e.notesPlain);
+    e._headText = fold((e.vedette || '') + ' '
+        + (e.variants || []).map(function(v) { return v.text; }).join(' ') + ' '
+        + (e.headForms || []).join(' '));
 }
 
 // Classement : 1° vedette/variante/alias égale au terme (100) ; 1° bis mot complet
@@ -3211,21 +3437,22 @@ function highlight(html, term, wholeOnly) {
 // de la zone où le mot est trouvé : vedette pour une correspondance de tête,
 // notes pour une correspondance de note, corps sinon), puis ordre alphabétique.
 function search() {
-    // les apostrophes dactylographes tapées sont normalisées en apostrophes
-    // typographiques pour retrouver les mêmes résultats
-    currentTerm = document.getElementById('inputTextArea').value.trim().toLowerCase().replace(/'/g, '’');
-    termShown = currentTerm;
+    // Le terme affiché conserve la saisie ; seule la forme normalisée sert à
+    // la correspondance (apostrophes, accents, casse et espaces insécables).
+    const typed = document.getElementById('inputTextArea').value.trim().toLowerCase().replace(/'/g, '’');
+    termShown = typed;
+    currentTerm = fold(typed);
     if (!currentTerm) { lastResults = []; shown = 0; document.getElementById('results').innerHTML = ''; return; }
     const scored = [];
     for (const e of entries) {
         let sc = 0;
-        for (const h of e.heads) { if (h === currentTerm) { sc = 100; break; } }
-        const titleHeads = e.heads.concat(e.headForms || []);
+        for (const h of e._heads) { if (h === currentTerm) { sc = 100; break; } }
+        const titleHeads = e._heads.concat(e._headForms);
         // mot entier dans une vedette composée (« bara » dans « digreùen er bara »)
         // ou dans une forme de titre (« taulet » chez taulein) : un cran sous la
         // vedette exacte, sinon la densité le porterait au-dessus
         if (!sc) for (const h of titleHeads) { if (findWord(h, currentTerm) !== -1) { sc = 95; break; } }
-        if (!sc) for (const seg of e.boldSegs) {
+        if (!sc) for (const seg of e._boldSegs) {
             if (!seg || seg.charAt(0) === '-' || seg.length <= 2 || ENDINGS.test(seg)) continue;
             if (findWord(seg, currentTerm) !== -1) { sc = 90; break; }
         }
@@ -3234,14 +3461,14 @@ function search() {
         // Si la seule occurrence en mot entier est entre parenthèses, on la
         // dépriorise (66), mais elle reste au-dessus d'une partie de mot.
         if (!sc) {
-            const match = findWordMatch(e.plain, currentTerm);
+            const match = findWordMatch(e._plain, currentTerm);
             if (match) sc = match.parenthesized ? 66 : (match.pos < 100 ? 75 : 70);
         }
         if (!sc) for (const h of titleHeads) { if (h.startsWith(currentTerm) && h.length > currentTerm.length) { sc = 65; break; } }
         if (!sc) for (const h of titleHeads) { if (h.indexOf(currentTerm) !== -1) { sc = 60; break; } }
-        if (!sc && e.plain.indexOf(currentTerm) !== -1) sc = 30;
-        if (!sc && e.annotationsPlain && e.annotationsPlain.indexOf(currentTerm) !== -1) sc = 25;
-        if (!sc && e.notesPlain && e.notesPlain.indexOf(currentTerm) !== -1) sc = 20;
+        if (!sc && e._plain.indexOf(currentTerm) !== -1) sc = 30;
+        if (!sc && e._annotationsPlain.indexOf(currentTerm) !== -1) sc = 25;
+        if (!sc && e._notesPlain.indexOf(currentTerm) !== -1) sc = 20;
         if (sc) {
             const zone = (sc === 100 || sc === 95 || sc === 65 || sc === 60) ? 'head'
                 : (sc === 90 ? 'bold' : (sc === 25 ? 'anno' : (sc === 20 ? 'notes' : 'body')));
@@ -3249,24 +3476,15 @@ function search() {
             // (préfixe de vedette, correspondance interne) : détermine le mode
             // de surlignage
             const whole = (sc === 100 || sc === 95 || sc === 90 || sc === 75 || sc === 70 || sc === 66)
-                || (sc === 25 && findWord(e.annotationsPlain || '', currentTerm) !== -1);
+                || (sc === 25 && findWord(e._annotationsPlain, currentTerm) !== -1);
             // critère secondaire de tri : densité du terme (occurrences rapportées
             // à la longueur de la zone où le mot est trouvé) — vedette et variantes
             // pour une correspondance de tête, corps de l'article pour les autres
             let densSrc;
-            if (zone === 'head') {
-                if (!e._headText) {
-                    e._headText = (e.vedette + ' ' + e.variants.map(function(v) { return v.text; }).join(' ')
-                        + ' ' + (e.headForms || []).join(' ')).toLowerCase();
-                }
-                densSrc = e._headText;
-            } else if (zone === 'notes') {
-                densSrc = e.notesPlain || '';
-            } else if (zone === 'anno') {
-                densSrc = e.annotationsPlain || '';
-            } else {
-                densSrc = e.plain;
-            }
+            if (zone === 'head') densSrc = e._headText;
+            else if (zone === 'notes') densSrc = e._notesPlain;
+            else if (zone === 'anno') densSrc = e._annotationsPlain;
+            else densSrc = e._plain;
             let occ = 0, p = densSrc.indexOf(currentTerm);
             while (p !== -1) { occ++; p = densSrc.indexOf(currentTerm, p + 1); }
             scored.push({ e: e, sc: sc, zone: zone, whole: whole, dens: occ / (densSrc.length || 1) });
@@ -3461,8 +3679,9 @@ function main() {
         }
     }
 
-    fs.writeFileSync(OUT_JSON, JSON.stringify(articles, null, 2), 'utf8');
-    fs.writeFileSync(OUT_HTML, generateHTML(articles, notes), 'utf8');
+    const generatedHtml = generateHTML(articles, notes);
+    fs.writeFileSync(OUT_JSON, JSON.stringify(generateHTML.lastEntries, null, 2), 'utf8');
+    fs.writeFileSync(OUT_HTML, generatedHtml, 'utf8');
     console.log(`\nÉcrit : ${OUT_JSON}`);
     console.log(`Écrit : ${OUT_HTML}`);
 }

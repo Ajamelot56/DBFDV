@@ -37,9 +37,9 @@ node tests/test-regression.js                             # suite de régression
 ```
 
 Sorties : `dictionnaire-vannetais.html` (application autonome) et
-`dictionnaire-vannetais.json` (données). Le test vérifie notamment une empreinte
-sha256 du corpus : si un correctif modifie légitimement le texte, recalculer l'empreinte
-dans `tests/test-regression.js`.
+`dictionnaire-vannetais.json` (entrées finales, notes, index et redirections).
+Le test vérifie notamment une empreinte sha256 du corpus : si un correctif modifie
+légitimement le texte, recalculer l'empreinte dans `tests/test-regression.js`.
 
 ## Fichiers
 
