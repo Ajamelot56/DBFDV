@@ -76,6 +76,13 @@ check('0 article sans corps ni annotation', run.entries.every(e => (e.body && e.
   run.entries.filter(e => !e.body && !e.annotationsPlain).length + ' vides');
 check('pas de sentinelle \\u0001', run.entries.every(e => !/\u0001/.test(e.body + e.vedette)), '');
 check('toutes vedettes non vides', run.entries.every(e => e.vedette && e.vedette.trim()), '');
+const bodyWithoutMarkup = s => (s || '')
+  .replace(/<sup class="fn"[^>]*>[\s\S]*?<\/sup>/g, '')
+  .replace(/<[^>]+>/g, '')
+  .replace(/\s+$/, '');
+check('ponctuation finale : aucun ; , : en fin de corps', run.entries.every(e =>
+  !/[;:,]$/.test(bodyWithoutMarkup(e.body))),
+  run.entries.filter(e => /[;:,]$/.test(bodyWithoutMarkup(e.body))).slice(0, 5).map(e => e.vedette).join(','));
 
 // 6. zones
 const z1 = q('roan');
@@ -196,7 +203,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11410 articles', run.entries.length === 11410, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'b565b0072957715f1cef6497dcfbbaaa9b60721162a363c27ecfc05c4fe93ab1',
+  === '96143d042add31094d9bf6f107b362874b4e25d8b5517ed30823cb3ebe05a2df',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -479,7 +486,7 @@ const noticeCases = {
   santuhein: ['v. a.', 'éblouir, ébaubir (l’A.).'],
   jedein: ['v. a. et n.', 'compter de mémoire.'],
   mallohein: ['v. a. et n.', 'maudire, blasphémer.'],
-  poèhein: ['v. a. et n.', 'brûler, cuire, griller, rôtir ;']
+  poèhein: ['v. a. et n.', 'brûler, cuire, griller, rôtir.']
 };
 for (const [vedette, [annotation, definition]] of Object.entries(noticeCases)) {
   check(vedette + ' : notice et définition correctement séparées', (() => {
@@ -819,7 +826,7 @@ check('chérus : notice en tête, correction acceptée absente', (() => {
 check('anpézereh : « m. pl. eu » complet en tête', (() => {
   const e = run.entries.find(x => x.vedette === 'anpézereh');
   return e && /pl\.<span class="form"><b> eu<\/b><\/span>/.test(e.headHtml)
-    && !/class="so"/.test(e.headHtml) && plainText(e.body) === 'empesage ;';
+    && !/class="so"/.test(e.headHtml) && plainText(e.body) === 'empesage.';
 })(), 'forme fléchie restée au corps');
 check('gerùel : forme « galùet » dans le titre', (() => {
   const e = run.entries.find(x => x.vedette === 'gerùel');
@@ -864,7 +871,7 @@ check('galùet : forme de titre de gerùel (zone head)', rGaluet.results.some(s 
 
 // 45. rendu synthétique des annotations : la correction du titre et le
 // passage masqué du corps conservent chacun un seul astérisque, sans imbrication
-const { generateHTML } = require('../extract.js');
+const { generateHTML, normalizeFinalPunctuation } = require('../extract.js');
 const syntheticHtml = generateHTML([{
   vedette: 'test', variants: [], aliases: [],
   headHtml: '<b>test</b><span class="anno">[<i>ancien</i> so]</span>',
@@ -879,6 +886,20 @@ check('rendu synthétique : une bulle par annotation, sans imbrication',
   && (syntheticEntry.body.match(/so-m/g) || []).length === 1
   && !/skrid orin/.test(syntheticEntry.body),
   syntheticEntry.headHtml + ' | ' + syntheticEntry.body);
+
+const punctuationCases = [
+  ['definition ;', 'definition.'],
+  ['definition,', 'definition.'],
+  ['definition :', 'definition.'],
+  ['<i>s.m.</i>,', '<i>s.m.</i>'],
+  ['definition;\u00021\u0002', 'definition.\u00021\u0002'],
+  ['definition; <i> </i>', 'definition. <i> </i>'],
+  ['definition.', 'definition.']
+];
+const punctuationArticles = punctuationCases.map(([body]) => ({ body }));
+normalizeFinalPunctuation(punctuationArticles);
+check('ponctuation finale : balises, notes et abréviations', punctuationArticles.every((a, i) =>
+  a.body === punctuationCases[i][1]), JSON.stringify(punctuationArticles));
 
 // 46. notices et séparations demandées avec la source de décembre 2026
 check('mat : parenthèses et notices dans les deux lignes de titre', (() => {
@@ -952,7 +973,7 @@ check('comp. et sup. : les deux formes sont fléchies', compTokens[1].type === '
 const librEntry = run.entries.find(e => e.vedette === 'libr');
 check('libr : comparatif libroh et superlatif libran dans le corps complet', (() => {
   return librEntry && plainText(librEntry.body) ===
-    'libre, facile ; librement, facilement ; comp. libroh, sup. libran ;';
+    'libre, facile ; librement, facilement ; comp. libroh, sup. libran.';
 })(), librEntry ? plainText(librEntry.body) : 'article absent');
 check('comp./sup. : aucune vedette parasite résiduelle', (() => {
   const parasites = ['liañnoh', 'liproh', 'lipran', 'libroh', 'libran', 'liésan'];
@@ -1014,14 +1035,14 @@ const entryByName = name => run.entries.find(e => e.vedette === name);
 const abbreviationNoticeCases = {
   'a vagad': ['loc.', 'par bande.'],
   'erùiigeu': ['pl.', 'de petits sillons.'],
-  'goal-dailhet': ['p.', 'mal taillé ;'],
+  'goal-dailhet': ['p.', 'mal taillé.'],
   'milvet': ['adj. ord.', 'millième.'],
   'uinekvet': ['adj. ord.', 'onzième.'],
   'tregontved': ['m., tregontvet, adj. ord.', 'trentième.'],
   'amerh': ['v.', 'armerh.'],
   'Izenah': ['n. de lieu :', 'en Izenah, l’Ile-aux-Moines.'],
   'artichaud': ['m. plur. id.', 'artichaut (l’A.) ; sing. artichauden f. (Gr.).'],
-  'guérennet': ['p.', '(yeux) vitreux ; (fenêtre) vitrée ;'],
+  'guérennet': ['p.', '(yeux) vitreux ; (fenêtre) vitrée.'],
   'oud': ['pron. pers. rég. de prép.', 'Toi.']
 };
 for (const [name, [annotation, definition]] of Object.entries(abbreviationNoticeCases)) {
@@ -1030,6 +1051,13 @@ for (const [name, [annotation, definition]] of Object.entries(abbreviationNotice
     return e && e.annotationsPlain === annotation && plainText(e.body) === definition;
   })(), entryByName(name) ? entryByName(name).headHtml + ' | ' + entryByName(name).body : 'article absent');
 }
+check('armerhein/amerhein : « v. a. » rétabli et variante conservée', (() => {
+  const e = entryByName('armerhein');
+  return e && e.annotationsPlain === 'v. a.'
+    && e.variants.some(v => v.text === 'amerhein')
+    && plainText(e.body) === 'épargner (en ne prenant plus d’une chose), ménager, mettre de côté.'
+    && q('amerhein').results.some(s => s.e.vedette === 'armerhein');
+})(), entryByName('armerhein') ? entryByName('armerhein').headHtml + ' | ' + entryByName('armerhein').body : 'article absent');
 check('Pourlet : géogr. et le pluriel restent dans le titre', (() => {
   const e = entryByName('Pourlet');
   return e && /geogr\./.test(e.annotationsPlain) && /^Pourlet/.test(plainText(e.body));
@@ -1041,7 +1069,7 @@ check('el : art. est une notice, pas une variante', (() => {
 check('baouz : les deux formes plurielles sont dans le titre', (() => {
   const e = entryByName('baouz');
   return e && /pl\.\s*<span class="form"><b>ed<\/b><\/span>/.test(e.headHtml)
-    && plainText(e.body) === 'baveur ; bavard ;';
+    && plainText(e.body) === 'baveur ; bavard.';
 })(), 'formes ou définition incorrectes');
 for (const [name, form, definition] of [
   ['konfizour', '-zerion', 'confiseur.'],
@@ -1259,7 +1287,7 @@ check('guéren : guér et guir sont des variantes, avec « verre, vitre »', (()
 check('krogen : kergad et « coquille » sont rattachés à krogen', (() => {
   const e = entryByName('krogen');
   return e && !entryByName('kergad') && e.variants.some(v => v.text === 'kergad')
-    && plainText(e.body) === 'coquille ;';
+    && plainText(e.body) === 'coquille.';
 })(), 'article krogen incorrect');
 const bilien = entryByName('bilien');
 check('bilien : bili, biliad et bilied restent dans la même entrée', (() => {
@@ -1275,7 +1303,7 @@ check('fachemant : facheris et fachoni sont des variantes du nom', (() => {
 const kouifet = entryByName('kouifet');
 check('kouifet : koupian et la mention bas van. sont conservés', (() => {
   return kouifet && !entryByName('koupian') && kouifet.variants.some(v => v.text === 'koupian')
-    && /bas van\./.test(plainText(kouifet.headHtml)) && plainText(kouifet.body) === 'petite coiffe ;';
+    && /bas van\./.test(plainText(kouifet.headHtml)) && plainText(kouifet.body) === 'petite coiffe.';
 })(), 'article kouifet incorrect');
 const kuhVerb = run.entries.find(e => e.vedette === 'kuh' && /^cacher/.test(plainText(e.body)));
 check('kuh (verbe) : kuhet et la mention bas-van. sont conservés', (() => {
@@ -1434,7 +1462,7 @@ const goaiennek = entryByName('goaiennek');
 check('goaiennek : goè- est une variante et adj. rejoint le titre', (() => {
   return goaiennek && goaiennek.variants.some(v => v.text === 'goè-' && v.trailingHyphen === '-')
     && /<b>goè<\/b>-/.test(goaiennek.headHtml)
-    && goaiennek.annotationsPlain === 'adj.' && plainText(goaiennek.body) === 'veineux ;';
+    && goaiennek.annotationsPlain === 'adj.' && plainText(goaiennek.body) === 'veineux.';
 })(), goaiennek ? goaiennek.headHtml + ' | ' + goaiennek.body : 'article absent');
 const podourArgand = entryByName('podour-argand');
 check('podour-argand : compose en une vedette et pluriel complet', (() => {
@@ -1444,10 +1472,10 @@ check('podour-argand : compose en une vedette et pluriel complet', (() => {
     && plainText(podourArgand.body) === 'orfèvre (l’A.).';
 })(), podourArgand ? podourArgand.headHtml + ' | ' + podourArgand.body : 'article absent');
 for (const [name, forms, definition] of [
-  ['ingailhour', ['-lherion', '-lerion'], 'répartiteur, distributeur ;'],
-  ['salour', ['-lerion', '-lourian'], 'saleur, celui qui sale (Gr.) ;'],
-  ['truheg', ['-heged', '-higed'], '(un) misérable, gredin, malotru ;'],
-  ['kansort', ['-éz', 'pl. ed'], 'compagnon, ami ; er h. le gaillard ;'],
+  ['ingailhour', ['-lherion', '-lerion'], 'répartiteur, distributeur.'],
+  ['salour', ['-lerion', '-lourian'], 'saleur, celui qui sale (Gr.).'],
+  ['truheg', ['-heged', '-higed'], '(un) misérable, gredin, malotru.'],
+  ['kansort', ['-éz', 'pl. ed'], 'compagnon, ami ; er h. le gaillard.'],
   ['tigr', ['-en'], '']
 ]) {
   check(name + ' : formes à tiret dans le titre, définition au corps', (() => {
@@ -1510,7 +1538,7 @@ const mallohEntry = entryByName('malloh');
 const mallohMentionHtml = '(b. van. <i>maloah</i>, <i>malah</i>, et <i>malach</i>, <i>malech</i>, devant <i>Tou</i>, Dieu)';
 check('malloh : entrée autonome avec variante, mention et définition', (() => {
   return malitouchEntry && mallohEntry
-    && plainText(malitouchEntry.body) === 'chancre, cancer ;'
+    && plainText(malitouchEntry.body) === 'chancre, cancer.'
     && !/malloh/.test(malitouchEntry.body)
     && mallohEntry.variants.some(v => v.text === 'maluéh' && /b\. van\./.test(v.mention || '')
       && v.mentionHtml === mallohMentionHtml)
@@ -1557,7 +1585,7 @@ check('bauzet : retrouvé comme variante de bauzér', q('bauzet').results.some(s
 
 check('badailhour : connecteur final et retiré', (() => {
   const e = entryByName('badailhour');
-  return e && plainText(e.body) === 'bâilleur ;' && !/\bet\s*$/.test(plainText(e.body));
+  return e && plainText(e.body) === 'bâilleur.' && !/\bet\s*$/.test(plainText(e.body));
 })(), entryByName('badailhour') ? entryByName('badailhour').body : 'article absent');
 check('dornig : « De même » retiré, dournad suit la règle générale du paragraphe', (() => {
   const e = entryByName('dornig'), r = entryByName('dournad');

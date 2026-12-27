@@ -279,6 +279,8 @@ def fix_source_formatting(html, stats):
         # nouiein, santuhein et -ein après pahum : v. a, ou v. a sans point
         ('v. a, ', '<i>v. a.</i> '),
         ('v. a extrémiser', '<i>v. a.</i> extrémiser'),
+        # armerhein/amerhein : point manquant après « a » dans « v. a. »
+        ('<i>v.</i> <i>a </i>', '<i>v.</i> <i>a.</i> '),
         # merboriein : le trait d'union appartient à la variante mor-
         ('<b>mor</b>-', '<b>mor-</b>'),
         # notices « v. a. » coupées par le style dans terén, diarrumein et grouien

@@ -1263,7 +1263,7 @@ function extract(content) {
     extract.nbKeptWhole = nbKeptWhole;
     // corrections ciblées de segmentation, harmonisation des participes,
     // règles générales de renvois, puis nettoyage des « etc. » en tête de corps
-    return prepareHeadForms(cleanupEtcBodies(annotateRefs(harmonizeParticiples(applyManualFixes(final)))));
+    return prepareHeadForms(normalizeFinalPunctuation(cleanupEtcBodies(annotateRefs(harmonizeParticiples(applyManualFixes(final))))));
 }
 
 // ------------------------------------------------------- nettoyage « etc. » en tête de corps
@@ -1300,6 +1300,39 @@ function cleanupEtcBodies(articles) {
         nb++;
     }
     cleanupEtcBodies.nb = nb;
+    return articles;
+}
+
+// ---------------------------------------------------------- ponctuation finale
+// En fin de corps seulement, les points-virgules, virgules et deux-points
+// non terminaux deviennent un point. Les balises, appels de notes et passages
+// masqués sont transparents. Si le texte visible se termine déjà par « . »,
+// « ! » ou « ? », on supprime la ponctuation non terminale sans la doubler.
+const FINAL_NONTERMINAL_RE = /[;:,]+((?:\s|<\/?[a-z][^>]*>|\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006|\u0003\d+\u0003)*)$/i;
+
+function normalizeFinalPunctuation(articles) {
+    let nb = 0;
+    for (const a of articles) {
+        if (typeof a.body !== 'string') continue;
+        const match = a.body.match(FINAL_NONTERMINAL_RE);
+        if (!match) continue;
+        const rawPrefix = a.body.slice(0, match.index);
+        const prefix = rawPrefix.replace(/\s+$/, '')
+            .replace(/\s+(?=(?:<\/?[a-z][^>]*>\s*)*$)/gi, '');
+        const visiblePrefix = prefix
+            .replace(/<\/?[a-z][^>]*>/gi, '')
+            .replace(/\u0002[^\u0002]*\u0002/g, '')
+            .replace(/\u0006[^\u0006]*\u0006/g, '')
+            .replace(/\u0003\d+\u0003/g, '')
+            .replace(/\s+$/, '');
+        const terminal = /[.!?]$/.test(visiblePrefix) ? '' : '.';
+        const body = prefix + terminal + match[1];
+        if (body !== a.body) {
+            a.body = body;
+            nb++;
+        }
+    }
+    normalizeFinalPunctuation.nb = nb;
     return articles;
 }
 
@@ -2930,6 +2963,8 @@ function generateHTML(articles, notes) {
         }
         if (orphans) console.log(`Notes sans ancre ni contexte retrouvé : ${orphans}`);
     }
+    // Un rattachement de note peut ajouter un appel après la ponctuation.
+    normalizeFinalPunctuation(articles);
     const entries = articles.map((a, i) => {
         // notes de bas de page : renumérotées par article — l'ordre des appels
         // définit 1, 2, 3… ; le contenu reste associé à la citation d'origine
@@ -3432,6 +3467,6 @@ function main() {
     console.log(`Écrit : ${OUT_HTML}`);
 }
 
-module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateRefs, applyManualFixes, harmonizeParticiples, cleanupEtcBodies };
+module.exports = { extractBody, tokenize, isNotice, isInflected, chunkOk, groupTest, extendNotice, extract, generateHTML, mergeSuffixEntries, mergeIdEntries, isIdOnlyBody, splitAnnotations, renderVedette, renderVariants, mergeBareAdjectiveEntries, annotateRefs, applyManualFixes, harmonizeParticiples, cleanupEtcBodies, normalizeFinalPunctuation };
 
 if (require.main === module) main();
