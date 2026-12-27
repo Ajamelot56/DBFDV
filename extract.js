@@ -586,12 +586,20 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
                     const pv = variants[variants.length - 1];
                     pv.parts = pv.parts || [{ text: pv.text, italic: pv.italic, tokIdx: pv.tokIdx }];
                     pv.parts.push({ text: cand, italic: t.type === 'i', tokIdx: i });
-                    pv.text = pv.parts.map(p => p.text).join(' ');
+                    pv.text = (pv.leadingHyphen || '') + pv.parts.map(p => p.text).join(' ');
                     pv.lastTokIdx = i;
                     groupTest.mergedParts = (groupTest.mergedParts || 0) + 1;
                 } else {
                     const v = { text: cand, italic: t.type === 'i', tokIdx: i,
                         parts: [{ text: cand, italic: t.type === 'i', tokIdx: i }] };
+                    const leadingHyphen = /^[\s,;]*([-–—])\s*$/.exec(before);
+                    // Le tiret est souvent hors du gras dans la source. Il
+                    // reste dans text pour la recherche, mais renderVariant
+                    // le place hors des balises de style.
+                    if (leadingHyphen && !sepM && !pendingLead) {
+                        v.leadingHyphen = leadingHyphen[1];
+                        v.text = leadingHyphen[1] + v.text;
+                    }
                     if (sepM && !coordSep && !pendingLead) v.sep = sepM[1];
                     if (pendingLead) v.mention = pendingLead;
                     // Un tiret terminal collé à la forme mais hors de son
@@ -1111,6 +1119,7 @@ function extract(content) {
                 const o = { text: v.text, italic: v.italic, tokIdx: v.tokIdx };
                 if (v.lastTokIdx) o.lastTokIdx = v.lastTokIdx;
                 if (v.trailingHyphen) o.trailingHyphen = v.trailingHyphen;
+                if (v.leadingHyphen) o.leadingHyphen = v.leadingHyphen;
                 if (v.parts) o.parts = v.parts.map(p => ({ text: p.text, italic: p.italic }));
                 if (v.sep) o.sep = v.sep;
                 if (v.mention) o.mention = v.mention;
@@ -1281,6 +1290,20 @@ function extract(content) {
     // règles générales de renvois, puis nettoyage des « etc. » en tête de corps
     const repaired = applyManualFixes(final);
     moveAnnotationOnlyBodies(repaired);
+    // Exception de la source : dans « arm, m. pl. eu, arme ; armaj… »,
+    // « arme » est la définition française, pas une forme fléchie. Le gras
+    // de la source la faisait remonter dans les annotations ; on le remet au
+    // corps sans toucher aux autres entrées d'annotations seulement.
+    const arm = repaired.find(a => a.vedette === 'arm' && !a.body
+        && /<span class="form"><b>arme<\/b><\/span>/.test(a.headHtml || ''));
+    if (arm) {
+        arm.headHtml = arm.headHtml.replace(/, <span class="form"><b>arme<\/b><\/span>/, '');
+        arm.annotationsPlain = (arm.annotationsPlain || '').replace(/,\s*arme\.?$/, '').trim();
+        if (arm.annotationsHtml) {
+            arm.annotationsHtml = arm.annotationsHtml.replace(/,?\s*<span class="form"><b>arme<\/b><\/span>\.?/, '');
+        }
+        arm.body = '<b>arme</b>.';
+    }
     const referenced = cleanupEtcBodies(annotateRefs(harmonizeParticiples(repaired)));
     moveBodySeriesAnnotations(referenced);
     return prepareHeadForms(normalizeFinalPunctuation(referenced));
@@ -2812,7 +2835,8 @@ function renderVedette(a) {
     return out;
 }
 function renderVariant(v) {
-    const st = (v.parts
+    const leading = v.leadingHyphen && v.parts ? v.leadingHyphen : '';
+    const st = leading + (v.parts
         ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
         : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>'))
         + (v.trailingHyphen || '');
@@ -3352,6 +3376,14 @@ function foldWithMap(value) {
 }
 function fold(value) { return foldWithMap(value).text; }
 
+// Forme de comparaison qui conserve les accents. La casse, les apostrophes
+// dactylographiques et les espaces insécables sont normalisés, comme dans
+// fold(), mais deux graphies différentes ne sont plus confondues.
+function normalizeExact(value) {
+    return String(value || '').toLowerCase().replace(/'/g, '’')
+        .split(String.fromCharCode(160)).join(' ').normalize('NFC');
+}
+
 // Occurrence en mot entier, avec indication si elle est entre parenthèses.
 // Une occurrence hors parenthèses est privilégiée ; si toutes les occurrences
 // en mot entier sont parenthésiques, la première est retournée avec le marqueur.
@@ -3422,12 +3454,19 @@ for (const e of entries) {
     e._plain = fold(e.plain);
     e._annotationsPlain = fold(e.annotationsPlain);
     e._notesPlain = fold(e.notesPlain);
+    e._headsExact = (e.heads || []).map(normalizeExact);
+    e._headFormsExact = (e.headForms || []).map(normalizeExact);
+    e._boldSegsExact = (e.boldSegs || []).map(normalizeExact);
+    e._plainExact = normalizeExact(e.plain);
+    e._annotationsPlainExact = normalizeExact(e.annotationsPlain);
+    e._notesPlainExact = normalizeExact(e.notesPlain);
     e._headText = fold((e.vedette || '') + ' '
         + (e.variants || []).map(function(v) { return v.text; }).join(' ') + ' '
         + (e.headForms || []).join(' '));
 }
 
-// Classement : 1° vedette/variante/alias égale au terme (100) ; 1° bis mot complet
+// Classement : d'abord les correspondances dont les accents sont exactement
+// ceux de la saisie, puis 1° vedette/variante/alias égale au terme (100) ; 1° bis mot complet
 // dans une vedette composée ou une forme de titre (95) ; mot complet en gras dans
 // le corps, hors terminaisons (90) ; mot complet dans le corps, bonifié s'il est
 // proche du début (75/70), ou entre parenthèses (66) ; préfixe de vedette ou de forme de titre (65) ;
@@ -3442,6 +3481,7 @@ function search() {
     const typed = document.getElementById('inputTextArea').value.trim().toLowerCase().replace(/'/g, '’');
     termShown = typed;
     currentTerm = fold(typed);
+    const exactTerm = normalizeExact(typed);
     if (!currentTerm) { lastResults = []; shown = 0; document.getElementById('results').innerHTML = ''; return; }
     const scored = [];
     for (const e of entries) {
@@ -3469,6 +3509,22 @@ function search() {
         if (!sc && e._plain.indexOf(currentTerm) !== -1) sc = 30;
         if (!sc && e._annotationsPlain.indexOf(currentTerm) !== -1) sc = 25;
         if (!sc && e._notesPlain.indexOf(currentTerm) !== -1) sc = 20;
+        // L'indicateur exact porte sur la zone qui a produit le score. Il
+        // permet de réserver les équivalences sans accents à un rang
+        // subsidiaire, sans perdre le surlignage du texte d'origine.
+        let exact = false;
+        const exactTitleHeads = e._headsExact.concat(e._headFormsExact);
+        if (sc === 100) exact = e._headsExact.some(h => h === exactTerm);
+        else if (sc === 95) exact = exactTitleHeads.some(h => findWord(h, exactTerm) !== -1);
+        else if (sc === 90) exact = e._boldSegsExact.some(seg => seg
+            && seg.charAt(0) !== '-' && seg.length > 2 && !ENDINGS.test(seg)
+            && findWord(seg, exactTerm) !== -1);
+        else if (sc === 75 || sc === 70 || sc === 66) exact = !!findWordMatch(e._plainExact, exactTerm);
+        else if (sc === 65) exact = exactTitleHeads.some(h => h.startsWith(exactTerm) && h.length > exactTerm.length);
+        else if (sc === 60) exact = exactTitleHeads.some(h => h.indexOf(exactTerm) !== -1);
+        else if (sc === 30) exact = e._plainExact.indexOf(exactTerm) !== -1;
+        else if (sc === 25) exact = e._annotationsPlainExact.indexOf(exactTerm) !== -1;
+        else if (sc === 20) exact = e._notesPlainExact.indexOf(exactTerm) !== -1;
         if (sc) {
             const zone = (sc === 100 || sc === 95 || sc === 65 || sc === 60) ? 'head'
                 : (sc === 90 ? 'bold' : (sc === 25 ? 'anno' : (sc === 20 ? 'notes' : 'body')));
@@ -3487,10 +3543,14 @@ function search() {
             else densSrc = e._plain;
             let occ = 0, p = densSrc.indexOf(currentTerm);
             while (p !== -1) { occ++; p = densSrc.indexOf(currentTerm, p + 1); }
-            scored.push({ e: e, sc: sc, zone: zone, whole: whole, dens: occ / (densSrc.length || 1) });
+            scored.push({ e: e, sc: sc, zone: zone, whole: whole, dens: occ / (densSrc.length || 1), exact: exact });
         }
     }
     scored.sort(function(a, b) {
+        // Une graphie avec les accents demandés est prioritaire ; les
+        // correspondances seulement obtenues en pliant les accents restent
+        // disponibles, mais sont présentées comme un repli.
+        if (b.exact !== a.exact) return b.exact ? 1 : -1;
         if (b.sc !== a.sc) return b.sc - a.sc;
         if (b.dens !== a.dens) return b.dens - a.dens;
         return a.e.vedette.localeCompare(b.e.vedette, 'fr');

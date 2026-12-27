@@ -203,7 +203,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11409 articles', run.entries.length === 11409, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '7e8fe217e10f9db9899dd040561a4f553f332796511e98d8ad68717f6030d2e9',
+  === '1d16b7c9d3c578e8742cccf186eb8f4bb922749fc09c0f887847c49e51b1e371',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1510,7 +1510,7 @@ function syntheticSearch(articles, term) {
     script + '\n;return { search, getResults: () => lastResults };')(doc, win, loc, hist);
   get('inputTextArea').value = term;
   runner.search();
-  return runner.getResults().map(s => ({ vedette: s.e.vedette, sc: s.sc, zone: s.zone, whole: s.whole }));
+  return runner.getResults().map(s => ({ vedette: s.e.vedette, sc: s.sc, zone: s.zone, whole: s.whole, exact: s.exact }));
 }
 const ranking = syntheticSearch([
   { vedette: 'normal', variants: [], body: 'une cible definition.' },
@@ -1620,7 +1620,8 @@ check('diskourein : les deux sens homonymes restent retrouvables', (() => {
 // sans définition, avec conservation des espaces insécables et de « || ».
 check('mignon/el/mignonaj : formes fléchies de mignon, entrée mignonaj distincte', (() => {
   const m = entryByName('mignon'), n = entryByName('mignonaj');
-  return m && n && n.variants.some(v => v.text === 'niaj')
+  return m && n && n.variants.some(v => v.text === '-niaj')
+    && n.headHtml.includes('-<b>niaj</b>') && !n.headHtml.includes('<b>-niaj</b>')
     && plainText(n.body) === 'caresse, amitié.'
     && !/caresse, amitié/.test(m.body) && /ami, favori/.test(m.body)
     && /<span class="form"><b>el<\/b><\/span>/.test(m.headHtml)
@@ -1646,12 +1647,14 @@ check('notices <i>m</i>. : point rétabli et définition séparée', (() => {
   const e = entryByName('achimant');
   return e && e.annotationsPlain === 'm.' && /^fin, achèvement/.test(plainText(e.body));
 })(), entryByName('achimant') ? entryByName('achimant').headHtml : 'article absent');
-check('corps d’annotations seulement : arm et betraven sont remontés au titre', (() => {
+check('arm : « arme » est la définition ; betraven conserve son annotation', (() => {
   const arm = entryByName('arm'), betraven = entryByName('betraven');
-  return arm && betraven && arm.body === '' && betraven.body === ''
-    && /<span class="form"><b>arme<\/b><\/span>/.test(arm.headHtml)
+  return arm && betraven && arm.body === '<b>arme</b>.'
+    && arm.annotationsPlain === 'm. pl. eu'
+    && !/arme/.test(arm.headHtml)
+    && betraven.body === ''
     && /<span class="form"><b>betrav<\/b><\/span>/.test(betraven.headHtml);
-})(), 'annotations non remontées');
+})(), 'définition ou annotation incorrecte');
 check('labels plain-text : notices de genre et de nombre remontées', (() => {
   const cases = [
     ['héchennour', 'm. pl. -nerion', 'scieur.'],
@@ -1688,6 +1691,20 @@ check('recherche sans accent : zeyaou retrouve zéiaou et surligne l’original'
   return rZeiaouSansAccent.results.some(s => s.e.vedette === 'sé' && s.zone === 'head')
     && /<mark>zéiaou<\/mark>/.test(rZeiaouSansAccent.html);
 })(), rZeiaouSansAccent.results.slice(0, 3).map(s => s.zone + ':' + s.e.vedette).join(', '));
+const accentArticles = [
+  { vedette: 'sans-accent', variants: [], body: 'zeiaou definition.' },
+  { vedette: 'accentue', variants: [], body: 'zéiaou definition.' }
+];
+const rAccentSans = syntheticSearch(accentArticles, 'zeiaou');
+check('accents : la graphie sans accent est prioritaire quand elle est saisie', (() => {
+  return rAccentSans[0] && rAccentSans[0].vedette === 'sans-accent' && rAccentSans[0].exact
+    && rAccentSans[1] && rAccentSans[1].vedette === 'accentue' && !rAccentSans[1].exact;
+})(), JSON.stringify(rAccentSans));
+const rAccentExact = syntheticSearch(accentArticles, 'zéiaou');
+check('accents : la graphie accentuée est prioritaire quand elle est saisie', (() => {
+  return rAccentExact[0] && rAccentExact[0].vedette === 'accentue' && rAccentExact[0].exact
+    && rAccentExact[1] && rAccentExact[1].vedette === 'sans-accent' && !rAccentExact[1].exact;
+})(), JSON.stringify(rAccentExact));
 const rNbspPhrase = q('un, une');
 check('recherche avec insécable : la phrase de un est retrouvée', (() => {
   return rNbspPhrase.results.some(s => s.e.vedette === 'un' && s.zone === 'body')

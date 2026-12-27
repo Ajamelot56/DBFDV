@@ -11506,18 +11506,20 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>arm</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span>, <span class=\"form\"><b>arme</b></span></span>",
+    "headHtml": "<b>arm</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. pl. eu, arme",
-    "body": "",
+    "annotationsPlain": "m. pl. eu",
+    "body": "<b>arme</b>.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
     "heads": [
       "arm"
     ],
-    "boldSegs": [],
-    "plain": ""
+    "boldSegs": [
+      "arme"
+    ],
+    "plain": "arme ."
   },
   {
     "id": 500,
@@ -98307,7 +98309,7 @@
     "headHtml": "<b>forn</b><span class=\"sep\">, </span><b>fourn</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "m. pl. eu",
-    "body": "four ; <b>-ad</b>, <b>iad</b>, <i>m.</i> pl. <b>eu</b>, fournée.",
+    "body": "four ; <b>-ad</b>, -<b>iad</b>, <i>m.</i> pl. <b>eu</b>, fournée.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -98322,7 +98324,7 @@
       "iad",
       "eu"
     ],
-    "plain": "four ; -ad , iad , m. pl. eu , fournée."
+    "plain": "four ; -ad , - iad , m. pl. eu , fournée."
   },
   {
     "id": 4042,
@@ -131285,9 +131287,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "igellig",
+        "text": "-igellig",
         "italic": false,
         "tokIdx": 37918,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "igellig",
@@ -131296,7 +131299,7 @@
         ]
       }
     ],
-    "headHtml": "<b>huehegellig</b><span class=\"sep\">, </span><b>igellig</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>huehegellig</b><span class=\"sep\">, </span>-<b>igellig</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "f. pl. eu",
     "body": "vésicule<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup>.",
@@ -131305,7 +131308,7 @@
     "redirectHtml": "",
     "heads": [
       "huehegellig",
-      "igellig"
+      "-igellig"
     ],
     "boldSegs": [],
     "plain": "vésicule."
@@ -132398,9 +132401,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "llein",
+        "text": "-llein",
         "italic": false,
         "tokIdx": 38264,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "llein",
@@ -132409,7 +132413,7 @@
         ]
       }
     ],
-    "headHtml": "<b>huitellat</b><span class=\"sep\">, </span><b>llein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
+    "headHtml": "<b>huitellat</b><span class=\"sep\">, </span>-<b>llein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
     "headForms": [],
     "annotationsPlain": "v. n.",
     "body": "siffler, surtout avec un instrument ; mais se dit aussi des animaux (serpents, oiseaux), et des choses (comme les fléaux à battre).",
@@ -132418,7 +132422,7 @@
     "redirectHtml": "",
     "heads": [
       "huitellat",
-      "llein"
+      "-llein"
     ],
     "boldSegs": [],
     "plain": "siffler, surtout avec un instrument ; mais se dit aussi des animaux (serpents, oiseaux), et des choses (comme les fléaux à battre)."
@@ -133769,9 +133773,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "nein",
+        "text": "-nein",
         "italic": false,
         "tokIdx": 38724,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "nein",
@@ -133780,7 +133785,7 @@
         ]
       }
     ],
-    "headHtml": "<b>ieinat</b><span class=\"sep\">, </span><b>nein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> et <i>a.</i> part. <span class=\"form\"><b>eit</b></span> et <span class=\"form\"><b>et</b></span></span>",
+    "headHtml": "<b>ieinat</b><span class=\"sep\">, </span>-<b>nein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> et <i>a.</i> part. <span class=\"form\"><b>eit</b></span> et <span class=\"form\"><b>et</b></span></span>",
     "headForms": [],
     "annotationsPlain": "v. n. et a. part. eit et et",
     "body": "refroidir, devenir ou rendre froid.",
@@ -133789,7 +133794,7 @@
     "redirectHtml": "",
     "heads": [
       "ieinat",
-      "nein"
+      "-nein"
     ],
     "boldSegs": [],
     "plain": "refroidir, devenir ou rendre froid."
@@ -134282,9 +134287,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "lein",
+        "text": "-lein",
         "italic": false,
         "tokIdx": 38886,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "lein",
@@ -134293,7 +134299,7 @@
         ]
       }
     ],
-    "headHtml": "<b>ihuélat</b><span class=\"sep\">, </span><b>lein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> et <i>a.</i> p. <span class=\"form\"><b>eit</b></span></span>",
+    "headHtml": "<b>ihuélat</b><span class=\"sep\">, </span>-<b>lein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> et <i>a.</i> p. <span class=\"form\"><b>eit</b></span></span>",
     "headForms": [],
     "annotationsPlain": "v. n. et a. p. eit",
     "body": "devenir ou rendre haut, élever, exalter, hausser, monter.",
@@ -134302,7 +134308,7 @@
     "redirectHtml": "",
     "heads": [
       "ihuélat",
-      "lein"
+      "-lein"
     ],
     "boldSegs": [],
     "plain": "devenir ou rendre haut, élever, exalter, hausser, monter."
@@ -134592,7 +134598,7 @@
     "headHtml": "<b>imbad</b><span class=\"sep\">, </span><b>embad</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "m. pl. eu",
-    "body": "plaisir, ébat, divertissement ; <b>-al</b>, <b>ein</b>, <i>v. n.</i> s’ébattre, s’amuser.",
+    "body": "plaisir, ébat, divertissement ; <b>-al</b>, -<b>ein</b>, <i>v. n.</i> s’ébattre, s’amuser.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -134606,7 +134612,7 @@
       "-al",
       "ein"
     ],
-    "plain": "plaisir, ébat, divertissement ; -al , ein , v. n. s’ébattre, s’amuser."
+    "plain": "plaisir, ébat, divertissement ; -al , - ein , v. n. s’ébattre, s’amuser."
   },
   {
     "id": 5542,
@@ -143460,7 +143466,7 @@
     "headHtml": "<b>kamaradein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
     "headForms": [],
     "annotationsPlain": "v. n.",
-    "body": "se familiariser ; <b>-diah</b>, <i>m.</i> camaraderie, <b>-digeh</b>, <b>geah</b>, <i>m.</i> pl. <i>eu</i> familiarité.",
+    "body": "se familiariser ; <b>-diah</b>, <i>m.</i> camaraderie, <b>-digeh</b>, -<b>geah</b>, <i>m.</i> pl. <i>eu</i> familiarité.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -143474,7 +143480,7 @@
       "-digeh",
       "geah"
     ],
-    "plain": "se familiariser ; -diah , m. camaraderie, -digeh , geah , m. pl. eu familiarité."
+    "plain": "se familiariser ; -diah , m. camaraderie, -digeh , - geah , m. pl. eu familiarité."
   },
   {
     "id": 5910,
@@ -193405,9 +193411,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "niaj",
+        "text": "-niaj",
         "italic": false,
         "tokIdx": 57288,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "niaj",
@@ -193416,7 +193423,7 @@
         ]
       }
     ],
-    "headHtml": "<b>mignonaj</b><span class=\"sep\">, </span><b>niaj</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
+    "headHtml": "<b>mignonaj</b><span class=\"sep\">, </span>-<b>niaj</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "headForms": [],
     "annotationsPlain": "m.",
     "body": "caresse, amitié.",
@@ -193425,7 +193432,7 @@
     "redirectHtml": "",
     "heads": [
       "mignonaj",
-      "niaj"
+      "-niaj"
     ],
     "boldSegs": [],
     "plain": "caresse, amitié."
@@ -193458,9 +193465,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 57298,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -193469,7 +193477,7 @@
         ]
       }
     ],
-    "headHtml": "<b>mignonereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>mignonereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "f. pl. eu",
     "body": "mignardise<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup>.",
@@ -193478,7 +193486,7 @@
     "redirectHtml": "",
     "heads": [
       "mignonereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "mignardise."
@@ -193582,9 +193590,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 57332,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -193604,7 +193613,7 @@
         ]
       }
     ],
-    "headHtml": "<b>mihérereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><b>me-</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
+    "headHtml": "<b>mihérereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><b>me-</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "m. pl. eu",
     "body": "draperie.",
@@ -193613,7 +193622,7 @@
     "redirectHtml": "",
     "heads": [
       "mihérereh",
-      "reah",
+      "-reah",
       "me-"
     ],
     "boldSegs": [],
@@ -216044,7 +216053,7 @@
     "headHtml": "<b>pik</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "m. pl. eu",
-    "body": "pique (arme) ; marque du jeu de cartes ; piqûre<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup> ; remords ; <b>-adur</b>, <i>iadur</i>, <i>m.</i> pl.<b> eu</b>, piqûre.",
+    "body": "pique (arme) ; marque du jeu de cartes ; piqûre<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup> ; remords ; <b>-adur</b>, -<i>iadur</i>, <i>m.</i> pl.<b> eu</b>, piqûre.",
     "notesHtml": "<div class=\"note\" data-n=\"1\"><span class=\"n-n\">1</span><b>piqûre</b> : <b>1 </b>Plaie étroite et profonde faite par un instrument aigu. <b>6</b> <i>Fig.</i> Souffrance morale comparée à une piqûre physique. <span class=\"so msk\" tabindex=\"0\"><span class=\"so-m\">*</span><span class=\"so-tip\">Littré</span></span></div>",
     "notesPlain": "piqûre : 1 plaie étroite et profonde faite par un instrument aigu. 6 fig. souffrance morale comparée à une piqûre physique. * littré",
     "redirectHtml": "",
@@ -216056,7 +216065,7 @@
       "-adur",
       "eu"
     ],
-    "plain": "pique (arme) ; marque du jeu de cartes ; piqûre ; remords ; -adur , iadur , m. pl. eu , piqûre."
+    "plain": "pique (arme) ; marque du jeu de cartes ; piqûre ; remords ; -adur , - iadur , m. pl. eu , piqûre."
   },
   {
     "id": 8875,
@@ -220872,7 +220881,7 @@
     "headHtml": "<b>poelladen</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> <span class=\"form\"><i>pouilladen</i></span></span>",
     "headForms": [],
     "annotationsPlain": "f. pouilladen",
-    "body": "(labour), <i>f.</i> tâche ; <b>-poellat</b>, <b>llein</b>, <i>v. a.</i> arrêter (<i>er ban-ned</i>, l’écheveau) ; réfléchir.",
+    "body": "(labour), <i>f.</i> tâche ; <b>-poellat</b>, -<b>llein</b>, <i>v. a.</i> arrêter (<i>er ban-ned</i>, l’écheveau) ; réfléchir.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -220884,7 +220893,7 @@
       "-poellat",
       "llein"
     ],
-    "plain": "(labour), f. tâche ; -poellat , llein , v. a. arrêter ( er ban-ned , l’écheveau) ; réfléchir."
+    "plain": "(labour), f. tâche ; -poellat , - llein , v. a. arrêter ( er ban-ned , l’écheveau) ; réfléchir."
   },
   {
     "id": 9071,
@@ -221063,9 +221072,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 66474,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -221074,7 +221084,7 @@
         ]
       }
     ],
-    "headHtml": "<b>poentereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
+    "headHtml": "<b>poentereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "headForms": [],
     "annotationsPlain": "m.",
     "body": "pointure, action de pointer.",
@@ -221083,7 +221093,7 @@
     "redirectHtml": "",
     "heads": [
       "poentereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "pointure, action de pointer."
@@ -224255,9 +224265,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 67554,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -224266,7 +224277,7 @@
         ]
       }
     ],
-    "headHtml": "<b>prestereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>prestereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "m. pl. eu",
     "body": "action de prêter.",
@@ -224275,7 +224286,7 @@
     "redirectHtml": "",
     "heads": [
       "prestereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "action de prêter."
@@ -227623,9 +227634,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 68576,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -227634,7 +227646,7 @@
         ]
       }
     ],
-    "headHtml": "<b>rajereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>rajereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "m. pl. eu",
     "body": "agacerie<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup> (l’A.).",
@@ -227643,7 +227655,7 @@
     "redirectHtml": "",
     "heads": [
       "rajereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "agacerie (l’a.)."
@@ -229274,9 +229286,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 69100,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -229285,7 +229298,7 @@
         ]
       }
     ],
-    "headHtml": "<b>reboursereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>reboursereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "m. pl. eu",
     "body": "vomissement.",
@@ -229294,7 +229307,7 @@
     "redirectHtml": "",
     "heads": [
       "reboursereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "vomissement."
@@ -230552,7 +230565,7 @@
     "headHtml": "<b>rekin</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i></span>",
     "headForms": [],
     "annotationsPlain": "s.",
-    "body": "rebours, <i>gobér er rekin</i>, écorcher l’anguille par la queue (Ch. ms.) ; <i>adj.</i> d’humeur bizarre, revêche ; <i>a rekin</i>, à rebours, à reculons ; <i>é rekin</i>, avec humeur, de mauvaise grâce ; <b>-erah</b>, <b>reah</b>, <i>m.</i> pl. <b>eu</b>, bizarrerie.",
+    "body": "rebours, <i>gobér er rekin</i>, écorcher l’anguille par la queue (Ch. ms.) ; <i>adj.</i> d’humeur bizarre, revêche ; <i>a rekin</i>, à rebours, à reculons ; <i>é rekin</i>, avec humeur, de mauvaise grâce ; <b>-erah</b>, -<b>reah</b>, <i>m.</i> pl. <b>eu</b>, bizarrerie.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -230565,7 +230578,7 @@
       "reah",
       "eu"
     ],
-    "plain": "rebours, gobér er rekin , écorcher l’anguille par la queue (ch. ms.) ; adj. d’humeur bizarre, revêche ; a rekin , à rebours, à reculons ; é rekin , avec humeur, de mauvaise grâce ; -erah , reah , m. pl. eu , bizarrerie."
+    "plain": "rebours, gobér er rekin , écorcher l’anguille par la queue (ch. ms.) ; adj. d’humeur bizarre, revêche ; a rekin , à rebours, à reculons ; é rekin , avec humeur, de mauvaise grâce ; -erah , - reah , m. pl. eu , bizarrerie."
   },
   {
     "id": 9450,
@@ -238321,9 +238334,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 72083,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -238332,7 +238346,7 @@
         ]
       }
     ],
-    "headHtml": "<b>salereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
+    "headHtml": "<b>salereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "headForms": [],
     "annotationsPlain": "m.",
     "body": "gabelage<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup> (l’A.).",
@@ -238341,7 +238355,7 @@
     "redirectHtml": "",
     "heads": [
       "salereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "gabelage (l’a.)."
@@ -238414,9 +238428,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 72105,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -238425,7 +238440,7 @@
         ]
       }
     ],
-    "headHtml": "<b>salpestrereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
+    "headHtml": "<b>salpestrereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "headForms": [],
     "annotationsPlain": "m.",
     "body": "salpêtrière (l’A.).",
@@ -238434,7 +238449,7 @@
     "redirectHtml": "",
     "heads": [
       "salpestrereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "salpêtrière (l’a.)."
@@ -240259,9 +240274,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 72661,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -240270,7 +240286,7 @@
         ]
       }
     ],
-    "headHtml": "<b>savatereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
+    "headHtml": "<b>savatereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "headForms": [],
     "annotationsPlain": "m.",
     "body": "salissure (l’A.).",
@@ -240279,7 +240295,7 @@
     "redirectHtml": "",
     "heads": [
       "savatereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "salissure (l’a.)."
@@ -252585,9 +252601,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "iein",
+        "text": "-iein",
         "italic": true,
         "tokIdx": 76683,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "iein",
@@ -252596,7 +252613,7 @@
         ]
       }
     ],
-    "headHtml": "<b>stalein</b><span class=\"sep\">, </span><i>iein</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
+    "headHtml": "<b>stalein</b><span class=\"sep\">, </span>-<i>iein</i><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i></span>",
     "headForms": [],
     "annotationsPlain": "v. a.",
     "body": "étaler (une marchandise, une vanité) ; établir (une proposition) ; <i>hum stalein</i>, s’installer (<i>doh un daul</i>, à une table).",
@@ -252605,7 +252622,7 @@
     "redirectHtml": "",
     "heads": [
       "stalein",
-      "iein"
+      "-iein"
     ],
     "boldSegs": [],
     "plain": "étaler (une marchandise, une vanité) ; établir (une proposition) ; hum stalein , s’installer ( doh un daul , à une table)."
@@ -252638,9 +252655,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 76699,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -252649,7 +252667,7 @@
         ]
       }
     ],
-    "headHtml": "<b>stalereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>stalereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "f. pl. eu",
     "body": "étalage.",
@@ -252658,7 +252676,7 @@
     "redirectHtml": "",
     "heads": [
       "stalereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "étalage."
@@ -252751,9 +252769,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 76731,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -252762,7 +252781,7 @@
         ]
       }
     ],
-    "headHtml": "<b>stalonereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>stalonereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "m. pl eu",
     "body": "étalonnement (l’A.).",
@@ -252771,7 +252790,7 @@
     "redirectHtml": "",
     "heads": [
       "stalonereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "étalonnement (l’a.)."
@@ -260710,9 +260729,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "reah",
+        "text": "-reah",
         "italic": false,
         "tokIdx": 79218,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "reah",
@@ -260721,7 +260741,7 @@
         ]
       }
     ],
-    "headHtml": "<b>taùereh</b><span class=\"sep\">, </span><b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
+    "headHtml": "<b>taùereh</b><span class=\"sep\">, </span>-<b>reah</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
     "headForms": [],
     "annotationsPlain": "m.",
     "body": "taciturnité (l’A.).",
@@ -260730,7 +260750,7 @@
     "redirectHtml": "",
     "heads": [
       "taùereh",
-      "reah"
+      "-reah"
     ],
     "boldSegs": [],
     "plain": "taciturnité (l’a.)."
@@ -262662,9 +262682,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "mein",
+        "text": "-mein",
         "italic": false,
         "tokIdx": 79908,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "mein",
@@ -262673,7 +262694,7 @@
         ]
       }
     ],
-    "headHtml": "<b>termal</b><span class=\"sep\">, </span><b>mein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
+    "headHtml": "<b>termal</b><span class=\"sep\">, </span>-<b>mein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
     "headForms": [],
     "annotationsPlain": "v. n.",
     "body": "haleter, prendre peine, gémir, geindre, se plaindre.",
@@ -262682,7 +262703,7 @@
     "redirectHtml": "",
     "heads": [
       "termal",
-      "mein"
+      "-mein"
     ],
     "boldSegs": [],
     "plain": "haleter, prendre peine, gémir, geindre, se plaindre."
@@ -264604,9 +264625,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "rein",
+        "text": "-rein",
         "italic": false,
         "tokIdx": 80513,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "rein",
@@ -264615,7 +264637,7 @@
         ]
       }
     ],
-    "headHtml": "<b>tinérat</b><span class=\"sep\">, </span><b>rein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>eit</b></span></span>",
+    "headHtml": "<b>tinérat</b><span class=\"sep\">, </span>-<b>rein</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. a.</i> et <i>n.</i> p. <span class=\"form\"><b>eit</b></span></span>",
     "headForms": [],
     "annotationsPlain": "v. a. et n. p. eit",
     "body": "attendrir, amollir, rendre ou devenir tendre ; s’émouvoir ; affiler (le tranchant d’une faux, <i>Est</i> 8).",
@@ -264624,7 +264646,7 @@
     "redirectHtml": "",
     "heads": [
       "tinérat",
-      "rein"
+      "-rein"
     ],
     "boldSegs": [],
     "plain": "attendrir, amollir, rendre ou devenir tendre ; s’émouvoir ; affiler (le tranchant d’une faux, est 8)."
@@ -264657,9 +264679,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "geah",
+        "text": "-geah",
         "italic": false,
         "tokIdx": 80529,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "geah",
@@ -264668,7 +264691,7 @@
         ]
       }
     ],
-    "headHtml": "<b>tinéredigeh</b><span class=\"sep\">, </span><b>geah</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>tinéredigeh</b><span class=\"sep\">, </span>-<b>geah</b><span class=\"sep\">, </span><span class=\"anno\"><i>s.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "s. pl. eu",
     "body": "attendrissement.",
@@ -264677,7 +264700,7 @@
     "redirectHtml": "",
     "heads": [
       "tinéredigeh",
-      "geah"
+      "-geah"
     ],
     "boldSegs": [],
     "plain": "attendrissement."
@@ -274109,9 +274132,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "rikat",
+        "text": "-rikat",
         "italic": true,
         "tokIdx": 83617,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "rikat",
@@ -274131,7 +274155,7 @@
         ]
       }
     ],
-    "headHtml": "<b>trugèrékat</b><span class=\"sep\">, </span><i>rikat</i><span class=\"sep\">, </span><b>trugarekat</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>trougèrékat</i></span>, Loth), <i>v. a.</i> p. <span class=\"form\"><b>eit</b></span></span>",
+    "headHtml": "<b>trugèrékat</b><span class=\"sep\">, </span>-<i>rikat</i><span class=\"sep\">, </span><b>trugarekat</b><span class=\"sep\">, </span><span class=\"anno\">(b. v. <span class=\"form\"><i>trougèrékat</i></span>, Loth), <i>v. a.</i> p. <span class=\"form\"><b>eit</b></span></span>",
     "headForms": [
       "trougèrékat"
     ],
@@ -274142,7 +274166,7 @@
     "redirectHtml": "",
     "heads": [
       "trugèrékat",
-      "rikat",
+      "-rikat",
       "trugarekat"
     ],
     "boldSegs": [],
@@ -274196,9 +274220,10 @@
     "vedetteMention": "",
     "variants": [
       {
-        "text": "geah",
+        "text": "-geah",
         "italic": false,
         "tokIdx": 83651,
+        "leadingHyphen": "-",
         "parts": [
           {
             "text": "geah",
@@ -274207,7 +274232,7 @@
         ]
       }
     ],
-    "headHtml": "<b>truhègeh</b><span class=\"sep\">, </span><b>geah</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
+    "headHtml": "<b>truhègeh</b><span class=\"sep\">, </span>-<b>geah</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "f. pl. eu",
     "body": "misère, <i>guet paud a d.</i>, bien piteusement.",
@@ -274216,7 +274241,7 @@
     "redirectHtml": "",
     "heads": [
       "truhègeh",
-      "geah"
+      "-geah"
     ],
     "boldSegs": [],
     "plain": "misère, guet paud a d. , bien piteusement."
