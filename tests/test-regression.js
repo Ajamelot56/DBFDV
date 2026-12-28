@@ -201,9 +201,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11418 articles', run.entries.length === 11418, String(run.entries.length));
+check('corpus : 11420 articles', run.entries.length === 11420, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'e97689be1161a9750feeccea1089cf2c6a26658e0692d639e598922da52a428f',
+  === '0c332b5844fe7b06045fd5b51786b1ffb2ef63d167ef4774541d2972067ae372',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1799,6 +1799,25 @@ check('meleneg : mention, variante et notice restent dans le titre', (() => {
     && plainText(e.body) === 'verdier.'
     && result.results[0] && result.results[0].e.vedette === 'meleneg';
 })(), 'mention, variante ou définition mal découpée');
+check('sections : notes linguistes rattachées à CH, S et T', (() => {
+  const ch = entryByName('CH'), s = entryByName('S'), t = entryByName('T');
+  const but = entryByName('butumér'), ruz = entryByName('ruzein'), suz = entryByName('suzon');
+  return ch && s && t && but && ruz && suz
+    && /L’s prend souvent/.test(ch.body)
+    && /Cette lettre initiale/.test(s.body)
+    && /Cette lettre finale/.test(t.body) && /‘t/.test(t.body)
+    && !/L’s prend souvent/.test(but.body)
+    && !/Cette lettre initiale/.test(ruz.body)
+    && !/Cette lettre finale/.test(suz.body)
+    && !entryByName('‘t');
+})(), 'note mal rattachée ou faux article résiduel');
+check('soudénik : dérivation conservée dans soudén', (() => {
+  const e = entryByName('soudén');
+  const result = q('soudénik');
+  return e && e.heads.includes('soudénik') && /<b>-ik<\/b>/.test(e.body)
+    && !entryByName('soudénik')
+    && result.results[0] && result.results[0].e.vedette === 'soudén';
+})(), 'dérivation ou contexte de soudén perdus');
 
 // 64. Index des notes : entités décodées, métadonnées et URLs exclues
 check('notes : index texte nettoyé sans entités ni métadonnées', (() => {

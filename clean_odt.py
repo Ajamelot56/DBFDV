@@ -244,6 +244,31 @@ def strip_page_marker(m):
     glued = re.match(r'[\w’\u00a0-]', pre) and re.match(r'[\w\u00a0-]', post)
     return '' if glued else ' '
 
+
+def section_heading(el):
+    """Titre de section « CH », « S », « T »… avec marque de page éventuel."""
+    if el.get(q('text', 'style-name')) not in {'P7', 'P14'}:
+        return None
+    text = ''.join(el.itertext()).strip()
+    match = re.fullmatch(r'(?:\[(?:DBFV,\s*)?p\.\s*\d+\]\s*)?([A-Z]{1,2})', text)
+    return match.group(1) if match else None
+
+
+def starts_dictionary_entry(html):
+    """Reconnaît un article, sans confondre une note commençant par « ‘t »."""
+    match = re.match(r'^\s*<b>([^<]+)</b>(.*)$', html, re.S)
+    if not match:
+        return False
+    label, rest = match.groups()
+    if re.match(r'^\s*,', rest):
+        return True
+    # Une lettre seule, parfois entre guillemets, introduit une note de
+    # prononciation ; un mot ou une forme plus longue est une vedette.
+    if re.fullmatch(r"['‘’“”]*[A-Za-z]['‘’“”]*", label.strip()):
+        return False
+    return True
+
+
 def fix_skrid_orin(html, stats):
     """Rétablit la mention « so » des annotations « skrid orin » qui en sont
     dépourvues, d'après la sentinelle \\u0004 (texte masqué italique), puis
@@ -395,6 +420,8 @@ def main():
     counts = {}
     stats = {'so_ajoutes': 0, 'sentinelles_restantes': 0, 'masques': 0,
              'balisage_corrige': 0}
+    pending_section = None
+    section_notes = []
 
     for el in text:
         if el.tag not in (q('text', 'p'), q('text', 'h')):
@@ -402,6 +429,10 @@ def main():
         style = el.get(q('text', 'style-name')) or '?'
         counts[style] = counts.get(style, 0) + 1
         if style in skip_styles:
+            heading = section_heading(el)
+            if heading:
+                pending_section = '<b>' + heading + '</b>'
+                section_notes = []
             continue
         note_ctx['fresh'] = True
         html = render_inline(el, smap, notes, note_ctx)
@@ -411,7 +442,7 @@ def main():
         html = fix_skrid_orin(html, stats)
         if style == list_style:
             html = re.sub(r'^\d+[.]?\s*', '', html)
-        if style in note_styles:
+        if style in note_styles and pending_section is None:
             notes.append({
                 'type': 'paragraphe-note-' + style,
                 'no': len(notes) + 1,
@@ -438,7 +469,19 @@ def main():
         html = re.sub(r'^\d+[.]?\s+(?=<b>)', '', html)
         html = re.sub(r'[^\S\u00a0]+', ' ', html.replace('\u0005', ' ')).strip()   # par sécurité : pas de \u0005 dans le flux
         html = fix_source_formatting(html, stats)
+        if pending_section is not None:
+            if starts_dictionary_entry(html):
+                if section_notes:
+                    parts.append(pending_section + ' ' + ' '.join(section_notes))
+                pending_section = None
+                section_notes = []
+            else:
+                section_notes.append(html)
+                continue
         parts.append(html)
+
+    if pending_section is not None and section_notes:
+        parts.append(pending_section + ' ' + ' '.join(section_notes))
 
     # Les notes extraites dans render_inline n'ont pas passé par le
     # post-traitement du corps principal : leurs sentinelles \u0004 doivent
