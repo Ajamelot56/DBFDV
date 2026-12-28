@@ -392,6 +392,7 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
     // précède (tête ou dernière variante), « à X » précède la forme suivante
     let headTrail = null;
     let pendingLead = null;
+    let headMentionPending = false;
     while (i < tokens.length) {
         if (scan > 500) return null;
         const t = tokens[i];
@@ -444,6 +445,15 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
             }
             const tr = t.text.trim();
             if (/^(?:\s|\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006)*$/.test(t.text)) { scan += t.text.length; i++; continue; }
+            const headMentionMatch = !allowMultitokenMention && variants.length === 0 && headEnd === bi
+                ? /^[,;]\s*(\([^()]*\))[,;:]?$/.exec(tr) : null;
+            if (headMentionMatch && tokens[i + 1] && tokens[i + 1].type !== 'text') {
+                headTrail = headMentionMatch[1];
+                headMentionPending = true;
+                scan += t.text.length;
+                i++;
+                continue;
+            }
             // « mieux X, notice » : « mieux » est la mention de la variante,
             // pas le début de la définition de la vedette précédente.
             if (isMieuxVariantLead(tokens, i)) {
@@ -565,7 +575,8 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
             }
             return null;
         }
-        if (coordSep || chunkOk(before) || (pendingLead && /^mieux$/i.test(pendingLead))) {
+        if (coordSep || chunkOk(before) || headMentionPending || (pendingLead && /^mieux$/i.test(pendingLead))) {
+            headMentionPending = false;
             // une virgule stylée isolée (comme dans les <h1>) n'est pas une variante
             const cand = t.text.replace(/[^\S\u00a0]+/g, ' ').trim();
             // fragments d'étiquettes coupées par le style (« 3 » + « e » = 3e,

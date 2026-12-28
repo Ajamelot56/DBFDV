@@ -203,7 +203,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11418 articles', run.entries.length === 11418, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'e763661d7851e5d99e3a83f1c5248693c5ffd869dcef121a2ec70a37d96a108e',
+  === 'e97689be1161a9750feeccea1089cf2c6a26658e0692d639e598922da52a428f',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1790,6 +1790,15 @@ check('tinéran : en t., en tinéran est rattaché à tinér', (() => {
     && tiner.heads.includes('tinéran')
     && result.results.some(s => s.e.vedette === 'tinér');
 })(), 'expression détachée, définition perdue ou recherche cassée');
+check('meleneg : mention, variante et notice restent dans le titre', (() => {
+  const e = entryByName('meleneg');
+  const result = q('mileineq');
+  return e && e.vedetteMention === '(à Sarzeau)'
+    && e.variants.some(v => v.text === 'mileineq' && v.italic)
+    && e.annotationsPlain === 'm. pl. ed'
+    && plainText(e.body) === 'verdier.'
+    && result.results[0] && result.results[0].e.vedette === 'meleneg';
+})(), 'mention, variante ou définition mal découpée');
 
 // 64. Index des notes : entités décodées, métadonnées et URLs exclues
 check('notes : index texte nettoyé sans entités ni métadonnées', (() => {

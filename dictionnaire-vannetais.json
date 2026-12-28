@@ -189327,22 +189327,33 @@
     "vedette": "meleneg",
     "vedetteItalic": false,
     "vedetteHtml": "",
-    "vedetteMention": "",
-    "variants": [],
-    "headHtml": "<b>meleneg</b>",
+    "vedetteMention": "(à Sarzeau)",
+    "variants": [
+      {
+        "text": "mileineq",
+        "italic": true,
+        "tokIdx": 55884,
+        "parts": [
+          {
+            "text": "mileineq",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "headHtml": "<b>meleneg</b> <span class=\"mention\">(à Sarzeau)</span><span class=\"sep\">, </span><i>mileineq</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<span class=\"form\"><b> ed</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "",
-    "body": "(à Sarzeau), <i>mileineq</i>, <i>m.</i> pl.<b> ed</b>, verdier.",
+    "annotationsPlain": "m. pl. ed",
+    "body": "verdier.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
     "heads": [
-      "meleneg"
+      "meleneg",
+      "mileineq"
     ],
-    "boldSegs": [
-      "ed"
-    ],
-    "plain": "(à sarzeau), mileineq , m. pl. ed , verdier."
+    "boldSegs": [],
+    "plain": "(à sarzeau) verdier."
   },
   {
     "id": 7803,
