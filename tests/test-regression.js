@@ -201,9 +201,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11420 articles', run.entries.length === 11420, String(run.entries.length));
+check('corpus : 11430 articles', run.entries.length === 11430, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '0c332b5844fe7b06045fd5b51786b1ffb2ef63d167ef4774541d2972067ae372',
+  === '941b10ae275a3d7b2a8c27daeb1748ad224387fe4c9d332ba5406c549347787b',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1826,6 +1826,30 @@ check('notes : index texte nettoyé sans entités ni métadonnées', (() => {
     && !/&(?:gt|amp|lt);/.test(e.notesPlain)
     && !/tlfi|littré|https?:/i.test(e.notesPlain);
 })(), 'index des notes incorrect');
+
+// 65. Tête avec formes fléchies et préambule : la notice doit être atteinte
+// sans perdre les marqueurs ni ouvrir d'article sur une forme isolée.
+check('-éz : pl. ed et quelquefois i restent dans la ligne de vedette', (() => {
+  const e = entryByName('-éz');
+  return e && JSON.stringify(e.variants.map(v => v.text)) === JSON.stringify(['ed', 'i'])
+    && e.variants[0].mention === 'pl.' && e.variants[1].mention === 'quelquefois'
+    && /kahéz/.test(e.headHtml) && plainText(e.body) === 'chatte.'
+    && !entryByName('i');
+})(), 'tête -éz mal analysée');
+
+const idRedirectCases = {
+  'dihou-': 'dishrouiennour',
+  'douséniad': 'dousén',
+  'druein': 'druat',
+  'Jannig': 'Jannet'
+};
+for (const [vedette, target] of Object.entries(idRedirectCases)) {
+  check(vedette + ' : id. renvoie à ' + target, (() => {
+    const e = entryByName(vedette);
+    return e && plainText(e.body) === 'id.'
+      && e.redirectHtml.includes('data-q="' + target + '"');
+  })(), 'redirection absente ou incorrecte');
+}
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

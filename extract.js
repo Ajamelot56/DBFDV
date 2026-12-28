@@ -165,7 +165,10 @@ function isInflected(tokens, idx, depth) {
     if (depth > 4) return false;
     let s = '';
     for (let i = idx - 1; i >= 0 && s.length < 25; i--) s = tokens[i].text + s;
-    // la sentinelle de paragraphe est transparente pour le contexte fléchi
+    // Un marqueur de genre/nombre ne traverse pas une frontière de paragraphe :
+    // « … sing. -ñnien, f. ¶ megin… » ne fait pas de megin une forme fléchie.
+    const paraCut = s.lastIndexOf('\u0001');
+    if (paraCut !== -1) s = s.slice(paraCut + 1);
     let tr = s.replace(/\u0001/g, ' ').replace(MARK_RE, '').replace(MSK_RE, '').trim();
     // une parenthèse en fin de contexte (« pl. (peu usité) <b>eu</b> ») est
     // transparente pour la détection du marqueur fléchi ; les variantes
@@ -193,6 +196,14 @@ function isInflected(tokens, idx, depth) {
     return false;
 }
 
+// Mentions qui précèdent une forme sans en faire partie : « var. de Y »,
+// « b. van. X » ou « bas van. X ». Elles sont conservées comme mention de la
+// variante suivante, au lieu d'être traversées puis perdues.
+function matchLeadMention(value) {
+    const m = /^(?:[,;]\s*)?(var\.\s+de|b\.?[\s.-]*(?:van|vann?|v)\.?)\s*[,;:]?$/i.exec(String(value || '').trim());
+    return m ? m[1] : null;
+}
+
 // Tranche de texte acceptable entre vedette/variantes et notice : ponctuation,
 // abréviations grammaticales connues (« part. », « prés. »…), mots sans point.
 function chunkOk(rawSep) {
@@ -200,6 +211,7 @@ function chunkOk(rawSep) {
     // un groupe vedette → notice peut traverser un paragraphe de continuation
     const sep = rawSep.replace(/\u0001/g, ' ').replace(MARK_RE, '').replace(MSK_RE, '').trim();
     if (sep === '') return true;
+    if (matchLeadMention(sep)) return true;
     // mention de variante dialectale avant une forme : « à Sarzeau Roan-doar », « à Sarz. Roan-mor »
     // (ponctuation initiale admise : la tranche vient après « Roèuon, »)
     if (/^[,;]?\s*à\s+[\p{L}’']+\.?$/u.test(sep)) return true;
@@ -236,6 +248,20 @@ function allAbbr(s) {
     const toks = s.replace(/\u0002[^\u0002]*\u0002/g, ' ').replace(/\u0006[^\u0006]*\u0006/g, ' ')
         .trim().split(/\s+/).filter(Boolean);
     return toks.length > 0 && toks.every(w => ABBR.has(w.toLowerCase()));
+}
+
+// Notice en texte simple qui clôt nettement une ligne de vedette :
+// abréviation suivie de deux-points, « id. » seul ou marque de réflexivité.
+function abbreviationClosure(value) {
+    const words = String(value || '').replace(/^[\s,;]+/, '').split(/\s+/)
+        .filter(w => /[\p{L}]/u.test(w));
+    const core = w => w.replace(/^[(:]+|[):]+$/g, '')
+        .replace(/[,;:]+$/, '').toLowerCase();
+    if (!words.length || !words.every(w => ABBR.has(core(w)))) return null;
+    const idOnly = words.length === 1 && core(words[0]) === 'id.';
+    const reflexive = words.some(w => core(w) === 'réfl.');
+    if (!/:/.test(value) && !idOnly && !reflexive) return null;
+    return { idOnly, reflexive };
 }
 
 // Tiret de suffixe en texte simple (« -<b>ig</b> », le tiret hors du gras) :
@@ -445,6 +471,20 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
             }
             const tr = t.text.trim();
             if (/^(?:\s|\u0002[^\u0002]*\u0002|\u0006[^\u0006]*\u0006)*$/.test(t.text)) { scan += t.text.length; i++; continue; }
+            const leadMention = matchLeadMention(tr);
+            if (leadMention) {
+                pendingLead = leadMention;
+                scan += t.text.length;
+                i++;
+                continue;
+            }
+            // Une notice en texte simple doit fermer le groupe pour rester au
+            // début du corps. On ne retient que les cas structurels confirmés :
+            // « id. » seul, « réfl. », ou une notice suivie de deux-points.
+            const closure = abbreviationClosure(tr);
+            if (closure) {
+                return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead, idLead: closure.idOnly };
+            }
             const headMentionMatch = !allowMultitokenMention && variants.length === 0 && headEnd === bi
                 ? /^[,;]\s*(\([^()]*\))[,;:]?$/.exec(tr) : null;
             if (headMentionMatch && tokens[i + 1] && tokens[i + 1].type !== 'text') {
@@ -453,6 +493,40 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
                 scan += t.text.length;
                 i++;
                 continue;
+            }
+            // Notice grammaticale parenthésée juste après la vedette, suivie
+            // d'une variante italique (« bizour (m., pl. ieu) lér… »). Les
+            // autres parenthèses ne doivent pas fusionner les articles suivants.
+            if (variants.length === 0 && headEnd === bi && t.text.includes('(')) {
+                let depth = 0, closeToken = -1, closeInToken = -1;
+                for (let j = i; j < tokens.length; j++) {
+                    if (tokens[j].type === 'text') {
+                        for (let k = 0; k < tokens[j].text.length; k++) {
+                            const ch = tokens[j].text[k];
+                            if (ch === '(') depth++;
+                            else if (ch === ')' && depth > 0) {
+                                depth--;
+                                if (depth === 0) { closeToken = j; closeInToken = k; break; }
+                            }
+                        }
+                    }
+                    if (closeToken >= 0 || (j > i && tokens[j].paraStart)) break;
+                }
+                if (closeToken >= 0 && tokens[closeToken + 1]
+                    && tokens[closeToken + 1].type === 'i') {
+                    const openPos = tokenOffset(t, t.text.indexOf('('));
+                    const closePos = tokenOffset(tokens[closeToken], closeInToken);
+                    const inner = content.slice(openPos + 1, closePos);
+                    const split = splitAnnotations(inner);
+                    if (split && !split.rest && /<[ib]>/.test(inner)) {
+                        headTrail = content.slice(openPos, closePos + 1);
+                        headMentionPending = true;
+                        parenDepth = 0;
+                        i = closeToken + 1;
+                        scan += t.text.length;
+                        continue;
+                    }
+                }
             }
             // « mieux X, notice » : « mieux » est la mention de la variante,
             // pas le début de la définition de la vedette précédente.
@@ -469,10 +543,11 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
                 // préambule de coordination d'un article de suffixe :
                 // « -a, et plus souvent -at », « -a, et quelquefois infinitif » —
                 // transparent si une forme stylée (la coordonnée) suit
-                if (/^,?\s*(?:et|ou)(?:\s+[\p{L}’']+){1,3}\s*$/u.test(tr)
+                if (/^,?\s*(?:(?:et|ou)(?:\s+[\p{L}’']+){1,3}|quelquefois)\s*$/u.test(tr)
                     && !/\b(?:le|la|les|l’|un|une|du|de|des|au|aux|à|en|dans|par|pour|sur|qui|que|dont|son|sa|ses|ce|cette)\b/i.test(tr)
                     && i + 1 < tokens.length && tokens[i + 1].type !== 'text') {
                     coordSep = true;
+                    if (!pendingLead) pendingLead = tr.replace(/^[,;]\s*/, '');
                     scan += t.text.length;
                     i++;
                     continue;
@@ -561,19 +636,27 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
             // forme fléchée (« pl. <b>eu</b> ») — mais pour une vedette en début
             // de paragraphe (classe <h1> de l'ancienne lignée), la suite reste
             // la définition de l'article : même rattrapage qu'à l'échec de lecture
+            let inflectedContinuation = false;
             if (headFree) {
                 if (/\u0001/.test((tokens[i - 1] && tokens[i - 1].text) || '')) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
                 for (let k = i + 1; k <= i + LIM && k < tokens.length; k++) {
                     const tk = tokens[k];
                     if (tk.type === 'text') {
-                        if (/\u0001/.test(tk.text)) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
+                        if (abbreviationClosure(tk.text)) inflectedContinuation = true;
+                        if (/\u0001/.test(tk.text)) {
+                            if (!inflectedContinuation) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
+                            break;
+                        }
                     } else {
                         if (isNotice(tk.text)) return { variants, noticeIdx: k, headEnd, headMention: headTrail, leadLost: pendingLead };
-                        if (tk.paraStart) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
+                        if (tk.paraStart) {
+                            if (!inflectedContinuation) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
+                            break;
+                        }
                     }
                 }
             }
-            return null;
+            if (!inflectedContinuation) return null;
         }
         if (coordSep || chunkOk(before) || headMentionPending || (pendingLead && /^mieux$/i.test(pendingLead))) {
             headMentionPending = false;
@@ -598,12 +681,26 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
                     const pv = variants[variants.length - 1];
                     pv.parts = pv.parts || [{ text: pv.text, italic: pv.italic, tokIdx: pv.tokIdx }];
                     pv.parts.push({ text: cand, italic: t.type === 'i', tokIdx: i });
-                    pv.text = (pv.leadingHyphen || '') + pv.parts.map(p => p.text).join(' ');
+                    const joiner = /\s/.test(before) ? ' ' : '';
+                    pv.joiner = joiner;
+                    pv.text = (pv.leadingHyphen || '') + pv.parts.map(p => p.text).join(joiner);
                     pv.lastTokIdx = i;
                     groupTest.mergedParts = (groupTest.mergedParts || 0) + 1;
                 } else {
                     const v = { text: cand, italic: t.type === 'i', tokIdx: i,
                         parts: [{ text: cand, italic: t.type === 'i', tokIdx: i }] };
+                    // Dans une tête en début de paragraphe, une forme fléchie
+                    // peut être traversée pour atteindre sa notice. Conserver
+                    // alors son marqueur (« pl. ed », « part. lausket ») au
+                    // lieu de le faire disparaître avec la tranche de texte.
+                    const inflectedMarker = !coordSep && !pendingLead && isInflected(tokens, i)
+                        ? /(?:^|[,;])\s*((?:[\p{L}]+\.\s*)+)$/iu.exec(before) : null;
+                    if (inflectedMarker) {
+                        const marker = inflectedMarker[1].trim();
+                        const markerWords = marker.split(/\s+/);
+                        if (markerWords.every(w => ABBR.has(w.toLowerCase()))
+                            && !markerWords.some(w => w.toLowerCase() === 'id.')) v.mention = marker;
+                    }
                     const leadingHyphen = /^[\s,;]*([-–—])\s*$/.exec(before);
                     // Le tiret est souvent hors du gras dans la source. Il
                     // reste dans text pour la recherche, mais renderVariant
@@ -1139,6 +1236,7 @@ function extract(content) {
             noticeIdx,
             headMention: g.headMention,
             leadLost: g.leadLost,
+            idLead: g.idLead,
             headGlueForms: g.headGlueForms,
             compoundNotice: g.compoundNotice,
             variants: g.variants.map(function (v) {
@@ -1148,6 +1246,7 @@ function extract(content) {
                 if (v.leadingHyphen) o.leadingHyphen = v.leadingHyphen;
                 if (v.parts) o.parts = v.parts.map(p => ({ text: p.text, italic: p.italic }));
                 if (v.sep) o.sep = v.sep;
+                if (v.joiner !== undefined) o.joiner = v.joiner;
                 if (v.mention) o.mention = v.mention;
                 if (v.mentionHtml) o.mentionHtml = v.mentionHtml;
                 return o;
@@ -1248,7 +1347,7 @@ function extract(content) {
         }
         if (!vedette || !body) continue;
         const rec = { vedette, variants: s.variants, body, sourceBody: body, startPos: s.pos, para: paraIdx,
-            headPeriod, compoundNotice: s.compoundNotice };
+            headPeriod, compoundNotice: s.compoundNotice, idLead: s.idLead };
         // conserver le style d'origine de la vedette : segments multiples
         // (gras+italique) ou premier mot italique absorbé (« ki Spagnolig ») —
         // l'italique distingue les formes bas-vannetaises
@@ -1314,7 +1413,7 @@ function extract(content) {
         delete a.headPeriod;
     }
     mergeParagraphContinuations(final, content);
-    for (const a of final) { delete a.startPos; delete a.sourceBody; }
+    for (const a of final) { delete a.startPos; delete a.sourceBody; delete a.idLead; }
     extract.nbSplit = nbSplit;
     extract.nbKeptWhole = nbKeptWhole;
     // corrections ciblées de segmentation, harmonisation des participes,
@@ -1498,13 +1597,25 @@ function moveBodySeriesAnnotations(articles) {
         const segments = splitBodySegments(a.body);
         const kept = [];
         const moved = [];
+        const seenForms = new Set();
+        for (const match of String(a.headHtml || '').matchAll(/<span class="form">([\s\S]*?)<\/span>/g)) {
+            const form = headText(match[1]).toLowerCase();
+            if (form) seenForms.add(form);
+        }
+        let definitionSeen = false;
+        let stopped = false;
         for (const raw of segments) {
+            if (stopped) {
+                kept.push(raw);
+                continue;
+            }
             const core = raw.trim();
             const split = core ? splitBodyAnnotation(core) : null;
             if (!split || !split.annotationsHtml
                 || !/<span class="form"/.test(split.annotationsHtml)
                 || /<span class="form"><i>/.test(split.annotationsHtml)) {
                 kept.push(raw);
+                if (core) definitionSeen = true;
                 continue;
             }
             const annotation = split.annotationsHtml.trim();
@@ -1512,13 +1623,27 @@ function moveBodySeriesAnnotations(articles) {
                 .replace(/\s+/g, ' ').trim();
             if (!/^(?:f|m|fém|pl|plur|sg)\./i.test(plain)) {
                 kept.push(raw);
+                definitionSeen = true;
+                continue;
+            }
+            const forms = [...annotation.matchAll(/<span class="form">([\s\S]*?)<\/span>/g)]
+                .map(m => headText(m[1]).toLowerCase()).filter(Boolean);
+            const repeated = definitionSeen && seenForms.size > 0 && forms.length > 0
+                && forms.every(form => seenForms.has(form));
+            if (repeated) {
+                // Une notice qui répète une forme déjà vue introduce un nouveau
+                // sens ; elle reste avec sa définition au corps.
+                kept.push(raw);
+                stopped = true;
                 continue;
             }
             moved.push(annotation);
+            for (const form of forms) seenForms.add(form);
             if (split.rest && split.rest.trim()) {
                 const leading = raw.match(/^\s*/)[0];
                 const trailing = raw.match(/\s*$/)[0];
                 kept.push(leading + split.rest.trim() + trailing);
+                definitionSeen = true;
             }
         }
         if (!moved.length) continue;
@@ -1654,6 +1779,10 @@ function decodeHtmlEntities(value) {
 // Texte utilisé uniquement pour l'index : les passages masqués, les URLs et
 // les balises ne doivent pas produire de faux résultats. Le HTML affiché est
 // construit séparément et conserve les infobulles et les liens cliquables.
+function isDialectMentionIndex(value) {
+    return /(?:^|\s)b\.?[\s.-]*(?:van|vann?|v)\.?/i.test(headText(value));
+}
+
 function indexPlainText(value) {
     return decodeHtmlEntities(String(value || '')
         .replace(/\u0002[^\u0002]*\u0002/g, ' ')
@@ -2821,6 +2950,34 @@ function splitAnnotations(html) {
         }
         if (t.type === 'text') {
             const core = sepCore(t);
+            const markerCoreForNotice = core.replace(/\s*[-–—]\s*$/, '');
+            const plainLabels = core ? core.split(/\s+/).map(word =>
+                word.replace(/^[(),;:\s]+|[(),;:\s]+$/g, '')) : [];
+            const plainNotice = plainLabels.length > 0
+                && plainLabels.some(label => label.toLowerCase() === 'réfl.')
+                && plainLabels.every(label => ABBR.has(label.toLowerCase())
+                    || /^(?:et|ou|et\/ou)$/i.test(label));
+            // Les notices en texte simple (« v. réfl. », « adj. et pron. »)
+            // sont reconnues par leur vocabulaire, pas par leur balisage.
+            if (!ANNO_MARKER.test(markerCoreForNotice) && plainNotice) {
+                consumedEnd = t.end;
+                lastNotice = core;
+                inForms = false;
+                i++;
+                continue;
+            }
+            // Après une notice non fléchie, les deux-points font partie de
+            // l'annotation (« v. : expression »), pas de la définition.
+            if (consumedEnd > 0 && /^[:\s]+$/.test(t.text) && lastNotice
+                && !FORM_NOTICE.test(lastNotice)) {
+                const j = nextSignificant(i + 1);
+                if (j < n && (tokens[j].type === 'b' || tokens[j].type === 'i')
+                    && !isAnnoLabel(tokens[j].text)) {
+                    consumedEnd = t.end;
+                    i++;
+                    continue;
+                }
+            }
             // Dans une série de formes, un tiret seul (éventuellement après
             // une virgule) est le séparateur de la forme suivante :
             // « pl. -<b>lherion</b>, -<b>lerion</b> ». Le consommer ici
@@ -2913,14 +3070,26 @@ function splitAnnotations(html) {
         // après une notice de genre/nombre (« f. -éz », « part. dalhet »)
         if ((t.type === 'b' || t.type === 'i') && (inForms || isFormNotice(lastNotice) || isHumForm(t.text)
             || (lastNotice === 'adj.' && t.type === 'b' && /^[-–—]/.test(t.text)))) {
+            const hasFormChar = /[\p{L}\p{N}]/u.test(t.text);
+            const hyphenOnly = /^[-–—]+$/.test(t.text.trim());
+            // Un point, une espace ou une virgule isolés dans une balise ne
+            // sont pas une forme : les conserver sans span.form vide.
+            if (!hasFormChar && !hyphenOnly) {
+                consumedEnd = t.end;
+                i++;
+                inForms = true;
+                continue;
+            }
             const prev = tokens[i - 1];
             const previousRange = formRanges[formRanges.length - 1];
-            // « <b>poderion</b>-<i>argand</i> » : un tiret direct unit les
-            // deux segments en une seule forme, sans perdre leur style.
+            // « <b>poderion</b>-<i>argand</i> » et « <b>-</b><i>añneu</i> » :
+            // les segments adjacents forment une seule forme.
             const directHyphen = prev && prev.type === 'text'
                 && /^\s*[-–—]\s*$/.test(prev.text)
                 && previousRange && previousRange.lastToken === i - 2;
-            if (directHyphen) {
+            const adjacentHyphen = previousRange && previousRange.lastToken === i - 1
+                && tokens[i - 1] && /^[-–—]+$/.test(tokens[i - 1].text.trim());
+            if (directHyphen || adjacentHyphen) {
                 previousRange.end = t.end;
                 previousRange.lastToken = i;
             } else {
@@ -2976,7 +3145,7 @@ function renderVedette(a) {
 function renderVariant(v) {
     const leading = v.leadingHyphen && v.parts ? v.leadingHyphen : '';
     const st = leading + (v.parts
-        ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(' ')
+        ? v.parts.map(p => p.italic ? '<i>' + p.text + '</i>' : '<b>' + p.text + '</b>').join(v.joiner === '' ? '' : ' ')
         : (v.italic ? '<i>' + v.text + '</i>' : '<b>' + v.text + '</b>'))
         + (v.trailingHyphen || '');
     return st;
@@ -2984,7 +3153,7 @@ function renderVariant(v) {
 function renderVariants(variants) {
     let out = '';
     variants.forEach(function (v, idx) {
-        out += (idx > 0 && v.sep ? ' <span class="sep">' + v.sep + '</span> ' : '<span class="sep">, </span>');
+        out += (v.sep ? ' <span class="sep">' + v.sep + '</span> ' : '<span class="sep">, </span>');
         const st = renderVariant(v);
         if (!v.mention) { out += st; return; }
         const men = '<span class="mention">' + (v.mentionHtml || v.mention) + '</span>';
@@ -3257,7 +3426,7 @@ function mergeIdEntries(articles) {
     for (const a of articles) {
         const prev = out[out.length - 1];
         const plain = a.body.replace(/<[^>]+>/g, '').replace(MARK_RE, '').trim();
-        if (prev && !a.headPeriod && isIdOnlyBody(plain)) {
+        if (prev && !a.headPeriod && !a.idLead && isIdOnlyBody(plain)) {
             mergeIdEntries.log = mergeIdEntries.log || [];
             mergeIdEntries.log.push(prev.vedette + ' + ' + a.vedette + ' :: ' + plain.slice(0, 60));
             const vhtml = (a.variants || []).map(v => {
@@ -3423,8 +3592,8 @@ function generateHTML(articles, notes) {
             // (notesPlain), avec un niveau de priorité inférieur au corps
             // l'index inclut les mentions dialectales (quittées au profit de
             // la ligne de vedette) : la recherche doit continuer à les trouver
-            plain: indexPlainText((a.vedetteMention || '')
-                + ' ' + (a.variants || []).map(v => v.mention || '').join(' ')
+            plain: indexPlainText((isDialectMentionIndex(a.vedetteMention) ? '' : (a.vedetteMention || ''))
+                + ' ' + (a.variants || []).map(v => isDialectMentionIndex(v.mention) ? '' : (v.mention || '')).join(' ')
                 + ' ' + a.body)
         };
     });

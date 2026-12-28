@@ -246,9 +246,12 @@ def strip_page_marker(m):
 
 
 def section_heading(el):
-    """Titre de section « CH », « S », « T »… avec marque de page éventuel."""
-    if el.get(q('text', 'style-name')) not in {'P7', 'P14'}:
-        return None
+    """Titre de section « CH », « S », « T »… avec marque de page éventuel.
+
+    Le style du titre n'est pas significatif : les sections A à Z peuvent
+    utiliser plusieurs styles selon la conversion DOC → ODT. La fonction n'est
+    appelée que pour les paragraphes déjà classés comme titres ou notes.
+    """
     text = ''.join(el.itertext()).strip()
     match = re.fullmatch(r'(?:\[(?:DBFV,\s*)?p\.\s*\d+\]\s*)?([A-Z]{1,2})', text)
     return match.group(1) if match else None
@@ -464,10 +467,18 @@ def main():
         # la conversion DOC→ODT produit des marqueurs « [p. N] » (parfois avec
         # « (pajenn …) ») au lieu de « [DBFV, p. N] » ; même traitement
         html = re.sub(r'\[p\.\s*\d+(?:\s+\([^\]]*\))?\]', strip_page_marker, html)
-        # numéros d'homonymes en tête d'entrée (« 2. <b>bah</b>… ») : la lignée
-        # HTML les retirait avec les <li data-list-text> ; même traitement ici
-        html = re.sub(r'^\d+[.]?\s+(?=<b>)', '', html)
+        # Numéros d'homonymes en tête d'entrée (« 2. <b>bah</b>… »). Le
+        # marqueur de page peut laisser des espaces avant le numéro ; le `l.`
+        # est l'OCR du `1.` dans la série mélein/mélen. La lignée HTML retirait
+        # ces numéros avec les <li data-list-text> : faire le même traitement
+        # pour tous les styles de paragraphes.
+        html = re.sub(r'^\s*(?:\d+[.,;]?|[lI]\.)\s+(?=<b>)', '', html)
         html = re.sub(r'[^\S\u00a0]+', ' ', html.replace('\u0005', ' ')).strip()   # par sécurité : pas de \u0005 dans le flux
+        # Vedettes restées en texte simple dans l'ODT, suivies immédiatement
+        # d'une notice grammaticale (« pilér, <i>m.</i>… »). Rétablir le gras
+        # structurel permet à l'extracteur de les reconnaître comme articles.
+        html = re.sub(r"^([\w’'-]+), (?=<i>(?:m|f|n|v|adj|adv|pron|conj|interj|int|suff|prép|prep|part|pl|sg|fém|réfl)\.)",
+                      r'<b>\1</b>, ', html)
         html = fix_source_formatting(html, stats)
         if pending_section is not None:
             if starts_dictionary_entry(html):
@@ -476,6 +487,11 @@ def main():
                 pending_section = None
                 section_notes = []
             else:
+                # Dans une note de section, une initiale en gras (« <b>z</b>
+                # initial… ») n'est pas une vedette : la laisser en texte simple
+                # pour que l'extracteur conserve le titre de section seul.
+                if not section_notes:
+                    html = re.sub(r'^<b>([A-Za-z])</b>(?=\s)', r'\1', html)
                 section_notes.append(html)
                 continue
         parts.append(html)
