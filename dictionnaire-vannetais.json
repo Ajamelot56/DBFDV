@@ -264746,41 +264746,24 @@
     "headHtml": "<b>tinér</b><span class=\"sep\">, </span><b>tenér</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
     "headForms": [],
     "annotationsPlain": "adj.",
-    "body": "tendre, délicat ; très jeune (âge) ; douces (larmes) ; sensible (<i>doh</i>, à) ; <i>t. a gonsians</i>, timoré.",
-    "notesHtml": "",
-    "notesPlain": "",
-    "redirectHtml": "",
-    "heads": [
-      "tinér",
-      "tenér"
-    ],
-    "boldSegs": [],
-    "plain": "tendre, délicat ; très jeune (âge) ; douces (larmes) ; sensible ( doh , à) ; t. a gonsians , timoré."
-  },
-  {
-    "id": 10838,
-    "vedette": "tinéran",
-    "vedetteItalic": false,
-    "vedetteHtml": "",
-    "vedetteMention": "",
-    "variants": [],
-    "headHtml": "<i>en t., en </i><b>tinéran</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i></span>",
-    "headForms": [],
-    "annotationsPlain": "m.",
-    "body": "le tendron<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup>, la partie tendre.",
+    "body": "tendre, délicat ; très jeune (âge) ; douces (larmes) ; sensible (<i>doh</i>, à) ; <i>t. a gonsians</i>, timoré ; <i>en t., en </i><b>tinéran</b>, <i>m.</i> le tendron<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup>, la partie tendre.",
     "notesHtml": "<div class=\"note\" data-n=\"1\"><span class=\"n-n\">1</span><b>tendron</b> : <b>3 </b>Cartilages qui sont à l’extrémité des os de la poitrine de quelques animaux. Une fricassée de tendrons de veau. <span class=\"so msk\" tabindex=\"0\"><span class=\"so-m\">*</span><span class=\"so-tip\">Littré</span></span></div>",
     "notesPlain": "tendron : 3 cartilages qui sont à l’extrémité des os de la poitrine de quelques animaux. une fricassée de tendrons de veau.",
     "redirectHtml": "",
     "heads": [
+      "tinér",
+      "tenér",
       "tinéran",
       "en t., en tinéran",
       "en tinéran"
     ],
-    "boldSegs": [],
-    "plain": "le tendron , la partie tendre."
+    "boldSegs": [
+      "tinéran"
+    ],
+    "plain": "tendre, délicat ; très jeune (âge) ; douces (larmes) ; sensible ( doh , à) ; t. a gonsians , timoré ; en t., en tinéran , m. le tendron , la partie tendre."
   },
   {
-    "id": 10839,
+    "id": 10838,
     "vedette": "tinérat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -264814,7 +264797,7 @@
     "plain": "attendrir, amollir, rendre ou devenir tendre ; s’émouvoir ; affiler (le tranchant d’une faux, est 8)."
   },
   {
-    "id": 10840,
+    "id": 10839,
     "vedette": "tinerded",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -264834,7 +264817,7 @@
     "plain": "tendresse, sensibilité, amour ; tendreté de la viande."
   },
   {
-    "id": 10841,
+    "id": 10840,
     "vedette": "tinéredigeh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -264868,7 +264851,7 @@
     "plain": "attendrissement."
   },
   {
-    "id": 10842,
+    "id": 10841,
     "vedette": "tingl",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -264891,7 +264874,7 @@
     "plain": "tringle ; -ein , v. a. et n. tringler (l’a.)."
   },
   {
-    "id": 10843,
+    "id": 10842,
     "vedette": "tinisein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -264911,7 +264894,7 @@
     "plain": "rapprocher (ch. ms.)."
   },
   {
-    "id": 10844,
+    "id": 10843,
     "vedette": "tioél",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -264964,7 +264947,7 @@
     "plain": "sombre, obscur, ténébreux, qui n’est pas clair ; nébuleux, opaque ; terni, noir ; triste, lugubre ; -adur , m. pl. eu , obscurcissement."
   },
   {
-    "id": 10845,
+    "id": 10844,
     "vedette": "tioélat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265009,7 +264992,7 @@
     "plain": "obscurcir ; s’assombrir, s’obscurcir."
   },
   {
-    "id": 10846,
+    "id": 10845,
     "vedette": "tioélded",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265061,7 +265044,7 @@
     "plain": "obscurité; tioélision , téoélizion , tihoélizion , m. id."
   },
   {
-    "id": 10847,
+    "id": 10846,
     "vedette": "tirand",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265081,7 +265064,7 @@
     "plain": "tyran."
   },
   {
-    "id": 10848,
+    "id": 10847,
     "vedette": "tirandein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265101,7 +265084,7 @@
     "plain": "tyranniser."
   },
   {
-    "id": 10849,
+    "id": 10848,
     "vedette": "tirandereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265134,7 +265117,7 @@
     "plain": "tyrannie."
   },
   {
-    "id": 10850,
+    "id": 10849,
     "vedette": "tirandiah",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265167,7 +265150,7 @@
     "plain": "tyrannie."
   },
   {
-    "id": 10851,
+    "id": 10850,
     "vedette": "tirandig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265187,7 +265170,7 @@
     "plain": "petit tyran, tyranneau (l’a.)."
   },
   {
-    "id": 10852,
+    "id": 10851,
     "vedette": "tired",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265207,7 +265190,7 @@
     "plain": "tiret ; accent ; tiroir."
   },
   {
-    "id": 10853,
+    "id": 10852,
     "vedette": "tiren",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265230,7 +265213,7 @@
     "plain": "compartiment : t. letrenneu mol , cassetin ; -nnek , adj. à compartiments ; bouist t. a letrenneu mol , casse d’imprimerie (l’a.)."
   },
   {
-    "id": 10854,
+    "id": 10853,
     "vedette": "tiriak",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265250,7 +265233,7 @@
     "plain": "thériaque (l’a.)."
   },
   {
-    "id": 10855,
+    "id": 10854,
     "vedette": "tiribouet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265270,7 +265253,7 @@
     "plain": "(fil) tordu (bul.)."
   },
   {
-    "id": 10856,
+    "id": 10855,
     "vedette": "titr",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265293,7 +265276,7 @@
     "plain": "titre ; signe, petit trait diacritique ; inscription ; koh titreu , vieux titres, chartres (ch.) ; -ein , v. a. titrer, qualifier."
   },
   {
-    "id": 10857,
+    "id": 10856,
     "vedette": "tiù",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265333,7 +265316,7 @@
     "plain": "épais, gros, grossier, opaque, trapu ; -adur , m. pl. eu , congélation (ch. ms.)."
   },
   {
-    "id": 10858,
+    "id": 10857,
     "vedette": "tiùaj",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265366,7 +265349,7 @@
     "plain": "dépôt au fond d’un verre (l’a.)."
   },
   {
-    "id": 10859,
+    "id": 10858,
     "vedette": "tiùat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265423,7 +265406,7 @@
     "plain": "épaissir, figer, grossir, s’épaissir."
   },
   {
-    "id": 10860,
+    "id": 10859,
     "vedette": "tiùded",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265456,7 +265439,7 @@
     "plain": "épaisseur, grosseur."
   },
   {
-    "id": 10861,
+    "id": 10860,
     "vedette": "tiùion",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265476,7 +265459,7 @@
     "plain": "le dépôt du cidre, de l’eau (à baud)."
   },
   {
-    "id": 10862,
+    "id": 10861,
     "vedette": "tivl",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265513,7 +265496,7 @@
     "plain": "de la tuile ( -tou , à couvrir) ; -ein , v. a. tuiler, couvrir de tuiles."
   },
   {
-    "id": 10863,
+    "id": 10862,
     "vedette": "tivlen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265546,7 +265529,7 @@
     "plain": "tuile, brique."
   },
   {
-    "id": 10864,
+    "id": 10863,
     "vedette": "tivlereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265591,7 +265574,7 @@
     "plain": "tuilerie, briqueterie."
   },
   {
-    "id": 10865,
+    "id": 10864,
     "vedette": "tivlour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265624,7 +265607,7 @@
     "plain": "tuilier, briquetier."
   },
   {
-    "id": 10866,
+    "id": 10865,
     "vedette": "tizen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265644,7 +265627,7 @@
     "plain": "tisane (l’a.)."
   },
   {
-    "id": 10867,
+    "id": 10866,
     "vedette": "to",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265677,7 +265660,7 @@
     "plain": "couverture de maison ; ne s’emploie qu’adjectivement : plouz to , paille à couvrir, etc., mein-to , ardoises."
   },
   {
-    "id": 10868,
+    "id": 10867,
     "vedette": "toailhon",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265697,7 +265680,7 @@
     "plain": "torchon, essuie-main."
   },
   {
-    "id": 10869,
+    "id": 10868,
     "vedette": "toein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265730,7 +265713,7 @@
     "plain": "couvrir une maison."
   },
   {
-    "id": 10870,
+    "id": 10869,
     "vedette": "toen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265763,7 +265746,7 @@
     "plain": "toit."
   },
   {
-    "id": 10871,
+    "id": 10870,
     "vedette": "toér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265808,7 +265791,7 @@
     "plain": "couvreur ( plouz , en paille, mein-glas , en ardoise)."
   },
   {
-    "id": 10872,
+    "id": 10871,
     "vedette": "toéz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265828,7 +265811,7 @@
     "plain": "pâte."
   },
   {
-    "id": 10873,
+    "id": 10872,
     "vedette": "toézein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265848,7 +265831,7 @@
     "plain": "empâter ."
   },
   {
-    "id": 10874,
+    "id": 10873,
     "vedette": "toézek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265868,7 +265851,7 @@
     "plain": "pâteux, empâté."
   },
   {
-    "id": 10875,
+    "id": 10874,
     "vedette": "toézennek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265888,7 +265871,7 @@
     "plain": "pâteux."
   },
   {
-    "id": 10876,
+    "id": 10875,
     "vedette": "toézennein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265908,7 +265891,7 @@
     "plain": "empâter (l’a.)."
   },
   {
-    "id": 10877,
+    "id": 10876,
     "vedette": "toh !",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265928,7 +265911,7 @@
     "plain": "à droite ! mot de charretier (l’a.)."
   },
   {
-    "id": 10878,
+    "id": 10877,
     "vedette": "tohaden",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265948,7 +265931,7 @@
     "plain": "épi (st. caradec-trégomel)."
   },
   {
-    "id": 10879,
+    "id": 10878,
     "vedette": "tok",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265971,7 +265954,7 @@
     "plain": "chapeau ( gloan , de feutre) ; tok toseg , champignon ; tok en toseg , rotiole , à groix ; -ek , adj. qui a un chapeau ; kabel t. potiron (l’a.)."
   },
   {
-    "id": 10880,
+    "id": 10879,
     "vedette": "tokig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -265991,7 +265974,7 @@
     "plain": "toquet ; petit chapeau."
   },
   {
-    "id": 10881,
+    "id": 10880,
     "vedette": "tokour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266011,7 +265994,7 @@
     "plain": "chapelier."
   },
   {
-    "id": 10882,
+    "id": 10881,
     "vedette": "tolgen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266031,7 +266014,7 @@
     "plain": "enveloppe extérieure de la châtaigne."
   },
   {
-    "id": 10883,
+    "id": 10882,
     "vedette": "tolhiad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266051,7 +266034,7 @@
     "plain": "épis."
   },
   {
-    "id": 10884,
+    "id": 10883,
     "vedette": "tolhiatat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266071,7 +266054,7 @@
     "plain": "glaner, à brandivy."
   },
   {
-    "id": 10885,
+    "id": 10884,
     "vedette": "tolp",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266094,7 +266077,7 @@
     "plain": "foule, multitude ; troupe, troupeau ; recueil (de mots), -ad , m. foule, troupe, troupeau, réunion."
   },
   {
-    "id": 10886,
+    "id": 10885,
     "vedette": "tolpein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266114,7 +266097,7 @@
     "plain": "réunir, rassembler ; amasser, entasser ; nen don ket dén aveit t. , je ne suis pas homme à thésauriser ; se réunir, s’assembler."
   },
   {
-    "id": 10887,
+    "id": 10886,
     "vedette": "tolzen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266134,7 +266117,7 @@
     "plain": "caïeu (l’a.)."
   },
   {
-    "id": 10888,
+    "id": 10887,
     "vedette": "ton",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266154,7 +266137,7 @@
     "plain": "ton, air."
   },
   {
-    "id": 10889,
+    "id": 10888,
     "vedette": "tondr",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266174,7 +266157,7 @@
     "plain": "amadou (l’a.)"
   },
   {
-    "id": 10890,
+    "id": 10889,
     "vedette": "tonkadur",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266194,7 +266177,7 @@
     "plain": "destinée (l’a.)."
   },
   {
-    "id": 10891,
+    "id": 10890,
     "vedette": "tonkein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266214,7 +266197,7 @@
     "plain": "destiner, prédestiner, tonket é de gement dén zou merùel ur huéh , tout homme doit mourir une fois."
   },
   {
-    "id": 10892,
+    "id": 10891,
     "vedette": "tonn",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266238,7 +266221,7 @@
     "plain": "tonne, fût ; -ad , pl. eu , coutenu d’une tonne, tonne pleine."
   },
   {
-    "id": 10893,
+    "id": 10892,
     "vedette": "tonnel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266258,7 +266241,7 @@
     "plain": "tonneau ; tonne, poids de 1000 kg."
   },
   {
-    "id": 10894,
+    "id": 10893,
     "vedette": "tonnellereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266295,7 +266278,7 @@
     "plain": "tonnellerie; tonnelleri , f. pl. eu , id."
   },
   {
-    "id": 10895,
+    "id": 10894,
     "vedette": "tonnellour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266315,7 +266298,7 @@
     "plain": "tonnelier ."
   },
   {
-    "id": 10896,
+    "id": 10895,
     "vedette": "tonnen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266335,7 +266318,7 @@
     "plain": "gazon (ch. ms. ; est 50)."
   },
   {
-    "id": 10897,
+    "id": 10896,
     "vedette": "topin",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266355,7 +266338,7 @@
     "plain": "(cheveux) crêpés, crêpus, touffus ; mihér t. , du crêpe (l’a.) ."
   },
   {
-    "id": 10898,
+    "id": 10897,
     "vedette": "tor",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266375,7 +266358,7 @@
     "plain": "bedaine, panse, doh ou zor , (un fouet) pendant de leur cou sur le ventre ( f. v. 14) ; tor er mañné , penchant, flanc de la colline."
   },
   {
-    "id": 10899,
+    "id": 10898,
     "vedette": "torbéz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266395,7 +266378,7 @@
     "plain": "tourbe (l’a.)."
   },
   {
-    "id": 10900,
+    "id": 10899,
     "vedette": "torch",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266418,7 +266401,7 @@
     "plain": "torche ; -ein , v. a. torcher, essuyer."
   },
   {
-    "id": 10901,
+    "id": 10900,
     "vedette": "torchen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266438,7 +266421,7 @@
     "plain": "houppe , flocon, touffe (de laine, de chanvre, de soie) (ch.) ; poignée ( plouz , de paille enroulée) ; coussinet pour mettre sous la tête, coussinet, paillasson (de tailleur) pour s’asseoir (bul. ; l. el l. 28, est 60) ; paquet (de chanvre, est 58), composé de vingt poignées ou dornad (bul.)."
   },
   {
-    "id": 10902,
+    "id": 10901,
     "vedette": "toréal",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266471,7 +266454,7 @@
     "plain": "se coucher sur le ventre, se rouler, se vautrer."
   },
   {
-    "id": 10903,
+    "id": 10902,
     "vedette": "toreg",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266491,7 +266474,7 @@
     "plain": "celui qui a une grosse bedaine."
   },
   {
-    "id": 10904,
+    "id": 10903,
     "vedette": "torein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266511,7 +266494,7 @@
     "plain": "frapper (sur), battre."
   },
   {
-    "id": 10905,
+    "id": 10904,
     "vedette": "torek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266531,7 +266514,7 @@
     "plain": "ventru, pansu."
   },
   {
-    "id": 10906,
+    "id": 10905,
     "vedette": "toren",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266551,7 +266534,7 @@
     "plain": "(à houat toraded ), dorade."
   },
   {
-    "id": 10907,
+    "id": 10906,
     "vedette": "torfèt",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266575,7 +266558,7 @@
     "plain": "crime, -our , m. pl. -terion , criminel ; é dorfètour ; son meurtrier."
   },
   {
-    "id": 10908,
+    "id": 10907,
     "vedette": "torgam",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266597,7 +266580,7 @@
     "plain": "torticolis, et adj. pl. ed , qui a le torticolis, le cou tourné."
   },
   {
-    "id": 10909,
+    "id": 10908,
     "vedette": "torgen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266617,7 +266600,7 @@
     "plain": "colline, butte."
   },
   {
-    "id": 10910,
+    "id": 10909,
     "vedette": "tor-goug",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266637,7 +266620,7 @@
     "plain": "casse-cou , passage très difficile et dangereux (l’a.)."
   },
   {
-    "id": 10911,
+    "id": 10910,
     "vedette": "torh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266657,7 +266640,7 @@
     "plain": "tourte (de pain), pain (de cire) ; couche (de la masse dont on fait le cidre) ( est , 74)."
   },
   {
-    "id": 10912,
+    "id": 10911,
     "vedette": "torhek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266677,7 +266660,7 @@
     "plain": "épais et rond comme une tourte (gr.)."
   },
   {
-    "id": 10913,
+    "id": 10912,
     "vedette": "torhel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266697,7 +266680,7 @@
     "plain": "loupe , excroissance ; bosse ; serrure ; tas de gerbes sur l’aire."
   },
   {
-    "id": 10914,
+    "id": 10913,
     "vedette": "torhuinial",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266730,7 +266713,7 @@
     "plain": "se coucher sur le ventre."
   },
   {
-    "id": 10915,
+    "id": 10914,
     "vedette": "toriellat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266750,7 +266733,7 @@
     "plain": "fouir la terre comme le pourceau."
   },
   {
-    "id": 10916,
+    "id": 10915,
     "vedette": "toriellour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266770,7 +266753,7 @@
     "plain": "homme qui travaille mal ."
   },
   {
-    "id": 10917,
+    "id": 10916,
     "vedette": "torig-ru",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266790,7 +266773,7 @@
     "plain": "rouge-gorge."
   },
   {
-    "id": 10918,
+    "id": 10917,
     "vedette": "torilhon",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266814,7 +266797,7 @@
     "plain": "tourillon , pivot ; pôle ; -ig , m. pl. eu , petit pivot (l’a.)."
   },
   {
-    "id": 10919,
+    "id": 10918,
     "vedette": "torimel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266834,7 +266817,7 @@
     "plain": "a dorimel , par culbutes."
   },
   {
-    "id": 10920,
+    "id": 10919,
     "vedette": "torimellat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266879,7 +266862,7 @@
     "plain": "rouler, tomber par terre, se rouler, gambiller , se vautrer ; se précipiter ; renverser, précipiter."
   },
   {
-    "id": 10921,
+    "id": 10920,
     "vedette": "tor-keneu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266899,7 +266882,7 @@
     "plain": "casse-noisettes (l’a.)."
   },
   {
-    "id": 10922,
+    "id": 10921,
     "vedette": "torkulein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266919,7 +266902,7 @@
     "plain": "éculer ."
   },
   {
-    "id": 10923,
+    "id": 10922,
     "vedette": "torkulet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266941,7 +266924,7 @@
     "plain": "cagneux , f. torkuléz (l’a.)."
   },
   {
-    "id": 10924,
+    "id": 10923,
     "vedette": "tor-mangoér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266961,7 +266944,7 @@
     "plain": "pariétaire ."
   },
   {
-    "id": 10925,
+    "id": 10924,
     "vedette": "tornikel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -266984,7 +266967,7 @@
     "plain": "pirouette , tourniquet ; -llat , v. n. pirouetter."
   },
   {
-    "id": 10926,
+    "id": 10925,
     "vedette": "toronein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267004,7 +266987,7 @@
     "plain": "radoter."
   },
   {
-    "id": 10927,
+    "id": 10926,
     "vedette": "toronour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267024,7 +267007,7 @@
     "plain": "radoteur, à guidel. voir tarañnal ."
   },
   {
-    "id": 10928,
+    "id": 10927,
     "vedette": "tor-pen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267044,7 +267027,7 @@
     "plain": "casse-tête ; tapageur."
   },
   {
-    "id": 10929,
+    "id": 10928,
     "vedette": "torrabl",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267064,7 +267047,7 @@
     "plain": "qui peut ou doit être cassé, annulé ou rompu (ch.), friable (ch. ms.)."
   },
   {
-    "id": 10930,
+    "id": 10929,
     "vedette": "torradur",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267084,7 +267067,7 @@
     "plain": "fracture, rupture, cassation, violation (de la loi)."
   },
   {
-    "id": 10931,
+    "id": 10930,
     "vedette": "torrein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267104,7 +267087,7 @@
     "plain": "briser, rompre ; rouer ; abolir, abroger, annuler, résilier ; apaiser, contenter (un désir ; la faim, la soif) ; se corriger de ; se briser, se rompre ; torrein hé botéz , être séduite. voir bizeu ."
   },
   {
-    "id": 10932,
+    "id": 10931,
     "vedette": "tor-roz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267124,7 +267107,7 @@
     "plain": "doh t. ur mañné , sur le versant d’une montagne."
   },
   {
-    "id": 10933,
+    "id": 10932,
     "vedette": "torrus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267144,7 +267127,7 @@
     "plain": "cassant (l’a.)."
   },
   {
-    "id": 10934,
+    "id": 10933,
     "vedette": "tortig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267164,7 +267147,7 @@
     "plain": "celui qui a le torticolis (ch.)."
   },
   {
-    "id": 10935,
+    "id": 10934,
     "vedette": "tortilhein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267197,7 +267180,7 @@
     "plain": "tortiller (gr.)."
   },
   {
-    "id": 10936,
+    "id": 10935,
     "vedette": "tortu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267217,7 +267200,7 @@
     "plain": "bancal ."
   },
   {
-    "id": 10937,
+    "id": 10936,
     "vedette": "toseg",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267237,7 +267220,7 @@
     "plain": "crapaud, animal ; crapaud, crochet, t. de marine ; toseg mor , crapaud de mer, petit poisson à deux cornes ."
   },
   {
-    "id": 10938,
+    "id": 10937,
     "vedette": "tost",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267257,7 +267240,7 @@
     "plain": "banc de rameurs (l’a.)."
   },
   {
-    "id": 10939,
+    "id": 10938,
     "vedette": "tost",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267281,7 +267264,7 @@
     "plain": "proche, rapproché ; kerent tost , proches parents, sup. héritour tostan , héritier présomptif ; adv. près ( de , de), tost-a-tost , tout près , a dost , de près ; a dost de dost , de proche en proche, -adur , m. pl. eu , approche."
   },
   {
-    "id": 10940,
+    "id": 10939,
     "vedette": "tostat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267304,7 +267287,7 @@
     "plain": "approcher ( de , de)."
   },
   {
-    "id": 10941,
+    "id": 10940,
     "vedette": "tostedigeh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267337,7 +267320,7 @@
     "plain": "action d’approcher ; connexion (l’a.)."
   },
   {
-    "id": 10942,
+    "id": 10941,
     "vedette": "tosten",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267370,7 +267353,7 @@
     "plain": "côte à monter, colline."
   },
   {
-    "id": 10943,
+    "id": 10942,
     "vedette": "tosten",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267390,7 +267373,7 @@
     "plain": "une rôtie, bara t. , id. (gr.)."
   },
   {
-    "id": 10944,
+    "id": 10943,
     "vedette": "tostik",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267410,7 +267393,7 @@
     "plain": "tout près ( de , de), presque ; tostik-tra , tout à fait près ."
   },
   {
-    "id": 10945,
+    "id": 10944,
     "vedette": "touch",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267433,7 +267416,7 @@
     "plain": "toucher ; impression ( groeit d’er galon , faite sur le cœur par une prière, etc.) ; mén touch , pierre de touche ; aimant ; -abl , adj. touchant, qui touche."
   },
   {
-    "id": 10946,
+    "id": 10945,
     "vedette": "touchant",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267466,7 +267449,7 @@
     "plain": "aussitôt (après), tout à l’heure (il était ici) ; bientôt, maintenant (l’a.), tantôt…, tantôt ; deu vlé zou t. il y a bientôt deux ans."
   },
   {
-    "id": 10947,
+    "id": 10946,
     "vedette": "touchantik",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267499,7 +267482,7 @@
     "plain": "naguère ."
   },
   {
-    "id": 10948,
+    "id": 10947,
     "vedette": "touchein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267532,7 +267515,7 @@
     "plain": "toucher effleurer, manier ; impressionner, émouvoir."
   },
   {
-    "id": 10949,
+    "id": 10948,
     "vedette": "touchen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267552,7 +267535,7 @@
     "plain": "touche ; languette d’orgue ; allumette (à guidel, etc., sens connu surtout des vieux)."
   },
   {
-    "id": 10950,
+    "id": 10949,
     "vedette": "touchus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267572,7 +267555,7 @@
     "plain": "touchant (l’a.) ."
   },
   {
-    "id": 10951,
+    "id": 10950,
     "vedette": "toudous",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267592,7 +267575,7 @@
     "plain": "manche du fléau (l’a.)."
   },
   {
-    "id": 10952,
+    "id": 10951,
     "vedette": "toueh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267637,7 +267620,7 @@
     "plain": "parmi (gr.). voir tueh ."
   },
   {
-    "id": 10953,
+    "id": 10952,
     "vedette": "touferek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267657,7 +267640,7 @@
     "plain": "(temps) étouffant. voir tuforek ."
   },
   {
-    "id": 10954,
+    "id": 10953,
     "vedette": "touiadel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267702,7 +267685,7 @@
     "plain": "jurement, juron, blasphème ; serment."
   },
   {
-    "id": 10955,
+    "id": 10954,
     "vedette": "touiereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267747,7 +267730,7 @@
     "plain": "action de jurer."
   },
   {
-    "id": 10956,
+    "id": 10955,
     "vedette": "touiet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267804,7 +267787,7 @@
     "plain": "jurer, affirmer par serment ; jurer, promettre par serment ( é varù , sa mort ; gobér , de faire) ; blasphémer, jeter des imprécations ( get , contre) ; un dén touiet , un juré (l’a.)."
   },
   {
-    "id": 10957,
+    "id": 10956,
     "vedette": "touilh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267824,7 +267807,7 @@
     "plain": "chat de mer, poisson."
   },
   {
-    "id": 10958,
+    "id": 10957,
     "vedette": "touiour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267872,7 +267855,7 @@
     "plain": "jureur, f. -eréz , pl. ed ."
   },
   {
-    "id": 10959,
+    "id": 10958,
     "vedette": "toul",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267892,7 +267875,7 @@
     "plain": "trou ; seuil (d’une porte), t. plouz , ruelle du lit ; toul-koed , toul-kened , bûcher ; ma lakér é toul ur varrikad chistr huek , si l’on met en perce une barrique de bon cidre ( f. v. 8) ; adj. percé : kadoér t. , chaise percée."
   },
   {
-    "id": 10960,
+    "id": 10959,
     "vedette": "toulad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267912,7 +267895,7 @@
     "plain": "contenu d’un trou ; ouverture faite dans une haie."
   },
   {
-    "id": 10961,
+    "id": 10960,
     "vedette": "touled",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267932,7 +267915,7 @@
     "plain": "touret , t. de marine (l’a.)."
   },
   {
-    "id": 10962,
+    "id": 10961,
     "vedette": "toulein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267952,7 +267935,7 @@
     "plain": "trouer, percer, creuser, fouir ; toulet é er guin , le vin est en perce (l’a.)."
   },
   {
-    "id": 10963,
+    "id": 10962,
     "vedette": "toulek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267972,7 +267955,7 @@
     "plain": "plein de trous, poreux."
   },
   {
-    "id": 10964,
+    "id": 10963,
     "vedette": "toulér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -267992,7 +267975,7 @@
     "plain": "ouverture d’un champ, toulér kar , grande ouverture, à brandivy."
   },
   {
-    "id": 10965,
+    "id": 10964,
     "vedette": "toulér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268025,7 +268008,7 @@
     "plain": "celui qui creuse."
   },
   {
-    "id": 10966,
+    "id": 10965,
     "vedette": "toulereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268058,7 +268041,7 @@
     "plain": "percement, action de percer."
   },
   {
-    "id": 10967,
+    "id": 10966,
     "vedette": "toulet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268078,7 +268061,7 @@
     "plain": "touret ."
   },
   {
-    "id": 10968,
+    "id": 10967,
     "vedette": "toulig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268098,7 +268081,7 @@
     "plain": "petit trou, pore."
   },
   {
-    "id": 10969,
+    "id": 10968,
     "vedette": "toulven",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268118,7 +268101,7 @@
     "plain": "« touille », poisson."
   },
   {
-    "id": 10970,
+    "id": 10969,
     "vedette": "toun",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268141,7 +268124,7 @@
     "plain": "thon ; -in , m. thon salé."
   },
   {
-    "id": 10971,
+    "id": 10970,
     "vedette": "toupek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268161,7 +268144,7 @@
     "plain": "sombre ; ean e sel toupek , il regarde noir."
   },
   {
-    "id": 10972,
+    "id": 10971,
     "vedette": "toupen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268185,7 +268168,7 @@
     "plain": "houppe, flocon ; -nnad , f. pl. eu , id. (avec un régime)."
   },
   {
-    "id": 10973,
+    "id": 10972,
     "vedette": "Tour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268205,7 +268188,7 @@
     "plain": "tours."
   },
   {
-    "id": 10974,
+    "id": 10973,
     "vedette": "tour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268225,7 +268208,7 @@
     "plain": "tour, clocher ; tour-tan , tour tan-noz , phare (l’a.)."
   },
   {
-    "id": 10975,
+    "id": 10974,
     "vedette": "tourch",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268245,7 +268228,7 @@
     "plain": "tère, poisson."
   },
   {
-    "id": 10976,
+    "id": 10975,
     "vedette": "tourchal",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268290,7 +268273,7 @@
     "plain": "heurter, frapper, en parl. des animaux cornus ; se battre à coups de cornes."
   },
   {
-    "id": 10977,
+    "id": 10976,
     "vedette": "tourchereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268323,7 +268306,7 @@
     "plain": "joute (de béliers)."
   },
   {
-    "id": 10978,
+    "id": 10977,
     "vedette": "tourel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268343,7 +268326,7 @@
     "plain": "tourelle (gr.)."
   },
   {
-    "id": 10979,
+    "id": 10978,
     "vedette": "tourh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268363,7 +268346,7 @@
     "plain": "verrat."
   },
   {
-    "id": 10980,
+    "id": 10979,
     "vedette": "tourig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268383,7 +268366,7 @@
     "plain": "petite tour, tourelle."
   },
   {
-    "id": 10981,
+    "id": 10980,
     "vedette": "tourmant",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268406,7 +268389,7 @@
     "plain": "torture, tourment ; -ein , v. a. tourmenter."
   },
   {
-    "id": 10982,
+    "id": 10981,
     "vedette": "tourmantin",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268426,7 +268409,7 @@
     "plain": "térébenthine (l’a.)."
   },
   {
-    "id": 10983,
+    "id": 10982,
     "vedette": "tous",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268446,7 +268429,7 @@
     "plain": "yeuse ."
   },
   {
-    "id": 10984,
+    "id": 10983,
     "vedette": "tous",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268470,7 +268453,7 @@
     "plain": "tabouret, billot pour s’asseoir, ou pour couper du bois ; -en , f. pl. -nneu , tranchoir ; masse ; bloc (de marbre) (l’a.)."
   },
   {
-    "id": 10985,
+    "id": 10984,
     "vedette": "tout",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268490,7 +268473,7 @@
     "plain": "tout ; t. én un taul , tous à la fois ; d’er goahan t. , au pis aller (l’a.)."
   },
   {
-    "id": 10986,
+    "id": 10985,
     "vedette": "touz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268514,7 +268497,7 @@
     "plain": "tonte ; -adur , m. pl. eu , toison (ch.)."
   },
   {
-    "id": 10987,
+    "id": 10986,
     "vedette": "touzein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268534,7 +268517,7 @@
     "plain": "tondre ; t. diar er péh e rinkér , lésiner (l’a.)."
   },
   {
-    "id": 10988,
+    "id": 10987,
     "vedette": "touzér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268567,7 +268550,7 @@
     "plain": "tondeur ; celui qui pèle."
   },
   {
-    "id": 10989,
+    "id": 10988,
     "vedette": "touzereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268600,7 +268583,7 @@
     "plain": "tonsure, action de tondre ; t. diar er péh e rinkér , lésine (l’a.)."
   },
   {
-    "id": 10990,
+    "id": 10989,
     "vedette": "tra",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268626,7 +268609,7 @@
     "plain": "chose ; mot traité comme fém. seulement pour la mutation après les articles : en dra souéhus-sé e vé laret a nehou , cette chose merveilleuse s’appelle ( h. s. 124) ; er haeran tra , la plus belle chose (51) ; un dra vat , une bonne chose ; a dra sur , certainement ; bihan dra é , c’est peu de chose (ch. ms.) ; er heah tra , la pauvre créature, le pauvre homme ( f. v. 8), er hoh treu , les bêtes (chevaux) de rebut (19) ; treu , effets, hardes, nippes ; tra’hoalh , assez (2, 30), treu erhoalh ( treu erhoal , treu arhoal ), id., treu erhoalh a zoustér , assez d’humidité ( est 82) ; treu’diegeh , treu-digeh , ustensiles, objets de ménage."
   },
   {
-    "id": 10991,
+    "id": 10990,
     "vedette": "traig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268646,7 +268629,7 @@
     "plain": "petite chose, menu objet."
   },
   {
-    "id": 10992,
+    "id": 10991,
     "vedette": "trajedis",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268691,7 +268674,7 @@
     "plain": "tragédie."
   },
   {
-    "id": 10993,
+    "id": 10992,
     "vedette": "trakas",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268714,7 +268697,7 @@
     "plain": "tracas ; train, travail ordinaire (du ménage) ; -ein , v. a. tracasser ; tirer, tirailler."
   },
   {
-    "id": 10994,
+    "id": 10993,
     "vedette": "tranch",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268734,7 +268717,7 @@
     "plain": "serpe ; houe, pioche."
   },
   {
-    "id": 10995,
+    "id": 10994,
     "vedette": "tranel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268754,7 +268737,7 @@
     "plain": "traîneau."
   },
   {
-    "id": 10996,
+    "id": 10995,
     "vedette": "tranpaj",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268774,7 +268757,7 @@
     "plain": "trempement, bouillon de soupe (ch.)."
   },
   {
-    "id": 10997,
+    "id": 10996,
     "vedette": "tranpein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268794,7 +268777,7 @@
     "plain": "tremper (le fer ; une écuellée de soupe) ; chudelladeu tranpet get er souben druan , des écuelles où trempe la soupe la plus délicieuse ( est 21)."
   },
   {
-    "id": 10998,
+    "id": 10997,
     "vedette": "transfigurasion",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268814,7 +268797,7 @@
     "plain": "transfiguration."
   },
   {
-    "id": 10999,
+    "id": 10998,
     "vedette": "transfigurein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268834,7 +268817,7 @@
     "plain": "transfigurer."
   },
   {
-    "id": 11000,
+    "id": 10999,
     "vedette": "trantal",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268867,7 +268850,7 @@
     "plain": "courir de maison en maison pour boire du cidre, à brandivy."
   },
   {
-    "id": 11001,
+    "id": 11000,
     "vedette": "trap",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268887,7 +268870,7 @@
     "plain": "trappe ; t. kavidel , trébuchet (l’a.)."
   },
   {
-    "id": 11002,
+    "id": 11001,
     "vedette": "trapig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268907,7 +268890,7 @@
     "plain": "petite trappe."
   },
   {
-    "id": 11003,
+    "id": 11002,
     "vedette": "trapikellat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268940,7 +268923,7 @@
     "plain": "piétiner, aller et venir."
   },
   {
-    "id": 11004,
+    "id": 11003,
     "vedette": "trapist",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268960,7 +268943,7 @@
     "plain": "trappiste."
   },
   {
-    "id": 11005,
+    "id": 11004,
     "vedette": "travant",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -268980,7 +268963,7 @@
     "plain": "posteau , grosse raie. voir gravant ."
   },
   {
-    "id": 11006,
+    "id": 11005,
     "vedette": "travel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269004,7 +268987,7 @@
     "plain": "travail, labeur ; instrument de maréchal ; v. n. travailler ; -llour , m. pl. -lerion , travailleur."
   },
   {
-    "id": 11007,
+    "id": 11006,
     "vedette": "tré",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269024,7 +269007,7 @@
     "plain": "à travers, en traversant, monet tré , aller jusqu’au bout ( get é hent , continuer sa route) ; donet tré , pénétrer, s’avancer ; tré ma on-mé , pendant, tandis que je suis (ici à mourir de faim, h. s. 106 ), tré ma oé é konz , pendant qu’il parlait (110) , tré ma karei , (va-t’en) tant que tu voudras, si tu veux ; tré ma vou , ou tré-kehet ma vou , tant qu’il sera, aussi longtemps qu’il sera ; tré ma viùein ou tré viùein , tant que je vivrai ; tré ma hellant , tant qu’ils peuvent. prép , par : tré-ma , tré-men , par ici, a dré-men , d’ici ; tré-zé , par là (ch.) ; tré (ou tro ) en noz , la nuit durant."
   },
   {
-    "id": 11008,
+    "id": 11007,
     "vedette": "tré",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269044,7 +269027,7 @@
     "plain": "bord, devant (du lit) (l’a.)."
   },
   {
-    "id": 11009,
+    "id": 11008,
     "vedette": "tré",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269064,7 +269047,7 @@
     "plain": "dré bé dré ? par où ? (l’a.). voir trèu ."
   },
   {
-    "id": 11010,
+    "id": 11009,
     "vedette": "tré",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269097,7 +269080,7 @@
     "plain": "reflux, basse mer ; tré e zou , la mer baisse, descend."
   },
   {
-    "id": 11011,
+    "id": 11010,
     "vedette": "treah",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269147,7 +269130,7 @@
     "plain": "urine ; -ein , v. a. uriner."
   },
   {
-    "id": 11012,
+    "id": 11011,
     "vedette": "treahér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269170,7 +269153,7 @@
     "plain": "pisseur, f. -heréz , pl. ed ."
   },
   {
-    "id": 11013,
+    "id": 11012,
     "vedette": "treank",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269203,7 +269186,7 @@
     "plain": "aigre, acide. voir trenk ."
   },
   {
-    "id": 11014,
+    "id": 11013,
     "vedette": "treant",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269226,7 +269209,7 @@
     "plain": "harpon ; -ein , v. a. harponner, darder (l’a.)."
   },
   {
-    "id": 11015,
+    "id": 11014,
     "vedette": "trebilh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269249,7 +269232,7 @@
     "plain": "trouble, tribulation, peine, chagrin ; persécution ; -ein , v. a. troubler ; persécuter."
   },
   {
-    "id": 11016,
+    "id": 11015,
     "vedette": "treboulans",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269269,7 +269252,7 @@
     "plain": "trouble (d’esprit)."
   },
   {
-    "id": 11017,
+    "id": 11016,
     "vedette": "treboulein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269289,7 +269272,7 @@
     "plain": "troubler (l’eau, etc.), remuer, bouleverser."
   },
   {
-    "id": 11018,
+    "id": 11017,
     "vedette": "trechon",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269309,7 +269292,7 @@
     "plain": "agacement des dents ; oseille."
   },
   {
-    "id": 11019,
+    "id": 11018,
     "vedette": "trechonein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269329,7 +269312,7 @@
     "plain": "agacer les dents ; chercher, cueillir de l’oseille."
   },
   {
-    "id": 11020,
+    "id": 11019,
     "vedette": "trechonek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269349,7 +269332,7 @@
     "plain": "dans spernen-trechonek , épine-vinette (l’a.)."
   },
   {
-    "id": 11021,
+    "id": 11020,
     "vedette": "trechonen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269369,7 +269352,7 @@
     "plain": "oseille, feuille d’oseille."
   },
   {
-    "id": 11022,
+    "id": 11021,
     "vedette": "tred",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269389,7 +269372,7 @@
     "plain": "maigre, mince ; (le) maigre."
   },
   {
-    "id": 11023,
+    "id": 11022,
     "vedette": "treden",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269409,7 +269392,7 @@
     "plain": "trait, harnais des chevaux."
   },
   {
-    "id": 11024,
+    "id": 11023,
     "vedette": "tredér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269429,7 +269412,7 @@
     "plain": "maigreur."
   },
   {
-    "id": 11025,
+    "id": 11024,
     "vedette": "trederann",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269479,7 +269462,7 @@
     "plain": "tiers ; douaire ; -nnein , v. n. tiercer ."
   },
   {
-    "id": 11026,
+    "id": 11025,
     "vedette": "trederannour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269527,7 +269510,7 @@
     "plain": "terciaire , f. -nneréz , pl. ed , douairière ."
   },
   {
-    "id": 11027,
+    "id": 11026,
     "vedette": "tredig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269547,7 +269530,7 @@
     "plain": "maigret , homme un peu maigre."
   },
   {
-    "id": 11028,
+    "id": 11027,
     "vedette": "tredoni",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269567,7 +269550,7 @@
     "plain": "maigreur, marasme (l’a.)."
   },
   {
-    "id": 11029,
+    "id": 11028,
     "vedette": "tréein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269587,7 +269570,7 @@
     "plain": "monter (pour ce qui est animé) (ch.)."
   },
   {
-    "id": 11030,
+    "id": 11029,
     "vedette": "tréein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269632,7 +269615,7 @@
     "plain": "baisser, on parle de la mer : t. e hra , la marée descend."
   },
   {
-    "id": 11031,
+    "id": 11030,
     "vedette": "trefremein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269652,7 +269635,7 @@
     "plain": "tressaillir. (ch. ms.)."
   },
   {
-    "id": 11032,
+    "id": 11031,
     "vedette": "tregah",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269672,7 +269655,7 @@
     "plain": "pieuvre, poulpe."
   },
   {
-    "id": 11033,
+    "id": 11032,
     "vedette": "tregas",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269709,7 +269692,7 @@
     "plain": "tracas, inquiétude, embarras, t. e oé ar ou fen , ils étaient inquiets ( h. s. 148) ; id et -ein , v. a. tracasser."
   },
   {
-    "id": 11034,
+    "id": 11033,
     "vedette": "tregasér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269729,7 +269712,7 @@
     "plain": "tracassier."
   },
   {
-    "id": 11035,
+    "id": 11034,
     "vedette": "tregasus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269749,7 +269732,7 @@
     "plain": "embarrassant."
   },
   {
-    "id": 11036,
+    "id": 11035,
     "vedette": "tregondad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269769,7 +269752,7 @@
     "plain": "trentaine."
   },
   {
-    "id": 11037,
+    "id": 11036,
     "vedette": "tregont",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269789,7 +269772,7 @@
     "plain": "trente, unan ha t. , trente-et-un."
   },
   {
-    "id": 11038,
+    "id": 11037,
     "vedette": "tregontved",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269809,7 +269792,7 @@
     "plain": "trentième."
   },
   {
-    "id": 11039,
+    "id": 11038,
     "vedette": "treh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269829,7 +269812,7 @@
     "plain": "du sable (gr.)."
   },
   {
-    "id": 11040,
+    "id": 11039,
     "vedette": "tréh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269866,7 +269849,7 @@
     "plain": "passage par eau, traversée, trajet ; entrée (de soldats par des échelles dans une ville ennemie) (l’a.) ; passage, détroit ; bateau de passage ; -aj , m. droit de passage, batelage."
   },
   {
-    "id": 11041,
+    "id": 11040,
     "vedette": "tréhat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269899,7 +269882,7 @@
     "plain": "passer ou faire passer de l’autre côté de l’eau."
   },
   {
-    "id": 11042,
+    "id": 11041,
     "vedette": "tréhein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269932,7 +269915,7 @@
     "plain": "avoir trait, rapport ( de , à) (l’a.)."
   },
   {
-    "id": 11043,
+    "id": 11042,
     "vedette": "tréhiein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269952,7 +269935,7 @@
     "plain": "vaincre."
   },
   {
-    "id": 11044,
+    "id": 11043,
     "vedette": "tréhig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -269985,7 +269968,7 @@
     "plain": "bachot , petit bac."
   },
   {
-    "id": 11045,
+    "id": 11044,
     "vedette": "tréhius",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270005,7 +269988,7 @@
     "plain": "victorieux."
   },
   {
-    "id": 11046,
+    "id": 11045,
     "vedette": "tréhour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270038,7 +270021,7 @@
     "plain": "passeur, batelier ; passager (ch.)."
   },
   {
-    "id": 11047,
+    "id": 11046,
     "vedette": "treidien",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270058,7 +270041,7 @@
     "plain": "étourneau."
   },
   {
-    "id": 11048,
+    "id": 11047,
     "vedette": "treid-moh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270078,7 +270061,7 @@
     "plain": "bernache."
   },
   {
-    "id": 11049,
+    "id": 11048,
     "vedette": "treilhadur",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270098,7 +270081,7 @@
     "plain": "éraillure (d’une étoffe)."
   },
   {
-    "id": 11050,
+    "id": 11049,
     "vedette": "treilhein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270118,7 +270101,7 @@
     "plain": "érailler (l’a.)."
   },
   {
-    "id": 11051,
+    "id": 11050,
     "vedette": "treilhen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270138,7 +270121,7 @@
     "plain": "treille ."
   },
   {
-    "id": 11052,
+    "id": 11051,
     "vedette": "treilheris",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270158,7 +270141,7 @@
     "plain": "treillis , treillage , grille, fenêtre treillissée ; t. de vroudein , canevas (l’a.)."
   },
   {
-    "id": 11053,
+    "id": 11052,
     "vedette": "treilherisein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270178,7 +270161,7 @@
     "plain": "canceller , annuler en barrant ( un oblij , une obligation) (l’a.)."
   },
   {
-    "id": 11054,
+    "id": 11053,
     "vedette": "treilheu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270198,7 +270181,7 @@
     "plain": "grilles, treillis."
   },
   {
-    "id": 11055,
+    "id": 11054,
     "vedette": "trein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270218,7 +270201,7 @@
     "plain": "train, allure , manière de marcher, suite, équipage ; train de chemin de fer."
   },
   {
-    "id": 11056,
+    "id": 11055,
     "vedette": "treisein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270251,7 +270234,7 @@
     "plain": "trahir, tromper."
   },
   {
-    "id": 11057,
+    "id": 11056,
     "vedette": "traisoni",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270284,7 +270267,7 @@
     "plain": "trahison ( h. s. 129)."
   },
   {
-    "id": 11058,
+    "id": 11057,
     "vedette": "treisour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270304,7 +270287,7 @@
     "plain": "trompeur, traître."
   },
   {
-    "id": 11059,
+    "id": 11058,
     "vedette": "treisus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270324,7 +270307,7 @@
     "plain": "perfide."
   },
   {
-    "id": 11060,
+    "id": 11059,
     "vedette": "treitour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270347,7 +270330,7 @@
     "plain": "perfide, traître ; me zreitour , mon ennemi, f. -éz pl. ed ."
   },
   {
-    "id": 11061,
+    "id": 11060,
     "vedette": "treitoureh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270380,7 +270363,7 @@
     "plain": "traîtrise, trahison, déloyauté."
   },
   {
-    "id": 11062,
+    "id": 11061,
     "vedette": "trekou",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270403,7 +270386,7 @@
     "plain": "bruit ; agitation, commotion ; embarras ; id. et -ein , v. a. agiter."
   },
   {
-    "id": 11063,
+    "id": 11062,
     "vedette": "trekouus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270423,7 +270406,7 @@
     "plain": "embarrassant (l’a.)."
   },
   {
-    "id": 11064,
+    "id": 11063,
     "vedette": "trelat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270460,7 +270443,7 @@
     "plain": "délire ; traduction, version ; -ein , v. a. et n. affoler, rendre ou devenir fou ; travestir ; traduire."
   },
   {
-    "id": 11065,
+    "id": 11064,
     "vedette": "trelatet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270480,7 +270463,7 @@
     "plain": "faible d’esprit, imbécile."
   },
   {
-    "id": 11066,
+    "id": 11065,
     "vedette": "trelatereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270513,7 +270496,7 @@
     "plain": "traduction."
   },
   {
-    "id": 11067,
+    "id": 11066,
     "vedette": "trelatour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270533,7 +270516,7 @@
     "plain": "traducteur."
   },
   {
-    "id": 11068,
+    "id": 11067,
     "vedette": "trelonkein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270553,7 +270536,7 @@
     "plain": "s’engouer (ch. ms.) ; avoir peine à avaler."
   },
   {
-    "id": 11069,
+    "id": 11068,
     "vedette": "trema",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270573,7 +270556,7 @@
     "plain": "vers, du côté de, chez ( oh , vous ; zou , lui) ; trema ha , id."
   },
   {
-    "id": 11070,
+    "id": 11069,
     "vedette": "tremailh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270593,7 +270576,7 @@
     "plain": "tramail , épervier , sorte de filet ; roued t. , pantière (l’a.)."
   },
   {
-    "id": 11071,
+    "id": 11070,
     "vedette": "tremailhér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270613,7 +270596,7 @@
     "plain": "crémaillère."
   },
   {
-    "id": 11072,
+    "id": 11071,
     "vedette": "tremailhig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270633,7 +270616,7 @@
     "plain": "crémaillon , petite crémaillère (l’a.)."
   },
   {
-    "id": 11073,
+    "id": 11072,
     "vedette": "tremal",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270666,7 +270649,7 @@
     "plain": "hésiter (l’a.)."
   },
   {
-    "id": 11074,
+    "id": 11073,
     "vedette": "trémen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270686,7 +270669,7 @@
     "plain": "passade , migration, action de passer ; (la mort est un) passage."
   },
   {
-    "id": 11075,
+    "id": 11074,
     "vedette": "tremén",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270721,7 +270704,7 @@
     "plain": "passer, franchir, traverser (un chemin ; le temps) ; surpasser (les autres) trépasser, mourir ( t. ag er bed-men , id.) ; se passer, arriver ; suffire (l’a.) ; en un dremén , en passant, superficiellement (ch.) ; en neùétedeu e dremén ér hartér , les nouvelles, ce qui se passe au quartier ; chonj ag en treu treménet dehou-ean , souvenir de ce qui est arrivé à quelqu’un (l’a.) ; arlerh ma oé treménet , après qu’il fut passé ( h. s. 58) ; er ré t. , les trépassés ; en ineañneu t. , les âmes des morts ; relégeu unan t. , les ossements d’un mort ; treménadur, m. pl. eu , action de faire passer ; suffisance (l’a.)."
   },
   {
-    "id": 11076,
+    "id": 11075,
     "vedette": "treméniad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270741,7 +270724,7 @@
     "plain": "passade (ch. ms.)."
   },
   {
-    "id": 11077,
+    "id": 11076,
     "vedette": "treménour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270764,7 +270747,7 @@
     "plain": "passant, étranger, f. -éz pl. -ed ."
   },
   {
-    "id": 11078,
+    "id": 11077,
     "vedette": "tremén-varù",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270784,7 +270767,7 @@
     "plain": "agonie ; trépas, décès (l’a.)."
   },
   {
-    "id": 11079,
+    "id": 11078,
     "vedette": "tremp",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270807,7 +270790,7 @@
     "plain": "trempe ; -ein , v. a. tremper."
   },
   {
-    "id": 11080,
+    "id": 11079,
     "vedette": "trempereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270840,7 +270823,7 @@
     "plain": "trempement (l’a.)."
   },
   {
-    "id": 11081,
+    "id": 11080,
     "vedette": "trend",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270860,7 +270843,7 @@
     "plain": "fouine à plusieurs dents."
   },
   {
-    "id": 11082,
+    "id": 11081,
     "vedette": "trenk",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270914,7 +270897,7 @@
     "plain": "aigre, acide, (lait) caillé ; -adur , -ngadur , m. pl. eu , aigreur."
   },
   {
-    "id": 11083,
+    "id": 11082,
     "vedette": "trenkein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270959,7 +270942,7 @@
     "plain": "aigrir, rendre ou devenir aigre."
   },
   {
-    "id": 11084,
+    "id": 11083,
     "vedette": "trenoz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -270992,7 +270975,7 @@
     "plain": "(le) lendemain ; eil t. , surlendemain (l’a.) ; en t. arhoah , après-demain."
   },
   {
-    "id": 11085,
+    "id": 11084,
     "vedette": "trepé",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271037,7 +271020,7 @@
     "plain": "trépied."
   },
   {
-    "id": 11086,
+    "id": 11085,
     "vedette": "trepikal",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271070,7 +271053,7 @@
     "plain": "trépigner , se trémousser ."
   },
   {
-    "id": 11087,
+    "id": 11086,
     "vedette": "trepikereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271107,7 +271090,7 @@
     "plain": "trépignement; treppadur , m. pl. eu , id."
   },
   {
-    "id": 11088,
+    "id": 11087,
     "vedette": "treppein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271127,7 +271110,7 @@
     "plain": "trépigner."
   },
   {
-    "id": 11089,
+    "id": 11088,
     "vedette": "tres",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271165,7 +271148,7 @@
     "plain": "trace, piste, vestige ; -adur , m. pl. eu , tracement."
   },
   {
-    "id": 11090,
+    "id": 11089,
     "vedette": "tresein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271198,7 +271181,7 @@
     "plain": "tracer."
   },
   {
-    "id": 11091,
+    "id": 11090,
     "vedette": "tresa",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271231,7 +271214,7 @@
     "plain": "vers (gr.)."
   },
   {
-    "id": 11092,
+    "id": 11091,
     "vedette": "tresein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271251,7 +271234,7 @@
     "plain": "tresser, tisser."
   },
   {
-    "id": 11093,
+    "id": 11092,
     "vedette": "tresennour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271271,7 +271254,7 @@
     "plain": "homme lent (ch. ms.)."
   },
   {
-    "id": 11094,
+    "id": 11093,
     "vedette": "treskil",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271304,7 +271287,7 @@
     "plain": "a dreskil , a drechil , (tomber) à la renverse."
   },
   {
-    "id": 11095,
+    "id": 11094,
     "vedette": "treskiz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271327,7 +271310,7 @@
     "plain": "ouverture pour faire écouler l’eau à travers une terre labourée, rigole ; -ein , v. n. faire une rigole."
   },
   {
-    "id": 11096,
+    "id": 11095,
     "vedette": "tresplantadur",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271350,7 +271333,7 @@
     "plain": "transplantement ; -ntein , v. a. transplanter."
   },
   {
-    "id": 11097,
+    "id": 11096,
     "vedette": "trespleg",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271383,7 +271366,7 @@
     "plain": "oreiller, chevet ."
   },
   {
-    "id": 11098,
+    "id": 11097,
     "vedette": "tresplu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271428,7 +271411,7 @@
     "plain": "id., traversin, coussin."
   },
   {
-    "id": 11099,
+    "id": 11098,
     "vedette": "trest",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271454,7 +271437,7 @@
     "plain": "poutre ; -ig , m. pl. eu , poutrelle."
   },
   {
-    "id": 11100,
+    "id": 11099,
     "vedette": "tret",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271474,7 +271457,7 @@
     "plain": "à droite ! t. de charretier (l’a.)."
   },
   {
-    "id": 11101,
+    "id": 11100,
     "vedette": "tret",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271494,7 +271477,7 @@
     "plain": "maigre."
   },
   {
-    "id": 11102,
+    "id": 11101,
     "vedette": "tretat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271539,7 +271522,7 @@
     "plain": "rendre ou devenir maigre, plus maigre."
   },
   {
-    "id": 11103,
+    "id": 11102,
     "vedette": "tretouzeu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271559,7 +271542,7 @@
     "plain": "échasses, à kervignac."
   },
   {
-    "id": 11104,
+    "id": 11103,
     "vedette": "treujen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271579,7 +271562,7 @@
     "plain": "perche, long morceau de bois, à saint-caradec-trégomel."
   },
   {
-    "id": 11105,
+    "id": 11104,
     "vedette": "trèu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271624,7 +271607,7 @@
     "plain": "succursale , aide, annexe de paroisse ; iliz t. , église succursale."
   },
   {
-    "id": 11106,
+    "id": 11105,
     "vedette": "treùélein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271644,7 +271627,7 @@
     "plain": "pencher, verser en parlant d’une charrette, chavirer."
   },
   {
-    "id": 11107,
+    "id": 11106,
     "vedette": "treùélet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271664,7 +271647,7 @@
     "plain": "(ce cocher nous a) versés ; (notre carrosse a) versé (ch. ms.)."
   },
   {
-    "id": 11108,
+    "id": 11107,
     "vedette": "trèuiañniz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271684,7 +271667,7 @@
     "plain": "habitant d’une succursale (l’a.)."
   },
   {
-    "id": 11109,
+    "id": 11108,
     "vedette": "trevari",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271707,7 +271690,7 @@
     "plain": "délire ; -et , part. qui a perdu le sens ; ur spered t. get er sorb ag er fest , un esprit dissipé, distrait par la préoccupation de la fête ( inst . 139)."
   },
   {
-    "id": 11110,
+    "id": 11109,
     "vedette": "tréz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271732,7 +271715,7 @@
     "plain": "trajet, traversée ; traverse, hent t. , chemin de traverse ; ru t. , rue transversale ; adj. en travers, à travers ; a dréz , en travers ; de travers, mal à propos, mal ; a dréz hag a hed , en long et en large ; à tort et à travers ; a dréz de dréz , de part en part ; -ein , v. a. et n. traverser ; transpercer ; pénétrer, imprégner, imbiber."
   },
   {
-    "id": 11111,
+    "id": 11110,
     "vedette": "trézel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271752,7 +271735,7 @@
     "plain": "traverse, pièce en travers, passerelle."
   },
   {
-    "id": 11112,
+    "id": 11111,
     "vedette": "trezellek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271772,7 +271755,7 @@
     "plain": "qui clopine ; (marcher) en clopinant (ch. ms.)."
   },
   {
-    "id": 11113,
+    "id": 11112,
     "vedette": "trézeu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271794,7 +271777,7 @@
     "plain": "seuil."
   },
   {
-    "id": 11114,
+    "id": 11113,
     "vedette": "tréziad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271814,7 +271797,7 @@
     "plain": "espace de temps (l’a.)."
   },
   {
-    "id": 11115,
+    "id": 11114,
     "vedette": "trezol",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271857,7 +271840,7 @@
     "plain": "trésor ; -ér , m. pl. -erion , trésorier, f. -eréz , pl. ed , trezolereh , -reah , m. pl. eu , trésorerie."
   },
   {
-    "id": 11116,
+    "id": 11115,
     "vedette": "trézour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271877,7 +271860,7 @@
     "plain": "traverseur, celui qui traverse (ch.)."
   },
   {
-    "id": 11117,
+    "id": 11116,
     "vedette": "tri",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271897,7 +271880,7 @@
     "plain": "trois ; tri pautr , trois garçons, tri tad abad , trois pères-abbés ; tri hant , trois cents."
   },
   {
-    "id": 11118,
+    "id": 11117,
     "vedette": "tribiziek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271917,7 +271900,7 @@
     "plain": "(chandelier) à trois branches."
   },
   {
-    "id": 11119,
+    "id": 11118,
     "vedette": "tribléad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271937,7 +271920,7 @@
     "plain": "triennal."
   },
   {
-    "id": 11120,
+    "id": 11119,
     "vedette": "tribléeg",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271957,7 +271940,7 @@
     "plain": "celui qui a trois ans."
   },
   {
-    "id": 11121,
+    "id": 11120,
     "vedette": "tribléek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271977,7 +271960,7 @@
     "plain": "triennal."
   },
   {
-    "id": 11122,
+    "id": 11121,
     "vedette": "tribu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -271997,7 +271980,7 @@
     "plain": "une tribu."
   },
   {
-    "id": 11123,
+    "id": 11122,
     "vedette": "tribuilh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272020,7 +272003,7 @@
     "plain": "tribulation ; -ein , v. a. donner de la tribulation à (gr.)."
   },
   {
-    "id": 11124,
+    "id": 11123,
     "vedette": "tribun",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272043,7 +272026,7 @@
     "plain": "tribun ; -al , m. tribunal."
   },
   {
-    "id": 11125,
+    "id": 11124,
     "vedette": "tribut",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272063,7 +272046,7 @@
     "plain": "tribut (l’a.)."
   },
   {
-    "id": 11126,
+    "id": 11125,
     "vedette": "trichein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272096,7 +272079,7 @@
     "plain": "tricher."
   },
   {
-    "id": 11127,
+    "id": 11126,
     "vedette": "trichereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272129,7 +272112,7 @@
     "plain": "fraude, tromperie, tricherie."
   },
   {
-    "id": 11128,
+    "id": 11127,
     "vedette": "trichour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272152,7 +272135,7 @@
     "plain": "tricheur, trompeur, f. -cheréz , pl. ed ."
   },
   {
-    "id": 11129,
+    "id": 11128,
     "vedette": "trided",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272172,7 +272155,7 @@
     "plain": "triplicité, assemblage de trois objets masculins (l’a.)."
   },
   {
-    "id": 11130,
+    "id": 11129,
     "vedette": "tridoubl",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272205,7 +272188,7 @@
     "plain": "triple (gr.)."
   },
   {
-    "id": 11131,
+    "id": 11130,
     "vedette": "trihuéh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272225,7 +272208,7 @@
     "plain": "dix-huit, t. kant vlé , dix-huit cents ans."
   },
   {
-    "id": 11132,
+    "id": 11131,
     "vedette": "trihuéhved",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272245,7 +272228,7 @@
     "plain": "dix-huitième."
   },
   {
-    "id": 11133,
+    "id": 11132,
     "vedette": "triket",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272265,7 +272248,7 @@
     "plain": "triquet , chevalet de couvreur ; tréteau."
   },
   {
-    "id": 11134,
+    "id": 11133,
     "vedette": "trikornek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272285,7 +272268,7 @@
     "plain": "triangulaire."
   },
   {
-    "id": 11135,
+    "id": 11134,
     "vedette": "trikot",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272305,7 +272288,7 @@
     "plain": "massue (ch.)."
   },
   {
-    "id": 11136,
+    "id": 11135,
     "vedette": "trikouzeu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272325,7 +272308,7 @@
     "plain": "gamaches (l’a.)."
   },
   {
-    "id": 11137,
+    "id": 11136,
     "vedette": "trilhen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272345,7 +272328,7 @@
     "plain": "trique , t. fagot , id . (ch. ms.)."
   },
   {
-    "id": 11138,
+    "id": 11137,
     "vedette": "trimizieg",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272365,7 +272348,7 @@
     "plain": "trimestre (l’a.)."
   },
   {
-    "id": 11139,
+    "id": 11138,
     "vedette": "Trinded",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272385,7 +272368,7 @@
     "plain": "trinité."
   },
   {
-    "id": 11140,
+    "id": 11139,
     "vedette": "trinkein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272405,7 +272388,7 @@
     "plain": "trinquer."
   },
   {
-    "id": 11141,
+    "id": 11140,
     "vedette": "trionfl",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272444,7 +272427,7 @@
     "plain": "triomphe, -nfal , -nflein , -nfein , v. n. triompher."
   },
   {
-    "id": 11142,
+    "id": 11141,
     "vedette": "trionflour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272477,7 +272460,7 @@
     "plain": "triomphateur."
   },
   {
-    "id": 11143,
+    "id": 11142,
     "vedette": "trionflus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272510,7 +272493,7 @@
     "plain": "triomphant."
   },
   {
-    "id": 11144,
+    "id": 11143,
     "vedette": "tri-ouil",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272530,7 +272513,7 @@
     "plain": "gobér en t. , pleurnicher."
   },
   {
-    "id": 11145,
+    "id": 11144,
     "vedette": "trist",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272554,7 +272537,7 @@
     "plain": "triste ; -at , v. a. et n. , part. eit , rendre ou devenir triste, maigre."
   },
   {
-    "id": 11146,
+    "id": 11145,
     "vedette": "tristé",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272574,7 +272557,7 @@
     "plain": "tristesse."
   },
   {
-    "id": 11147,
+    "id": 11146,
     "vedette": "tristedigeh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272619,7 +272602,7 @@
     "plain": "tristesse, mélancolie, misère."
   },
   {
-    "id": 11148,
+    "id": 11147,
     "vedette": "tristeh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272639,7 +272622,7 @@
     "plain": "tristesse (gr.)."
   },
   {
-    "id": 11149,
+    "id": 11148,
     "vedette": "triùigendad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272659,7 +272642,7 @@
     "plain": "soixantaine."
   },
   {
-    "id": 11150,
+    "id": 11149,
     "vedette": "triuigent",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272679,7 +272662,7 @@
     "plain": "soixante."
   },
   {
-    "id": 11151,
+    "id": 11150,
     "vedette": "triuigenved",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272699,7 +272682,7 @@
     "plain": "soixantième."
   },
   {
-    "id": 11152,
+    "id": 11151,
     "vedette": "trivet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272719,7 +272702,7 @@
     "plain": "troisième."
   },
   {
-    "id": 11153,
+    "id": 11152,
     "vedette": "trizegad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272739,7 +272722,7 @@
     "plain": "treizaine."
   },
   {
-    "id": 11154,
+    "id": 11153,
     "vedette": "trizek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272759,7 +272742,7 @@
     "plain": "treize."
   },
   {
-    "id": 11155,
+    "id": 11154,
     "vedette": "trizekved",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272779,7 +272762,7 @@
     "plain": "treizième ; adv. treizièmement (ch.)."
   },
   {
-    "id": 11156,
+    "id": 11155,
     "vedette": "tro",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272799,7 +272782,7 @@
     "plain": "pendant, durant . : tro en dé , tout le jour, tro er blé , toute l’année ; vers, à (tel moment), tro maré é sarré en dé , comme le jour se couchait (b. v.)."
   },
   {
-    "id": 11157,
+    "id": 11156,
     "vedette": "tro",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272832,7 +272815,7 @@
     "plain": "tourné ; leah tro , petit-lait ; lait tourné, aigri (à vannes) ; lait caillé artificiellement (dans l’argoed)."
   },
   {
-    "id": 11158,
+    "id": 11157,
     "vedette": "tro",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272852,7 +272835,7 @@
     "plain": "présure."
   },
   {
-    "id": 11159,
+    "id": 11158,
     "vedette": "tro",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272872,7 +272855,7 @@
     "plain": "(le) tour, circuit, circonférence ; ruse ; (jouer un) tour ; version, tournure ; klasket en dro a jézus , (le démon a) cherché à surprendre j.-c. (au désert) ( h. s. 93) ; troieu actions (cachées), fal d. goal d. , mauvais tours, méfaits ; én dro , autour ( de , de) ; d’un dro , ensemble ; ol d’un dro , tout à la fois ; ar é dro , autour de lui ; (les habits qui sont) sur lui ; più e hrei ar é dro , qui s’occupera de lui pour le soigner ? (bul.) ; ar dro , environ, vers ( est 49) ; ar en dro , en route, en voyage ( h. s. 116) ; ensemble ( est 53), ar un dro , à la fois ( f. v. 37), ar un dro getou , en même temps que lui ( h. s. 126) ; tro ha tro , tout autour ( de , de) ( h. s. 13, 51, 74) ; aux environs ( de greisté , de midi)."
   },
   {
-    "id": 11160,
+    "id": 11159,
     "vedette": "troad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272892,7 +272875,7 @@
     "plain": "tournée (ch.)."
   },
   {
-    "id": 11161,
+    "id": 11160,
     "vedette": "troadel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272912,7 +272895,7 @@
     "plain": "circonlocution (ch. ms)."
   },
   {
-    "id": 11162,
+    "id": 11161,
     "vedette": "troed",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272932,7 +272915,7 @@
     "plain": "pied , ar droed , à pied, monet d’é dreid , prendre la fuite (l’a.) ; monet ou ridek d’er pear zroed , aller au galop, en parl. des quadrupèdes ; troed blei , chèvrefeuille."
   },
   {
-    "id": 11163,
+    "id": 11162,
     "vedette": "troed",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272952,7 +272935,7 @@
     "plain": "pied, manche d’un objet inanimé (fleur, fruit, fouet), ur havelod troed hir , une fourche à long manche ( est 26)."
   },
   {
-    "id": 11164,
+    "id": 11163,
     "vedette": "troèdad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272972,7 +272955,7 @@
     "plain": "pied, mesure."
   },
   {
-    "id": 11165,
+    "id": 11164,
     "vedette": "troèdeg",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -272992,7 +272975,7 @@
     "plain": "celui qui a de grands pieds."
   },
   {
-    "id": 11166,
+    "id": 11165,
     "vedette": "troèdein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273012,7 +272995,7 @@
     "plain": "emmancher, munir d’un pied."
   },
   {
-    "id": 11167,
+    "id": 11166,
     "vedette": "troèdek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273032,7 +273015,7 @@
     "plain": "qui a de grands pieds."
   },
   {
-    "id": 11168,
+    "id": 11167,
     "vedette": "troèdig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273052,7 +273035,7 @@
     "plain": "petit pied."
   },
   {
-    "id": 11169,
+    "id": 11168,
     "vedette": "troèdur",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273072,7 +273055,7 @@
     "plain": "renouée, persicaire ."
   },
   {
-    "id": 11170,
+    "id": 11169,
     "vedette": "troein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273105,7 +273088,7 @@
     "plain": "tourner, faire tourner, tordre ; se tourner ; rôder ; aigrir, en parl. du lait ; troein de vout , faire devenir, changer (des pierres) en (pain) ( h. s. 93, 96) ; être changé en (statue) (16) ; devenir (déréglé) (12) ; ou doé troeit d’er baiñnaj ,ils étaient devenu païens (71) ; de betra é oé troeit , que devint-il ? (105) ; (voir) ce qu’était devenu (daniel dans la fosse aux lions) (67) ; troein ha distroein , tourner et retouruer, manier ; troiein kein , tourner le dos, fuir."
   },
   {
-    "id": 11171,
+    "id": 11170,
     "vedette": "troel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273125,7 +273108,7 @@
     "plain": "renouée, liseron."
   },
   {
-    "id": 11172,
+    "id": 11171,
     "vedette": "troèted",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273145,7 +273128,7 @@
     "plain": "pied, mesure de 0m33."
   },
   {
-    "id": 11173,
+    "id": 11172,
     "vedette": "troètour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273165,7 +273148,7 @@
     "plain": "boulon, atteloire , grosse cheville (l’a.)."
   },
   {
-    "id": 11174,
+    "id": 11173,
     "vedette": "troh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273203,7 +273186,7 @@
     "plain": "entaille, incision, coupure ; coupe (d’un tailleur), un troh , une grande quantité, beaucoup ; én un troh , tout à la fois ; à forfait (l’a.), -adur , m. pl. eu , coupure, taillade."
   },
   {
-    "id": 11175,
+    "id": 11174,
     "vedette": "trohein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273223,7 +273206,7 @@
     "plain": "couper, trancher ; moissonner ; châtrer ; t. é raug en droug , couper court au mal, le prévenir ; t. bèr , couper court, abréger, finir brusquement : trohein édan , couper l’herbe sous les pieds de, prévenir, supplanter. (bul.)."
   },
   {
-    "id": 11176,
+    "id": 11175,
     "vedette": "tro-hiaul",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273243,7 +273226,7 @@
     "plain": "tournesol, héliotrope, chénopode blanc ; pâquerette."
   },
   {
-    "id": 11177,
+    "id": 11176,
     "vedette": "trohus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273263,7 +273246,7 @@
     "plain": "coupant."
   },
   {
-    "id": 11178,
+    "id": 11177,
     "vedette": "troiel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273287,7 +273270,7 @@
     "plain": "sinuosité ; tournure, détour, figure de rhétorique (l’a.) ; -llat , -llein , v. n. tournoyer, rôder ( h. s. 68, l’a.)."
   },
   {
-    "id": 11179,
+    "id": 11178,
     "vedette": "troiellek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273307,7 +273290,7 @@
     "plain": "plein de détours ; (chemins) contournés, embrouillés (l’a.)."
   },
   {
-    "id": 11180,
+    "id": 11179,
     "vedette": "troiellus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273327,7 +273310,7 @@
     "plain": "sinueux."
   },
   {
-    "id": 11181,
+    "id": 11180,
     "vedette": "trojen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273347,7 +273330,7 @@
     "plain": "tronc (d’arbre) (ch.), trognon (de chou)."
   },
   {
-    "id": 11182,
+    "id": 11181,
     "vedette": "trok",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273370,7 +273353,7 @@
     "plain": "troc, échange ; -ein , v. a. troquer, échanger ( get ou doh , avec, contre)."
   },
   {
-    "id": 11183,
+    "id": 11182,
     "vedette": "trokel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273393,7 +273376,7 @@
     "plain": "détour, moyen détourné, biais, ruse ; figure de rhétorique ; -llat , v. n. aller et venir, tourner et errer çà et là (bul.)."
   },
   {
-    "id": 11184,
+    "id": 11183,
     "vedette": "trokellereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273426,7 +273409,7 @@
     "plain": "manigance (l’a.)."
   },
   {
-    "id": 11185,
+    "id": 11184,
     "vedette": "trokér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273471,7 +273454,7 @@
     "plain": "troqueur, brocanteur, saunier ."
   },
   {
-    "id": 11186,
+    "id": 11185,
     "vedette": "tron",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273491,7 +273474,7 @@
     "plain": "trône ; trône (ange)."
   },
   {
-    "id": 11187,
+    "id": 11186,
     "vedette": "tron",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273511,7 +273494,7 @@
     "plain": "tronc, dans une église."
   },
   {
-    "id": 11188,
+    "id": 11187,
     "vedette": "tronbl",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273534,7 +273517,7 @@
     "plain": "trouble, obscur ; (vin) bourru (l’a.) ; -ein , troublein , v. a. troubler."
   },
   {
-    "id": 11189,
+    "id": 11188,
     "vedette": "tronpein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273554,7 +273537,7 @@
     "plain": "tromper."
   },
   {
-    "id": 11190,
+    "id": 11189,
     "vedette": "tronpér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273590,7 +273573,7 @@
     "plain": "trompeur, f. -peréz , pl. -ed ."
   },
   {
-    "id": 11191,
+    "id": 11190,
     "vedette": "tronpereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273623,7 +273606,7 @@
     "plain": "tromperie."
   },
   {
-    "id": 11192,
+    "id": 11191,
     "vedette": "tronpet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273643,7 +273626,7 @@
     "plain": "trompette."
   },
   {
-    "id": 11193,
+    "id": 11192,
     "vedette": "tronpilh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273663,7 +273646,7 @@
     "plain": "id. ; guimbarde."
   },
   {
-    "id": 11194,
+    "id": 11193,
     "vedette": "tronpilhereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273696,7 +273679,7 @@
     "plain": "son, jeu de la trompette (gr.)."
   },
   {
-    "id": 11195,
+    "id": 11194,
     "vedette": "tronp-soded",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273716,7 +273699,7 @@
     "plain": "attrape-nigaud, leurre (l’a)."
   },
   {
-    "id": 11196,
+    "id": 11195,
     "vedette": "tronpus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273736,7 +273719,7 @@
     "plain": "trompeur."
   },
   {
-    "id": 11197,
+    "id": 11196,
     "vedette": "trons",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273769,7 +273752,7 @@
     "plain": "retroussis (d’un chapeau) (l’a.), troussis (gr.)."
   },
   {
-    "id": 11198,
+    "id": 11197,
     "vedette": "tronsad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273802,7 +273785,7 @@
     "plain": "trousse , faisceau d’objets ; t. bireu , carquois plein de flèches (gr.)."
   },
   {
-    "id": 11199,
+    "id": 11198,
     "vedette": "tronsal",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273847,7 +273830,7 @@
     "plain": "retrousser, relever."
   },
   {
-    "id": 11200,
+    "id": 11199,
     "vedette": "tronsereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273880,7 +273863,7 @@
     "plain": "retroussement ; trons-lost , m. trousse-queue (l’a.)"
   },
   {
-    "id": 11201,
+    "id": 11200,
     "vedette": "Tro-Park",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273900,7 +273883,7 @@
     "plain": "le tour-du-parc, commune."
   },
   {
-    "id": 11202,
+    "id": 11201,
     "vedette": "trot",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273924,7 +273907,7 @@
     "plain": "trot ; -al , -ein , v. n. trotter."
   },
   {
-    "id": 11203,
+    "id": 11202,
     "vedette": "trotér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273957,7 +273940,7 @@
     "plain": "trotteur."
   },
   {
-    "id": 11204,
+    "id": 11203,
     "vedette": "trotereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -273990,7 +273973,7 @@
     "plain": "action de trotter."
   },
   {
-    "id": 11205,
+    "id": 11204,
     "vedette": "trousel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274010,7 +273993,7 @@
     "plain": "trousseau (l’a.)."
   },
   {
-    "id": 11206,
+    "id": 11205,
     "vedette": "trousen-koed",
     "vedetteItalic": false,
     "vedetteHtml": "<b>trousen</b><i>-koed</i>",
@@ -274030,7 +274013,7 @@
     "plain": "bûche, à saint-caradec-trégomel."
   },
   {
-    "id": 11207,
+    "id": 11206,
     "vedette": "trouz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274053,7 +274036,7 @@
     "plain": "bruit, kas t. , faire du bruit, murmurer ; trouzieu a revolt , troubles, sédition (l’a.) ; -al , trousial , v. n. faire du bruit, bruire, retentir ; tempêter, criailler."
   },
   {
-    "id": 11208,
+    "id": 11207,
     "vedette": "trouzus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274073,7 +274056,7 @@
     "plain": "bruyant ; avec bruit."
   },
   {
-    "id": 11209,
+    "id": 11208,
     "vedette": "truant",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274098,7 +274081,7 @@
     "plain": "truand , parasite, gueux, mendiant, f. -éz , pl. ed ; -aj , m. gueuserie ."
   },
   {
-    "id": 11210,
+    "id": 11209,
     "vedette": "truantal",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274143,7 +274126,7 @@
     "plain": "gueuser , écornifler , mendier."
   },
   {
-    "id": 11211,
+    "id": 11210,
     "vedette": "truchal",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274176,7 +274159,7 @@
     "plain": "mendier."
   },
   {
-    "id": 11212,
+    "id": 11211,
     "vedette": "truchér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274212,7 +274195,7 @@
     "plain": "mendiant, f. -cheréz , pl. ed ."
   },
   {
-    "id": 11213,
+    "id": 11212,
     "vedette": "trueilhat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274232,7 +274215,7 @@
     "plain": "se vautrer (ch.), hum d. se rouler (gr.)."
   },
   {
-    "id": 11214,
+    "id": 11213,
     "vedette": "truellad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274252,7 +274235,7 @@
     "plain": "truellée, mesure de grains, 12 litres 50 ; hantér t. litron (l’a.)."
   },
   {
-    "id": 11215,
+    "id": 11214,
     "vedette": "trugèré",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274287,7 +274270,7 @@
     "plain": "miséricorde ; merci ; remercîment, reconnaissance, t. d’is , je te remercie, t. doué , dieu merci, grâce à dieu, mil t. , mille remercîments."
   },
   {
-    "id": 11216,
+    "id": 11215,
     "vedette": "trugèrékat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274335,7 +274318,7 @@
     "plain": "remercier ; t. , ou hou t. , merci."
   },
   {
-    "id": 11217,
+    "id": 11216,
     "vedette": "truhé",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274355,7 +274338,7 @@
     "plain": "pitié, compassion ( doh , de) ; t. zou anehou , c’est pitié que de lui, un druhé er guélet , c’est pitié de le voir (l’a.)."
   },
   {
-    "id": 11218,
+    "id": 11217,
     "vedette": "truheg",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274375,7 +274358,7 @@
     "plain": "(un) misérable, gredin, malotru."
   },
   {
-    "id": 11219,
+    "id": 11218,
     "vedette": "truhègeh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274409,7 +274392,7 @@
     "plain": "misère, guet paud a d. , bien piteusement."
   },
   {
-    "id": 11220,
+    "id": 11219,
     "vedette": "truhegig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274429,7 +274412,7 @@
     "plain": "chafouin (l’a.)."
   },
   {
-    "id": 11221,
+    "id": 11220,
     "vedette": "truhek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274462,7 +274445,7 @@
     "plain": "piteux, pitoyable, digne de pitié, misérable, triste, malheureux, chétif, mauvais, piteusement, mal : n’en dé het truhek , ce n’est pas mal (bul.)."
   },
   {
-    "id": 11222,
+    "id": 11221,
     "vedette": "truhéus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274482,7 +274465,7 @@
     "plain": "miséricordieux, charitable, qui a pitié ( doh , de) ; pitoyable, funeste, piteux, digne de pitié ; ean e hra en t. , il fait le piteux (l’a.) ; t. bras oé bet guélet , ce fut grand’pitié de voir ; piteusement."
   },
   {
-    "id": 11223,
+    "id": 11222,
     "vedette": "truiellat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274502,7 +274485,7 @@
     "plain": "se vautrer (l’a.) ; hum d. id. (ch.)."
   },
   {
-    "id": 11224,
+    "id": 11223,
     "vedette": "trusel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274522,7 +274505,7 @@
     "plain": "trousseau de clefs (l’a.)."
   },
   {
-    "id": 11225,
+    "id": 11224,
     "vedette": "trutein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274542,7 +274525,7 @@
     "plain": "écornifler ."
   },
   {
-    "id": 11226,
+    "id": 11225,
     "vedette": "trutér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274580,7 +274563,7 @@
     "plain": "écornifleur , -teréz , pl -ed (ch. ms.)."
   },
   {
-    "id": 11227,
+    "id": 11226,
     "vedette": "tu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274600,7 +274583,7 @@
     "plain": "côté, endroit ; én eil tu hag égilé , de côté et d’autre ; é nep tu , de côté ni d’autre (l’a.) ; én tu aral , de l’autre côté ; én tu ral de , au delà de ; a du aral , d’ailleurs (ch.) ; dañné deit a hoal du , du bien venu par des voies détournées, par de mauvais moyens ; occasion ; moyen, façon, facilité, expédient, possibilité ( de , de), mar bé tu , si c’est possible ; parti, partisans ; a du get , du côté, de l’avis, du parti de ; a du doh on , (ceux qui travaillent) de mon côté, pour moi ( l. bug. m. 16) ; doh tu , (prendre) à part ( h. s. 123) ; groeit en des ol é droieu doh tu , il a fait toutes ses tournées à la suite, en même temps (bul.) ; klah en tu a nehou , chercher à le surprendre, à venir à bout de lui ( h. s. 42, 91) ; kavet en tu ag un dra benak , trouver moyen de venir à bout de quelque chose."
   },
   {
-    "id": 11228,
+    "id": 11227,
     "vedette": "Tual",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274633,7 +274616,7 @@
     "plain": "tugdual."
   },
   {
-    "id": 11229,
+    "id": 11228,
     "vedette": "tuchant",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274666,7 +274649,7 @@
     "plain": "aussitôt, tout à l’heure, bientôt."
   },
   {
-    "id": 11230,
+    "id": 11229,
     "vedette": "tuchentil",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274711,7 +274694,7 @@
     "plain": "gentilshommes, seigneurs ; messieurs, bourgeois."
   },
   {
-    "id": 11231,
+    "id": 11230,
     "vedette": "tud",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274731,7 +274714,7 @@
     "plain": "gens, personnes, hommes ; é dud , sa famille, ses parents, spécialement, son père et sa mère ; tudeu , gens, personnes (gr.)."
   },
   {
-    "id": 11232,
+    "id": 11231,
     "vedette": "tudigeu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274751,7 +274734,7 @@
     "plain": "petites gens, pauvres gens, populace."
   },
   {
-    "id": 11233,
+    "id": 11232,
     "vedette": "tueg",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274771,7 +274754,7 @@
     "plain": "taie d’oreiller (l’a.)."
   },
   {
-    "id": 11234,
+    "id": 11233,
     "vedette": "tueh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274816,7 +274799,7 @@
     "plain": "én hou tueh , au milieu de vous, parmi vous ; bout e zou koed kam én é deuh , il n’agit pas loyalement (kervignac)."
   },
   {
-    "id": 11235,
+    "id": 11234,
     "vedette": "tuel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274838,7 +274821,7 @@
     "plain": "nappe, drap."
   },
   {
-    "id": 11236,
+    "id": 11235,
     "vedette": "tuem",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274861,7 +274844,7 @@
     "plain": "chaud, ar en t. à la chaude, au premier moment, tout d’un coup, sur-le-champ (ch.), tuem-skaut , tout chaud."
   },
   {
-    "id": 11237,
+    "id": 11236,
     "vedette": "tuemdér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274894,7 +274877,7 @@
     "plain": "chaleur ; rut."
   },
   {
-    "id": 11238,
+    "id": 11237,
     "vedette": "tuemmein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274939,7 +274922,7 @@
     "plain": "se chauffer, être chaud ; chauffer, échauder, réchauffer ; a pe oé tuemmet dehou , (à la fin du repas), comme il était excité ( h. s. 65), tuemmein , se vermouler (l’a.)."
   },
   {
-    "id": 11239,
+    "id": 11238,
     "vedette": "tuemmour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274959,7 +274942,7 @@
     "plain": "celui qui chauffe ou qui se chauffe."
   },
   {
-    "id": 11240,
+    "id": 11239,
     "vedette": "tuen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -274994,7 +274977,7 @@
     "plain": "(ch. ms.) douvelle de barrique (ch.) ; douve , merrain ; t. de douein , bardeau , pour couvrir les maisons (a.)."
   },
   {
-    "id": 11241,
+    "id": 11240,
     "vedette": "tuen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275039,7 +275022,7 @@
     "plain": "toit."
   },
   {
-    "id": 11242,
+    "id": 11241,
     "vedette": "tuézatat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275096,7 +275079,7 @@
     "plain": "glaner."
   },
   {
-    "id": 11243,
+    "id": 11242,
     "vedette": "tuézen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275129,7 +275112,7 @@
     "plain": "épi ; tuyau de l’épi."
   },
   {
-    "id": 11244,
+    "id": 11243,
     "vedette": "tufek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275149,7 +275132,7 @@
     "plain": "(temps) lourd, étouffant."
   },
   {
-    "id": 11245,
+    "id": 11244,
     "vedette": "tuforek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275194,7 +275177,7 @@
     "plain": "id., t. é , il fait une touffeur (ch. ms.)."
   },
   {
-    "id": 11246,
+    "id": 11245,
     "vedette": "tufour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275214,7 +275197,7 @@
     "plain": "temps étouffant, orageux."
   },
   {
-    "id": 11247,
+    "id": 11246,
     "vedette": "tulban",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275234,7 +275217,7 @@
     "plain": "turban (l’a.)."
   },
   {
-    "id": 11248,
+    "id": 11247,
     "vedette": "tulbod",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275254,7 +275237,7 @@
     "plain": "turbot."
   },
   {
-    "id": 11249,
+    "id": 11248,
     "vedette": "tulbodig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275274,7 +275257,7 @@
     "plain": "petit turbot."
   },
   {
-    "id": 11250,
+    "id": 11249,
     "vedette": "tuliet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275294,7 +275277,7 @@
     "plain": "pigeons (l’a.)."
   },
   {
-    "id": 11251,
+    "id": 11250,
     "vedette": "tumperel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275318,7 +275301,7 @@
     "plain": "tombereau, -llour , m. pl. -lerion , charretier qui conduit un tombereau (l’a.)."
   },
   {
-    "id": 11252,
+    "id": 11251,
     "vedette": "turel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275365,7 +275348,7 @@
     "plain": "jeter ; donner (sa bénédiction) ( h. s. 20). voir taulein ."
   },
   {
-    "id": 11253,
+    "id": 11252,
     "vedette": "turhunel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275398,7 +275381,7 @@
     "plain": "tourterelle ; pichon t. , tourtereau."
   },
   {
-    "id": 11254,
+    "id": 11253,
     "vedette": "turiellat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275420,7 +275403,7 @@
     "plain": "fouir, fouiller la terre comme les porcs et les taupes ; patrouiller (ch. ms.)."
   },
   {
-    "id": 11255,
+    "id": 11254,
     "vedette": "Turk",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275443,7 +275426,7 @@
     "plain": "turc, f. -en , pl. -ennézed ."
   },
   {
-    "id": 11256,
+    "id": 11255,
     "vedette": "turkéz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275463,7 +275446,7 @@
     "plain": "tenailles."
   },
   {
-    "id": 11257,
+    "id": 11256,
     "vedette": "Turki",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275483,7 +275466,7 @@
     "plain": "turquie."
   },
   {
-    "id": 11258,
+    "id": 11257,
     "vedette": "turkin",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275503,7 +275486,7 @@
     "plain": "trusquin , outil de menuisier (l’a.)."
   },
   {
-    "id": 11259,
+    "id": 11258,
     "vedette": "turleban",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275526,7 +275509,7 @@
     "plain": "éblouissement, étourdissement ; -ñnein , v. a. éblouir, étourdir (l’a.)."
   },
   {
-    "id": 11260,
+    "id": 11259,
     "vedette": "turn",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275550,7 +275533,7 @@
     "plain": "tour, instrument de tourneur ; -adur , m. pl. eu , tournure."
   },
   {
-    "id": 11261,
+    "id": 11260,
     "vedette": "turnér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275583,7 +275566,7 @@
     "plain": "tourneur."
   },
   {
-    "id": 11262,
+    "id": 11261,
     "vedette": "turnereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275616,7 +275599,7 @@
     "plain": "tournure, action de faire au tour."
   },
   {
-    "id": 11263,
+    "id": 11262,
     "vedette": "tus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275636,7 +275619,7 @@
     "plain": "à gauche ! t. de charretier (l’a.)."
   },
   {
-    "id": 11264,
+    "id": 11263,
     "vedette": "u",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275656,7 +275639,7 @@
     "plain": "au prés. il est, c’est ; voir é ."
   },
   {
-    "id": 11265,
+    "id": 11264,
     "vedette": "udal",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275691,7 +275674,7 @@
     "plain": "(l’a-), hurler, rugir."
   },
   {
-    "id": 11266,
+    "id": 11265,
     "vedette": "udereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275724,7 +275707,7 @@
     "plain": "hurlement, rugissement."
   },
   {
-    "id": 11267,
+    "id": 11266,
     "vedette": "udéus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275744,7 +275727,7 @@
     "plain": "rugissant (l’a.)."
   },
   {
-    "id": 11268,
+    "id": 11267,
     "vedette": "uéled",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275789,7 +275772,7 @@
     "plain": "foyer."
   },
   {
-    "id": 11269,
+    "id": 11268,
     "vedette": "uheh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275822,7 +275805,7 @@
     "plain": "quelqu’un dont on ne peut venir à bout. voir oheh ."
   },
   {
-    "id": 11270,
+    "id": 11269,
     "vedette": "ui",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275855,7 +275838,7 @@
     "plain": "œuf."
   },
   {
-    "id": 11271,
+    "id": 11270,
     "vedette": "uieuein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275875,7 +275858,7 @@
     "plain": "étendre des œufs sur (des crêpes) (gr.)."
   },
   {
-    "id": 11272,
+    "id": 11271,
     "vedette": "uigent",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275925,7 +275908,7 @@
     "plain": "vingt, un u. une vingtaine ; deu-u. 40, tri-u. 60, pear-u. 80, huéh-u. 120, seih-u. 140. etc. ; -ad , s. vingtaine."
   },
   {
-    "id": 11273,
+    "id": 11272,
     "vedette": "uigentved",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275945,7 +275928,7 @@
     "plain": "vingtième."
   },
   {
-    "id": 11274,
+    "id": 11273,
     "vedette": "uinek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -275984,7 +275967,7 @@
     "plain": "onze, -ved , m. (un) onzième."
   },
   {
-    "id": 11275,
+    "id": 11274,
     "vedette": "uinekvet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276004,7 +275987,7 @@
     "plain": "onzième."
   },
   {
-    "id": 11276,
+    "id": 11275,
     "vedette": "Uisant",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276024,7 +276007,7 @@
     "plain": "vincent."
   },
   {
-    "id": 11277,
+    "id": 11276,
     "vedette": "ulid",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276044,7 +276027,7 @@
     "plain": "oreille, orillon de charrue (l’a.)."
   },
   {
-    "id": 11278,
+    "id": 11277,
     "vedette": "uloh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276064,7 +276047,7 @@
     "plain": "sorte de plante épineuse."
   },
   {
-    "id": 11279,
+    "id": 11278,
     "vedette": "un",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276087,7 +276070,7 @@
     "plain": "un, une ; avec adj. : ur haer a di , une belle maison ; en ti-zé zou bet ur haer , cette maison a été belle ; nen doh ket mui ur vraù , vous n’êtes plus belle ; avec un plur. : ardro ur pemzek dé , environ quinze jours ( est 49) ; un deu gant paz benak , deux centaines de pas ( f. v. 29). les noms (et adj.) fém. adoucissent après un , l’initiale t ; et après ur , toutes les autres muables (ch. donne même ur zrézen , une ronce, pour un drézen ) ; én un , ou én ur , signe du participe prés., adoucit, même le d en z (alors on met én ur ) ; én ur peut se trouver même dev. voyelle. én un drouzal , en faisant du bruit ( est 70), én ur drouzal , 51 ; én ur zichen , en descendant (62), én ur ivet , en buvant (37) ; én un arriù , en arrivant ; devant l on peut mettre ur et ul : én ur laret ou én ul laret , en disant."
   },
   {
-    "id": 11280,
+    "id": 11279,
     "vedette": "unan",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276132,7 +276115,7 @@
     "plain": "un, (deux, trois) ; (j’en ai) un, unan kaer , un beau ; kas unan marù d’en doar , porter un mort en terre ( h. s. 58) ; unan benak , quelqu’un ; a-unan , ensemble, unanimement ; de unan get , d’accord avec ; a gaus d’ur péhed é unan , à cause d’un seul péché ; én é unan , (il ne fit pas cela) seul, (ne fut pas le seul qui fit cela) ( f. v. 8) ; istim a nehou é unan , estime de soi-même (l’a.) ; mestroni d’unan é unan drest er réal ol , autorité d’un seul sur tous les autres (l’a.) ; me unan , moi-même, ou moi seul ; é unan-kaer , lui seul, ou de lui-même ; é unan-pen , tout seul, ou de lui-même."
   },
   {
-    "id": 11281,
+    "id": 11280,
     "vedette": "unannein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276152,7 +276135,7 @@
     "plain": "unir, mettre d’accord."
   },
   {
-    "id": 11282,
+    "id": 11281,
     "vedette": "unañnenneu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276172,7 +276155,7 @@
     "plain": "quelques-uns ( f. v. 17)."
   },
   {
-    "id": 11283,
+    "id": 11282,
     "vedette": "unañnik",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276192,7 +276175,7 @@
     "plain": "un tout petit ; quelques-uns très rares ; be zou unañnik benak duhont ha dumen , on en trouve quelques-uns par-ci, par-là (bul.)."
   },
   {
-    "id": 11284,
+    "id": 11283,
     "vedette": "unañnigeh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276237,7 +276220,7 @@
     "plain": "unité (l’a.)."
   },
   {
-    "id": 11285,
+    "id": 11284,
     "vedette": "unek",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276257,7 +276240,7 @@
     "plain": "onze."
   },
   {
-    "id": 11286,
+    "id": 11285,
     "vedette": "unekved",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276277,7 +276260,7 @@
     "plain": "onzième."
   },
   {
-    "id": 11287,
+    "id": 11286,
     "vedette": "unik",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276297,7 +276280,7 @@
     "plain": "unique."
   },
   {
-    "id": 11288,
+    "id": 11287,
     "vedette": "urh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276330,7 +276313,7 @@
     "plain": "ordre, commandement (gr.) ; ordre, sacrement ; société religieuse, ou de chevalerie ; ordination."
   },
   {
-    "id": 11289,
+    "id": 11288,
     "vedette": "urisin",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276383,7 +276366,7 @@
     "plain": "devin, astrologue, f. -éz , pl. ed ; -aj , m. pl. eu , sorcellerie, astrologie judiciaire, géomancie ."
   },
   {
-    "id": 11290,
+    "id": 11289,
     "vedette": "urisinein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276403,7 +276386,7 @@
     "plain": "prédire, présager, deviner l’avenir."
   },
   {
-    "id": 11291,
+    "id": 11290,
     "vedette": "urisinereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276436,7 +276419,7 @@
     "plain": "auspice , présage, divination, prédiction."
   },
   {
-    "id": 11292,
+    "id": 11291,
     "vedette": "urisinour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276456,7 +276439,7 @@
     "plain": "géomancien, devin (l’a.)."
   },
   {
-    "id": 11293,
+    "id": 11292,
     "vedette": "uriunen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276476,7 +276459,7 @@
     "plain": "ourlet (bul.). voir érion ."
   },
   {
-    "id": 11294,
+    "id": 11293,
     "vedette": "urleu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276496,7 +276479,7 @@
     "plain": "goutte, maladie."
   },
   {
-    "id": 11295,
+    "id": 11294,
     "vedette": "Urop",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276529,7 +276512,7 @@
     "plain": "europe."
   },
   {
-    "id": 11296,
+    "id": 11295,
     "vedette": "-us",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276549,7 +276532,7 @@
     "plain": "indiquant abondance, plénitude : koèdus , qui produit du bois, piskedus , plein de poissons, poissonneux, klañnus , maladif (le b. 19)."
   },
   {
-    "id": 11297,
+    "id": 11296,
     "vedette": "uz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276573,7 +276556,7 @@
     "plain": "usage, action d’user, kalet doh en uz , (l’ormeau) dur à l’usage ; tennein dehou en deur dré uz , monet dré uz , trézein dré uz , s’imbiber (l’a.) ; -adur , m. pl. eu , usure , action d’user."
   },
   {
-    "id": 11298,
+    "id": 11297,
     "vedette": "uzein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276593,7 +276576,7 @@
     "plain": "user ; épuiser."
   },
   {
-    "id": 11299,
+    "id": 11298,
     "vedette": "uzèu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276629,7 +276612,7 @@
     "plain": "juif, f. -éz , pl. ed ."
   },
   {
-    "id": 11300,
+    "id": 11299,
     "vedette": "uzurér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276649,7 +276632,7 @@
     "plain": "usurier."
   },
   {
-    "id": 11301,
+    "id": 11300,
     "vedette": "uzurereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276682,7 +276665,7 @@
     "plain": "usure."
   },
   {
-    "id": 11302,
+    "id": 11301,
     "vedette": "uzurour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276702,7 +276685,7 @@
     "plain": "usurier (gr.) voir izul ."
   },
   {
-    "id": 11303,
+    "id": 11302,
     "vedette": "vad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276722,7 +276705,7 @@
     "plain": "(faire) du bien ( h. s. 64, 109), pé vad en doé groeit , quel bien a-t-il fait (56), gobér vad getou (je ne puis) rien en faire, en tirer parti (bul.), vad e hra , il fait du bien ( guerz. guill. 74) ; hun ol vad , notre bonheur ( choæs 66), hur goalhein a bep sort vad , nous combler de biens (24), e hrehé kant vad d’ein , (cela) me ferait un grand bien."
   },
   {
-    "id": 11304,
+    "id": 11303,
     "vedette": "vagañnadur",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276742,7 +276725,7 @@
     "plain": "évanouissement, pamoison."
   },
   {
-    "id": 11305,
+    "id": 11304,
     "vedette": "vagañnein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276764,7 +276747,7 @@
     "plain": "tomber en faiblesse, s’évanouir ; part. vagañnet , pâmé, évanoui."
   },
   {
-    "id": 11306,
+    "id": 11305,
     "vedette": "vagañnereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276797,7 +276780,7 @@
     "plain": "syncope, défaillance."
   },
   {
-    "id": 11307,
+    "id": 11306,
     "vedette": "vailhant",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276821,7 +276804,7 @@
     "plain": "vaillant, brave, laborieux, agissant ; -iz , f. pl. eu , vaillance, courage, force, hardiesse, prouesse."
   },
   {
-    "id": 11308,
+    "id": 11307,
     "vedette": "vakasion",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276841,7 +276824,7 @@
     "plain": "métier, état, position sociale."
   },
   {
-    "id": 11309,
+    "id": 11308,
     "vedette": "valgori",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276865,7 +276848,7 @@
     "plain": "rêverie (l’a.) ; vertige (ch. ms.) ; -ein , -al , v. n. se troubler dans ses paroles (ch.) ; rêvasser."
   },
   {
-    "id": 11310,
+    "id": 11309,
     "vedette": "valigans",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276898,7 +276881,7 @@
     "plain": "inconstance, mobilité, variation."
   },
   {
-    "id": 11311,
+    "id": 11310,
     "vedette": "valigant",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276943,7 +276926,7 @@
     "plain": "inconstant, changeant, variable, muable ; kentel v. ag ul livr , variante, dans un texte (l’a.) ; (cheval) rétif ( f. v. 9, 29)."
   },
   {
-    "id": 11312,
+    "id": 11311,
     "vedette": "valigereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276976,7 +276959,7 @@
     "plain": "inconstance (l’a.)."
   },
   {
-    "id": 11313,
+    "id": 11312,
     "vedette": "vanel",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -276996,7 +276979,7 @@
     "plain": "venelle, ruelle."
   },
   {
-    "id": 11314,
+    "id": 11313,
     "vedette": "vanjans",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277033,7 +277016,7 @@
     "plain": "vengeance, -ius , adj. vindicatif."
   },
   {
-    "id": 11315,
+    "id": 11314,
     "vedette": "vanjein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277066,7 +277049,7 @@
     "plain": "venger."
   },
   {
-    "id": 11316,
+    "id": 11315,
     "vedette": "vanjour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277086,7 +277069,7 @@
     "plain": "vengeur."
   },
   {
-    "id": 11317,
+    "id": 11316,
     "vedette": "vanjus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277106,7 +277089,7 @@
     "plain": "vindicatif (gr.)."
   },
   {
-    "id": 11318,
+    "id": 11317,
     "vedette": "vantein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277126,7 +277109,7 @@
     "plain": "vanter."
   },
   {
-    "id": 11319,
+    "id": 11318,
     "vedette": "vask",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277146,7 +277129,7 @@
     "plain": "sul vask , le dimanche de pâques. voir pask , taul ."
   },
   {
-    "id": 11320,
+    "id": 11319,
     "vedette": "vasting",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277166,7 +277149,7 @@
     "plain": "pavesade , bastingue , t. de marine (l’a.)."
   },
   {
-    "id": 11321,
+    "id": 11320,
     "vedette": "vat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277186,7 +277169,7 @@
     "plain": "bon ; ag ou vat volanté , de leur plein gré ( mart. cast. 5). voir mat ."
   },
   {
-    "id": 11322,
+    "id": 11321,
     "vedette": "vatein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277208,7 +277191,7 @@
     "plain": "défaillir, perdre connaissance, part. vatet , évanoui."
   },
   {
-    "id": 11323,
+    "id": 11322,
     "vedette": "vaugér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277228,7 +277211,7 @@
     "plain": "étier , canal qui reçoit l’eau de mer, dans les marais salants (gr.)."
   },
   {
-    "id": 11324,
+    "id": 11323,
     "vedette": "véaj",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277273,7 +277256,7 @@
     "plain": "voyage."
   },
   {
-    "id": 11325,
+    "id": 11324,
     "vedette": "véajad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277306,7 +277289,7 @@
     "plain": "voiture , transport (ch.), action de transporter."
   },
   {
-    "id": 11326,
+    "id": 11325,
     "vedette": "véajour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277339,7 +277322,7 @@
     "plain": "voyageur."
   },
   {
-    "id": 11327,
+    "id": 11326,
     "vedette": "ved",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277359,7 +277342,7 @@
     "plain": "filet pour prendre les mulets. voir med ."
   },
   {
-    "id": 11328,
+    "id": 11327,
     "vedette": "vei",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277379,7 +277362,7 @@
     "plain": "fond de cale, grenier de navire (l’a.)."
   },
   {
-    "id": 11329,
+    "id": 11328,
     "vedette": "veilh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277412,7 +277395,7 @@
     "plain": "veille, veillée."
   },
   {
-    "id": 11330,
+    "id": 11329,
     "vedette": "veilh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277445,7 +277428,7 @@
     "plain": "veiller."
   },
   {
-    "id": 11331,
+    "id": 11330,
     "vedette": "velim",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277468,7 +277451,7 @@
     "plain": "venin ; méchanceté, jalousie ; -adur , m. envenimure ; venin."
   },
   {
-    "id": 11332,
+    "id": 11331,
     "vedette": "velimein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277488,7 +277471,7 @@
     "plain": "s’envenimer ; envenimer ; aigrir (de jalousie)."
   },
   {
-    "id": 11333,
+    "id": 11332,
     "vedette": "velimus",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277508,7 +277491,7 @@
     "plain": "venimeux, valimus , (vagues) courroucées ( f. v. 21)."
   },
   {
-    "id": 11334,
+    "id": 11333,
     "vedette": "vellein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277541,7 +277524,7 @@
     "plain": "se mêler. voir mellein ."
   },
   {
-    "id": 11335,
+    "id": 11334,
     "vedette": "velouz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277578,7 +277561,7 @@
     "plain": "du velours ; -ein , v. a. velouter ; velouzen, f. un velours."
   },
   {
-    "id": 11336,
+    "id": 11335,
     "vedette": "ven",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277598,7 +277581,7 @@
     "plain": "prés. d’habitude. je suis (d’ordinaire). autres personnes : ves , vé , vemb , veh ( vet ), vent ; vér on est habituellement."
   },
   {
-    "id": 11337,
+    "id": 11336,
     "vedette": "vén",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277622,7 +277605,7 @@
     "plain": "vain, é vén , en vain ; faible, frivole, lâche, flasque ; -adur , m. pl. eu , affaiblissement, faiblesse ; défaillance, évanouissement."
   },
   {
-    "id": 11338,
+    "id": 11337,
     "vedette": "vénat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277655,7 +277638,7 @@
     "plain": "affaiblir, s’affaiblir ; tomber en faiblesse."
   },
   {
-    "id": 11339,
+    "id": 11338,
     "vedette": "vendem",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277678,7 +277661,7 @@
     "plain": "vendange, -ein , v. a. et n. vendanger (ch.). voir mendem ."
   },
   {
-    "id": 11340,
+    "id": 11339,
     "vedette": "veneur",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277698,7 +277681,7 @@
     "plain": "trembleur (ch. ms.)."
   },
   {
-    "id": 11341,
+    "id": 11340,
     "vedette": "veniél",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277718,7 +277701,7 @@
     "plain": "véniel."
   },
   {
-    "id": 11342,
+    "id": 11341,
     "vedette": "vénizion",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277738,7 +277721,7 @@
     "plain": "affaiblissement (ch. ms.)."
   },
   {
-    "id": 11343,
+    "id": 11342,
     "vedette": "venk",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277758,7 +277741,7 @@
     "plain": "ressaut , plaque fixée au fond de la cheminée (l’a.)."
   },
   {
-    "id": 11344,
+    "id": 11343,
     "vedette": "vennedigeh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277791,7 +277774,7 @@
     "plain": "désir, volonté."
   },
   {
-    "id": 11345,
+    "id": 11344,
     "vedette": "vennein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277824,7 +277807,7 @@
     "plain": "vouloir."
   },
   {
-    "id": 11346,
+    "id": 11345,
     "vedette": "veoñù",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277844,7 +277827,7 @@
     "plain": "er v. , trousse-galant (maladie qui emporte en peu de temps) ; (ch. ms.)."
   },
   {
-    "id": 11347,
+    "id": 11346,
     "vedette": "verb",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277864,7 +277847,7 @@
     "plain": "verbe."
   },
   {
-    "id": 11348,
+    "id": 11347,
     "vedette": "verbl",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277884,7 +277867,7 @@
     "plain": "bubon ; érésipèle ."
   },
   {
-    "id": 11349,
+    "id": 11348,
     "vedette": "vernein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277917,7 +277900,7 @@
     "plain": "importer ; ne vern , n’importe."
   },
   {
-    "id": 11350,
+    "id": 11349,
     "vedette": "verjé",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277937,7 +277920,7 @@
     "plain": "verger."
   },
   {
-    "id": 11351,
+    "id": 11350,
     "vedette": "Véronig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277957,7 +277940,7 @@
     "plain": "véronique."
   },
   {
-    "id": 11352,
+    "id": 11351,
     "vedette": "Versailh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -277977,7 +277960,7 @@
     "plain": "versailles."
   },
   {
-    "id": 11353,
+    "id": 11352,
     "vedette": "vertu",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278000,7 +277983,7 @@
     "plain": "vertu ; vertu , ange ; -us , -ius , adj. vertueux, vertuieus-mat , vertueusement (l’a.)."
   },
   {
-    "id": 11354,
+    "id": 11353,
     "vedette": "veskont",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278026,7 +278009,7 @@
     "plain": "vicomte, f. -éz , pl. ed ; -iah , f. pl. eu , vicomté (l’a.)."
   },
   {
-    "id": 11355,
+    "id": 11354,
     "vedette": "vestial",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278046,7 +278029,7 @@
     "plain": "sacristie."
   },
   {
-    "id": 11356,
+    "id": 11355,
     "vedette": "vestl",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278079,7 +278062,7 @@
     "plain": "fiel."
   },
   {
-    "id": 11357,
+    "id": 11356,
     "vedette": "-vet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278099,7 +278082,7 @@
     "plain": "suff. des adj. ordinaux : pearvet , quatrième."
   },
   {
-    "id": 11358,
+    "id": 11357,
     "vedette": "veut",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278122,7 +278105,7 @@
     "plain": "voûte ; -ein , v. a. voûter."
   },
   {
-    "id": 11359,
+    "id": 11358,
     "vedette": "veuzen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278142,7 +278125,7 @@
     "plain": "la poussière qui remplit l’air quand on vanne ou quand on moud (bul.)."
   },
   {
-    "id": 11360,
+    "id": 11359,
     "vedette": "vid",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278175,7 +278158,7 @@
     "plain": "dysenterie, dévoiement , mal de ventre."
   },
   {
-    "id": 11361,
+    "id": 11360,
     "vedette": "vijil",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278195,7 +278178,7 @@
     "plain": "vigile, veille d’une fête ; abstinence de viande ; dé vijil , jour maigre."
   },
   {
-    "id": 11362,
+    "id": 11361,
     "vedette": "vijiléz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278215,7 +278198,7 @@
     "plain": "vigiles , office des morts (l’a.)."
   },
   {
-    "id": 11363,
+    "id": 11362,
     "vedette": "vikél",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278239,7 +278222,7 @@
     "plain": "vicaire ; -aj , m. pl. eu , vicairie, vicariat."
   },
   {
-    "id": 11364,
+    "id": 11363,
     "vedette": "vikroué",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278259,7 +278242,7 @@
     "plain": "vice-roi."
   },
   {
-    "id": 11365,
+    "id": 11364,
     "vedette": "vikoficial",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278279,7 +278262,7 @@
     "plain": "vice-gérant (l’a.)."
   },
   {
-    "id": 11366,
+    "id": 11365,
     "vedette": "viktoér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278324,7 +278307,7 @@
     "plain": "victoire."
   },
   {
-    "id": 11367,
+    "id": 11366,
     "vedette": "vil",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278347,7 +278330,7 @@
     "plain": "vilain, malpropre, laid, hideux, abject, chétif ; stad vil , abjection, humiliation ; gobér vil , faire mauvaise mine, se montrer hostile, crier, hurler ; na dré vil na dré gaer , ni de force, ni de plein gré ; fah er vil , fi, le vilan ! f. -éz , pl. ed ."
   },
   {
-    "id": 11368,
+    "id": 11367,
     "vedette": "vilat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278367,7 +278350,7 @@
     "plain": "rendre ou devenir vilain, rendre laid, gâter."
   },
   {
-    "id": 11369,
+    "id": 11368,
     "vedette": "vileté",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278400,7 +278383,7 @@
     "plain": "indignité ; immondice, laideur."
   },
   {
-    "id": 11370,
+    "id": 11369,
     "vedette": "viletein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278420,7 +278403,7 @@
     "plain": "vilipender , à saint-caradec-trégomel."
   },
   {
-    "id": 11371,
+    "id": 11370,
     "vedette": "vilézig",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278440,7 +278423,7 @@
     "plain": "laideron."
   },
   {
-    "id": 11372,
+    "id": 11371,
     "vedette": "vilipat",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278473,7 +278456,7 @@
     "plain": "vilipender, à riantec."
   },
   {
-    "id": 11373,
+    "id": 11372,
     "vedette": "viltans",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278493,7 +278476,7 @@
     "plain": "vilainie difformité."
   },
   {
-    "id": 11374,
+    "id": 11373,
     "vedette": "vilted",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278513,7 +278496,7 @@
     "plain": "laideur."
   },
   {
-    "id": 11375,
+    "id": 11374,
     "vedette": "vins",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278540,7 +278523,7 @@
     "plain": "vis ; escalier tournant ; -aj , m. pl. eu , écrou; vinsel , f. pl. -lleu , id."
   },
   {
-    "id": 11376,
+    "id": 11375,
     "vedette": "vinsellein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278560,7 +278543,7 @@
     "plain": "tarauder (l’a.)."
   },
   {
-    "id": 11377,
+    "id": 11376,
     "vedette": "vinsius",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278580,7 +278563,7 @@
     "plain": "vicieux."
   },
   {
-    "id": 11378,
+    "id": 11377,
     "vedette": "viol",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278600,7 +278583,7 @@
     "plain": "viole."
   },
   {
-    "id": 11379,
+    "id": 11378,
     "vedette": "violein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278620,7 +278603,7 @@
     "plain": "violer."
   },
   {
-    "id": 11380,
+    "id": 11379,
     "vedette": "violereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278653,7 +278636,7 @@
     "plain": "violation, viol."
   },
   {
-    "id": 11381,
+    "id": 11380,
     "vedette": "violet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278673,7 +278656,7 @@
     "plain": "violet ; s. m. violette."
   },
   {
-    "id": 11382,
+    "id": 11381,
     "vedette": "violon",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278693,7 +278676,7 @@
     "plain": "violon ; bois soutenant les bancs d’un bateau."
   },
   {
-    "id": 11383,
+    "id": 11382,
     "vedette": "vipér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278726,7 +278709,7 @@
     "plain": "vipère."
   },
   {
-    "id": 11384,
+    "id": 11383,
     "vedette": "visklér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278746,7 +278729,7 @@
     "plain": "er v. , l’inflammation (maladie de bêtes à cornes). ( l. el l. 138)."
   },
   {
-    "id": 11385,
+    "id": 11384,
     "vedette": "vitailh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278772,7 +278755,7 @@
     "plain": "victuaille, vivres ; -our , m. pl. -erion , victuailleur , vivandier , f. -éz , pl. ed ."
   },
   {
-    "id": 11386,
+    "id": 11385,
     "vedette": "viz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278792,7 +278775,7 @@
     "plain": "action de viser, lakat ér viz , coucher en joue ; viz-a-viz , vis-à-vis ( de , de)."
   },
   {
-    "id": 11387,
+    "id": 11386,
     "vedette": "vizad",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278812,7 +278795,7 @@
     "plain": "visa."
   },
   {
-    "id": 11388,
+    "id": 11387,
     "vedette": "vizaj",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278832,7 +278815,7 @@
     "plain": "visage."
   },
   {
-    "id": 11389,
+    "id": 11388,
     "vedette": "vizein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278852,7 +278835,7 @@
     "plain": "viser."
   },
   {
-    "id": 11390,
+    "id": 11389,
     "vedette": "vizereh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278885,7 +278868,7 @@
     "plain": "visée (l’a.)."
   },
   {
-    "id": 11391,
+    "id": 11390,
     "vedette": "vizion",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278905,7 +278888,7 @@
     "plain": "vision, vue ; air, physionomie."
   },
   {
-    "id": 11392,
+    "id": 11391,
     "vedette": "vizionet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278925,7 +278908,7 @@
     "plain": "part. qui a une physionomie ( mat , bonne, agréable) (ch. ms.)."
   },
   {
-    "id": 11393,
+    "id": 11392,
     "vedette": "vizit",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278945,7 +278928,7 @@
     "plain": "visite."
   },
   {
-    "id": 11394,
+    "id": 11393,
     "vedette": "Vizitasion",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278965,7 +278948,7 @@
     "plain": "visitation."
   },
   {
-    "id": 11395,
+    "id": 11394,
     "vedette": "vizitein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -278985,7 +278968,7 @@
     "plain": "visiter."
   },
   {
-    "id": 11396,
+    "id": 11395,
     "vedette": "vizitour",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279008,7 +278991,7 @@
     "plain": "visiteur, f. -teréz , pl. -ed ."
   },
   {
-    "id": 11397,
+    "id": 11396,
     "vedette": "vlaz",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279045,7 +279028,7 @@
     "plain": "goût, odeur ; -ein , v. n. sentir mauvais. voir blaz ."
   },
   {
-    "id": 11398,
+    "id": 11397,
     "vedette": "voéh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279078,7 +279061,7 @@
     "plain": "voix."
   },
   {
-    "id": 11399,
+    "id": 11398,
     "vedette": "voéhalen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279116,7 +279099,7 @@
     "plain": "voyelle (l’a.); voéhel , vohel , f. pl. -lleu , id."
   },
   {
-    "id": 11400,
+    "id": 11399,
     "vedette": "voér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279136,7 +279119,7 @@
     "plain": "fade, insipide, douceâtre, désagréable ; fat ."
   },
   {
-    "id": 11401,
+    "id": 11400,
     "vedette": "voérded",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279156,7 +279139,7 @@
     "plain": "fadeur, insipidité."
   },
   {
-    "id": 11402,
+    "id": 11401,
     "vedette": "voétur",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279189,7 +279172,7 @@
     "plain": "voiture ( f. v. 20, 32)."
   },
   {
-    "id": 11403,
+    "id": 11402,
     "vedette": "volanté",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279239,7 +279222,7 @@
     "plain": "volonté, a volanté , volontiers ; volanté vat , bonne volonté, a volanté vat , de son plein gré ; -us , adj. et adv. volontaire ; volontiers."
   },
   {
-    "id": 11404,
+    "id": 11403,
     "vedette": "volontér",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279259,7 +279242,7 @@
     "plain": "volontaire, soldat engagé."
   },
   {
-    "id": 11405,
+    "id": 11404,
     "vedette": "volet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279279,7 +279262,7 @@
     "plain": "couverture d’un pot ; v. glin , rotule (l’a.)."
   },
   {
-    "id": 11406,
+    "id": 11405,
     "vedette": "vost",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279302,7 +279285,7 @@
     "plain": "(faire) figure (ch. ms.) ; -ad , s. grand nombre (de jours) ; foule, multitude (de gens) ; a vostad , en foule. voir bostad ."
   },
   {
-    "id": 11407,
+    "id": 11406,
     "vedette": "vourlogod",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279322,7 +279305,7 @@
     "plain": "er v. , apoplexie (qui étouffe les bêtes à cornes, l. el l. 138,140)."
   },
   {
-    "id": 11408,
+    "id": 11407,
     "vedette": "vrikeval",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279355,7 +279338,7 @@
     "plain": "brimbale , tapecul ; v. er bonp , piston, v. beginieu , branloire (l’a.)."
   },
   {
-    "id": 11409,
+    "id": 11408,
     "vedette": "vureh",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279381,7 +279364,7 @@
     "plain": "la chaleur très forte produite par un foyer intense ou par la réverbération (bul.). voir bureh ."
   },
   {
-    "id": 11410,
+    "id": 11409,
     "vedette": "z",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279401,7 +279384,7 @@
     "plain": "initial peut être une variante de s , ou une mutation de s ou surtout de d . voir aussi a , pour certaines expressions composées comme a-zevri dont la seconde partie n’existe pas seule."
   },
   {
-    "id": 11411,
+    "id": 11410,
     "vedette": "-zen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279427,7 +279410,7 @@
     "plain": "et dev. voy. particule dém., là, ker guiù-zé , (puisque vous chantez) si gaiement [que cela]."
   },
   {
-    "id": 11412,
+    "id": 11411,
     "vedette": "-zen",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279460,7 +279443,7 @@
     "plain": "1re pers. sing. de conditionnel passé : karzen , j’aurais aimé, j’aurais voulu ; les autres sont : -zes , -zé ( h. s. 106) ; -zemb , -zeh , -zent ; voir -zet ."
   },
   {
-    "id": 11413,
+    "id": 11412,
     "vedette": "-zet",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279480,7 +279463,7 @@
     "plain": "participe, seulement dans des expressions comme en devehé karzet , il aurait voulu ( h. s. 137)."
   },
   {
-    "id": 11414,
+    "id": 11413,
     "vedette": "zèuein",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279500,7 +279483,7 @@
     "plain": "flamber (bords du scorff)."
   },
   {
-    "id": 11415,
+    "id": 11414,
     "vedette": "-zont",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279520,7 +279503,7 @@
     "plain": "suff. d’éloignement, comme -hont , dans ehal-zont comme cela (au loin) (gr.)."
   },
   {
-    "id": 11416,
+    "id": 11415,
     "vedette": "zou",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279553,7 +279536,7 @@
     "plain": "(il) est : digoéhet zou ur burhud , il est arrivé un miracle ; ur braù a zén iouank, ker braù èl zou ér bed , un brave jeune homme, aussi beau qu’il en soit au monde ; kement bro zou , tous les pays."
   },
   {
-    "id": 11417,
+    "id": 11416,
     "vedette": "-zou",
     "vedetteItalic": false,
     "vedetteHtml": "",
@@ -279573,7 +279556,7 @@
     "plain": "pron. régime. lui : kenevézou , sans lui, n’était lui."
   },
   {
-    "id": 11418,
+    "id": 11417,
     "vedette": "zrodein",
     "vedetteItalic": false,
     "vedetteHtml": "",

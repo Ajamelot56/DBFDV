@@ -2095,15 +2095,21 @@ function applyManualFixes(articles) {
             'Arvor, en Arvor, en Arvorig', 'en Arvorig'
         ].filter(x => !(arvorig.aliases || []).includes(x)));
     }
+    // « en t., en tinéran » appartient au paragraphe de tinér : l'abréviation
+    // t. ne doit pas rester dans une vedette autonome. On réinjecte l'expression
+    // et sa définition dans le corps de tinér, tout en conservant tinéran dans
+    // les formes recherchables.
     const tiner = articles.find(a => a.vedette === 'tinér'
         && /<i>en t., en <\/i>\s*$/.test(a.body));
     const tineran = articles.find(a => a.vedette === 'tinéran');
     if (tiner && tineran) {
-        tiner.body = tiner.body.replace(/\s*<i>en t., en <\/i>\s*$/, '');
-        tineran.headHtml = '<i>en t., en </i>' + tineran.headHtml;
-        tineran.aliases = (tineran.aliases || []).concat([
-            'en t., en tinéran', 'en tinéran'
-        ].filter(x => !(tineran.aliases || []).includes(x)));
+        const tineranBody = tineran.body || '';
+        tiner.body = tiner.body.replace(/\s*<i>en t., en <\/i>\s*$/, () =>
+            ' <i>en t., en </i><b>tinéran</b>, <i>m.</i> ' + tineranBody);
+        tiner.aliases = (tiner.aliases || []).concat([
+            'tinéran', 'en t., en tinéran', 'en tinéran'
+        ].filter(x => !(tiner.aliases || []).includes(x)));
+        articles = articles.filter(a => a !== tineran);
     }
 
     // ant et and : la source place la notice de ant entre les deux formes.

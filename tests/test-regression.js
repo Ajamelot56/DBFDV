@@ -201,9 +201,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11419 articles', run.entries.length === 11419, String(run.entries.length));
+check('corpus : 11418 articles', run.entries.length === 11418, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '87ff37213780d09d4b4fbab518960c1b0192e2d07531e2f3471c8099751cbe24',
+  === 'e763661d7851e5d99e3a83f1c5248693c5ffd869dcef121a2ec70a37d96a108e',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1771,17 +1771,25 @@ check('ponctuation : le point déplacé revient au corps', (() => {
   return plainText(entryByName('dog').body) === 'dogue.'
     && plainText(entryByName('doian').body) === 'doyen.';
 })(), 'point final absent');
-check('mentions : en, Arvor et en t. accompagnent la vedette suivante', (() => {
+check('mentions : en et Arvor accompagnent la vedette suivante', (() => {
   const anko = entryByName('ankoéhenek'), arvor = entryByName('arvor');
-  const arvorig = entryByName('Arvorig'), tineran = entryByName('tinéran');
+  const arvorig = entryByName('Arvorig');
   const hum = entryByName('hum aroaregein');
-  return anko && arvor && arvorig && tineran && hum
+  return anko && arvor && arvorig && hum
     && anko.headHtml.startsWith('<i>en </i>')
     && arvorig.headHtml.startsWith('<i>Arvor, en Arvor, en </i>')
-    && tineran.headHtml.startsWith('<i>en t., en </i>')
     && plainText(arvor.body).endsWith('.')
     && plainText(entryByName('aroaregeh').body) === 'oisiveté.';
 })(), 'mention détachée ou expression hum perdue');
+check('tinéran : en t., en tinéran est rattaché à tinér', (() => {
+  const tiner = entryByName('tinér');
+  const result = q('tinéran');
+  return tiner && !entryByName('tinéran')
+    && /<i>en t\., en <\/i><b>tinéran<\/b>, <i>m\.<\/i>/.test(tiner.body)
+    && /le tendron/.test(tiner.body)
+    && tiner.heads.includes('tinéran')
+    && result.results.some(s => s.e.vedette === 'tinér');
+})(), 'expression détachée, définition perdue ou recherche cassée');
 
 // 64. Index des notes : entités décodées, métadonnées et URLs exclues
 check('notes : index texte nettoyé sans entités ni métadonnées', (() => {
