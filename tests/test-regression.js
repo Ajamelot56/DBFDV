@@ -203,7 +203,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11430 articles', run.entries.length === 11430, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '941b10ae275a3d7b2a8c27daeb1748ad224387fe4c9d332ba5406c549347787b',
+  === '1d43443401e7c40670165e73b260638ffcc5fb7eb28a7c3b1884946dff52cff6',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1829,13 +1829,61 @@ check('notes : index texte nettoyé sans entités ni métadonnées', (() => {
 
 // 65. Tête avec formes fléchies et préambule : la notice doit être atteinte
 // sans perdre les marqueurs ni ouvrir d'article sur une forme isolée.
-check('-éz : pl. ed et quelquefois i restent dans la ligne de vedette', (() => {
+check('-éz : pl. ed et quelquefois i restent dans le titre, fém. ouvre le corps', (() => {
   const e = entryByName('-éz');
   return e && JSON.stringify(e.variants.map(v => v.text)) === JSON.stringify(['ed', 'i'])
     && e.variants[0].mention === 'pl.' && e.variants[1].mention === 'quelquefois'
-    && /kahéz/.test(e.headHtml) && plainText(e.body) === 'chatte.'
+    && !/kahéz/.test(e.headHtml)
+    && /^fém\.\s*: kahéz, chatte\.$/.test(plainText(e.body))
     && !entryByName('i');
 })(), 'tête -éz mal analysée');
+
+const parenVariantCases = [
+  ['bizour', 'lér'],
+  ['kouskadel', 'rohkennek']
+];
+for (const [vedette, variant] of parenVariantCases) {
+  check(vedette + ' : pas de virgule inventée après la parenthèse', (() => {
+    const e = entryByName(vedette);
+    const v = e && e.variants.find(x => x.text === variant);
+    return v && v.noSep === ' '
+      && e.headHtml.includes('</span> <i>' + variant + '</i>')
+      && !e.headHtml.includes('</span><span class="sep">, </span><i>' + variant + '</i>');
+  })(), 'séparateur de variante incorrect');
+}
+check('oheh : Loth et les références restent dans le titre', (() => {
+  const e = entryByName('oheh');
+  const v = e && e.variants.find(x => x.text === 'oah');
+  return v && v.noSep === ' ' && e.headHtml.includes('(b.-van.)</span> <i>oah</i>')
+    && /Loth, <i>m\.<\/i> pl\./.test(e.headHtml)
+    && /\(Ch\.\).*\(Gr\.\)/.test(e.headHtml)
+    && plainText(e.body) === 'homme marié, maître, chef de maison.';
+})(), 'référence ou définition oheh mal placée');
+check('-el : fém. : reste au début du corps', (() => {
+  const e = entryByName('-el');
+  return e && plainText(e.headHtml) === '-el'
+    && /^fém\.\s*: friponel,/.test(plainText(e.body));
+})(), 'définition -el déplacée dans le titre');
+check('saléad : pl. dans le titre, ér saléad hont dans le corps', (() => {
+  const e = entryByName('saléad');
+  return e && plainText(e.headHtml) === 'saléad, saléeu, pl.'
+    && plainText(e.body) === 'ér saléad hont, à cette époque (Bul.)';
+})(), 'notice ou définition saléad mal placée');
+check('poteranedeu : même traitement que saléad', (() => {
+  const e = entryByName('poteranedeu');
+  return e && plainText(e.headHtml) === 'poteranedeu, pl.'
+    && /<i>pl\.<\/i>/.test(e.headHtml)
+    && plainText(e.body) === 'a boteranedeu, (suer) à grosses gouttes (Ch. ms.).'
+    && /<i>a boteranedeu<\/i>/.test(e.body);
+})(), 'notice ou expression poteranedeu mal placée');
+check('notices v. : restent dans le titre', (() => {
+  const don = run.entries.find(e => e.vedette === 'don' && /a pen don/.test(e.body));
+  const dig = entryByName('digargusennein');
+  return don && /v\.\s*:/.test(plainText(don.headHtml))
+    && /^<i>a pen don<\/i>/.test(don.body)
+    && dig && /v\. réfl\.\s*:/.test(plainText(dig.headHtml))
+    && /^hum zigargusennein,/.test(plainText(dig.body));
+})(), 'notice verbale déplacée dans le corps');
 
 const idRedirectCases = {
   'dihou-': 'dishrouiennour',

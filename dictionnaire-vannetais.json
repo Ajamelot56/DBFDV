@@ -28116,10 +28116,11 @@
             "text": "lér",
             "italic": true
           }
-        ]
+        ],
+        "noSep": " "
       }
     ],
-    "headHtml": "<b>bizour</b> <span class=\"mention\">(<i>m.</i>, pl. <b>ieu</b>)</span><span class=\"sep\">, </span><i>lér</i>",
+    "headHtml": "<b>bizour</b> <span class=\"mention\">(<i>m.</i>, pl. <b>ieu</b>)</span> <i>lér</i>",
     "headForms": [],
     "annotationsPlain": "",
     "body": "doigtier, fourreau pour un doigt malade (l’A.).",
@@ -86124,12 +86125,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>-el</b><span class=\"sep\">, </span><span class=\"anno\">fém. : <span class=\"form\"><i>friponel</i></span>, pl. <span class=\"form\"><i>-lled</i></span></span>",
-    "headForms": [
-      "friponel"
-    ],
-    "annotationsPlain": "fém. : friponel, pl. -lled",
-    "body": "friponne ; <i>sodel</i>, pl. <i>-llézed</i>, sotte ; instrument : <i>dasonel</i>, <i>f.</i> pl. <i>-lleu</i>, timbre, ce qui fait résonner (un tambour).",
+    "headHtml": "<b>-el</b>",
+    "headForms": [],
+    "annotationsPlain": "",
+    "body": "fém. : <i>friponel</i>, pl. <i>-lled</i>, friponne ; <i>sodel</i>, pl. <i>-llézed</i>, sotte ; instrument : <i>dasonel</i>, <i>f.</i> pl. <i>-lleu</i>, timbre, ce qui fait résonner (un tambour).",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -86137,7 +86136,7 @@
       "-el"
     ],
     "boldSegs": [],
-    "plain": "friponne ; sodel , pl. -llézed , sotte ; instrument : dasonel , f. pl. -lleu , timbre, ce qui fait résonner (un tambour)."
+    "plain": "fém. : friponel , pl. -lled , friponne ; sodel , pl. -llézed , sotte ; instrument : dasonel , f. pl. -lleu , timbre, ce qui fait résonner (un tambour)."
   },
   {
     "id": 3545,
@@ -90588,10 +90587,10 @@
         "mention": "quelquefois"
       }
     ],
-    "headHtml": "<b>-éz</b><span class=\"sep\">, </span><span class=\"mention\">pl.</span> <b>ed</b><span class=\"sep\">, </span><span class=\"mention\">quelquefois</span> <b>i</b><span class=\"sep\">, </span><span class=\"anno\">fém. : <span class=\"form\"><i>kahéz</i></span></span>",
+    "headHtml": "<b>-éz</b><span class=\"sep\">, </span><span class=\"mention\">pl.</span> <b>ed</b><span class=\"sep\">, </span><span class=\"mention\">quelquefois</span> <b>i</b>",
     "headForms": [],
-    "annotationsPlain": "fém. : kahéz",
-    "body": "chatte.",
+    "annotationsPlain": "",
+    "body": "fém. : <i>kahéz</i>, chatte.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -90601,7 +90600,7 @@
       "i"
     ],
     "boldSegs": [],
-    "plain": "pl. quelquefois chatte."
+    "plain": "pl. quelquefois fém. : kahéz , chatte."
   },
   {
     "id": 3725,
@@ -163924,10 +163923,11 @@
             "text": "rohkennek",
             "italic": true
           }
-        ]
+        ],
+        "noSep": " "
       }
     ],
-    "headHtml": "<b>kouskadel</b> <span class=\"mention\">(<i>f.</i> pl. <b>-lleu</b>)</span><span class=\"sep\">, </span><i>rohkennek</i>",
+    "headHtml": "<b>kouskadel</b> <span class=\"mention\">(<i>f.</i> pl. <b>-lleu</b>)</span> <i>rohkennek</i>",
     "headForms": [],
     "annotationsPlain": "",
     "body": "apoplexie<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup>.",
@@ -205030,7 +205030,8 @@
             "text": "oah",
             "italic": true
           }
-        ]
+        ],
+        "noSep": " "
       },
       {
         "text": "oh",
@@ -205044,10 +205045,10 @@
         ]
       }
     ],
-    "headHtml": "<b>oheh</b><span class=\"sep\">, </span><i>oahah</i><span class=\"sep\">, </span><i>ohah</i> <span class=\"mention\">(b.-van.)</span><span class=\"sep\">, </span><i>oah</i><span class=\"sep\">, </span><i>oh</i>",
+    "headHtml": "<b>oheh</b><span class=\"sep\">, </span><i>oahah</i><span class=\"sep\">, </span><i>ohah</i> <span class=\"mention\">(b.-van.)</span> <i>oah</i><span class=\"sep\">, </span><i>oh</i><span class=\"sep\">, </span><span class=\"anno\">Loth, <i>m.</i> pl. <span class=\"form\"><b>oheheu</b></span>, <span class=\"form\"><i>oheaheu</i></span> (Ch.), <span class=\"form\"><i>eheh</i></span> (Gr.)</span>",
     "headForms": [],
-    "annotationsPlain": "",
-    "body": "Loth, <i>m.</i> pl. <b>oheheu</b>, <i>oheaheu</i> (Ch.), <i>eheh</i> (Gr.), homme marié, maître, chef de maison.",
+    "annotationsPlain": "loth, m. pl. oheheu, oheaheu (ch.), eheh (gr.)",
+    "body": "homme marié, maître, chef de maison.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -205058,10 +205059,8 @@
       "oah",
       "oh"
     ],
-    "boldSegs": [
-      "oheheu"
-    ],
-    "plain": "(b.-van.) loth, m. pl. oheheu , oheaheu (ch.), eheh (gr.), homme marié, maître, chef de maison."
+    "boldSegs": [],
+    "plain": "(b.-van.) homme marié, maître, chef de maison."
   },
   {
     "id": 8429,
@@ -222657,10 +222656,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>poteranedeu</b><span class=\"sep\">, </span><span class=\"anno\"><i>pl.</i> : <span class=\"form\"><i>a boteranedeu</i></span></span>",
+    "headHtml": "<b>poteranedeu</b><span class=\"sep\">, </span><span class=\"anno\"><i>pl.</i></span>",
     "headForms": [],
-    "annotationsPlain": "pl. : a boteranedeu",
-    "body": "(suer) à grosses gouttes (Ch. ms.).",
+    "annotationsPlain": "pl.",
+    "body": "<i>a boteranedeu</i>, (suer) à grosses gouttes (Ch. ms.).",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -222668,7 +222667,7 @@
       "poteranedeu"
     ],
     "boldSegs": [],
-    "plain": "(suer) à grosses gouttes (ch. ms.)."
+    "plain": "a boteranedeu , (suer) à grosses gouttes (ch. ms.)."
   },
   {
     "id": 9147,
@@ -238684,10 +238683,10 @@
         ]
       }
     ],
-    "headHtml": "<b>saléad</b><span class=\"sep\">, </span><b>saléeu</b><span class=\"sep\">, </span><span class=\"anno\">pl. : <span class=\"form\"><i>ér saléad hont</i></span></span>",
+    "headHtml": "<b>saléad</b><span class=\"sep\">, </span><b>saléeu</b><span class=\"sep\">, </span><span class=\"anno\">pl.</span>",
     "headForms": [],
-    "annotationsPlain": "pl. : ér saléad hont",
-    "body": "à cette époque (Bul.)",
+    "annotationsPlain": "pl.",
+    "body": "<i>ér saléad hont</i>, à cette époque (Bul.)",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -238696,7 +238695,7 @@
       "saléeu"
     ],
     "boldSegs": [],
-    "plain": "à cette époque (bul.)"
+    "plain": "ér saléad hont , à cette époque (bul.)"
   },
   {
     "id": 9780,
