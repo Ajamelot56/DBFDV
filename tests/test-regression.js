@@ -203,7 +203,7 @@ for (const e of run.entries) {
 }
 check('corpus : 11429 articles', run.entries.length === 11429, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '624c39cac5f2a99afe64f111ea142ade147862cb01b3e26fd6b56ac10ebb4141',
+  === 'dafbe53d4c469e75046792550ee660c8ab73b426b0f4936e19cabdd0fc18b8b2',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -540,7 +540,7 @@ check('recherche « i » : balises intactes', /<i><mark>|<b><mark>/.test(rI.html
 check('« a » : seuls les deux articles de la préposition subsistent', (() => {
   const aas = run.entries.filter(e => e.vedette === 'a');
   return aas.length === 2
-    && aas.some(e => /adoucit/.test(e.body))
+    && aas.some(e => /adoucit/.test(e.headHtml) && /^De, depuis/.test(e.body.replace(/<[^>]+>/g, '')))
     && aas.some(e => /sans mutation/.test(e.body));
 })(), 'articles « a » incorrects');
 check('meisklat : « prés. a » en annotation, définition au corps', (() => {
@@ -1341,8 +1341,9 @@ check('hun : hur et hul sont les allomorphes de la même entrée possessive', ((
     && /^notre ;/.test(plainText(e.body)) && /devant 1/.test(plainText(e.headHtml));
 })(), 'article hun incorrect');
 check('m’ : passage absorbé dans me, sans article autonome', (() => {
-  const me = run.entries.find(e => e.vedette === 'me' && /sujet, je :/.test(plainText(e.body)));
-  return !entryByName('m’') && me && /<b>m’<\/b> devant voyelle/.test(me.body);
+  const me = run.entries.find(e => e.vedette === 'me' && /pron\. pers\. sujet,/.test(plainText(e.headHtml)));
+  return !entryByName('m’') && me && /^je :/.test(plainText(me.body))
+    && /<b>m’<\/b> devant voyelle/.test(me.body);
 })(), 'article m’ parasite');
 
 const houAllomorph = run.entries.find(e => e.vedette === 'hou' && e.variants.some(v => v.text === 'hous'));
@@ -1367,7 +1368,8 @@ check('avazé : la mention « et devant voyelle » est conservée dans le titre'
 })(), 'mention avazé perdue');
 const haEntries = run.entries.filter(e => e.vedette === 'ha');
 check('ha : les mentions allomorphes restent dans les titres', (() => {
-  return haEntries.some(e => /^qui adoucit/.test(plainText(e.body)) && /devant voyelle ou h muet/.test(plainText(e.headHtml)))
+  return haEntries.some(e => /qui adoucit/.test(plainText(e.headHtml)) && /^Ton/.test(plainText(e.body))
+      && /devant voyelle ou h muet/.test(plainText(e.headHtml)))
     && haEntries.some(e => /^Et\./.test(plainText(e.body)) && /hag/.test(plainText(e.headHtml))
       && /devant consonnes/.test(plainText(e.headHtml)) && /devant voyelles/.test(plainText(e.headHtml)));
 })(), 'mentions ha incorrectes');
@@ -2011,6 +2013,58 @@ check('méz : les formes après l’expression restent dans le corps', (() => {
     && plainText(e.body).includes('pl. mézeu, champs, campagne')
     && !plainText(e.headHtml).includes('mézeu');
 })(), entryByName('méz') ? plainText(entryByName('méz').headHtml) + ' | ' + plainText(entryByName('méz').body) : 'article absent');
+
+// 63. corrections de la passe d'audit
+check('-ous : la notice de catégorie précède la définition, les formes suivent', (() => {
+  const e = entryByName('-ous');
+  return e && plainText(e.headHtml) === '-ous, adj. et subst.'
+    && plainText(e.body).startsWith('indiquant d’ordinaire une mauvaise qualité')
+    && plainText(e.body).includes('pl. ed, f. -el, pl. -elled.')
+    && !plainText(e.headHtml).includes('pl. ed');
+})(), entryByName('-ous') ? plainText(entryByName('-ous').headHtml) + ' | ' + plainText(entryByName('-ous').body) : 'article absent');
+check('suff. reste dans le corps des articles de suffixe', (() => {
+  const expected = new Map([[56, '-ad'], [58, '-ad'], [5501, '-iad'], [8426, '-oh'], [8427, '-oh'],
+    [8441, '-on'], [8443, '-oni'], [11367, '-vet'], [11425, '-zont']]);
+  return [...expected].every(([id, name]) => {
+    const e = run.entries.find(x => x.id === id);
+    return e && e.vedette === name && plainText(e.body).startsWith('suff.')
+      && !plainText(e.headHtml).includes('suff.');
+  });
+})(), 'une notice suff. a été déplacée dans le titre');
+check('aucun titre ne se termine par une virgule orpheline', (() => {
+  const bad = run.entries.filter(e => /<i>[^<]*,\s*<\/i>(?:<\/span>)+\s*$/.test(e.headHtml));
+  return bad.length === 0;
+})(), run.entries.filter(e => /<i>[^<]*,\s*<\/i>(?:<\/span>)+\s*$/.test(e.headHtml)).map(e => e.vedette).join(','));
+check('guerhid : la cible du lien est celle de son libellé', (() => {
+  const e = entryByName('gourhed');
+  return e && /data-q="guerhid"[^>]*>guerhid<\/a>/.test(e.body)
+    && !/data-q="gourhed"[^>]*>guerhid<\/a>/.test(e.body);
+})(), entryByName('gourhed') ? entryByName('gourhed').body.slice(-250) : 'article absent');
+
+// 64. mentions linguistiques déplacées en en-tête
+check('mentions de mutation en en-tête, definitions au corps', (() => {
+  const ids = [0, 2114, 2329, 3090, 3396, 3459, 5061, 5089, 5090, 5195, 5302, 5475, 8679, 9405, 9406, 9408, 10251];
+  return ids.every(id => {
+    const e = run.entries.find(x => x.id === id);
+    return e && /adoucit|aspire|renforce|affaiblit|adoucissant/.test(plainText(e.headHtml))
+      && !/^(?:particule\s+)?(?:qui\s+|adoucissant)/.test(plainText(e.body));
+  });
+})(), 'une mention de mutation est restée au corps');
+check('mentions de temps en en-tête après une notice verbale', (() => {
+  const ids = [1010, 2212, 3289, 6143, 8397, 8403, 10191, 10228];
+  return ids.every(id => {
+    const e = run.entries.find(x => x.id === id);
+    return e && /à l[’']/.test(plainText(e.headHtml)) && !/^à l[’']/.test(plainText(e.body));
+  });
+})(), 'une mention de temps est restée au corps');
+check('notices de rôle de pronom en en-tête', (() => {
+  const ids = [3540, 5196, 5360, 5384, 5513, 7727, 7728, 8437, 8439, 10699, 10700];
+  return ids.every(id => {
+    const e = run.entries.find(x => x.id === id);
+    return e && /pron\./.test(plainText(e.headHtml))
+      && !/^(?:compl[ée]ment|r[ée]gime de pr[ée]p\.|sujet|expl[ée]tif|emphatique)/.test(plainText(e.body));
+  });
+})(), 'une notice de rôle est restée au corps');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

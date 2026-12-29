@@ -1645,11 +1645,120 @@ function splitBodyAnnotation(core) {
     return split;
 }
 
+// Trouve la fin d'une annotation linguiste en début de corps. Les points
+// suivis d'une minuscule sont des abréviations ; une majuscule, « || » ou la
+// fin du texte marquent la définition qui suit.
+function leadingDelimiterEnd(html, colon) {
+    for (let i = 0; i < html.length; i++) {
+        if (html[i] === '<') {
+            const close = html.indexOf('>', i);
+            if (close >= 0) { i = close; continue; }
+        }
+        const ch = html[i];
+        if (colon && ch === ':') return i + 1;
+        if (!colon && /[.!?]/.test(ch)
+            && /^\s*(?:\|\||\p{Lu}|$)/u.test(html.slice(i + 1))) return i + 1;
+    }
+    return -1;
+}
+
+function takeLeadingLanguageMention(a) {
+    const body = String(a.body || '');
+    const head = headText(a.headHtml || '');
+    let m, end;
+    // Mutations : la phrase entière est une annotation, pas la définition.
+    if (/^(?:particule\s+)?(?:qui\s+(?:adoucit|aspire|renforce|affaiblit)|qui\s+se\s+met\s+avant\s+le\s+nom|adoucissant)\b/i.test(body)) {
+        const sentenceEnd = leadingDelimiterEnd(body, false);
+        const colonEnd = leadingDelimiterEnd(body, true);
+        end = colonEnd > 0 && (sentenceEnd < 0 || colonEnd < sentenceEnd) ? colonEnd : sentenceEnd;
+        if (end > 0) {
+            const rest = body.slice(end).replace(/^\s+/, '').replace(/^\|\|\s*/, '');
+            const mention = colonEnd > 0 && (sentenceEnd < 0 || colonEnd < sentenceEnd)
+                ? body.slice(0, end)
+                : body.slice(0, end).replace(/[.!?]$/, '');
+            return { mention, rest };
+        }
+    }
+    // Temps grammaticaux après une notice verbale (« v. à l’ind. prés. »).
+    if (/\bv\./i.test(head)) {
+        m = body.match(/^à\s+l[’'](?:ind\.\s+prés\.|impér\.|imparf\.|impf\.|aoriste)(?=\s|[,;:])/i);
+        if (m) {
+            end = m[0].length;
+            const tail = body.slice(end).match(/^\s*[,;:]/);
+            if (tail) end += tail[0].length;
+            return { mention: body.slice(0, end), rest: body.slice(end).replace(/^\s+/, '') };
+        }
+    }
+    if (!/\bpron\./i.test(head)) return null;
+    // Qualificatifs de pronoms (« pron. pers. emphatique », « explétif… »).
+    if (/^(?:expl[ée]tif|emphatique)\b/i.test(body)) {
+        const sentenceEnd = leadingDelimiterEnd(body, false);
+        const colonEnd = leadingDelimiterEnd(body, true);
+        end = colonEnd > 0 && (sentenceEnd < 0 || colonEnd < sentenceEnd) ? colonEnd : sentenceEnd;
+        if (end > 0) {
+            const rest = body.slice(end).replace(/^\s+/, '');
+            const mention = colonEnd > 0 && (sentenceEnd < 0 || colonEnd < sentenceEnd)
+                ? body.slice(0, end)
+                : body.slice(0, end).replace(/[.!?]$/, '');
+            return { mention, rest };
+        }
+    }
+    if (/^compl[ée]ment,/i.test(body)) {
+        end = leadingDelimiterEnd(body, true);
+        if (end > 0) return { mention: body.slice(0, end), rest: body.slice(end).replace(/^\s+/, '') };
+    }
+    m = body.match(/^compl[ée]ment de pr[ée]p(?:os)?\./i)
+        || body.match(/^r[ée]gime de pr[ée]p(?:<[^>]+>)*\.(?:\s*<[^>]+>)*/i)
+        || body.match(/^sujet\s*[,;]/i);
+    if (m) return { mention: m[0], rest: body.slice(m[0].length).replace(/^\s+/, '') };
+    return null;
+}
+
+function appendLanguageMention(a, mention) {
+    const plain = referencePlain(mention).replace(/\s+([,;.])/g, '$1').trim().toLowerCase();
+    if (!a.annotationsHtml) {
+        a.headHtml = (a.headHtml || '') + '<span class="sep">, </span><span class="anno">' + mention + '</span>';
+        a.annotationsHtml = mention;
+        a.annotationsPlain = plain;
+        return;
+    }
+    const htmlJoiner = /\s$/.test(headText(a.annotationsHtml)) ? '' : ' ';
+    const plainJoiner = a.annotationsPlain && !/\s$/.test(a.annotationsPlain) ? ' ' : '';
+    a.annotationsHtml += htmlJoiner + mention;
+    a.annotationsPlain = ((a.annotationsPlain || '') + plainJoiner + plain).trim();
+    const close = a.headHtml.lastIndexOf('</span>');
+    if (close >= 0) a.headHtml = a.headHtml.slice(0, close) + htmlJoiner + mention + a.headHtml.slice(close);
+    else a.headHtml += htmlJoiner + mention;
+}
+
 // Remonte les notices de genre et de nombre et leurs formes en gras qui
 // commencent un segment de corps. Les participes, notices verbales, formes
 // lexicales en italique et annotations incertaines restent au corps.
 function moveBodySeriesAnnotations(articles) {
     for (const a of articles) {
+        // Le métalangage du suffixe reste intact avec sa définition.
+        if (/^(?:<i>)?suff\./i.test(a.body || '')) continue;
+        const languageMention = takeLeadingLanguageMention(a);
+        if (languageMention) {
+            appendLanguageMention(a, languageMention.mention);
+            a.body = languageMention.rest;
+            continue;
+        }
+        // Une notice de catégorie en texte simple (« adj. et subst. ») suit
+        // directement la vedette. La déplacer avec sa coordination, sans
+        // remonter les formes qui apparaissent plus loin dans la source.
+        const leadingCategory = a.body && a.body.match(/^(adj\.\s+et\s+subst\.)\s*/i);
+        if (leadingCategory) {
+            const label = leadingCategory[1]
+                .replace(/adj\./i, '<i>adj.</i>')
+                .replace(/subst\./i, '<i>subst.</i>');
+            a.headHtml = (a.headHtml || '') + '<span class="sep">, </span><span class="anno">' + label + '</span>';
+            a.annotationsHtml = (a.annotationsHtml ? a.annotationsHtml + ' ' : '') + label;
+            a.annotationsPlain = ((a.annotationsPlain ? a.annotationsPlain + ' ' : '')
+                + leadingCategory[1]).trim().toLowerCase();
+            a.body = a.body.slice(leadingCategory[0].length).replace(/^[\s,;:]+/, '');
+            continue;
+        }
         // Une tête coordonnée avec une forme lexicale (« adj. et barùeg »)
         // est déjà dans l'ordre de la source : ne pas remonter ensuite des
         // formes placées après sa définition. Une simple coordination de
@@ -2614,6 +2723,13 @@ function annotateRefs(articles) {
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'ñ')
         .replace(/[‐‑‒–—−]/g, '-').replace(/-/g, '').replace(/['’]/g, '')
         .replace(/\s+/g, ' ').trim();
+    // Si la forme résolue désigne l'article courant sous une autre graphie,
+    // la requête doit rester celle du libellé visible, pas le titre canonique.
+    const bodyLink = (article, target, label) => {
+        const query = target.toLowerCase() === article.vedette.toLowerCase()
+            && linkKey(target) !== linkKey(label) ? label : target;
+        return linkTo(query, label);
+    };
     const registerForm = (form, target) => {
         if (!form) return;
         const exact = form.toLowerCase();
@@ -2655,15 +2771,15 @@ function annotateRefs(articles) {
         a.body = a.body.replace(coordinationPattern,
             (m, voir, open1, word1, close1, conjunction, open2, word2, close2) => {
                 const target1 = resolveForm(word1), target2 = resolveForm(word2);
-                return voir + open1 + (target1 ? linkTo(target1, word1) : word1) + close1
-                    + conjunction + open2 + (target2 ? linkTo(target2, word2) : word2) + close2;
+                return voir + open1 + (target1 ? bodyLink(a, target1, word1) : word1) + close1
+                    + conjunction + open2 + (target2 ? bodyLink(a, target2, word2) : word2) + close2;
             });
         a.body = a.body.replace(multiWordPattern, (m, voir, openTag, phrase) => {
             // « Voir X et Y » : la coordination a été traitée séparément.
             if (/\s+(?:et|ou)\s+/i.test(phrase)) return m;
             const target = expressionTarget(phrase);
             if (!target) return m;
-            return voir + openTag + linkTo(target, phrase);
+            return voir + openTag + bodyLink(a, target, phrase);
         });
         a.body = a.body.replace(/(\b[Vv]oir\s+(?:aussi\s+)?)((?:<[^>]+>)*)(-?\p{L}[\p{L}'’\-]*)((?:<\/[^>]+>)*)/gu,
             (m, voir, openTags, word, closeTags) => {
@@ -2671,7 +2787,7 @@ function annotateRefs(articles) {
                 if (/<a\b/.test(openTags)) return m;
                 const target = resolveForm(word);
                 if (!target) return m;
-                return voir + openTags + linkTo(target, word) + closeTags;
+                return voir + openTags + bodyLink(a, target, word) + closeTags;
             });
     }
     // articles par paragraphe, dans l'ordre du document
@@ -3077,6 +3193,9 @@ function splitAnnotations(html) {
             }
             break;
         }
+        // Un « suff. » seul est le début du métalangage du suffixe, pas une
+        // notice autonome : son complément reste avec lui dans le corps.
+        if (t.type === 'i' && t.text.trim().toLowerCase() === 'suff.') break;
         if (t.type === 'i' && isAnnoLabel(t.text) && !isHumForm(t.text)) {
             consumedEnd = t.end; i++; inForms = FORM_NOTICE.test(t.text.trim()); lastNotice = t.text.trim();
             continue;
@@ -3659,7 +3778,25 @@ function check(articles, term) {
 
 // ------------------------------------------------------------------ HTML
 
+function trimHeadTerminalComma(html) {
+    return String(html || '')
+        .replace(/<i>([^<]*?),\s*<\/i>((?:<\/span>|\s)*)$/, (whole, text, tail) =>
+            (text.trim() ? '<i>' + text + '</i>' : '') + tail);
+}
+
+function trimHeadTerminalCommas(articles) {
+    for (const a of articles) {
+        const headBefore = a.headHtml, annotationsBefore = a.annotationsHtml;
+        a.headHtml = trimHeadTerminalComma(a.headHtml);
+        if (a.annotationsHtml) a.annotationsHtml = trimHeadTerminalComma(a.annotationsHtml);
+        if (a.annotationsPlain && (a.headHtml !== headBefore || a.annotationsHtml !== annotationsBefore)) {
+            a.annotationsPlain = a.annotationsPlain.replace(/,\s*$/, '');
+        }
+    }
+}
+
 function generateHTML(articles, notes) {
+    trimHeadTerminalCommas(articles);
     prepareHeadForms(articles);
     // annotations « skrid orin » : le texte d'origine corrigé par F. Louis est
     // entre crochets avec la marque « so » (« ouf ![ouf ! so] ») — rendu en

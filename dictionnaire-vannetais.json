@@ -6,10 +6,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>a</b><span class=\"sep\">, </span><span class=\"anno\"><i>prép. </i></span>",
+    "headHtml": "<b>a</b><span class=\"sep\">, </span><span class=\"anno\"><i>prép. </i> qui adoucit d’ordinairement la consonne muable suivante, sauf dans <i>me</i>, <i>te</i>, et quelquefois <i>monet</i></span>",
     "headForms": [],
-    "annotationsPlain": "prép.",
-    "body": "qui adoucit d’ordinairement la consonne muable suivante, sauf dans <i>me</i>, <i>te</i>, et quelquefois <i>monet</i>. || De, depuis, dès. || Dans beaucoup de locutions, ce mot se traduit : à, par ; ou bien il forme des adverbes : <i>a dri blank er livr</i>, à trois sous la livre ; <i>a hoahan ma hell</i>, (il fait) le plus mal qu’il peut ; <i>a rid kaer</i>, en courant ; <i>braù a jau</i>, un beau cheval ! <i>seih a vugalé</i>, sept enfants ; <i>nen des ket a dostat</i>, il n’y a pas moyen d’approcher. – Ce mot est quelquefois omis : <i>‘ben</i> ou <i>aben</i>, tout droit.",
+    "annotationsPlain": "prép. qui adoucit d’ordinairement la consonne muable suivante, sauf dans me, te, et quelquefois monet",
+    "body": "De, depuis, dès. || Dans beaucoup de locutions, ce mot se traduit : à, par ; ou bien il forme des adverbes : <i>a dri blank er livr</i>, à trois sous la livre ; <i>a hoahan ma hell</i>, (il fait) le plus mal qu’il peut ; <i>a rid kaer</i>, en courant ; <i>braù a jau</i>, un beau cheval ! <i>seih a vugalé</i>, sept enfants ; <i>nen des ket a dostat</i>, il n’y a pas moyen d’approcher. – Ce mot est quelquefois omis : <i>‘ben</i> ou <i>aben</i>, tout droit.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -17,7 +17,7 @@
       "a"
     ],
     "boldSegs": [],
-    "plain": "qui adoucit d’ordinairement la consonne muable suivante, sauf dans me , te , et quelquefois monet . || de, depuis, dès. || dans beaucoup de locutions, ce mot se traduit : à, par ; ou bien il forme des adverbes : a dri blank er livr , à trois sous la livre ; a hoahan ma hell , (il fait) le plus mal qu’il peut ; a rid kaer , en courant ; braù a jau , un beau cheval ! seih a vugalé , sept enfants ; nen des ket a dostat , il n’y a pas moyen d’approcher. – ce mot est quelquefois omis : ‘ben ou aben , tout droit."
+    "plain": "de, depuis, dès. || dans beaucoup de locutions, ce mot se traduit : à, par ; ou bien il forme des adverbes : a dri blank er livr , à trois sous la livre ; a hoahan ma hell , (il fait) le plus mal qu’il peut ; a rid kaer , en courant ; braù a jau , un beau cheval ! seih a vugalé , sept enfants ; nen des ket a dostat , il n’y a pas moyen d’approcher. – ce mot est quelquefois omis : ‘ben ou aben , tout droit."
   },
   {
     "id": 1,
@@ -1254,10 +1254,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>-ad</b><span class=\"sep\">, </span><span class=\"anno\"><i>suff.</i></span>",
+    "headHtml": "<b>-ad</b>",
     "headForms": [],
-    "annotationsPlain": "suff.",
-    "body": "de collectifs : <i>grouiad</i>, les racines d’un arbre, sing. <i>grouien</i>, une racine ; pl. <i>grouienneu</i>, plusieurs racines ; la distinction n’est pas toujours observée : <i>kerdad, </i>des cordes ; <i>ruskad</i> et <i>ruskenneu</i>, des ruches. Ce suffixe, avec plur. <b>eu</b> et le genre du simple, indique la plénitude, la contenance : <i>rusken, f. </i>ruche<i>, ruskennad, </i>ruchée ; <i>ur blankad bara, </i>pour un sou de pain ; <i>tregondad, </i>trentaine ; ou un coup : <i>jotad</i>, coup sur la joue.",
+    "annotationsPlain": "",
+    "body": "<i>suff.</i> de collectifs : <i>grouiad</i>, les racines d’un arbre, sing. <i>grouien</i>, une racine ; pl. <i>grouienneu</i>, plusieurs racines ; la distinction n’est pas toujours observée : <i>kerdad, </i>des cordes ; <i>ruskad</i> et <i>ruskenneu</i>, des ruches. Ce suffixe, avec plur. <b>eu</b> et le genre du simple, indique la plénitude, la contenance : <i>rusken, f. </i>ruche<i>, ruskennad, </i>ruchée ; <i>ur blankad bara, </i>pour un sou de pain ; <i>tregondad, </i>trentaine ; ou un coup : <i>jotad</i>, coup sur la joue.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -1267,7 +1267,7 @@
     "boldSegs": [
       "eu"
     ],
-    "plain": "de collectifs : grouiad , les racines d’un arbre, sing. grouien , une racine ; pl. grouienneu , plusieurs racines ; la distinction n’est pas toujours observée : kerdad, des cordes ; ruskad et ruskenneu , des ruches. ce suffixe, avec plur. eu et le genre du simple, indique la plénitude, la contenance : rusken, f. ruche , ruskennad, ruchée ; ur blankad bara, pour un sou de pain ; tregondad, trentaine ; ou un coup : jotad , coup sur la joue."
+    "plain": "suff. de collectifs : grouiad , les racines d’un arbre, sing. grouien , une racine ; pl. grouienneu , plusieurs racines ; la distinction n’est pas toujours observée : kerdad, des cordes ; ruskad et ruskenneu , des ruches. ce suffixe, avec plur. eu et le genre du simple, indique la plénitude, la contenance : rusken, f. ruche , ruskennad, ruchée ; ur blankad bara, pour un sou de pain ; tregondad, trentaine ; ou un coup : jotad , coup sur la joue."
   },
   {
     "id": 57,
@@ -1296,10 +1296,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>-ad</b><span class=\"sep\">, </span><span class=\"anno\"><i>suff.</i></span>",
+    "headHtml": "<b>-ad</b>",
     "headForms": [],
-    "annotationsPlain": "suff.",
-    "body": "d’ethniques : <i>Guernad, </i>habitant de Guern ; <i>Klégerégad</i> habitant de Cléguérec (se dit quelquefois sur la limite du haut et du bas vannetais ; mériterait d’être généralisé).",
+    "annotationsPlain": "",
+    "body": "<i>suff.</i> d’ethniques : <i>Guernad, </i>habitant de Guern ; <i>Klégerégad</i> habitant de Cléguérec (se dit quelquefois sur la limite du haut et du bas vannetais ; mériterait d’être généralisé).",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -1307,7 +1307,7 @@
       "-ad"
     ],
     "boldSegs": [],
-    "plain": "d’ethniques : guernad, habitant de guern ; klégerégad habitant de cléguérec (se dit quelquefois sur la limite du haut et du bas vannetais ; mériterait d’être généralisé)."
+    "plain": "suff. d’ethniques : guernad, habitant de guern ; klégerégad habitant de cléguérec (se dit quelquefois sur la limite du haut et du bas vannetais ; mériterait d’être généralisé)."
   },
   {
     "id": 59,
@@ -1802,9 +1802,9 @@
         ]
       }
     ],
-    "headHtml": "<b>aer</b><span class=\"sep\">, </span><i>èr</i><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>on</b></span>, <span class=\"form\"><i>ed, </i></span></span>",
+    "headHtml": "<b>aer</b><span class=\"sep\">, </span><i>èr</i><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>on</b></span>, <span class=\"form\"><i>ed</i></span></span>",
     "headForms": [],
-    "annotationsPlain": "f. pl. on, ed,",
+    "annotationsPlain": "f. pl. on, ed",
     "body": "couleuvre, serpent ; <i>aer-deur, </i>couleuvre d’eau.",
     "notesHtml": "",
     "notesPlain": "",
@@ -4999,9 +4999,9 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>amarereh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m. </i>pl.<i> </i><span class=\"form\"><b>eu</b></span><i>, </i></span>",
+    "headHtml": "<b>amarereh</b><span class=\"sep\">, </span><span class=\"anno\"><i>m. </i>pl.<i> </i><span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. pl. eu,",
+    "annotationsPlain": "m. pl. eu",
     "body": "amarrage.",
     "notesHtml": "",
     "notesPlain": "",
@@ -5237,9 +5237,9 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>amezeg</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<i> </i><span class=\"form\"><b>amizion</b></span><i>, </i></span>",
+    "headHtml": "<b>amezeg</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<i> </i><span class=\"form\"><b>amizion</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. pl. amizion,",
+    "annotationsPlain": "m. pl. amizion",
     "body": "voisin, <i>f. </i><b>amezegéz</b>, pl.<i> </i><b>ed</b><i>, </i>amie.",
     "notesHtml": "",
     "notesPlain": "",
@@ -5272,9 +5272,9 @@
         ]
       }
     ],
-    "headHtml": "<b>amezegeh</b><span class=\"sep\">, </span><b>amizegeah</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span><i>, </i></span>",
+    "headHtml": "<b>amezegeh</b><span class=\"sep\">, </span><b>amizegeah</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "f. pl. eu,",
+    "annotationsPlain": "f. pl. eu",
     "body": "voisinage, contiguïté.",
     "notesHtml": "",
     "notesPlain": "",
@@ -5424,9 +5424,9 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>ami</b><span class=\"sep\">, </span><span class=\"anno\"><i> m.</i> pl. <span class=\"form\"><b>ed</b></span><i>, </i></span>",
+    "headHtml": "<b>ami</b><span class=\"sep\">, </span><span class=\"anno\"><i> m.</i> pl. <span class=\"form\"><b>ed</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. pl. ed,",
+    "annotationsPlain": "m. pl. ed",
     "body": "ami, <i>f.</i> éz, pl.<b> ed</b>.",
     "notesHtml": "",
     "notesPlain": "",
@@ -5466,9 +5466,9 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>amid</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span><i>, </i></span>",
+    "headHtml": "<b>amid</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. pl. eu,",
+    "annotationsPlain": "m. pl. eu",
     "body": "amict<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup>.",
     "notesHtml": "<div class=\"note\" data-n=\"1\"><span class=\"n-n\">1</span><b>amict</b> : Linge bénit que le prêtre met sur ses épaules pour dire la messe.</div>",
     "notesPlain": "amict : linge bénit que le prêtre met sur ses épaules pour dire la messe.",
@@ -5561,9 +5561,9 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>amoèdaj</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> <span class=\"form\"><b>amoèdigeh</b></span><i>, f.</i> pl. <span class=\"form\"><b>eu</b></span><i>, </i></span>",
+    "headHtml": "<b>amoèdaj</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> <span class=\"form\"><b>amoèdigeh</b></span><i>, f.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. amoèdigeh, f. pl. eu,",
+    "annotationsPlain": "m. amoèdigeh, f. pl. eu",
     "body": "sottise, niaiserie, bêtise, folie.",
     "notesHtml": "",
     "notesPlain": "",
@@ -5633,9 +5633,9 @@
         ]
       }
     ],
-    "headHtml": "<b>amonen</b><span class=\"sep\">, </span><b>amenen</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-nneu</b></span><i>, </i></span>",
+    "headHtml": "<b>amonen</b><span class=\"sep\">, </span><b>amenen</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-nneu</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. pl. -nneu,",
+    "annotationsPlain": "m. pl. -nneu",
     "body": "beurre.",
     "notesHtml": "",
     "notesPlain": "",
@@ -5666,9 +5666,9 @@
         ]
       }
     ],
-    "headHtml": "<b>amonennaour</b><span class=\"sep\">, </span><i>amonaour</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-arion</b></span><i>, </i></span>",
+    "headHtml": "<b>amonennaour</b><span class=\"sep\">, </span><i>amonaour</i><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>-arion</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. pl. -arion,",
+    "annotationsPlain": "m. pl. -arion",
     "body": "beurrier, marchand de beurre.",
     "notesHtml": "",
     "notesPlain": "",
@@ -5720,9 +5720,9 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>amors</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<i> </i><span class=\"form\"><b>eu</b></span><i>, </i></span>",
+    "headHtml": "<b>amors</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl.<i> </i><span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. pl. eu,",
+    "annotationsPlain": "m. pl. eu",
     "body": "amorce d’arme à l’eu.",
     "notesHtml": "",
     "notesPlain": "",
@@ -5846,9 +5846,9 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>amur</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span><i>, </i></span>",
+    "headHtml": "<b>amur</b><span class=\"sep\">, </span><span class=\"anno\"><i>m.</i> pl. <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
-    "annotationsPlain": "m. pl. eu,",
+    "annotationsPlain": "m. pl. eu",
     "body": "amure<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup> ; <i>adj.</i> (terre) friable.",
     "notesHtml": "<div class=\"note\" data-n=\"1\"><span class=\"n-n\">1</span><b>amure</b> : <i>Terme de marine.</i> Cordage fixant le point d’en bas, nommé point d’amure, d’une basse voile qui se trouve au vent (voy. ÉCOUTE).</div>",
     "notesPlain": "amure : terme de marine. cordage fixant le point d’en bas, nommé point d’amure, d’une basse voile qui se trouve au vent (voy. écoute).",
@@ -23248,10 +23248,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>ben</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i></span>",
+    "headHtml": "<b>ben</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i> à l’aoriste,</span>",
     "headForms": [],
-    "annotationsPlain": "v.",
-    "body": "à l’aoriste, je serais, je suis habituellement, <i>mar bé</i>, s’il est ; <i>mar em bé</i>, <i>mar ‘bé mé</i>, si j’ai (habituellement) ; <i>bes</i>, tu es ; <i>bemb</i>, nous sommes ; <i>beh</i>, <i>beah</i>, vous êtes ; <i>bent</i>, ils sont, on dit aussi <i>e vant</i> ; <i>bér</i>, <i>e vér</i>, on est (habituellement). <i>Bes</i>, <i>bemb</i>, <i>beh</i> ou <i>beah</i>, ont encore le sens de l’impératif : sois, soyons, soyez. Alors il vaut mieux employer <i>beemb</i>, <i>beeh</i>.",
+    "annotationsPlain": "v. à l’aoriste,",
+    "body": "je serais, je suis habituellement, <i>mar bé</i>, s’il est ; <i>mar em bé</i>, <i>mar ‘bé mé</i>, si j’ai (habituellement) ; <i>bes</i>, tu es ; <i>bemb</i>, nous sommes ; <i>beh</i>, <i>beah</i>, vous êtes ; <i>bent</i>, ils sont, on dit aussi <i>e vant</i> ; <i>bér</i>, <i>e vér</i>, on est (habituellement). <i>Bes</i>, <i>bemb</i>, <i>beh</i> ou <i>beah</i>, ont encore le sens de l’impératif : sois, soyons, soyez. Alors il vaut mieux employer <i>beemb</i>, <i>beeh</i>.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -23259,7 +23259,7 @@
       "ben"
     ],
     "boldSegs": [],
-    "plain": "à l’aoriste, je serais, je suis habituellement, mar bé , s’il est ; mar em bé , mar ‘bé mé , si j’ai (habituellement) ; bes , tu es ; bemb , nous sommes ; beh , beah , vous êtes ; bent , ils sont, on dit aussi e vant ; bér , e vér , on est (habituellement). bes , bemb , beh ou beah , ont encore le sens de l’impératif : sois, soyons, soyez. alors il vaut mieux employer beemb , beeh ."
+    "plain": "je serais, je suis habituellement, mar bé , s’il est ; mar em bé , mar ‘bé mé , si j’ai (habituellement) ; bes , tu es ; bemb , nous sommes ; beh , beah , vous êtes ; bent , ils sont, on dit aussi e vant ; bér , e vér , on est (habituellement). bes , bemb , beh ou beah , ont encore le sens de l’impératif : sois, soyons, soyez. alors il vaut mieux employer beemb , beeh ."
   },
   {
     "id": 1011,
@@ -51623,10 +51623,13 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>de</b><span class=\"sep\">, </span><span class=\"anno\"><i>prép.</i></span>",
-    "headForms": [],
-    "annotationsPlain": "prép.",
-    "body": "qui adoucit, sauf devant <i>me</i>, mon, me, et quelquefois <i>monet</i>, aller. A ; de ; par ; <i>de ivet</i> ou <i>d’ivet</i>, (donner) à boire ; <i>de ben</i>, au bout de ; (venir) à bout (<i>a</i>, de) ; <i>mab de Vari</i>, fils de Marie ; <i>lahet d’un faul fuzilh</i>, tué d’un coup de fusil ; <i>grouiet d’er stertan</i>, cousu très solidement ; <i>guéh d’er huéh</i>, à tour de rôle. <i>D’ein, d’eign, à moi ; d’is, </i> <i>d’es, d’as, d’id, d’idté,</i> à toi ; <i>dehou</i>, <i>dehon</i>, à lui ; <i>dehi</i>, à elle ; <i>d’emb</i>, à nous ; <i>d’oh, d’eoh</i>, à vous ; <i>dehé</i>, à eux.",
+    "headHtml": "<b>de</b><span class=\"sep\">, </span><span class=\"anno\"><i>prép.</i> qui adoucit, sauf devant <span class=\"form\"><i>me</i></span>, mon, me, et quelquefois <span class=\"form\"><i>monet</i></span>, aller</span>",
+    "headForms": [
+      "me",
+      "monet"
+    ],
+    "annotationsPlain": "prép. qui adoucit, sauf devant me, mon, me, et quelquefois monet, aller",
+    "body": "A ; de ; par ; <i>de ivet</i> ou <i>d’ivet</i>, (donner) à boire ; <i>de ben</i>, au bout de ; (venir) à bout (<i>a</i>, de) ; <i>mab de Vari</i>, fils de Marie ; <i>lahet d’un faul fuzilh</i>, tué d’un coup de fusil ; <i>grouiet d’er stertan</i>, cousu très solidement ; <i>guéh d’er huéh</i>, à tour de rôle. <i>D’ein, d’eign, à moi ; d’is, </i> <i>d’es, d’as, d’id, d’idté,</i> à toi ; <i>dehou</i>, <i>dehon</i>, à lui ; <i>dehi</i>, à elle ; <i>d’emb</i>, à nous ; <i>d’oh, d’eoh</i>, à vous ; <i>dehé</i>, à eux.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -51634,7 +51637,7 @@
       "de"
     ],
     "boldSegs": [],
-    "plain": "qui adoucit, sauf devant me , mon, me, et quelquefois monet , aller. a ; de ; par ; de ivet ou d’ivet , (donner) à boire ; de ben , au bout de ; (venir) à bout ( a , de) ; mab de vari , fils de marie ; lahet d’un faul fuzilh , tué d’un coup de fusil ; grouiet d’er stertan , cousu très solidement ; guéh d’er huéh , à tour de rôle. d’ein, d’eign, à moi ; d’is, d’es, d’as, d’id, d’idté, à toi ; dehou , dehon , à lui ; dehi , à elle ; d’emb , à nous ; d’oh, d’eoh , à vous ; dehé , à eux."
+    "plain": "a ; de ; par ; de ivet ou d’ivet , (donner) à boire ; de ben , au bout de ; (venir) à bout ( a , de) ; mab de vari , fils de marie ; lahet d’un faul fuzilh , tué d’un coup de fusil ; grouiet d’er stertan , cousu très solidement ; guéh d’er huéh , à tour de rôle. d’ein, d’eign, à moi ; d’is, d’es, d’as, d’id, d’idté, à toi ; dehou , dehon , à lui ; dehi , à elle ; d’emb , à nous ; d’oh, d’eoh , à vous ; dehé , à eux."
   },
   {
     "id": 2115,
@@ -54161,10 +54164,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>dés</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i></span>",
+    "headHtml": "<b>dés</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i> à l’impér.,</span>",
     "headForms": [],
-    "annotationsPlain": "v.",
-    "body": "à l’impér., viens.",
+    "annotationsPlain": "v. à l’impér.,",
+    "body": "viens.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -54172,7 +54175,7 @@
       "dés"
     ],
     "boldSegs": [],
-    "plain": "à l’impér., viens."
+    "plain": "viens."
   },
   {
     "id": 2213,
@@ -56991,10 +56994,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>diar</b><span class=\"sep\">, </span><span class=\"anno\"><i>prép. </i></span>",
+    "headHtml": "<b>diar</b><span class=\"sep\">, </span><span class=\"anno\"><i>prép. </i> qui adoucit</span>",
     "headForms": [],
-    "annotationsPlain": "prép.",
-    "body": "qui adoucit. De sur : <i>lansein diàr ar galon</i>, rendre, vomir ce qu’on a sur l’estomac ; <i>rein diar é viùans</i>, donner (qq. ch.), faire une aumône prélevée sur sa nourriture ; <i>tud diar er mézeu</i>, hommes des champs ; sur, en marchant sur : <i>diar zoar</i>, par terre ; après : <i>diar nezé</i>, dès lors ; <i>en dé diar arhoah</i>, après-demain ; <i>diar saù er gospereu</i>, à l’issue des vêpres ; d’après, en suivant l’exemple de ; <i>a ziar</i>, d’après ; au sujet de, à cause de ; <i>a ziar er groéz</i>, (descendre) de la croix ; <i>a ziar er lein</i>, du haut (d’une montagne) ; <i>a ziar en erùi</i>, (ramasser les blés) sur les sillons ; <i>a ziar en doar</i>, (les hommes) qui sont sur la terre ; <i>a ziar dro</i>, (les gens) d’alentour, des environs ; <i>a ziar er mor</i>, (Jésus approchait) en marchant sur la mer (<i>Hist. sant</i>. 101) ; <i>a ziar nezé</i>, dès lors, désormais.",
+    "annotationsPlain": "prép. qui adoucit",
+    "body": "De sur : <i>lansein diàr ar galon</i>, rendre, vomir ce qu’on a sur l’estomac ; <i>rein diar é viùans</i>, donner (qq. ch.), faire une aumône prélevée sur sa nourriture ; <i>tud diar er mézeu</i>, hommes des champs ; sur, en marchant sur : <i>diar zoar</i>, par terre ; après : <i>diar nezé</i>, dès lors ; <i>en dé diar arhoah</i>, après-demain ; <i>diar saù er gospereu</i>, à l’issue des vêpres ; d’après, en suivant l’exemple de ; <i>a ziar</i>, d’après ; au sujet de, à cause de ; <i>a ziar er groéz</i>, (descendre) de la croix ; <i>a ziar er lein</i>, du haut (d’une montagne) ; <i>a ziar en erùi</i>, (ramasser les blés) sur les sillons ; <i>a ziar en doar</i>, (les hommes) qui sont sur la terre ; <i>a ziar dro</i>, (les gens) d’alentour, des environs ; <i>a ziar er mor</i>, (Jésus approchait) en marchant sur la mer (<i>Hist. sant</i>. 101) ; <i>a ziar nezé</i>, dès lors, désormais.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -57002,7 +57005,7 @@
       "diar"
     ],
     "boldSegs": [],
-    "plain": "qui adoucit. de sur : lansein diàr ar galon , rendre, vomir ce qu’on a sur l’estomac ; rein diar é viùans , donner (qq. ch.), faire une aumône prélevée sur sa nourriture ; tud diar er mézeu , hommes des champs ; sur, en marchant sur : diar zoar , par terre ; après : diar nezé , dès lors ; en dé diar arhoah , après-demain ; diar saù er gospereu , à l’issue des vêpres ; d’après, en suivant l’exemple de ; a ziar , d’après ; au sujet de, à cause de ; a ziar er groéz , (descendre) de la croix ; a ziar er lein , du haut (d’une montagne) ; a ziar en erùi , (ramasser les blés) sur les sillons ; a ziar en doar , (les hommes) qui sont sur la terre ; a ziar dro , (les gens) d’alentour, des environs ; a ziar er mor , (jésus approchait) en marchant sur la mer ( hist. sant . 101) ; a ziar nezé , dès lors, désormais."
+    "plain": "de sur : lansein diàr ar galon , rendre, vomir ce qu’on a sur l’estomac ; rein diar é viùans , donner (qq. ch.), faire une aumône prélevée sur sa nourriture ; tud diar er mézeu , hommes des champs ; sur, en marchant sur : diar zoar , par terre ; après : diar nezé , dès lors ; en dé diar arhoah , après-demain ; diar saù er gospereu , à l’issue des vêpres ; d’après, en suivant l’exemple de ; a ziar , d’après ; au sujet de, à cause de ; a ziar er groéz , (descendre) de la croix ; a ziar er lein , du haut (d’une montagne) ; a ziar en erùi , (ramasser les blés) sur les sillons ; a ziar en doar , (les hommes) qui sont sur la terre ; a ziar dro , (les gens) d’alentour, des environs ; a ziar er mor , (jésus approchait) en marchant sur la mer ( hist. sant . 101) ; a ziar nezé , dès lors, désormais."
   },
   {
     "id": 2330,
@@ -75244,10 +75247,10 @@
         ]
       }
     ],
-    "headHtml": "<b>diù</b><span class=\"sep\">, </span><i>div</i><span class=\"sep\">, </span><b>di-</b><span class=\"sep\">, </span><span class=\"anno\"><i>n. de nombre</i></span>",
+    "headHtml": "<b>diù</b><span class=\"sep\">, </span><i>div</i><span class=\"sep\">, </span><b>di-</b><span class=\"sep\">, </span><span class=\"anno\"><i>n. de nombre</i> adoucissant l’initiale muable qui suit</span>",
     "headForms": [],
-    "annotationsPlain": "n. de nombre",
-    "body": "adoucissant l’initiale muable qui suit. Deux, <i>fém.</i> : <i>diù har</i>, <i>diùar</i>, <i>divar</i>, jambes, <i>diùaskel</i>, <i>divaskel</i>, <i>diveskel</i>, ailes ; <i>dives</i>, lèvres ; <i>diskoarn</i>, oreilles ; <i>diskoé</i>, épaules.",
+    "annotationsPlain": "n. de nombre adoucissant l’initiale muable qui suit",
+    "body": "Deux, <i>fém.</i> : <i>diù har</i>, <i>diùar</i>, <i>divar</i>, jambes, <i>diùaskel</i>, <i>divaskel</i>, <i>diveskel</i>, ailes ; <i>dives</i>, lèvres ; <i>diskoarn</i>, oreilles ; <i>diskoé</i>, épaules.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -75257,7 +75260,7 @@
       "di-"
     ],
     "boldSegs": [],
-    "plain": "adoucissant l’initiale muable qui suit. deux, fém. : diù har , diùar , divar , jambes, diùaskel , divaskel , diveskel , ailes ; dives , lèvres ; diskoarn , oreilles ; diskoé , épaules."
+    "plain": "deux, fém. : diù har , diùar , divar , jambes, diùaskel , divaskel , diveskel , ailes ; dives , lèvres ; diskoarn , oreilles ; diskoé , épaules."
   },
   {
     "id": 3091,
@@ -80004,10 +80007,10 @@
         ]
       }
     ],
-    "headHtml": "<b>doé</b><span class=\"sep\">, </span><b>devoé</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i></span>",
+    "headHtml": "<b>doé</b><span class=\"sep\">, </span><b>devoé</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i> à l’imparf. :</span>",
     "headForms": [],
-    "annotationsPlain": "v.",
-    "body": "à l’imparf. : <i>en d</i>. il avait.",
+    "annotationsPlain": "v. à l’imparf. :",
+    "body": "<i>en d</i>. il avait.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -80016,7 +80019,7 @@
       "devoé"
     ],
     "boldSegs": [],
-    "plain": "à l’imparf. : en d . il avait."
+    "plain": "en d . il avait."
   },
   {
     "id": 3290,
@@ -82574,10 +82577,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>dré</b><span class=\"sep\">, </span><span class=\"anno\"><i>prép. </i></span>",
+    "headHtml": "<b>dré</b><span class=\"sep\">, </span><span class=\"anno\"><i>prép. </i> qui adoucit l’initiale muable suivante</span>",
     "headForms": [],
-    "annotationsPlain": "prép.",
-    "body": "qui adoucit l’initiale muable suivante. Par : <i>dré zoustér</i>, par la douceur, avec douceur ; <i>dré vraù</i>, id. ; <i>dré chuéh gobér</i>, par lassitude de faire, étant las de faire ; <i>dré vélein</i>, en louant, par l’action de louer ; <i>groeit dré zomb</i>, fait par nous ; <i>dré zous</i>, par toi ; <i>dré zoh</i>, par vous ; <i>dré zou</i>, par lui ; <i>pemp dré gant</i>, cinq pour cent ; <i>a zré</i>, (tiré) d’entre (leurs mains) ; <i>dré men</i>, par ici, de ce côté ; ici-bas, <i>dré zé</i>, par là, par conséquent ; <i>dré gement sé</i>, partant, par cette raison ; <i>dré hont</i>, par là-bas ; <i>dré ma</i>, parce que , comme ; pourvu que, à la charge que.",
+    "annotationsPlain": "prép. qui adoucit l’initiale muable suivante",
+    "body": "Par : <i>dré zoustér</i>, par la douceur, avec douceur ; <i>dré vraù</i>, id. ; <i>dré chuéh gobér</i>, par lassitude de faire, étant las de faire ; <i>dré vélein</i>, en louant, par l’action de louer ; <i>groeit dré zomb</i>, fait par nous ; <i>dré zous</i>, par toi ; <i>dré zoh</i>, par vous ; <i>dré zou</i>, par lui ; <i>pemp dré gant</i>, cinq pour cent ; <i>a zré</i>, (tiré) d’entre (leurs mains) ; <i>dré men</i>, par ici, de ce côté ; ici-bas, <i>dré zé</i>, par là, par conséquent ; <i>dré gement sé</i>, partant, par cette raison ; <i>dré hont</i>, par là-bas ; <i>dré ma</i>, parce que , comme ; pourvu que, à la charge que.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -82585,7 +82588,7 @@
       "dré"
     ],
     "boldSegs": [],
-    "plain": "qui adoucit l’initiale muable suivante. par : dré zoustér , par la douceur, avec douceur ; dré vraù , id. ; dré chuéh gobér , par lassitude de faire, étant las de faire ; dré vélein , en louant, par l’action de louer ; groeit dré zomb , fait par nous ; dré zous , par toi ; dré zoh , par vous ; dré zou , par lui ; pemp dré gant , cinq pour cent ; a zré , (tiré) d’entre (leurs mains) ; dré men , par ici, de ce côté ; ici-bas, dré zé , par là, par conséquent ; dré gement sé , partant, par cette raison ; dré hont , par là-bas ; dré ma , parce que , comme ; pourvu que, à la charge que."
+    "plain": "par : dré zoustér , par la douceur, avec douceur ; dré vraù , id. ; dré chuéh gobér , par lassitude de faire, étant las de faire ; dré vélein , en louant, par l’action de louer ; groeit dré zomb , fait par nous ; dré zous , par toi ; dré zoh , par vous ; dré zou , par lui ; pemp dré gant , cinq pour cent ; a zré , (tiré) d’entre (leurs mains) ; dré men , par ici, de ce côté ; ici-bas, dré zé , par là, par conséquent ; dré gement sé , partant, par cette raison ; dré hont , par là-bas ; dré ma , parce que , comme ; pourvu que, à la charge que."
   },
   {
     "id": 3397,
@@ -84085,10 +84088,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>é</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> <i>poss.</i></span>",
+    "headHtml": "<b>é</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> <i>poss.</i> qui adoucit l’initiale</span>",
     "headForms": [],
-    "annotationsPlain": "adj. poss.",
-    "body": "qui adoucit l’initiale. Son (à lui) : <i>é dad</i>, son père.",
+    "annotationsPlain": "adj. poss. qui adoucit l’initiale",
+    "body": "Son (à lui) : <i>é dad</i>, son père.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -84096,7 +84099,7 @@
       "é"
     ],
     "boldSegs": [],
-    "plain": "qui adoucit l’initiale. son (à lui) : é dad , son père."
+    "plain": "son (à lui) : é dad , son père."
   },
   {
     "id": 3460,
@@ -86044,10 +86047,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>el</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
+    "headHtml": "<b>el</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i> complément, devant <i>l</i> :</span>",
     "headForms": [],
-    "annotationsPlain": "pron. pers.",
-    "body": "complément, devant <i>l</i> : <i>el lakat</i>, le mettre.",
+    "annotationsPlain": "pron. pers. complément, devant l :",
+    "body": "<i>el lakat</i>, le mettre.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -86055,7 +86058,7 @@
       "el"
     ],
     "boldSegs": [],
-    "plain": "complément, devant l : el lakat , le mettre."
+    "plain": "el lakat , le mettre."
   },
   {
     "id": 3541,
@@ -115208,7 +115211,7 @@
     "headHtml": "<b>gourhed</b><span class=\"sep\">, </span><b>guerhed</b><span class=\"sep\">, </span><b>guerhid</b><span class=\"sep\">, </span><span class=\"anno\"><i>f.</i> pl. <span class=\"form\"><b>i</b></span>, <span class=\"form\"><b>eu</b></span></span>",
     "headForms": [],
     "annotationsPlain": "f. pl. i, eu",
-    "body": "fuseau ; <b>-ad</b>, <b>gourhejad</b>, <b>gourhiad</b>, <i>gourjad</i>, <i>f.</i> pl. <b>eu</b>, fuseau rempli, quenouillée. Voir <i><a href=\"?q=gourhed\" data-q=\"gourhed\">guerhid</a></i>.",
+    "body": "fuseau ; <b>-ad</b>, <b>gourhejad</b>, <b>gourhiad</b>, <i>gourjad</i>, <i>f.</i> pl. <b>eu</b>, fuseau rempli, quenouillée. Voir <i><a href=\"?q=guerhid\" data-q=\"guerhid\">guerhid</a></i>.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -123108,10 +123111,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>guir</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
+    "headHtml": "<b>guir</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> qui se met avant le nom et en adoucit ordinairement l’initiale</span>",
     "headForms": [],
-    "annotationsPlain": "adj.",
-    "body": "qui se met avant le nom et en adoucit ordinairement l’initiale. Vrai, véritable ; <i>adv.</i> vraiment ; <i>s.</i> <i>m.</i> pl. <b>ieu</b>, droit, justice, équité ; redevance.",
+    "annotationsPlain": "adj. qui se met avant le nom et en adoucit ordinairement l’initiale",
+    "body": "Vrai, véritable ; <i>adv.</i> vraiment ; <i>s.</i> <i>m.</i> pl. <b>ieu</b>, droit, justice, équité ; redevance.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -123121,7 +123124,7 @@
     "boldSegs": [
       "ieu"
     ],
-    "plain": "qui se met avant le nom et en adoucit ordinairement l’initiale. vrai, véritable ; adv. vraiment ; s. m. pl. ieu , droit, justice, équité ; redevance."
+    "plain": "vrai, véritable ; adv. vraiment ; s. m. pl. ieu , droit, justice, équité ; redevance."
   },
   {
     "id": 5062,
@@ -123872,10 +123875,10 @@
         "postMention": "devant voyelle ou h muet"
       }
     ],
-    "headHtml": "<b>ha</b><span class=\"sep\">, </span><b>he</b> <span class=\"sep\">et</span> <b>has</b><span class=\"sep\">, </span><span class=\"mention\">devant voyelle ou h muet</span><span class=\"sep\">, </span><span class=\"anno\"><i>adj. poss.</i></span>",
+    "headHtml": "<b>ha</b><span class=\"sep\">, </span><b>he</b> <span class=\"sep\">et</span> <b>has</b><span class=\"sep\">, </span><span class=\"mention\">devant voyelle ou h muet</span><span class=\"sep\">, </span><span class=\"anno\"><i>adj. poss.</i> qui adoucit l’initiale muable</span>",
     "headForms": [],
-    "annotationsPlain": "adj. poss.",
-    "body": "qui adoucit l’initiale muable. Ton ; <i>ha zorn</i>, ta main, <i>ha hanù</i>, <i>has hanù</i>, ton nom.",
+    "annotationsPlain": "adj. poss. qui adoucit l’initiale muable",
+    "body": "Ton ; <i>ha zorn</i>, ta main, <i>ha hanù</i>, <i>has hanù</i>, ton nom.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -123885,7 +123888,7 @@
       "has"
     ],
     "boldSegs": [],
-    "plain": "qui adoucit l’initiale muable. ton ; ha zorn , ta main, ha hanù , has hanù , ton nom."
+    "plain": "ton ; ha zorn , ta main, ha hanù , has hanù , ton nom."
   },
   {
     "id": 5090,
@@ -123894,10 +123897,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>ha</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. poss.</i></span>",
+    "headHtml": "<b>ha</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. poss.</i> qui renforce l’initiale muable</span>",
     "headForms": [],
-    "annotationsPlain": "pron. poss.",
-    "body": "qui renforce l’initiale muable. A toi, te : <i>ha pou</i>, tu auras ; <i>ha lahein</i>, te tuer.",
+    "annotationsPlain": "pron. poss. qui renforce l’initiale muable",
+    "body": "A toi, te : <i>ha pou</i>, tu auras ; <i>ha lahein</i>, te tuer.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -123905,7 +123908,7 @@
       "ha"
     ],
     "boldSegs": [],
-    "plain": "qui renforce l’initiale muable. a toi, te : ha pou , tu auras ; ha lahein , te tuer."
+    "plain": "a toi, te : ha pou , tu auras ; ha lahein , te tuer."
   },
   {
     "id": 5091,
@@ -126230,10 +126233,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>hé</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj. poss.</i></span>",
+    "headHtml": "<b>hé</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj. poss.</i> qui aspire l’initiale forte</span>",
     "headForms": [],
-    "annotationsPlain": "adj. poss.",
-    "body": "qui aspire l’initiale forte. Son, à elle ; <i>pron. pers.</i> la, elle.",
+    "annotationsPlain": "adj. poss. qui aspire l’initiale forte",
+    "body": "Son, à elle ; <i>pron. pers.</i> la, elle.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -126241,7 +126244,7 @@
       "hé"
     ],
     "boldSegs": [],
-    "plain": "qui aspire l’initiale forte. son, à elle ; pron. pers. la, elle."
+    "plain": "son, à elle ; pron. pers. la, elle."
   },
   {
     "id": 5196,
@@ -126250,10 +126253,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>hé</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
+    "headHtml": "<b>hé</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i> régime de prép.</span>",
     "headForms": [],
-    "annotationsPlain": "pron. pers.",
-    "body": "régime de prép. Eux, elles.",
+    "annotationsPlain": "pron. pers. régime de prép.",
+    "body": "Eux, elles.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -126261,7 +126264,7 @@
       "hé"
     ],
     "boldSegs": [],
-    "plain": "régime de prép. eux, elles."
+    "plain": "eux, elles."
   },
   {
     "id": 5197,
@@ -128771,10 +128774,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>hir</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i></span>",
+    "headHtml": "<b>hir</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> qui se met avant le nom, et affaiblit l’initiale forte</span>",
     "headForms": [],
-    "annotationsPlain": "adj.",
-    "body": "qui se met avant le nom, et affaiblit l’initiale forte. Long ; <i>hir amzér</i>, longtemps ; <i>hir basianted</i>, longue patience, longanimité<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup> ; <i>hir bedenneu</i>, longues prières ; <i>én hir</i>, (fendre) en long, en longueur ; <i>dré hir amzér</i>, à force de temps, à la longue (Bul.) ; <i>dré hir gortoz</i>, à force d’attendre ; <i>dré hir derhel de labourat</i>, à force de travailler constamment ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> p. <b>eit</b>, allonger.",
+    "annotationsPlain": "adj. qui se met avant le nom, et affaiblit l’initiale forte",
+    "body": "Long ; <i>hir amzér</i>, longtemps ; <i>hir basianted</i>, longue patience, longanimité<sup class=\"fn\" tabindex=\"0\" data-n=\"1\">1</sup> ; <i>hir bedenneu</i>, longues prières ; <i>én hir</i>, (fendre) en long, en longueur ; <i>dré hir amzér</i>, à force de temps, à la longue (Bul.) ; <i>dré hir gortoz</i>, à force d’attendre ; <i>dré hir derhel de labourat</i>, à force de travailler constamment ; <b>-at</b>, <b>-ein</b>, <i>v. a.</i> p. <b>eit</b>, allonger.",
     "notesHtml": "<div class=\"note\" data-n=\"1\"><span class=\"n-n\">1</span><b>longanime</b> : <b>A. −</b> <i>Littér.</i> Qui se montre patient malgré la possibilité ou l’autorité qu’il aurait de faire cesser ce qui lui déplaît. <b>B. −</b> <i>P. ext., rare.</i> Qui supporte patiemment (contrariétés, malheurs, attaques, difficultés). TLFi</div>",
     "notesPlain": "longanime : a. − littér. qui se montre patient malgré la possibilité ou l’autorité qu’il aurait de faire cesser ce qui lui déplaît. b. − p. ext., rare. qui supporte patiemment (contrariétés, malheurs, attaques, difficultés).",
     "redirectHtml": "",
@@ -128787,7 +128790,7 @@
       "-ein",
       "eit"
     ],
-    "plain": "qui se met avant le nom, et affaiblit l’initiale forte. long ; hir amzér , longtemps ; hir basianted , longue patience, longanimité ; hir bedenneu , longues prières ; én hir , (fendre) en long, en longueur ; dré hir amzér , à force de temps, à la longue (bul.) ; dré hir gortoz , à force d’attendre ; dré hir derhel de labourat , à force de travailler constamment ; -at , -ein , v. a. p. eit , allonger."
+    "plain": "long ; hir amzér , longtemps ; hir basianted , longue patience, longanimité ; hir bedenneu , longues prières ; én hir , (fendre) en long, en longueur ; dré hir amzér , à force de temps, à la longue (bul.) ; dré hir gortoz , à force d’attendre ; dré hir derhel de labourat , à force de travailler constamment ; -at , -ein , v. a. p. eit , allonger."
   },
   {
     "id": 5303,
@@ -130169,10 +130172,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>hon</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
+    "headHtml": "<b>hon</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i> complément de prép.</span>",
     "headForms": [],
-    "annotationsPlain": "pron. pers.",
-    "body": "complément de prép. Lui ; <i>én hon</i>, <i>én hou</i>, dans lui ; <i>dehon</i>, <i>dehou</i>, à lui ; <i>doh ton</i>, <i>doh tou</i>, à lui. Voir <i><a href=\"?q=hou\" data-q=\"hou\">hou</a></i>.",
+    "annotationsPlain": "pron. pers. complément de prép.",
+    "body": "Lui ; <i>én hon</i>, <i>én hou</i>, dans lui ; <i>dehon</i>, <i>dehou</i>, à lui ; <i>doh ton</i>, <i>doh tou</i>, à lui. Voir <i><a href=\"?q=hou\" data-q=\"hou\">hou</a></i>.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -130180,7 +130183,7 @@
       "hon"
     ],
     "boldSegs": [],
-    "plain": "complément de prép. lui ; én hon , én hou , dans lui ; dehon , dehou , à lui ; doh ton , doh tou , à lui. voir hou ."
+    "plain": "lui ; én hon , én hou , dans lui ; dehon , dehou , à lui ; doh ton , doh tou , à lui. voir hou ."
   },
   {
     "id": 5361,
@@ -130726,10 +130729,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>hou</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
+    "headHtml": "<b>hou</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i> complément de prép.</span>",
     "headForms": [],
-    "annotationsPlain": "pron. pers.",
-    "body": "complément de prép. Lui : <i>dehou</i>, à lui ; <i>get hou</i>, avec lui.",
+    "annotationsPlain": "pron. pers. complément de prép.",
+    "body": "Lui : <i>dehou</i>, à lui ; <i>get hou</i>, avec lui.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -130737,7 +130740,7 @@
       "hou"
     ],
     "boldSegs": [],
-    "plain": "complément de prép. lui : dehou , à lui ; get hou , avec lui."
+    "plain": "lui : dehou , à lui ; get hou , avec lui."
   },
   {
     "id": 5385,
@@ -132930,10 +132933,10 @@
         ]
       }
     ],
-    "headHtml": "<b>hum</b><span class=\"sep\">, </span><b>him</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
+    "headHtml": "<b>hum</b><span class=\"sep\">, </span><b>him</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i> qui affaiblit l’initiale forte ; exprime le pronom réfléchi, complément direct :</span>",
     "headForms": [],
-    "annotationsPlain": "adv.",
-    "body": "qui affaiblit l’initiale forte ; exprime le pronom réfléchi, complément direct : <i>mé hum gavou</i>, je me trouverai ; <i>ind hum gar</i>, ils s’aiment ; <i>émen ou doé ind hum dennet</i>, où se retirèrent-ils ? et aussi compl. indirect : <i>ind hum gonz</i>, ils se parlent.",
+    "annotationsPlain": "adv. qui affaiblit l’initiale forte; exprime le pronom réfléchi, complément direct :",
+    "body": "<i>mé hum gavou</i>, je me trouverai ; <i>ind hum gar</i>, ils s’aiment ; <i>émen ou doé ind hum dennet</i>, où se retirèrent-ils ? et aussi compl. indirect : <i>ind hum gonz</i>, ils se parlent.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -132942,7 +132945,7 @@
       "him"
     ],
     "boldSegs": [],
-    "plain": "qui affaiblit l’initiale forte ; exprime le pronom réfléchi, complément direct : mé hum gavou , je me trouverai ; ind hum gar , ils s’aiment ; émen ou doé ind hum dennet , où se retirèrent-ils ? et aussi compl. indirect : ind hum gonz , ils se parlent."
+    "plain": "mé hum gavou , je me trouverai ; ind hum gar , ils s’aiment ; émen ou doé ind hum dennet , où se retirèrent-ils ? et aussi compl. indirect : ind hum gonz , ils se parlent."
   },
   {
     "id": 5476,
@@ -133559,10 +133562,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>-iad</b><span class=\"sep\">, </span><span class=\"anno\"><i>suff.</i></span>",
+    "headHtml": "<b>-iad</b>",
     "headForms": [],
-    "annotationsPlain": "suff.",
-    "body": "indiquant la plénitude, pour les noms dont le plur. est en <i>ieu</i> : <i>ériad</i>, espace d’une heure.",
+    "annotationsPlain": "",
+    "body": "<i>suff.</i> indiquant la plénitude, pour les noms dont le plur. est en <i>ieu</i> : <i>ériad</i>, espace d’une heure.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -133570,7 +133573,7 @@
       "-iad"
     ],
     "boldSegs": [],
-    "plain": "indiquant la plénitude, pour les noms dont le plur. est en ieu : ériad , espace d’une heure."
+    "plain": "suff. indiquant la plénitude, pour les noms dont le plur. est en ieu : ériad , espace d’une heure."
   },
   {
     "id": 5502,
@@ -133841,10 +133844,10 @@
         ]
       }
     ],
-    "headHtml": "<b>id</b><span class=\"sep\">, </span><b>it</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
+    "headHtml": "<b>id</b><span class=\"sep\">, </span><b>it</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i> complément de prépos.</span>",
     "headForms": [],
-    "annotationsPlain": "pron. pers.",
-    "body": "complément de prépos. Toi : <i>d’id</i>, <i>d’it</i>, à toi.",
+    "annotationsPlain": "pron. pers. complément de prépos.",
+    "body": "Toi : <i>d’id</i>, <i>d’it</i>, à toi.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -133853,7 +133856,7 @@
       "it"
     ],
     "boldSegs": [],
-    "plain": "complément de prépos. toi : d’id , d’it , à toi."
+    "plain": "toi : d’id , d’it , à toi."
   },
   {
     "id": 5514,
@@ -148869,10 +148872,10 @@
         ]
       }
     ],
-    "headHtml": "<b>ké</b><span class=\"sep\">, </span><b>kei</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i></span>",
+    "headHtml": "<b>ké</b><span class=\"sep\">, </span><b>kei</b><span class=\"sep\">, </span><span class=\"anno\"><i>v. n.</i> à l’impér.</span>",
     "headForms": [],
-    "annotationsPlain": "v. n.",
-    "body": "à l’impér. va.",
+    "annotationsPlain": "v. n. à l’impér.",
+    "body": "va.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -148881,7 +148884,7 @@
       "kei"
     ],
     "boldSegs": [],
-    "plain": "à l’impér. va."
+    "plain": "va."
   },
   {
     "id": 6144,
@@ -187482,10 +187485,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>me</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
+    "headHtml": "<b>me</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i> sujet,</span>",
     "headForms": [],
-    "annotationsPlain": "pron. pers.",
-    "body": "sujet, je : <i>me zou</i>, je suis ; <b>m’</b> devant voyelle : <i>m’hou ped</i>, je vous prie ; <i>m’ha kuél</i> ; je te vois.",
+    "annotationsPlain": "pron. pers. sujet,",
+    "body": "je : <i>me zou</i>, je suis ; <b>m’</b> devant voyelle : <i>m’hou ped</i>, je vous prie ; <i>m’ha kuél</i> ; je te vois.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -187495,7 +187498,7 @@
     "boldSegs": [
       "m’"
     ],
-    "plain": "sujet, je : me zou , je suis ; m’ devant voyelle : m’hou ped , je vous prie ; m’ha kuél ; je te vois."
+    "plain": "je : me zou , je suis ; m’ devant voyelle : m’hou ped , je vous prie ; m’ha kuél ; je te vois."
   },
   {
     "id": 7728,
@@ -187504,10 +187507,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>mé</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
+    "headHtml": "<b>mé</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i> explétif ou emphatique, ou complém. après un impératif</span>",
     "headForms": [],
-    "annotationsPlain": "pron. pers.",
-    "body": "explétif ou emphatique, ou complém. après un impératif. Moi. <i>Mé é</i>, c’est moi ; <i>me zou mé</i>, je suis, moi… ; <i>ha me houi mé ?</i> est-ce que je sais, moi ? <i>sellet mé</i>, regardez-moi.",
+    "annotationsPlain": "pron. pers. explétif ou emphatique, ou complém. après un impératif",
+    "body": "Moi. <i>Mé é</i>, c’est moi ; <i>me zou mé</i>, je suis, moi… ; <i>ha me houi mé ?</i> est-ce que je sais, moi ? <i>sellet mé</i>, regardez-moi.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -187515,7 +187518,7 @@
       "mé"
     ],
     "boldSegs": [],
-    "plain": "explétif ou emphatique, ou complém. après un impératif. moi. mé é , c’est moi ; me zou mé , je suis, moi… ; ha me houi mé ? est-ce que je sais, moi ? sellet mé , regardez-moi."
+    "plain": "moi. mé é , c’est moi ; me zou mé , je suis, moi… ; ha me houi mé ? est-ce que je sais, moi ? sellet mé , regardez-moi."
   },
   {
     "id": 7729,
@@ -200848,10 +200851,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>ne</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
+    "headHtml": "<b>ne</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i> qui affaiblit les consonnes muables ; ne (pas) :</span>",
     "headForms": [],
-    "annotationsPlain": "adv.",
-    "body": "qui affaiblit les consonnes muables ; ne (pas) : <i>ne vern, ne vern ket</i>, n’importe ; <i>me huañnad n’hou kuélan</i>, je gémis de ne pas vous voir ; <i>ne huél ket</i>, il ne voit pas ; <i>n’em es ket</i>, je n’ai pas ; <i>nen dé ket</i>, il n’est pas ; <i>n’en des chet</i>, il n’a pas ; <i>ne houiou ket</i>, il ne saura pas. Quelquefois supprimé : <i>‘dé ket</i>, <i>‘des chet</i>, <i>houiou ket</i> (<i>F. V. </i> 2-4). Quelquefois répété : <i>ur péhed ne gredemb ne oé meit veniél</i>, un péché que nous croyions n’être que véniel.",
+    "annotationsPlain": "adv. qui affaiblit les consonnes muables; ne (pas) :",
+    "body": "<i>ne vern, ne vern ket</i>, n’importe ; <i>me huañnad n’hou kuélan</i>, je gémis de ne pas vous voir ; <i>ne huél ket</i>, il ne voit pas ; <i>n’em es ket</i>, je n’ai pas ; <i>nen dé ket</i>, il n’est pas ; <i>n’en des chet</i>, il n’a pas ; <i>ne houiou ket</i>, il ne saura pas. Quelquefois supprimé : <i>‘dé ket</i>, <i>‘des chet</i>, <i>houiou ket</i> (<i>F. V. </i> 2-4). Quelquefois répété : <i>ur péhed ne gredemb ne oé meit veniél</i>, un péché que nous croyions n’être que véniel.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -200859,7 +200862,7 @@
       "ne"
     ],
     "boldSegs": [],
-    "plain": "qui affaiblit les consonnes muables ; ne (pas) : ne vern, ne vern ket , n’importe ; me huañnad n’hou kuélan , je gémis de ne pas vous voir ; ne huél ket , il ne voit pas ; n’em es ket , je n’ai pas ; nen dé ket , il n’est pas ; n’en des chet , il n’a pas ; ne houiou ket , il ne saura pas. quelquefois supprimé : ‘dé ket , ‘des chet , houiou ket ( f. v. 2-4). quelquefois répété : ur péhed ne gredemb ne oé meit veniél , un péché que nous croyions n’être que véniel."
+    "plain": "ne vern, ne vern ket , n’importe ; me huañnad n’hou kuélan , je gémis de ne pas vous voir ; ne huél ket , il ne voit pas ; n’em es ket , je n’ai pas ; nen dé ket , il n’est pas ; n’en des chet , il n’a pas ; ne houiou ket , il ne saura pas. quelquefois supprimé : ‘dé ket , ‘des chet , houiou ket ( f. v. 2-4). quelquefois répété : ur péhed ne gredemb ne oé meit veniél , un péché que nous croyions n’être que véniel."
   },
   {
     "id": 8258,
@@ -204337,10 +204340,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>oen</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i></span>",
+    "headHtml": "<b>oen</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i> à l’impf.</span>",
     "headForms": [],
-    "annotationsPlain": "v.",
-    "body": "à l’impf. j’étais ; autres pers. : <i>oes</i>, <i>oé</i>, pl. <i>oemb</i>, <i>oeh</i>, <i>oent</i> ; <i>oen bet</i>, je fus ; j’avais été ; voir <i><a href=\"?q=o%C3%A9r\" data-q=\"oér\">oér</a></i>.",
+    "annotationsPlain": "v. à l’impf.",
+    "body": "j’étais ; autres pers. : <i>oes</i>, <i>oé</i>, pl. <i>oemb</i>, <i>oeh</i>, <i>oent</i> ; <i>oen bet</i>, je fus ; j’avais été ; voir <i><a href=\"?q=o%C3%A9r\" data-q=\"oér\">oér</a></i>.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -204348,7 +204351,7 @@
       "oen"
     ],
     "boldSegs": [],
-    "plain": "à l’impf. j’étais ; autres pers. : oes , oé , pl. oemb , oeh , oent ; oen bet , je fus ; j’avais été ; voir oér ."
+    "plain": "j’étais ; autres pers. : oes , oé , pl. oemb , oeh , oent ; oen bet , je fus ; j’avais été ; voir oér ."
   },
   {
     "id": 8398,
@@ -204457,10 +204460,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>oér</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i></span>",
+    "headHtml": "<b>oér</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i> à l’impf.</span>",
     "headForms": [],
-    "annotationsPlain": "v.",
-    "body": "à l’impf. On était ; <i>oér bet</i>, on fut, on avait été.",
+    "annotationsPlain": "v. à l’impf.",
+    "body": "On était ; <i>oér bet</i>, on fut, on avait été.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -204468,7 +204471,7 @@
       "oér"
     ],
     "boldSegs": [],
-    "plain": "à l’impf. on était ; oér bet , on fut, on avait été."
+    "plain": "on était ; oér bet , on fut, on avait été."
   },
   {
     "id": 8404,
@@ -205284,10 +205287,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>omb</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron.</i></span>",
+    "headHtml": "<b>omb</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron.</i> régime de prép<i>. </i></span>",
     "headForms": [],
-    "annotationsPlain": "pron.",
-    "body": "régime de prép<i>. </i>Nous.",
+    "annotationsPlain": "pron. régime de prép.",
+    "body": "Nous.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -205295,7 +205298,7 @@
       "omb"
     ],
     "boldSegs": [],
-    "plain": "régime de prép . nous."
+    "plain": "nous."
   },
   {
     "id": 8438,
@@ -205324,10 +205327,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>on</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron.</i></span>",
+    "headHtml": "<b>on</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron.</i> régime de prép<i>. </i></span>",
     "headForms": [],
-    "annotationsPlain": "pron.",
-    "body": "régime de prép<i>. </i>Moi : <i>eit on</i>, <i>aveit on-mé</i>, pour moi.",
+    "annotationsPlain": "pron. régime de prép.",
+    "body": "Moi : <i>eit on</i>, <i>aveit on-mé</i>, pour moi.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -205335,7 +205338,7 @@
       "on"
     ],
     "boldSegs": [],
-    "plain": "régime de prép . moi : eit on , aveit on-mé , pour moi."
+    "plain": "moi : eit on , aveit on-mé , pour moi."
   },
   {
     "id": 8440,
@@ -206704,18 +206707,22 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>-ous</b><span class=\"sep\">, </span><span class=\"anno\">pl.<span class=\"form\"><b> ed</b></span>, <i>f.</i> <span class=\"form\"><b>-el</b></span>, pl. <span class=\"form\"><b>-elled</b></span>.</span>",
+    "headHtml": "<b>-ous</b><span class=\"sep\">, </span><span class=\"anno\"><i>adj.</i> et <i>subst.</i></span>",
     "headForms": [],
-    "annotationsPlain": "pl. ed, f. -el, pl. -elled.",
-    "body": "adj. et subst. indiquant d’ordinaire une mauvaise qualité : <i>prèuous</i>, véreux ; <i>krasous</i>, crasseux.",
+    "annotationsPlain": "adj. et subst.",
+    "body": "indiquant d’ordinaire une mauvaise qualité : <i>prèuous</i>, véreux ; <i>krasous</i>, crasseux ; pl.<b> ed</b>, <i>f.</i> <b>-el</b>, pl. <b>-elled</b>.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
     "heads": [
       "-ous"
     ],
-    "boldSegs": [],
-    "plain": "adj. et subst. indiquant d’ordinaire une mauvaise qualité : prèuous , véreux ; krasous , crasseux."
+    "boldSegs": [
+      "ed",
+      "-el",
+      "-elled"
+    ],
+    "plain": "indiquant d’ordinaire une mauvaise qualité : prèuous , véreux ; krasous , crasseux ; pl. ed , f. -el , pl. -elled ."
   },
   {
     "id": 8497,
@@ -211138,10 +211145,10 @@
         ]
       }
     ],
-    "headHtml": "<b>pear</b><span class=\"sep\">, </span><b>puar</b><span class=\"sep\">, </span><i>poar</i><span class=\"sep\">, </span><i>piar</i><span class=\"sep\">, </span><i>peùar</i><span class=\"sep\">, </span><span class=\"anno\"><i>n. de n. masc.</i></span>",
+    "headHtml": "<b>pear</b><span class=\"sep\">, </span><b>puar</b><span class=\"sep\">, </span><i>poar</i><span class=\"sep\">, </span><i>piar</i><span class=\"sep\">, </span><i>peùar</i><span class=\"sep\">, </span><span class=\"anno\"><i>n. de n. masc.</i> qui aspire les initiales <i>p</i>, <i>k</i>, <i>t</i>, en <i>f</i>, <i>h</i>, <i>z</i>, dans certaines expressions semi-composées</span>",
     "headForms": [],
-    "annotationsPlain": "n. de n. masc.",
-    "body": "qui aspire les initiales <i>p</i>, <i>k</i>, <i>t</i>, en <i>f</i>, <i>h</i>, <i>z</i>, dans certaines expressions semi-composées. Quatre ; <i>ér pear horn ag er bed</i>, dans les quatre coins du monde ; <i>pear hant</i>, quatre cents.",
+    "annotationsPlain": "n. de n. masc. qui aspire les initiales p, k, t, en f, h, z, dans certaines expressions semi-composées",
+    "body": "Quatre ; <i>ér pear horn ag er bed</i>, dans les quatre coins du monde ; <i>pear hant</i>, quatre cents.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -211153,7 +211160,7 @@
       "peùar"
     ],
     "boldSegs": [],
-    "plain": "qui aspire les initiales p , k , t , en f , h , z , dans certaines expressions semi-composées. quatre ; ér pear horn ag er bed , dans les quatre coins du monde ; pear hant , quatre cents."
+    "plain": "quatre ; ér pear horn ag er bed , dans les quatre coins du monde ; pear hant , quatre cents."
   },
   {
     "id": 8680,
@@ -229414,10 +229421,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>re</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
+    "headHtml": "<b>re</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i> adoucissant l’initiale du verbe</span>",
     "headForms": [],
-    "annotationsPlain": "adv.",
-    "body": "adoucissant l’initiale du verbe. Que (optatif) : <i>ur chapél re-vou saùet</i>, qu’une chapelle soit bâtie ; <i>reblijou d’oh</i>, qu’il vous plaise ; <i>é garanté re-greskou, rezei de greskein</i>, que son amour grandisse ; <i>re ma séhou men divréh, re ma stagou me zéad ém beg</i>, que mes bras se dessèchent, que ma langue s’attache à mon palais (<i>H.</i> <i>s.</i> 74) ; <i>Doué re-venigou</i>, que Dieu bénisse ; <i>Doué re-viret !</i> Dieu nous en garde ! (<i>Choæs</i> 51).",
+    "annotationsPlain": "adv. adoucissant l’initiale du verbe",
+    "body": "Que (optatif) : <i>ur chapél re-vou saùet</i>, qu’une chapelle soit bâtie ; <i>reblijou d’oh</i>, qu’il vous plaise ; <i>é garanté re-greskou, rezei de greskein</i>, que son amour grandisse ; <i>re ma séhou men divréh, re ma stagou me zéad ém beg</i>, que mes bras se dessèchent, que ma langue s’attache à mon palais (<i>H.</i> <i>s.</i> 74) ; <i>Doué re-venigou</i>, que Dieu bénisse ; <i>Doué re-viret !</i> Dieu nous en garde ! (<i>Choæs</i> 51).",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -229425,7 +229432,7 @@
       "re"
     ],
     "boldSegs": [],
-    "plain": "adoucissant l’initiale du verbe. que (optatif) : ur chapél re-vou saùet , qu’une chapelle soit bâtie ; reblijou d’oh , qu’il vous plaise ; é garanté re-greskou, rezei de greskein , que son amour grandisse ; re ma séhou men divréh, re ma stagou me zéad ém beg , que mes bras se dessèchent, que ma langue s’attache à mon palais ( h. s. 74) ; doué re-venigou , que dieu bénisse ; doué re-viret ! dieu nous en garde ! ( choæs 51)."
+    "plain": "que (optatif) : ur chapél re-vou saùet , qu’une chapelle soit bâtie ; reblijou d’oh , qu’il vous plaise ; é garanté re-greskou, rezei de greskein , que son amour grandisse ; re ma séhou men divréh, re ma stagou me zéad ém beg , que mes bras se dessèchent, que ma langue s’attache à mon palais ( h. s. 74) ; doué re-venigou , que dieu bénisse ; doué re-viret ! dieu nous en garde ! ( choæs 51)."
   },
   {
     "id": 9406,
@@ -229434,10 +229441,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>rè</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i></span>",
+    "headHtml": "<b>rè</b><span class=\"sep\">, </span><span class=\"anno\"><i>adv.</i> adoucissant l’initiale suivante</span>",
     "headForms": [],
-    "annotationsPlain": "adv.",
-    "body": "adoucissant l’initiale suivante. Trop.",
+    "annotationsPlain": "adv. adoucissant l’initiale suivante",
+    "body": "Trop.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -229445,7 +229452,7 @@
       "rè"
     ],
     "boldSegs": [],
-    "plain": "adoucissant l’initiale suivante. trop."
+    "plain": "trop."
   },
   {
     "id": 9407,
@@ -229474,10 +229481,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>ré</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron.</i> plur.</span>",
+    "headHtml": "<b>ré</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron.</i> plur. adoucissant ordinairement la muable suivante</span>",
     "headForms": [],
-    "annotationsPlain": "pron. plur.",
-    "body": "adoucissant ordinairement la muable suivante. Ceux : <i>er ré getan</i>, les premiers, <i>er ré vihan</i>, les petits ; <i>ré vihan</i>, des petits ; (je n’en trouve que) de petits ; <i>me ré</i>, les miens ; <i>ou ré varù</i>, leurs morts ; <i>ré aral</i>, <i>réral</i>, <i>réal</i>, d’autres ; <i>ur ré benak</i>, quelques-uns.",
+    "annotationsPlain": "pron. plur. adoucissant ordinairement la muable suivante",
+    "body": "Ceux : <i>er ré getan</i>, les premiers, <i>er ré vihan</i>, les petits ; <i>ré vihan</i>, des petits ; (je n’en trouve que) de petits ; <i>me ré</i>, les miens ; <i>ou ré varù</i>, leurs morts ; <i>ré aral</i>, <i>réral</i>, <i>réal</i>, d’autres ; <i>ur ré benak</i>, quelques-uns.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -229485,7 +229492,7 @@
       "ré"
     ],
     "boldSegs": [],
-    "plain": "adoucissant ordinairement la muable suivante. ceux : er ré getan , les premiers, er ré vihan , les petits ; ré vihan , des petits ; (je n’en trouve que) de petits ; me ré , les miens ; ou ré varù , leurs morts ; ré aral , réral , réal , d’autres ; ur ré benak , quelques-uns."
+    "plain": "ceux : er ré getan , les premiers, er ré vihan , les petits ; ré vihan , des petits ; (je n’en trouve que) de petits ; me ré , les miens ; ou ré varù , leurs morts ; ré aral , réral , réal , d’autres ; ur ré benak , quelques-uns."
   },
   {
     "id": 9409,
@@ -248864,10 +248871,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>so</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i> <i>a.</i></span>",
+    "headHtml": "<b>so</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i> <i>a.</i> à l’ind. prés.</span>",
     "headForms": [],
-    "annotationsPlain": "v. a.",
-    "body": "à l’ind. prés. (il) est ; <i>guer-so</i>, <i>guer-sou</i>, il y a longtemps ; <i>guerso so</i>, <i>guerso zou</i>, id.",
+    "annotationsPlain": "v. a. à l’ind. prés.",
+    "body": "(il) est ; <i>guer-so</i>, <i>guer-sou</i>, il y a longtemps ; <i>guerso so</i>, <i>guerso zou</i>, id.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -248875,7 +248882,7 @@
       "so"
     ],
     "boldSegs": [],
-    "plain": "à l’ind. prés. (il) est ; guer-so , guer-sou , il y a longtemps ; guerso so , guerso zou , id."
+    "plain": "(il) est ; guer-so , guer-sou , il y a longtemps ; guerso so , guerso zou , id."
   },
   {
     "id": 10192,
@@ -249757,10 +249764,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>sou</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i></span>",
+    "headHtml": "<b>sou</b><span class=\"sep\">, </span><span class=\"anno\"><i>v.</i> à l’ind. prés.</span>",
     "headForms": [],
-    "annotationsPlain": "v.",
-    "body": "à l’ind. prés. (il) est ; <i>marù e oé Lazar a houdé pear dé-sou</i>, Lazare était mort depuis quatre jours (<i>H. s.</i> 120). Voir <i><a href=\"?q=zou\" data-q=\"zou\">zou</a></i>.",
+    "annotationsPlain": "v. à l’ind. prés.",
+    "body": "(il) est ; <i>marù e oé Lazar a houdé pear dé-sou</i>, Lazare était mort depuis quatre jours (<i>H. s.</i> 120). Voir <i><a href=\"?q=zou\" data-q=\"zou\">zou</a></i>.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -249768,7 +249775,7 @@
       "sou"
     ],
     "boldSegs": [],
-    "plain": "à l’ind. prés. (il) est ; marù e oé lazar a houdé pear dé-sou , lazare était mort depuis quatre jours ( h. s. 120). voir zou ."
+    "plain": "(il) est ; marù e oé lazar a houdé pear dé-sou , lazare était mort depuis quatre jours ( h. s. 120). voir zou ."
   },
   {
     "id": 10229,
@@ -250364,10 +250371,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>soul-</b>",
+    "headHtml": "<b>soul-</b><span class=\"sep\">, </span><span class=\"anno\">particule qui adoucit l’initiale suivante</span>",
     "headForms": [],
-    "annotationsPlain": "",
-    "body": "particule qui adoucit l’initiale suivante. Sur, outre mesure, plus qu’à l’ordinaire.",
+    "annotationsPlain": "particule qui adoucit l’initiale suivante",
+    "body": "Sur, outre mesure, plus qu’à l’ordinaire.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -250375,7 +250382,7 @@
       "soul-"
     ],
     "boldSegs": [],
-    "plain": "particule qui adoucit l’initiale suivante. sur, outre mesure, plus qu’à l’ordinaire."
+    "plain": "sur, outre mesure, plus qu’à l’ordinaire."
   },
   {
     "id": 10252,
@@ -261371,10 +261378,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>te</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
+    "headHtml": "<b>te</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i> sujet ;</span>",
     "headForms": [],
-    "annotationsPlain": "pron. pers.",
-    "body": "sujet ; <i>te vou</i>, tu seras ; <i>t’em havou</i>, tu me trouveras.",
+    "annotationsPlain": "pron. pers. sujet;",
+    "body": "<i>te vou</i>, tu seras ; <i>t’em havou</i>, tu me trouveras.",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -261382,7 +261389,7 @@
       "te"
     ],
     "boldSegs": [],
-    "plain": "sujet ; te vou , tu seras ; t’em havou , tu me trouveras."
+    "plain": "te vou , tu seras ; t’em havou , tu me trouveras."
   },
   {
     "id": 10700,
@@ -261391,10 +261398,10 @@
     "vedetteHtml": "",
     "vedetteMention": "",
     "variants": [],
-    "headHtml": "<b>té</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i></span>",
+    "headHtml": "<b>té</b><span class=\"sep\">, </span><span class=\"anno\"><i>pron. pers.</i> emphatique :</span>",
     "headForms": [],
-    "annotationsPlain": "pron. pers.",
-    "body": "emphatique : <i>té, emé-ean, te vou</i>, toi, dit-il, tu seras ; <i>ne huéles-té</i>, ne vois-tu pas ; <i>ha di-té</i>, ta maison à toi ; <i>konz dré té</i>, tutoyer (l’A.).",
+    "annotationsPlain": "pron. pers. emphatique :",
+    "body": "<i>té, emé-ean, te vou</i>, toi, dit-il, tu seras ; <i>ne huéles-té</i>, ne vois-tu pas ; <i>ha di-té</i>, ta maison à toi ; <i>konz dré té</i>, tutoyer (l’A.).",
     "notesHtml": "",
     "notesPlain": "",
     "redirectHtml": "",
@@ -261402,7 +261409,7 @@
       "té"
     ],
     "boldSegs": [],
-    "plain": "emphatique : té, emé-ean, te vou , toi, dit-il, tu seras ; ne huéles-té , ne vois-tu pas ; ha di-té , ta maison à toi ; konz dré té , tutoyer (l’a.)."
+    "plain": "té, emé-ean, te vou , toi, dit-il, tu seras ; ne huéles-té , ne vois-tu pas ; ha di-té , ta maison à toi ; konz dré té , tutoyer (l’a.)."
   },
   {
     "id": 10701,
