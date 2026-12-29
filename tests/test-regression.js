@@ -201,9 +201,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11430 articles', run.entries.length === 11430, String(run.entries.length));
+check('corpus : 11429 articles', run.entries.length === 11429, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === '1d43443401e7c40670165e73b260638ffcc5fb7eb28a7c3b1884946dff52cff6',
+  === '624c39cac5f2a99afe64f111ea142ade147862cb01b3e26fd6b56ac10ebb4141',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -526,8 +526,11 @@ check('CSS : liens des notes en brun', /\.notes a \{ color: #8B4513; \}/.test(ht
 // cherchait une lettre seule (« b », « i »)
 const rB = q('b');
 check('recherche « b » : aucune balise corrompue', rB.html.indexOf('<<') === -1, 'balise corrompue');
-check('recherche « b » : balises grasses intactes et surlignées', /<b><mark>/.test(rB.html)
-  && /<\/b>/.test(rB.html), 'rendu inattendu');
+// Une requête plus spécifique évite de dépendre de la pagination de « b »,
+// dont le nombre de résultats change lorsqu'une entrée est fusionnée.
+const rBarb = q('Barb');
+check('recherche « b » : balises grasses intactes et surlignées', /<b><mark>/.test(rBarb.html)
+  && /<\/b>/.test(rBarb.html), 'rendu inattendu');
 const rI = q('i');
 check('recherche « i » : aucune balise corrompue', rI.html.indexOf('<<') === -1, 'balise corrompue');
 check('recherche « i » : balises intactes', /<i><mark>|<b><mark>/.test(rI.html), 'rendu inattendu');
@@ -1898,6 +1901,116 @@ for (const [vedette, target] of Object.entries(idRedirectCases)) {
       && e.redirectHtml.includes('data-q="' + target + '"');
   })(), 'redirection absente ou incorrecte');
 }
+
+// 61. corrections de la passe de vérification libre
+const pluskenEntry = entryByName('plusken');
+check('plusken : -skad et -chad sont rattachés au pluriel', (() => {
+  return pluskenEntry && !entryByName('-skad')
+    && plainText(pluskenEntry.headHtml) === 'plusken, pluchen, f. pl. -skad, -chad'
+    && plainText(pluskenEntry.body) === 'pelure, coque, cosse, membrane, pellicule.'
+    && ['-skad', '-chad'].every(form => pluskenEntry.heads.includes(form));
+})(), pluskenEntry ? pluskenEntry.headHtml + ' | ' + pluskenEntry.body : 'article absent');
+
+for (const [name, head, bodyStart] of [
+  ['bijon', 'bijon, m. :', 'merher er bijon,'],
+  ['chlam', 'chlam, m. pl. eu :', 'chlam dan,'],
+  ['-idanted', '-idanted, m. :', 'lizidanted,']
+]) {
+  check(name + ' : notice dans le titre, expression dans le corps', (() => {
+    const e = entryByName(name);
+    return e && plainText(e.headHtml) === head && plainText(e.body).startsWith(bodyStart);
+  })(), entryByName(name) ? plainText(entryByName(name).headHtml) + ' | ' + plainText(entryByName(name).body) : 'article absent');
+}
+
+for (const [name, annotation, definition] of [
+  ['braounennig', 'f', 'petit brin'],
+  ['goaratennig', 'f pl. eu.', 'petit ruisseau.'],
+  ['kariolen', 'f.', 'char, carriole, voiture.'],
+  ['huigellennet', 'part.', 'tuméfié.'],
+  ['Malastreg', 'm.', 'Malestroit'],
+  ['tèr', 'f.', 'trois.']
+]) {
+  check(name + ' : notice plain-text remontée', (() => {
+    const e = entryByName(name);
+    return e && (e.annotationsPlain || '').includes(annotation)
+      && plainText(e.body).includes(definition);
+  })(), entryByName(name) ? plainText(entryByName(name).headHtml) + ' | ' + plainText(entryByName(name).body) : 'article absent');
+}
+check('skoarneg : s.m. rejoint le titre sans inventer de définition', (() => {
+  const e = entryByName('skoarneg');
+  return e && plainText(e.headHtml) === 'skoarneg, s.m.' && plainText(e.body) === '';
+})(), 'notice s.m. restée au corps');
+
+for (const [name, forbidden] of [
+  ['abeban', 'abeban, ('],
+  ['bugad', '(bas van. bigoad Loth),'],
+  ['hoantus', '(l’A.), adj.']
+]) {
+  check(name + ' : pas de virgule ajoutée autour de la mention', (() => {
+    const e = entryByName(name);
+    return e && !plainText(e.headHtml).includes(forbidden);
+  })(), entryByName(name) ? plainText(entryByName(name).headHtml) : 'article absent');
+}
+for (const [name, expected] of [
+  ['ah !', 'ah ! interj.'],
+  ['ai ! aiau ! aiou !', 'ai ! aiau ! aiou ! interj.']
+]) {
+  check(name + ' : notice interj. sans virgule fantôme', (() => {
+    const e = run.entries.find(x => x.vedette.replace(/\u00a0/g, ' ') === name);
+    return e && plainText(e.headHtml) === expected;
+  })(), 'titre incorrect');
+}
+
+check('barùek : l’ordre de la coordination et de la définition est conservé', (() => {
+  const e = entryByName('barùek');
+  if (!e) return false;
+  const body = plainText(e.body);
+  return plainText(e.headHtml) === 'barùek, adj. et barùeg, m. pl. ed, barùiged'
+    && body.indexOf('barbu') < body.indexOf('f. barùegen')
+    && !plainText(e.headHtml).includes('barùegen');
+})(), 'ordre des blocs inversé');
+
+check('liens : accents, variantes et coordinations sont résolus', (() => {
+  const adrez = entryByName('adrez'), bailhog = entryByName('bailhog');
+  const devoem = entryByName('devoém'), intertan = entryByName('intertan');
+  return adrez && /data-q="tréz"/.test(adrez.body) && />trez<\/a>/.test(adrez.body)
+    && bailhog && /data-q="mailhog"/.test(bailhog.body) && /data-q="balog"/.test(bailhog.body)
+    && devoem && /data-q="divoem"/.test(devoem.body)
+    && intertan && /data-q="é-tretant"/.test(intertan.body);
+})(), 'lien absent ou libellé altéré');
+check('liens : aucune cible absente n’est inventée', (() => {
+  const oni = entryByName('-oni'), beuzen = entryByName('beuzen');
+  return oni && /data-q="rustoniein"/.test(oni.body) && !/data-q="goardonigiah"/.test(oni.body)
+    && beuzen && !/data-q="bouiz"/.test(beuzen.body);
+})(), 'lien vers une cible inexistante');
+
+// 62. séparateurs de mentions et ordre des annotations après correction
+for (const [name, expected] of [
+  ['malloh', 'malloh, maluéh (b. van. maloah, malah, et malach, malech, devant Tou, Dieu), m. pl. eu'],
+  ['inojen', 'inojen (Lorient, Hennebont), inorzen (Baud), s.'],
+  ['hoantus', 'hoantus, hoanteüs (Ch. ms.), hoanti (l’A.) adj.'],
+  ['kas', 'kas, kass (par a bref), m. pl. eu']
+]) {
+  check(name + ' : séparateur de mention conservé', (() => {
+    const e = run.entries.find(x => x.vedette === name && plainText(x.headHtml) === expected);
+    return !!e;
+  })(), run.entries.filter(x => x.vedette === name).map(x => plainText(x.headHtml)).join(' | '));
+}
+check('ferm et infam : formes fléchies remontées sans bloquer la coordination de catégories', (() => {
+  const ferm = entryByName('ferm'), infam = entryByName('infam');
+  return ferm && infam
+    && plainText(ferm.headHtml) === 'ferm, adj. et adv., f. pl. eu'
+    && plainText(infam.headHtml) === 'infam, ifam, adj. et s. m., f. -éz, pl. ed'
+    && !plainText(ferm.body).includes('f. pl. eu')
+    && !plainText(infam.body).includes('f. -éz');
+})(), 'formes fléchies ou coordination incorrectes');
+check('méz : les formes après l’expression restent dans le corps', (() => {
+  const e = entryByName('méz');
+  return e && plainText(e.headHtml) === 'méz, m. :'
+    && plainText(e.body).startsWith('ér méz, dehors')
+    && plainText(e.body).includes('pl. mézeu, champs, campagne')
+    && !plainText(e.headHtml).includes('mézeu');
+})(), entryByName('méz') ? plainText(entryByName('méz').headHtml) + ' | ' + plainText(entryByName('méz').body) : 'article absent');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);
