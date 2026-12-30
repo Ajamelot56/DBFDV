@@ -201,9 +201,9 @@ for (const e of run.entries) {
   corpus += e.vedette + '|' + (e.variants || []).map(v => (v.sep || '') + ':' + v.text).join(',')
     + '|' + (e.headHtml || '') + '|' + e.body + '\n';
 }
-check('corpus : 11429 articles', run.entries.length === 11429, String(run.entries.length));
+check('corpus : 11428 articles', run.entries.length === 11428, String(run.entries.length));
 check('corpus : empreinte sha256', crypto.createHash('sha256').update(corpus).digest('hex')
-  === 'dafbe53d4c469e75046792550ee660c8ab73b426b0f4936e19cabdd0fc18b8b2',
+  === 'ecc43db403bf70efd2786006d132d1f3b6cc59c934c5760c8c19863d24ee569c',
   crypto.createHash('sha256').update(corpus).digest('hex'));
 
 // 15. graisse de la ligne de vedette : normale par défaut, <b> gras,
@@ -1684,8 +1684,7 @@ check('labels plain-text : notices de genre et de nombre remontées', (() => {
   });
 })(), 'notice plain-text restée au corps');
 check('continuations : pas de fusion des entrées sans relation de forme', (() => {
-  return entryByName('skoarneg') && entryByName('skoarnek')
-    && entryByName('arm') && entryByName('armaj');
+  return entryByName('arm') && entryByName('armaj');
 })(), 'entrées fusionnées à tort');
 check('source OCR : klohad est présent, k1ohad absent', (() => {
   return run.entries.some(e => JSON.stringify(e).includes('klohad'))
@@ -1938,10 +1937,14 @@ for (const [name, annotation, definition] of [
       && plainText(e.body).includes(definition);
   })(), entryByName(name) ? plainText(entryByName(name).headHtml) + ' | ' + plainText(entryByName(name).body) : 'article absent');
 }
-check('skoarneg : s.m. rejoint le titre sans inventer de définition', (() => {
+check('skoarneg : skoarnek et adj. sont fusionnés dans le titre', (() => {
   const e = entryByName('skoarneg');
-  return e && plainText(e.headHtml) === 'skoarneg, s.m.' && plainText(e.body) === '';
-})(), 'notice s.m. restée au corps');
+  return e && !entryByName('skoarnek')
+    && plainText(e.headHtml) === 'skoarneg, s.m., skoarnek, adj.'
+    && /^\(écuelle\) à oreilles/.test(plainText(e.body))
+    && (e.annotationsPlain || '').includes('s.m.')
+    && (e.annotationsPlain || '').includes('adj.');
+})(), 'fusion ou définition incorrecte');
 
 for (const [name, forbidden] of [
   ['abeban', 'abeban, ('],
@@ -2024,7 +2027,7 @@ check('-ous : la notice de catégorie précède la définition, les formes suive
 })(), entryByName('-ous') ? plainText(entryByName('-ous').headHtml) + ' | ' + plainText(entryByName('-ous').body) : 'article absent');
 check('suff. reste dans le corps des articles de suffixe', (() => {
   const expected = new Map([[56, '-ad'], [58, '-ad'], [5501, '-iad'], [8426, '-oh'], [8427, '-oh'],
-    [8441, '-on'], [8443, '-oni'], [11367, '-vet'], [11425, '-zont']]);
+    [8441, '-on'], [8443, '-oni'], [11366, '-vet'], [11424, '-zont']]);
   return [...expected].every(([id, name]) => {
     const e = run.entries.find(x => x.id === id);
     return e && e.vedette === name && plainText(e.body).startsWith('suff.')
@@ -2043,7 +2046,7 @@ check('guerhid : la cible du lien est celle de son libellé', (() => {
 
 // 64. mentions linguistiques déplacées en en-tête
 check('mentions de mutation en en-tête, definitions au corps', (() => {
-  const ids = [0, 2114, 2329, 3090, 3396, 3459, 5061, 5089, 5090, 5195, 5302, 5475, 8679, 9405, 9406, 9408, 10251];
+  const ids = [0, 2114, 2329, 3090, 3396, 3459, 5061, 5089, 5090, 5195, 5302, 5475, 8679, 9405, 9406, 9408, 10250];
   return ids.every(id => {
     const e = run.entries.find(x => x.id === id);
     return e && /adoucit|aspire|renforce|affaiblit|adoucissant/.test(plainText(e.headHtml))
@@ -2051,20 +2054,39 @@ check('mentions de mutation en en-tête, definitions au corps', (() => {
   });
 })(), 'une mention de mutation est restée au corps');
 check('mentions de temps en en-tête après une notice verbale', (() => {
-  const ids = [1010, 2212, 3289, 6143, 8397, 8403, 10191, 10228];
+  const ids = [1010, 2212, 3289, 6143, 8397, 8403, 10190, 10227];
   return ids.every(id => {
     const e = run.entries.find(x => x.id === id);
     return e && /à l[’']/.test(plainText(e.headHtml)) && !/^à l[’']/.test(plainText(e.body));
   });
 })(), 'une mention de temps est restée au corps');
 check('notices de rôle de pronom en en-tête', (() => {
-  const ids = [3540, 5196, 5360, 5384, 5513, 7727, 7728, 8437, 8439, 10699, 10700];
+  const ids = [3540, 5196, 5360, 5384, 5513, 7727, 7728, 8437, 8439, 10698, 10699];
   return ids.every(id => {
     const e = run.entries.find(x => x.id === id);
     return e && /pron\./.test(plainText(e.headHtml))
       && !/^(?:compl[ée]ment|r[ée]gime de pr[ée]p\.|sujet|expl[ée]tif|emphatique)/.test(plainText(e.body));
   });
 })(), 'une notice de rôle est restée au corps');
+
+// 66. Les mentions grammaticales de la ligne de vedette alimentent l'index
+// des annotations, y compris lorsqu'elles sont rattachées à une variante.
+check('index : mentions grammaticales recherchables en zone annotation', (() => {
+  const cases = [
+    ['dremad', 'devant voyelle'],
+    ['ha', 'devant voyelle ou h muet'],
+    ['ha', 'devant voyelles'],
+    ['marsé', 'ordinairement devant voyelle'],
+    ['bizour', 'pl. ieu'],
+    ['kouskadel', 'f. pl. -lleu'],
+    ['-éz', 'quelquefois']
+  ];
+  return cases.every(([name, term]) => q(term).results.some(s =>
+    s.e.vedette === name && s.zone === 'anno'));
+})(), 'mention absente de l’index des annotations');
+check('index : « part. eit » est recherchable dans ankoéhat', (() => {
+  return q('part. eit').results.some(s => s.e.vedette === 'ankoéhat' && s.zone === 'anno');
+})(), 'mention de participe absente de l’index');
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUS LES TESTS PASSENT');
 process.exit(fails ? 1 : 0);

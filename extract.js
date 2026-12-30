@@ -119,6 +119,7 @@ function isNotice(text) {
     const s = text.replace(/\s+/g, ' ').trim();
     if (!s || s.length > 40) return false;
     if (/^expression\s+adv\.$/i.test(s)) return true;
+    if (/^pronom\s+pers\.?$/i.test(s)) return true;
     // labels de métalangage sans point final : « -a, infinitifs, marquant… »,
     // « -a, radical de verbes… » (articles de suffixes)
     if (/^(infinitifs?|radical)$/i.test(s)) return true;
@@ -147,7 +148,7 @@ function isNotice(text) {
 // « pl. <b>eu</b> » ou « pl. <b>ed</b>, <b>eu</b> » : forme fléchie, pas une vedette.
 // Le contexte fléchi se propage en chaîne à travers les formes séparées par des virgules.
 const MARKER_PL = /(^|[\s>])(pl|plur|sg)\s*\.?,?\s*$/;
-const MARKER_G = /(^|[\s>])(f|m|fém)\s*\.\s*,?\s*$/;
+const MARKER_G = /(^|[\s>])(f|m|fém|s\.m)\s*\.\s*,?\s*$/;
 // temps du présent (« prés. <b>a</b> ») : forme fléchie, pas une vedette
 const MARKER_PRES = /(^|[\s>])prés\s*\.?,?\s*$/i;
 // comparatif et superlatif (« comp. <b>liproh</b> », « sup. <b>lipran</b> ») :
@@ -325,7 +326,7 @@ function compoundHeadToken(text) {
     for (let k = parts.length - 1; k >= 1; k--) {
         const notice = parts.slice(k).join(',').trim();
         const forms = parts.slice(0, k).map(x => x.trim());
-        if (!isNotice(notice)
+        if (!(isNotice(notice) || /^[smf]\.?$/i.test(notice))
             || forms.some(x => !x || isNotice(x) || /[.;:!?()]/.test(x))) continue;
         return { forms, notice };
     }
@@ -350,6 +351,14 @@ function isMieuxVariantLead(tokens, i) {
     return variant && (variant.type === 'b' || variant.type === 'i')
         && separator && separator.type === 'text' && /^[,\s]*$/.test(separator.text)
         && notice && (notice.type === 'i' || notice.type === 'b') && isNotice(notice.text);
+}
+
+// Une lettre seule peut être une notice lorsqu’elle est suivie de la
+// ponctuation qui introduit la définition (« raug, <i>s</i> : … »).
+function isShortNoticeInContext(tokens, i) {
+    const token = tokens[i], next = tokens[i + 1];
+    return token && token.type === 'i' && /^[smf]$/i.test(token.text.trim())
+        && next && next.type === 'text' && /^\s*[.:]/.test(next.text);
 }
 
 function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
@@ -621,7 +630,7 @@ function groupTestImpl(content, tokens, bi, allowMultitokenMention) {
                     dot: !/\.$/.test(compound.notice) && /^\s*\.\s/.test(nextText)
                 } };
         }
-        if (isNotice(t.text)) {
+        if (isNotice(t.text) || isShortNoticeInContext(tokens, i)) {
             if (parenDepth > 0) { scan += t.text.length; i++; continue; }
             if (coordSep || chunkOk(before) || mentionEndToken === i - 1) return { variants, noticeIdx: i, headEnd, headMention: headTrail, leadLost: pendingLead };
             return null;
@@ -1918,7 +1927,11 @@ function harmonizeParticiples(articles) {
         if (!m) continue;
         const formText = m[1].replace(/<[^>]+>/g, '');
         const formHtml = '<span class="form">' + m[1] + '</span>';
-        a.headHtml = a.headHtml.replace(/<\/span>$/, formHtml + '</span>');
+        const headBeforeClose = a.headHtml.slice(0, -'</span>'.length);
+        const trailing = headBeforeClose.match(/(<\/(?:i|b|em|strong)>)?(\s*)$/);
+        const before = headBeforeClose.slice(0, trailing.index);
+        const separator = /\s$/.test(before) ? '' : (trailing[2] || ' ');
+        a.headHtml = before + separator + (trailing[1] || '') + formHtml + '</span>';
         a.body = a.body.slice(m[0].length);
         a.variants = a.variants || [];
         if (!a.variants.some(v => v.text === formText)) {
@@ -1968,6 +1981,85 @@ function indexPlainText(value) {
         .replace(/tlfi|littré/gi, ' ')
         .replace(/\s+/g, ' ')).trim().toLowerCase();
 }
+// Extrait les mentions de titre, y compris celles qui contiennent des
+// balises imbriquées (formes dialectales ou fléchies).
+function headMentionSpans(html) {
+    const value = String(html || '');
+    const out = [];
+    const re = /<span\b[^>]*>|<\/span>/g;
+    let depth = 0, start = -1, m;
+    while ((m = re.exec(value)) !== null) {
+        if (m[0].startsWith('<span')) {
+            if (depth === 0 && m[0] === '<span class="mention">') {
+                depth = 1;
+                start = re.lastIndex;
+            } else if (depth > 0) depth++;
+        } else if (depth > 0) {
+            depth--;
+            if (depth === 0) out.push(value.slice(start, m.index));
+        }
+    }
+    return out;
+}
+
+function canonicalSearchText(value) {
+    return indexPlainText(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+}
+
+// Les mentions grammaticales sont rattachées à la ligne de vedette, mais pas
+// aux définitions. Les mentions dialectales et les citations gardent leur
+// index historique.
+function isGrammaticalMention(value) {
+    if (!value || isDialectAnnotation(value)) return false;
+    const text = indexPlainText(value);
+    if (!text) return false;
+    if (/^quelquefois$/.test(text)) return true;
+    return /(?:^|\b)(?:pronom|prép|prep|adj|adv|part|verbe|nom|subst|loc|conj|interj|int|suff|plur|sing|fém|masc|comp|sup|réfl|ind|imp|cond|fut|prétérit|prés|pers|art|num|geo|anat|bot|zool|med|phys|math|gram|dial)\b\.?/.test(text)
+        || /(?:^|\b)[vmfsnp]\./.test(text)
+        || /\b(?:pl|sg)\./.test(text)
+        || /\b(?:devant|initiale|consonne|muable|voyelle|adoucit|aspire|renforce|affaiblit|adoucissant|compl[ée]ment|sujet|r[ée]gime|expl[ée]tif|emphatique)\b/.test(text);
+}
+
+// Construit les deux index sans modifier le HTML affiché. Les mentions
+// grammaticales sont indexées avec les annotations ; les autres restent dans
+// le corps, y compris les mentions postérieures à une variante.
+function searchIndexFields(a) {
+    const mentions = headMentionSpans(a.headHtml).map(html => ({
+        html,
+        text: indexPlainText(html)
+    }));
+    const annotationParts = [a.annotationsPlain || ''];
+    for (const mention of mentions) {
+        if (!isGrammaticalMention(mention.html) || !mention.text) continue;
+        const key = canonicalSearchText(mention.text);
+        if (key && !canonicalSearchText(annotationParts.join(' ')).includes(key)) {
+            annotationParts.push(mention.text);
+        }
+    }
+    const annotationsPlain = indexPlainText(annotationParts.join(' '));
+    const plainMention = value => {
+        if (!value || isDialectMentionIndex(value) || isGrammaticalMention(value)) return '';
+        return value;
+    };
+    let plain = indexPlainText(
+        plainMention(a.vedetteMention) + ' '
+        + (a.variants || []).map(v => plainMention(v.mention) + ' ' + plainMention(v.postMention)).join(' ')
+        + ' ' + a.body
+    );
+    // Une mention présente seulement dans le HTML ne doit pas disparaître de
+    // la recherche si elle n'est ni grammaticale ni dialectale.
+    for (const mention of mentions) {
+        if (!mention.text || isDialectMentionIndex(mention.html) || isGrammaticalMention(mention.html)) continue;
+        const key = canonicalSearchText(mention.text);
+        if (key && !canonicalSearchText(plain).includes(key)
+            && !canonicalSearchText(annotationsPlain).includes(key)) {
+            plain = indexPlainText(plain + ' ' + mention.html);
+        }
+    }
+    return { annotationsPlain, plain };
+}
+
 function linkTo(v, label) {
     return '<a href="?q=' + encodeURIComponent(v) + '" data-q="' + escHtml(v) + '">'
         + escHtml(label === undefined ? v : label) + '</a>';
@@ -2988,7 +3080,7 @@ function mergeBareAdjectiveEntries(articles) {
 // aviné ») restent dans le corps. Renvoie null si le corps ne commence pas
 // par des annotations.
 const ANNO_MARKER = /^(pl|plur|sg|f|m|fém|p|part|prés|comp|sup|v|n|a|ord|interr|relat|rég)\s*\.?$/i;
-const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part|prés|comp|sup)\s*\.?$/i;
+const FORM_NOTICE = /^(pl|plur|sg|f|m|fém|p|part|prés|comp|sup|s\.m)\s*\.?$/i;
 
 // Dans les noms propres et les noms de nombre, la notice peut se poursuivre
 // en texte simple après le segment italique : « n. pr. de lieu », « n. f. de
@@ -3139,6 +3231,7 @@ function splitAnnotations(html) {
     // étiquette grammaticale, y compris les labels coupés en plusieurs balises
     // (« <i>v.</i> <i>a.</i> »)
     const isAnnoLabel = s => isNotice(s) || FORM_NOTICE.test(s.trim()) || isHumForm(s)
+        || /^[smf]\.?$/i.test(s.trim())
         || /^([a-z]|prép|prep|adj|adv|part|pron|conj|interj|int|suff|subst|fém|n)\.$/i.test(s.trim());
     const isEditorMark = t => t.type === 'correction' || t.type === 'masked';
     const isAnnotationStart = j => {
@@ -3899,6 +3992,7 @@ function generateHTML(articles, notes) {
         while ((mb = rb.exec(a.body)) !== null) {
             boldSegs.push(indexPlainText(mb[1]));
         }
+        const searchFields = searchIndexFields(a);
         return {
             id: i,
             vedette: a.vedette,
@@ -3910,7 +4004,7 @@ function generateHTML(articles, notes) {
             // l'ordre et le style de la source sont conservés
             headHtml: editorHtml(a.headHtml || ''),
             headForms: a.headForms || [],
-            annotationsPlain: indexPlainText(a.annotationsPlain || ''),
+            annotationsPlain: searchFields.annotationsPlain,
             body,
             notesHtml,
             notesPlain,
@@ -3918,14 +4012,10 @@ function generateHTML(articles, notes) {
             redirectHtml: a.redirectHtml || '',
             heads: heads,
             boldSegs: boldSegs,
-            // l'index de recherche est calculé sur le corps original, ancres de
-            // notes exclus : le contenu des notes est indexé à part
-            // (notesPlain), avec un niveau de priorité inférieur au corps
-            // l'index inclut les mentions dialectales (quittées au profit de
-            // la ligne de vedette) : la recherche doit continuer à les trouver
-            plain: indexPlainText((isDialectMentionIndex(a.vedetteMention) ? '' : (a.vedetteMention || ''))
-                + ' ' + (a.variants || []).map(v => isDialectMentionIndex(v.mention) ? '' : (v.mention || '')).join(' ')
-                + ' ' + a.body)
+            // L'index est calculé sur le corps original, ancres de notes
+            // exclues ; les mentions grammaticales sont indexées dans
+            // annotationsPlain et les autres restent dans plain.
+            plain: searchFields.plain
         };
     });
 
